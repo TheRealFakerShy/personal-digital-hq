@@ -1,0 +1,139 @@
+# Architecture
+
+## Status
+
+Foundation draft. This document records the intended system shape before application code is introduced.
+
+## Goals
+
+- Give Jinglin Li × LJL a durable, owned home on the web.
+- Present career/projects, Formula 1, gaming, and life as equal dimensions.
+- Support bilingual content and future interactive work without forcing dynamic infrastructure into V1.
+- Keep early operating cost and maintenance low.
+- Preserve a clean path to accounts, comments, search, APIs, data tools, and other dynamic features.
+- Keep source, durable content, and architectural decisions portable.
+
+## Core principle
+
+### Static-first, dynamic-on-demand
+
+Use static generation for pages and content that change only through an editorial workflow. Add runtime services only when a user-facing requirement cannot be met well at build time.
+
+A feature may become dynamic when it needs one or more of:
+
+- authenticated or personalized state;
+- user-generated content;
+- private or frequently changing data;
+- server-side secrets;
+- transactional writes;
+- freshness that cannot wait for a content build.
+
+Dynamic features should be isolated behind explicit interfaces so the static site remains useful if a service is unavailable.
+
+## Proposed baseline
+
+- **Framework:** Next.js
+- **Language:** TypeScript
+- **Content:** MDX plus validated front matter
+- **Source control:** GitHub
+- **Rendering:** static generation by default; server or edge rendering only by exception
+- **Media:** repository assets initially; object storage when scale or editorial workflow requires it
+- **Data:** files first; a managed database only when relational or transactional needs appear
+
+This stack is provisional until the first implementation spike confirms framework and hosting compatibility.
+
+## Logical layers
+
+1. **Presentation** — routes, layouts, components, typography, themes, accessibility, and motion.
+2. **Content** — bilingual MDX and typed metadata for projects, writing, interests, timeline entries, and `/now`.
+3. **Domain** — shared TypeScript schemas, filtering, navigation, localization, and feature rules.
+4. **Integrations** — analytics, email/contact, search, object storage, identity, comments, and databases.
+5. **Delivery** — build, tests, deployment adapters, caching, redirects, observability, and rollback.
+
+The presentation and content layers must not depend directly on a specific production host.
+
+## Initial route model
+
+The information architecture is not final, but implementation should be able to support:
+
+- `/` — four-dimension introduction and primary navigation
+- `/work` — career, projects, case studies, and CV entry points
+- `/f1` — Formula 1 writing, analysis, data, and experiments
+- `/gaming` — games, reflections, guides, and projects
+- `/life` — personal writing, travel, photography, and current interests
+- `/writing` — cross-domain publication index
+- `/lab` — interactive tools and experiments
+- `/about` — identity and timeline
+- `/now` — current focus
+- `/archive` — chronological history
+
+Final routes and labels will be decided through information-architecture work, not assumed from this list.
+
+## Suggested repository shape
+
+~~~text
+app/                  Next.js routes and layouts
+components/           shared UI components
+content/
+  en/                 English MDX
+  zh/                 Chinese MDX
+lib/                  schemas, loaders, utilities, integrations
+public/               stable public assets
+styles/               global styles and design tokens
+docs/                 durable project decisions
+tests/                automated checks
+~~~
+
+Do not create empty scaffolding solely to match this proposal. Add directories when implementation begins.
+
+## Localization
+
+- English and Chinese are first-class content variants.
+- Locale selection must be explicit and reversible.
+- Routes should remain indexable and shareable per language.
+- Content relationships should use stable IDs rather than translated titles.
+- Missing translations must have a deliberate fallback policy; silent partial translation is discouraged.
+
+## Data and integration boundaries
+
+- Validate content metadata during build.
+- Keep provider-specific code behind small adapters.
+- Never commit credentials, tokens, private analytics data, or personal records.
+- Treat public contact forms as abuse-prone from the first implementation.
+- Prefer privacy-respecting analytics and collect only data that supports a stated decision.
+- Back up data outside any single dynamic vendor before that data becomes important.
+
+## Quality gates
+
+Before merging implementation work:
+
+- type checking and linting pass;
+- content schemas validate;
+- critical routes build successfully;
+- responsive layouts are checked;
+- keyboard navigation and focus states are checked;
+- color contrast and reduced-motion behavior are checked;
+- broken internal links are detected;
+- bundle and media size regressions are visible.
+
+## Non-goals for the foundation phase
+
+- production deployment;
+- user accounts;
+- comments;
+- commerce or payments;
+- a CMS or database;
+- a public API;
+- choosing a permanent cloud vendor.
+
+## Evolution rule
+
+When adding a dynamic capability, document:
+
+1. the user need;
+2. why a static solution is insufficient;
+3. the data involved and its sensitivity;
+4. cost and operational ownership;
+5. provider portability and export;
+6. failure and rollback behavior;
+7. the decision in [DECISIONS.md](DECISIONS.md).
