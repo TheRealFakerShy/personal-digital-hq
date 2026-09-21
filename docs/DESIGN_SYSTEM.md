@@ -1,0 +1,128 @@
+# Design System
+
+## Status
+
+Direction and constraints, not a finished visual specification. Final tokens require mood-board, content, and prototype validation.
+
+## Brand
+
+**Public identity:** Jinglin Li × LJL
+
+The name and initials form a hybrid brand:
+
+- **Jinglin Li** provides clarity, credibility, and searchability.
+- **LJL** provides a compact personal mark and a more expressive voice.
+- Neither is a separate persona; the experience should feel like one coherent person.
+
+## Homepage composition
+
+The first screen must give equal conceptual weight to:
+
+1. Career & projects
+2. Formula 1
+3. Gaming
+4. Life
+
+“Equal” means equal discoverability and dignity, not necessarily four identical cards. Visual hierarchy may vary by viewport, but no dimension should be treated as a hidden hobby or an afterthought.
+
+## Experience principles
+
+- **Layered, not crowded:** reveal depth through navigation and progressive disclosure.
+- **Personal, not performative:** distinctive details should support meaning rather than decoration.
+- **Capable, not corporate:** professional material can be rigorous without flattening personality.
+- **Editorial, not dashboard-heavy:** content should remain readable and calm.
+- **Fast by default:** motion and media must not compromise access or responsiveness.
+- **Bilingual by design:** Chinese and English layouts are designed together.
+
+## Visual direction to explore
+
+A likely direction is precise editorial structure with restrained technical cues and selective high-energy moments inspired by racing and games. This is a hypothesis, not a locked theme.
+
+Avoid:
+
+- generic AI-portfolio gradients;
+- excessive glass effects;
+- permanent neon “gaming” styling;
+- visual metaphors that make the professional dimension feel dominant;
+- dense homepages that attempt to show the entire archive at once;
+- motion that blocks reading or navigation.
+
+## Typography
+
+Requirements:
+
+- excellent Latin and Simplified Chinese readability;
+- predictable fallback behavior on mainland China and global devices;
+- clear distinction among display, body, metadata, and code/data text;
+- no dependency on a remotely hosted font that can block first render.
+
+Initial implementation should prefer system or self-hosted fonts. Font licensing and Chinese glyph coverage must be verified before adoption.
+
+## Color
+
+The system should define semantic tokens rather than hard-coded page colors:
+
+- canvas and elevated surfaces;
+- primary and secondary text;
+- subtle and strong borders;
+- interactive and visited states;
+- success, warning, and error states;
+- four pillar accents;
+- data-visualization categories.
+
+Pillar accents must remain accessible and should not turn the four dimensions into unrelated microsites.
+
+## Layout
+
+- Mobile-first responsive behavior.
+- A consistent content width for long-form reading.
+- A wider canvas for case studies, timelines, galleries, and data tools.
+- Stable spacing scale and grid.
+- Homepage composition must retain four-way balance on small screens.
+- Avoid layout shifts from fonts, images, or embedded content.
+
+## Motion
+
+Motion may clarify hierarchy, transitions, or data changes. It should be brief, interruptible, and optional.
+
+- Honor `prefers-reduced-motion`.
+- Avoid scroll hijacking.
+- Avoid essential information that exists only in animation.
+- Do not autoplay heavy video or audio.
+- Keep interaction feedback immediate.
+
+## Core component families
+
+- site header and global navigation;
+- identity/brand lockup;
+- four-pillar entry system;
+- cards and editorial lists;
+- long-form prose;
+- project/case-study sections;
+- timeline entries;
+- media figure and gallery;
+- data visualization shell;
+- tags, filters, and metadata;
+- language and theme controls;
+- empty, loading, error, and offline-tolerant states.
+
+## Accessibility baseline
+
+Target WCAG 2.2 AA for public pages.
+
+- semantic HTML and logical heading order;
+- keyboard-complete navigation;
+- visible focus states;
+- sufficient contrast in all themes;
+- meaningful alt text and captions;
+- form labels and useful error messages;
+- touch targets appropriate for mobile;
+- reduced-motion support;
+- no color-only meaning;
+- testing with zoom and common screen-reader flows.
+
+## Token strategy
+
+When implementation begins, define tokens for color, typography, spacing, radius, borders, elevation, motion duration/easing, breakpoints, content widths, and z-index layers.
+
+Tokens should be host- and framework-independent where practical. Record significant changes in [DECISIONS.md](DECISIONS.md).
