@@ -1,0 +1,112 @@
+# Roadmap
+
+The roadmap is outcome-based. Dates are intentionally omitted until scope and available time are clear.
+
+## Phase 0 — Foundation
+
+**Outcome:** a verified, durable project base.
+
+- [x] Verify the connector-visible GitHub repository.
+- [x] Confirm repository ownership identifier from GitHub metadata.
+- [x] Confirm private visibility, default branch setting, and empty state.
+- [x] Initialize README and durable project documents.
+- [ ] Review the foundation documents and resolve corrections.
+- [ ] Decide contribution and branch-protection workflow after the first code commit.
+
+**Exit criteria:** project principles, open decisions, and next phase are understandable without relying on chat history.
+
+## Phase 1 — Product and information architecture
+
+**Outcome:** clear audiences, content priorities, and navigation.
+
+- Define primary audiences and their top tasks.
+- Inventory real launch content and available media.
+- Map the four homepage dimensions without overcrowding.
+- Decide English/Chinese structure and fallback behavior.
+- Define initial routes and cross-linking.
+- Draft homepage, section landing pages, and a representative detail page.
+- Decide what is explicitly out of scope for V1.
+
+**Exit criteria:** approved sitemap, content inventory, and low-fidelity page flows.
+
+## Phase 2 — Brand and design system
+
+**Outcome:** a usable visual and interaction language.
+
+- Explore Jinglin Li × LJL identity lockups.
+- Build mood-board directions.
+- Select typography with Chinese and English coverage.
+- Define semantic color, spacing, layout, and motion tokens.
+- Prototype the four-dimension first screen on mobile and desktop.
+- Test accessibility, reduced motion, and long-form readability.
+
+**Exit criteria:** one approved direction and a documented component/token baseline.
+
+## Phase 3 — Technical spike and repository scaffold
+
+**Outcome:** confirmed stack and a maintainable development baseline.
+
+- Test Next.js + TypeScript + MDX against static generation needs.
+- Validate bilingual routing and typed content loading.
+- Confirm image/font strategy without blocked third-party dependencies.
+- Add formatting, linting, type checks, tests, and content validation.
+- Establish environment-variable and secret handling.
+- Record the stack decision and any rejected alternatives.
+
+**Exit criteria:** a small representative build passes quality gates and remains host-portable.
+
+## Phase 4 — V1 content site
+
+**Outcome:** a complete local/staging-quality personal site.
+
+- Implement global shell and navigation.
+- Implement the four-dimension homepage.
+- Build approved About, Work/Projects, F1, Gaming, Life, Writing, and Contact entry points.
+- Add representative case studies and articles.
+- Add `/now` and basic archive behavior if content is ready.
+- Complete responsive, performance, accessibility, metadata, sitemap, and link checks.
+- Create privacy and attribution content appropriate to included features.
+
+**Exit criteria:** launch content is complete and the site works without dynamic services.
+
+## Phase 5 — China-aware production decision and launch
+
+**Outcome:** a measured and reversible production deployment.
+
+- Define target regions and performance expectations.
+- Compare eligible hosts, DNS, CDN, cost, portability, and compliance.
+- Test from mainland China and relevant global locations.
+- Decide whether an ICP filing or mainland infrastructure is justified.
+- Configure preview and production environments.
+- Add monitoring, backups, and rollback.
+- Connect the chosen domain only after validation.
+
+**Exit criteria:** documented deployment decision, verified production release, and rollback procedure.
+
+## Phase 6 — Dynamic features on demand
+
+**Outcome:** add only the features users and content actually need.
+
+Candidate capabilities:
+
+- static or hosted search;
+- privacy-respecting analytics;
+- contact form with abuse protection;
+- object storage for media and downloads;
+- interactive F1 or gaming data tools;
+- comments or reactions;
+- user accounts and private areas;
+- database-backed content or personalization.
+
+Each capability requires a decision record covering need, data, privacy, moderation, cost, portability, failure behavior, and removal path.
+
+## Later possibilities
+
+- richer timeline and archive;
+- public data visualizations;
+- personal utilities;
+- newsletters or feeds;
+- APIs;
+- a separate commercial surface.
+
+Commerce, payments, and regulated or licensed activity are separate product/compliance decisions and are not implied by this roadmap.
