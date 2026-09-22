@@ -17,7 +17,7 @@ test("the static export contains every canonical bilingual route", async () => {
   for (const locale of ["en", "zh"]) {
     for (const route of ["", ...routes]) {
       const html = await rendered(locale, route);
-      assert.match(html, /<main id="main-content">/);
+      assert.match(html, /<main id="main-content"[^>]*>/);
       assert.doesNotMatch(html, /data-next-error-message/);
     }
   }
@@ -65,4 +65,39 @@ test("essential styles preserve visible content and reduced motion", async () =>
   const css = await readFile(new URL("../styles/globals.css", import.meta.url), "utf8");
   assert.doesNotMatch(css, /opacity:\s*0(?:[;\s}]|$)/);
   assert.match(css, /prefers-reduced-motion/);
+});
+
+test("both homepages contain the complete Phase B module sequence and core copy", async () => {
+  const english = await rendered("en", "");
+  const chinese = await rendered("zh", "");
+  const modules = ["hero", "identity-strip", "thesis", "signal-engine", "threads", "field-notes", "now", "journey", "contact-closing"];
+  for (const html of [english, chinese]) {
+    let position = -1;
+    for (const moduleName of modules) {
+      const next = html.indexOf(`class=\"${moduleName}`);
+      assert.ok(next > position, `${moduleName} should exist in canonical order`);
+      position = next;
+    }
+    assert.match(html, /Ronaldo Li/);
+    assert.match(html, /Jinglin Li \/ 李京霖/);
+    assert.match(html, /TheFakerShy/);
+    assert.match(html, /ronaldoli\.com/);
+    for (const signal of ["signal-work", "signal-formula-1", "signal-gaming", "signal-life"]) assert.match(html, new RegExp(signal));
+  }
+  assert.match(english, /Three outlets\. One Monday decision\./);
+  assert.match(english, /Management at NUS/);
+  assert.match(english, /<time dateTime="2026-09-22">Updated 22 September 2026<\/time>/);
+  assert.match(chinese, /三家门店，一个周一决策。/);
+  assert.match(chinese, /NUS 管理学/);
+  assert.match(chinese, /<time dateTime="2026-09-22">更新于 2026 年 9 月 22 日<\/time>/);
+});
+
+test("homepage language switching is route-matched and content is server-rendered", async () => {
+  const english = await rendered("en", "");
+  const chinese = await rendered("zh", "");
+  assert.match(english, /class="language-link"[^>]*href="\/zh"/);
+  assert.match(chinese, /class="language-link"[^>]*href="\/"/);
+  assert.doesNotMatch(english, /opacity:\s*0|visibility:\s*hidden/);
+  assert.doesNotMatch(chinese, /opacity:\s*0|visibility:\s*hidden/);
+  assert.doesNotMatch(english, /<script[^>]+src=[^>]*(home|signal)/i);
 });

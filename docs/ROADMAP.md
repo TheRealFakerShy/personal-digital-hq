@@ -30,6 +30,18 @@ The roadmap is outcome-based. Dates are intentionally omitted until scope and av
 
 **Exit criteria:** automated quality gates pass, every generated route has a visible first render, the canonical blueprint is archived, and real-browser QA is complete. Phase A is accepted; Phase B is the next implementation milestone.
 
+## Phase B — Complete static responsive homepage
+
+**Outcome:** a complete, bilingual homepage whose content, visual hierarchy, and responsive composition work without client-side choreography.
+
+- [x] Implement the ten-module homepage sequence in English and Simplified Chinese.
+- [x] Establish typed, authored homepage content with identity and factual parity.
+- [x] Build the static Signal Core, four-signal story engine, selected threads, field notes, Now snapshot, and journey.
+- [x] Validate desktop, tablet, and mobile compositions in a real browser.
+- [x] Validate keyboard access, route-matched language switching, reduced motion, overflow, console output, and static generated HTML.
+
+**Exit criteria:** all homepage modules and content are present at first render; automated gates and browser QA pass at the target viewports. Phase B is accepted. Phase C advanced scroll choreography remains future work.
+
 ## Phase 1 — Product and information architecture
 
 **Outcome:** clear audiences, content priorities, and navigation.

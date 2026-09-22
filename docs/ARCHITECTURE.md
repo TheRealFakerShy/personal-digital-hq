@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted Phase A baseline. This document records the implemented application shape and its intended evolution.
+Accepted Phase A foundation with the Phase B static responsive homepage complete. This document records the implemented application shape and its intended evolution.
 
 ## Goals
 
@@ -51,6 +51,18 @@ The framework and content stack are accepted for Phase A. Hosting compatibility 
 5. **Delivery** — build, tests, deployment adapters, caching, redirects, observability, and rollback.
 
 The presentation and content layers must not depend directly on a specific production host.
+
+## Homepage boundaries
+
+The homepage remains a React Server Component and has no client-side reveal dependency. Its responsibilities are split across:
+
+- `lib/home-content.ts`: the typed English and Simplified Chinese homepage model, including signals, threads, the dated Now snapshot, journey, and contact copy;
+- `components/home.tsx`: the canonical module order and locale-content orchestration;
+- `components/home/`: focused server components for the hero and Signal Core, identity and thesis, signal stories, selected threads, field notes, Now snapshot, journey, and contact closing;
+- `styles/globals.css`: responsive composition, visual states, progressive-enhancement transitions, and reduced-motion overrides;
+- `components/site-header.tsx` and `components/site-footer.tsx`: global navigation, route-matched language switching, and identity closure.
+
+Phase B intentionally uses no browser state, animation library, canvas, WebGL, external media, or remote font. Phase C may enhance the Signal Core and story engine, but must preserve this static document order and visible first render.
 
 ## Initial route model
 
