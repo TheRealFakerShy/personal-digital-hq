@@ -57,7 +57,8 @@ The presentation and content layers must not depend directly on a specific produ
 The homepage remains a React Server Component and has no client-side reveal dependency. Its responsibilities are split across:
 
 - `lib/home-content.ts`: the typed English and Simplified Chinese homepage model, including signals, threads, the dated Now snapshot, journey, and contact copy;
-- `components/home.tsx`: semantic module composition and the repository-native Signal Core markup;
+- `components/home.tsx`: the canonical module order and locale-content orchestration;
+- `components/home/`: focused server components for the hero and Signal Core, identity and thesis, signal stories, selected threads, field notes, Now snapshot, journey, and contact closing;
 - `styles/globals.css`: responsive composition, visual states, progressive-enhancement transitions, and reduced-motion overrides;
 - `components/site-header.tsx` and `components/site-footer.tsx`: global navigation, route-matched language switching, and identity closure.
 

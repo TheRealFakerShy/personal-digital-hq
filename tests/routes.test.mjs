@@ -86,8 +86,10 @@ test("both homepages contain the complete Phase B module sequence and core copy"
   }
   assert.match(english, /Three outlets\. One Monday decision\./);
   assert.match(english, /Management at NUS/);
+  assert.match(english, /<time dateTime="2026-09-22">Updated 22 September 2026<\/time>/);
   assert.match(chinese, /三家门店，一个周一决策。/);
   assert.match(chinese, /NUS 管理学/);
+  assert.match(chinese, /<time dateTime="2026-09-22">更新于 2026 年 9 月 22 日<\/time>/);
 });
 
 test("homepage language switching is route-matched and content is server-rendered", async () => {
