@@ -9,7 +9,7 @@ export function SignalCore({ compact = false }: { compact?: boolean }) {
       <span className="core-orbit core-orbit--c" />
       <span className="core-axis" />
       <span className="core-center">
-        LJL<small>04 / 01</small>
+        LJL<small className="core-reading">04 / 01</small>
       </span>
       <i className="core-node node-work" />
       <i className="core-node node-f1" />

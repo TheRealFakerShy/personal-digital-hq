@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted Phase A foundation with the Phase B static responsive homepage complete. This document records the implemented application shape and its intended evolution.
+Accepted Phase A foundation and Phase B static responsive homepage, with the Phase C1 progressive-enhancement choreography complete. This document records the implemented application shape and its intended evolution.
 
 ## Goals
 
@@ -62,7 +62,11 @@ The homepage remains a React Server Component and has no client-side reveal depe
 - `styles/globals.css`: responsive composition, visual states, progressive-enhancement transitions, and reduced-motion overrides;
 - `components/site-header.tsx` and `components/site-footer.tsx`: global navigation, route-matched language switching, and identity closure.
 
-Phase B intentionally uses no browser state, animation library, canvas, WebGL, external media, or remote font. Phase C may enhance the Signal Core and story engine, but must preserve this static document order and visible first render.
+Phase C1 adds one leaf client island, `components/home/motion-controller.tsx`. It renders no content and uses `IntersectionObserver`, scroll events gated through `requestAnimationFrame`, media queries, pointer events, and the Page Visibility API to set enhancement state on server-rendered elements. All copy, links, landmarks, signal stories, and initial current-state semantics remain in Server Components and generated HTML.
+
+The enhancement boundary is deliberately CSS-variable driven: the controller supplies scroll progress, fine-pointer input, active-signal state, and header state; CSS owns presentation. Work is paused outside the relevant viewport or while the document is hidden. Without JavaScript, the page retains its complete document order and balanced static Signal Core. Reduced-motion CSS neutralizes spatial transforms and continuous instrumentation while preserving the active-state color treatment.
+
+Phase C1 uses no animation library, canvas, WebGL, video, external media, remote font, or scroll interception. Phase C2—the warm Life transition and lower-homepage choreography—remains pending and outside this boundary.
 
 ## Initial route model
 

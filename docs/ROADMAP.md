@@ -42,6 +42,27 @@ The roadmap is outcome-based. Dates are intentionally omitted until scope and av
 
 **Exit criteria:** all homepage modules and content are present at first render; automated gates and browser QA pass at the target viewports. Phase B is accepted. Phase C advanced scroll choreography remains future work.
 
+## Phase C — Progressive homepage choreography
+
+**Outcome:** a cinematic, scroll-responsive homepage layered over the accepted static experience without making JavaScript a content dependency.
+
+### Phase C1 — Core choreography
+
+- [x] Add one contained client-side motion controller while retaining Server Component content.
+- [x] Add the compact, translucent scrolled-header state without replacing normal scrolling.
+- [x] Give the hero Signal Core restrained scroll and fine-pointer depth.
+- [x] Turn the four-signal area into a desktop sticky narrative with semantic current state.
+- [x] Simplify the tablet/mobile flow and remove pointer-specific behavior on touch layouts.
+- [x] Validate generated output, no-JavaScript, reduced-motion, keyboard, bilingual, overflow, hydration, and required viewport behavior.
+
+### Phase C2 — Lower-homepage transition
+
+- [ ] Design and implement the warm Life transition below the four-signal narrative.
+- [ ] Choreograph lower-homepage modules without changing approved copy or document order.
+- [ ] Revalidate the full-page motion arc, performance, accessibility, and progressive enhancement.
+
+**Exit criteria:** Phase C is complete only after both C1 and C2 are accepted. C1 is complete; C2 remains pending.
+
 ## Phase 1 — Product and information architecture
 
 **Outcome:** clear audiences, content priorities, and navigation.

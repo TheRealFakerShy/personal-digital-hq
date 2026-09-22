@@ -25,13 +25,13 @@ test("the static export contains every canonical bilingual route", async () => {
 
 test("documents and navigation use the active language", async () => {
   const english = await rendered("en", "work");
-  assert.match(english, /<html lang="en">/);
+  assert.match(english, /<html lang="en" data-scroll-behavior="smooth">/);
   assert.match(english, /aria-label="Primary navigation"/);
   assert.match(english, /href="\/zh\/work"/);
   assert.match(english, />Work &amp; Learning</);
 
   const chinese = await rendered("zh", "work");
-  assert.match(chinese, /<html lang="zh-CN">/);
+  assert.match(chinese, /<html lang="zh-CN" data-scroll-behavior="smooth">/);
   assert.match(chinese, /aria-label="主导航"/);
   assert.match(chinese, /href="\/work"/);
   assert.match(chinese, />工作与学习</);
@@ -47,6 +47,17 @@ test("the Chinese home uses one canonical URL without a trailing slash", async (
   assert.match(chinese, /hrefLang="zh-CN" href="https:\/\/ronaldoli\.com\/zh"/);
   assert.match(sitemap, /<loc>https:\/\/ronaldoli\.com\/zh<\/loc>/);
   assert.doesNotMatch(sitemap, /<loc>https:\/\/ronaldoli\.com\/zh\/<\/loc>/);
+});
+
+test("both homepage documents opt into Next.js smooth-scroll route handling", async () => {
+  assert.match(
+    await rendered("en", ""),
+    /<html lang="en" data-scroll-behavior="smooth">/,
+  );
+  assert.match(
+    await rendered("zh", ""),
+    /<html lang="zh-CN" data-scroll-behavior="smooth">/,
+  );
 });
 
 test("the canonical Formula 1 route replaces the f1 shorthand", async () => {
@@ -100,4 +111,24 @@ test("homepage language switching is route-matched and content is server-rendere
   assert.doesNotMatch(english, /opacity:\s*0|visibility:\s*hidden/);
   assert.doesNotMatch(chinese, /opacity:\s*0|visibility:\s*hidden/);
   assert.doesNotMatch(english, /<script[^>]+src=[^>]*(home|signal)/i);
+});
+
+test("Phase C1 enhancement hooks preserve a complete semantic signal story", async () => {
+  for (const locale of ["en", "zh"]) {
+    const html = await rendered(locale, "");
+    assert.match(html, /class="signal-stage" data-active-signal="work"/);
+    assert.match(html, /data-signal="work" aria-current="true"/);
+    for (const signal of ["formula-1", "gaming", "life"]) {
+      assert.match(html, new RegExp(`data-signal="${signal}"`));
+    }
+    assert.doesNotMatch(html, /aria-live=/);
+  }
+});
+
+test("motion CSS enhances only after hydration and has explicit static fallbacks", async () => {
+  const css = await readFile(new URL("../styles/globals.css", import.meta.url), "utf8");
+  assert.match(css, /html\[data-motion="enhanced"\]/);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
+  assert.match(css, /\.signal-stage\s*\{[\s\S]*position:\s*sticky/);
+  assert.match(css, /@media \(max-width:\s*900px\)[\s\S]*\.signal-stage\s*\{[\s\S]*position:\s*relative/);
 });

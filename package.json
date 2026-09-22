@@ -7,9 +7,13 @@
     "build": "next build",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "npm run build && node --test tests/*.test.mjs",
+    "test": "npm run build && npm run test:static",
+    "test:static": "node --test tests/*.test.mjs",
+    "test:browser": "npm run build && npm run test:browser:built",
+    "test:browser:built": "playwright test",
+    "browser:install": "playwright install chromium",
     "format:check": "node scripts/check-format.mjs",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm test"
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run build && npm run test:static && npm run test:browser:built"
   },
   "dependencies": {
     "@mdx-js/loader": "3.1.1",
@@ -20,6 +24,7 @@
     "react-dom": "19.3.0"
   },
   "devDependencies": {
+    "@playwright/test": "1.63.0",
     "@types/mdx": "2.0.14",
     "@types/node": "24.13.6",
     "@types/react": "19.3.0",
