@@ -25,13 +25,13 @@ test("the static export contains every canonical bilingual route", async () => {
 
 test("documents and navigation use the active language", async () => {
   const english = await rendered("en", "work");
-  assert.match(english, /<html lang="en">/);
+  assert.match(english, /<html lang="en" data-scroll-behavior="smooth">/);
   assert.match(english, /aria-label="Primary navigation"/);
   assert.match(english, /href="\/zh\/work"/);
   assert.match(english, />Work &amp; Learning</);
 
   const chinese = await rendered("zh", "work");
-  assert.match(chinese, /<html lang="zh-CN">/);
+  assert.match(chinese, /<html lang="zh-CN" data-scroll-behavior="smooth">/);
   assert.match(chinese, /aria-label="主导航"/);
   assert.match(chinese, /href="\/work"/);
   assert.match(chinese, />工作与学习</);
@@ -47,6 +47,17 @@ test("the Chinese home uses one canonical URL without a trailing slash", async (
   assert.match(chinese, /hrefLang="zh-CN" href="https:\/\/ronaldoli\.com\/zh"/);
   assert.match(sitemap, /<loc>https:\/\/ronaldoli\.com\/zh<\/loc>/);
   assert.doesNotMatch(sitemap, /<loc>https:\/\/ronaldoli\.com\/zh\/<\/loc>/);
+});
+
+test("both homepage documents opt into Next.js smooth-scroll route handling", async () => {
+  assert.match(
+    await rendered("en", ""),
+    /<html lang="en" data-scroll-behavior="smooth">/,
+  );
+  assert.match(
+    await rendered("zh", ""),
+    /<html lang="zh-CN" data-scroll-behavior="smooth">/,
+  );
 });
 
 test("the canonical Formula 1 route replaces the f1 shorthand", async () => {

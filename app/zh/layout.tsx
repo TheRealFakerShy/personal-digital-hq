@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function ChineseLayout({ children }: Readonly<{ children: ReactNode }>) {
-  return <html lang="zh-CN"><body>{children}</body></html>;
+  return <html lang="zh-CN" data-scroll-behavior="smooth"><body>{children}</body></html>;
 }

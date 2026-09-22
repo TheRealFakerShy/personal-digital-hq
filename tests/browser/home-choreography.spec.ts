@@ -148,7 +148,8 @@ test("homepage state is cleaned on navigation and reinitialized on return", asyn
   page,
 }) => {
   await page.goto("/");
-  await page.evaluate(() => window.scrollTo(0, 600));
+  await page.evaluate(() => window.scrollTo(0, 6000));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(5000);
   await expect(page.locator(".site-header")).toHaveClass(/is-scrolled/);
   await page
     .getByRole("navigation")
@@ -160,6 +161,9 @@ test("homepage state is cleaned on navigation and reinitialized on return", asyn
   await page.locator(".brand").click();
   await expect(page).toHaveURL(/\/$/);
   await expect(page.locator("html")).toHaveAttribute("data-motion", "enhanced");
+  await page.waitForTimeout(1500);
+  expect(await page.evaluate(() => window.scrollY)).toBeLessThanOrEqual(2);
+  await expect(page.locator(".site-header")).not.toHaveClass(/is-scrolled/);
   await expect(page.locator(".signal-engine")).toHaveAttribute(
     "data-active-signal",
     "work",
