@@ -7,7 +7,7 @@ export function SiteShell({ children, locale, route }: { children: ReactNode; lo
   return <>
     <a className="skip-link" href="#main-content">{locale === "en" ? "Skip to content" : "跳至主要内容"}</a>
     <SiteHeader locale={locale} route={route} />
-    <main id="main-content">{children}</main>
+    <main id="main-content" tabIndex={-1}>{children}</main>
     <SiteFooter locale={locale} />
   </>;
 }
