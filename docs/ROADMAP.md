@@ -57,11 +57,11 @@ The roadmap is outcome-based. Dates are intentionally omitted until scope and av
 
 ### Phase C2 — Lower-homepage transition
 
-- [ ] Design and implement the warm Life transition below the four-signal narrative.
-- [ ] Choreograph lower-homepage modules without changing approved copy or document order.
-- [ ] Revalidate the full-page motion arc, performance, accessibility, and progressive enhancement.
+- [x] Design and implement the warm Life transition below the four-signal narrative.
+- [x] Choreograph lower-homepage modules without changing approved copy or document order.
+- [x] Revalidate the full-page motion arc, performance, accessibility, and progressive enhancement.
 
-**Exit criteria:** Phase C is complete only after both C1 and C2 are accepted. C1 is complete; C2 remains pending.
+**Exit criteria:** Phase C is complete only after both C1 and C2 are accepted. Phase C2 is accepted on the strength of generated-output tests, the full Chromium suite, and production-export visual QA at the five required viewport sizes; deployment and production release remain separate future work.
 
 ## Phase 1 — Product and information architecture
 

@@ -6,15 +6,19 @@ export function JourneyTimeline({
   content: HomeContent["journey"];
 }) {
   return (
-    <section className="journey section-pad" aria-labelledby="journey-title">
+    <section
+      className="journey section-pad"
+      aria-labelledby="journey-title"
+      data-c2-region="journey"
+    >
       <div className="journey-intro">
         <p className="eyebrow">{content.label}</p>
         <h2 id="journey-title">{content.title}</h2>
         <p>{content.body}</p>
       </div>
-      <ol>
+      <ol data-c2-journey>
         {content.items.map((item, index) => (
-          <li key={item.place}>
+          <li key={item.place} data-c2-milestone={index + 1}>
             <span>0{index + 1}</span>
             <strong>{item.place}</strong>
             <small>{item.location}</small>

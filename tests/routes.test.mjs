@@ -132,3 +132,34 @@ test("motion CSS enhances only after hydration and has explicit static fallbacks
   assert.match(css, /\.signal-stage\s*\{[\s\S]*position:\s*sticky/);
   assert.match(css, /@media \(max-width:\s*900px\)[\s\S]*\.signal-stage\s*\{[\s\S]*position:\s*relative/);
 });
+
+test("Phase C2 lower-homepage output stays semantic, localized, and ordered", async () => {
+  for (const locale of ["en", "zh"]) {
+    const html = await rendered(locale, "");
+    const regions = ["threads", "life", "now", "journey", "contact"];
+    let position = -1;
+    for (const region of regions) {
+      const next = html.indexOf(`data-c2-region="${region}"`);
+      assert.ok(next > position, `${region} should exist in canonical C2 order`);
+      position = next;
+    }
+    assert.equal((html.match(/data-c2-thread=/g) ?? []).length, 3);
+    assert.equal((html.match(/data-c2-milestone=/g) ?? []).length, 4);
+    assert.match(html, /<time dateTime="2026-09-22">/);
+    assert.doesNotMatch(html, /aria-live=/);
+  }
+  assert.match(await rendered("en", ""), /A wider aperture\./);
+  assert.match(await rendered("zh", ""), /把视野拉得更宽。/);
+});
+
+test("Phase C2 CSS keeps static and reduced-motion compositions complete", async () => {
+  const css = await readFile(new URL("../styles/globals.css", import.meta.url), "utf8");
+  assert.match(css, /\.field-notes/);
+  assert.match(css, /--journey-progress/);
+  assert.match(css, /html\[data-motion="enhanced"\] \.thread/);
+  assert.match(
+    css,
+    /prefers-reduced-motion:[\s\S]*\.journey ol::after[\s\S]*scaleY\(1\)/,
+  );
+  assert.doesNotMatch(css, /scroll-snap-type|visibility:\s*hidden/);
+});
