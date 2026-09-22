@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted Phase A foundation and Phase B static responsive homepage, with the Phase C1 progressive-enhancement choreography complete. This document records the implemented application shape and its intended evolution.
+Accepted Phase A and Phase B foundations, with the Phase C1 and Phase C2 progressive-enhancement choreography implemented. This document records the implemented application shape and its intended evolution.
 
 ## Goals
 
@@ -62,11 +62,13 @@ The homepage remains a React Server Component and has no client-side reveal depe
 - `styles/globals.css`: responsive composition, visual states, progressive-enhancement transitions, and reduced-motion overrides;
 - `components/site-header.tsx` and `components/site-footer.tsx`: global navigation, route-matched language switching, and identity closure.
 
-Phase C1 adds one leaf client island, `components/home/motion-controller.tsx`. It renders no content and uses `IntersectionObserver`, scroll events gated through `requestAnimationFrame`, media queries, pointer events, and the Page Visibility API to set enhancement state on server-rendered elements. All copy, links, landmarks, signal stories, and initial current-state semantics remain in Server Components and generated HTML.
+Phase C uses one leaf client island, `components/home/motion-controller.tsx`. It renders no content and uses `IntersectionObserver`, scroll events gated through one shared `requestAnimationFrame`, media queries, pointer events, and the Page Visibility API to set enhancement state on server-rendered elements. All copy, links, landmarks, signal stories, lower-homepage modules, and initial current-state semantics remain in Server Components and generated HTML.
 
 The enhancement boundary is deliberately CSS-variable driven: the controller supplies scroll progress, fine-pointer input, active-signal state, and header state; CSS owns presentation. Work is paused outside the relevant viewport or while the document is hidden. Without JavaScript, the page retains its complete document order and balanced static Signal Core. Reduced-motion CSS neutralizes spatial transforms and continuous instrumentation while preserving the active-state color treatment.
 
-Phase C1 uses no animation library, canvas, WebGL, video, external media, remote font, or scroll interception. Phase C2—the warm Life transition and lower-homepage choreography—remains pending and outside this boundary.
+Phase C2 extends that same boundary from Selected Threads through Contact. Server components expose content-free `data-c2-*` hooks. The controller computes bounded progress only for intersecting regions, resolves journey milestones in document order, and writes controller-owned custom properties. Teardown disconnects both observers, cancels both possible animation frames, removes listeners, and—behind the controller-instance guard—removes every Phase C1/C2 attribute, class, and custom property it owns.
+
+The lower arc moves from layered cool editorial plates through an intermediate four-signal-to-copper Life field, then into a present-position Now instrument, a progressively resolving Journey rail, and a settling contact aperture. Desktop retains the fullest depth; tablet shortens offsets and removes sticky lower-page requirements; mobile is a natural single-column flow. No JavaScript and reduced motion both retain the complete, warm static composition. Phase C uses no animation library, canvas, WebGL, video, external media, remote font, or scroll interception.
 
 ## Initial route model
 

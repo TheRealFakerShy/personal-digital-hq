@@ -10,7 +10,11 @@ export function SelectedThreads({
   locale: Locale;
 }) {
   return (
-    <section className="threads section-pad" aria-labelledby="threads-title">
+    <section
+      className="threads section-pad"
+      aria-labelledby="threads-title"
+      data-c2-region="threads"
+    >
       <header className="section-heading">
         <p className="eyebrow">{content.label}</p>
         <h2 id="threads-title">{content.title}</h2>
@@ -21,6 +25,7 @@ export function SelectedThreads({
             href={hrefFor(locale, thread.signal)}
             className={`thread signal-${thread.signal}`}
             key={thread.title}
+            data-c2-thread={index + 1}
           >
             <span className="thread-index">0{index + 1}</span>
             <div>

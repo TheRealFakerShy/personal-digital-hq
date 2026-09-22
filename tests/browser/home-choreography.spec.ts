@@ -203,3 +203,88 @@ test("JavaScript-disabled pages retain all primary homepage content", async ({
   }
   await context.close();
 });
+
+test("lower-homepage regions progress through the C2 enhancement arc", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  for (const region of ["threads", "life", "now", "journey", "contact"]) {
+    const section = page.locator(`[data-c2-region="${region}"]`);
+    await section.scrollIntoViewIfNeeded();
+    await expect(section).toHaveAttribute("data-in-view", "");
+    await expect
+      .poll(() =>
+        section.evaluate((element) =>
+          Number(
+            (element as HTMLElement).style.getPropertyValue(
+              "--section-progress",
+            ),
+          ),
+        ),
+      )
+      .toBeGreaterThan(0);
+  }
+  await expect(page.locator("[data-c2-milestone][data-resolved]")).not.toHaveCount(0);
+});
+
+test("threads stay semantic and Now keeps one localized ISO date", async ({
+  page,
+}) => {
+  for (const [route, date] of [
+    ["/", "Updated 22 September 2026"],
+    ["/zh", "更新于 2026 年 9 月 22 日"],
+  ]) {
+    await page.goto(route);
+    const threads = page.locator("[data-c2-thread]");
+    await expect(threads).toHaveCount(3);
+    for (let index = 0; index < 3; index += 1) {
+      await expect(threads.nth(index)).toHaveAttribute("href", /.+/);
+    }
+    const time = page.locator(".now time");
+    await expect(time).toHaveAttribute("datetime", "2026-09-22");
+    await expect(time).toHaveText(date);
+  }
+});
+
+test("C2 uses layered desktop depth and a natural mobile flow", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await expect(page.locator(".thread").nth(1)).not.toHaveCSS("transform", "none");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator(".thread").nth(1)).toHaveCSS("transform", "none");
+  await expect(page.locator(".field-notes")).toHaveCSS("min-height", "0px");
+});
+
+test("reduced motion keeps the warm design while neutralizing C2 travel", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator(".thread").nth(1)).toHaveCSS("transform", "none");
+  await expect(page.locator(".life-atmosphere")).toHaveCSS("transform", "none");
+  await expect(page.locator(".journey ol", { has: page.locator("li") })).toBeVisible();
+  await expect(page.locator("[data-c2-milestone]")).toHaveCount(4);
+});
+
+test("deep-route teardown removes all C2 controller-owned state", async ({ page }) => {
+  await page.goto("/");
+  await page.locator('[data-c2-region="journey"]').scrollIntoViewIfNeeded();
+  await expect(page.locator("html")).toHaveAttribute("data-c2", "enhanced");
+  await page
+    .getByRole("navigation")
+    .getByRole("link", { name: "Work", exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/work$/);
+  expect(
+    await page.evaluate(() => ({
+      c2: document.documentElement.hasAttribute("data-c2"),
+      inView: document.querySelectorAll("[data-in-view]").length,
+      progress: Array.from(document.querySelectorAll<HTMLElement>("[data-c2-region]"))
+        .filter((element) => element.style.getPropertyValue("--section-progress"))
+        .length,
+      resolved: document.querySelectorAll("[data-resolved]").length,
+    })),
+  ).toEqual({ c2: false, inView: 0, progress: 0, resolved: 0 });
+});

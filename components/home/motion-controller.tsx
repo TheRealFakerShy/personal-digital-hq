@@ -3,7 +3,10 @@
 import { useEffect } from "react";
 
 const SIGNALS = ["work", "formula-1", "gaming", "life"] as const;
+const C2_REGIONS = ["threads", "life", "now", "journey", "contact"] as const;
 let activeController = 0;
+
+const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
 export function MotionController() {
   useEffect(() => {
@@ -22,6 +25,16 @@ export function MotionController() {
     const stories = Array.from(
       engine?.querySelectorAll<HTMLElement>("[data-signal]") ?? [],
     );
+    const c2Regions = C2_REGIONS.flatMap((name) => {
+      const region = document.querySelector<HTMLElement>(
+        `[data-c2-region="${name}"]`,
+      );
+      return region ? [region] : [];
+    });
+    const journey = document.querySelector<HTMLElement>("[data-c2-journey]");
+    const milestones = Array.from(
+      journey?.querySelectorAll<HTMLElement>("[data-c2-milestone]") ?? [],
+    );
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     let frame = 0;
@@ -30,8 +43,10 @@ export function MotionController() {
     let pointerY = 0;
     let heroVisible = true;
     let engineVisible = false;
+    const visibleC2 = new Set<HTMLElement>();
 
     root.dataset.motion = "enhanced";
+    root.dataset.c2 = "enhanced";
 
     const setSignal = (signal: string) => {
       if (!engine || engine.dataset.activeSignal === signal) return;
@@ -56,20 +71,46 @@ export function MotionController() {
       header?.classList.toggle("is-scrolled", window.scrollY > 24);
       if (hero && heroVisible && !reducedMotion.matches && !document.hidden) {
         const rect = hero.getBoundingClientRect();
-        const progress = Math.min(1, Math.max(0, -rect.top / rect.height));
-        hero.style.setProperty("--hero-scroll", progress.toFixed(3));
+        hero.style.setProperty(
+          "--hero-scroll",
+          clamp(-rect.top / rect.height).toFixed(3),
+        );
       }
       if (engineVisible && stories.length) {
-        const active = stories.reduce((closest, story) => {
-          const distance = Math.abs(
+        const positions = stories.map((story) => ({
+          story,
+          distance: Math.abs(
             story.getBoundingClientRect().top - window.innerHeight * 0.42,
-          );
-          const closestDistance = Math.abs(
-            closest.getBoundingClientRect().top - window.innerHeight * 0.42,
-          );
-          return distance < closestDistance ? story : closest;
-        });
+          ),
+        }));
+        const active = positions.reduce((closest, item) =>
+          item.distance < closest.distance ? item : closest,
+        ).story;
         if (active.dataset.signal) setSignal(active.dataset.signal);
+      }
+      if (!reducedMotion.matches && !document.hidden) {
+        visibleC2.forEach((region) => {
+          const rect = region.getBoundingClientRect();
+          const progress = clamp(
+            (window.innerHeight * 0.88 - rect.top) /
+              (window.innerHeight * 0.76 + rect.height),
+          );
+          region.style.setProperty("--section-progress", progress.toFixed(3));
+        });
+        if (journey && visibleC2.has(journey.closest<HTMLElement>(".journey")!)) {
+          const rect = journey.getBoundingClientRect();
+          const progress = clamp(
+            (window.innerHeight * 0.72 - rect.top) /
+              Math.max(rect.height, window.innerHeight * 0.55),
+          );
+          journey.style.setProperty("--journey-progress", progress.toFixed(3));
+          milestones.forEach((milestone, index) => {
+            milestone.toggleAttribute(
+              "data-resolved",
+              progress >= (index + 0.35) / milestones.length,
+            );
+          });
+        }
       }
     };
 
@@ -88,6 +129,11 @@ export function MotionController() {
               entry.isIntersecting && !document.hidden,
             );
           }
+          if (entry.target instanceof HTMLElement && c2Regions.includes(entry.target)) {
+            entry.target.toggleAttribute("data-in-view", entry.isIntersecting);
+            if (entry.isIntersecting) visibleC2.add(entry.target);
+            else visibleC2.delete(entry.target);
+          }
         });
         scheduleScroll();
       },
@@ -96,6 +142,7 @@ export function MotionController() {
 
     if (hero) regionObserver.observe(hero);
     if (engine) regionObserver.observe(engine);
+    c2Regions.forEach((region) => regionObserver.observe(region));
 
     const storyObserver = new IntersectionObserver(
       (entries) => {
@@ -142,11 +189,13 @@ export function MotionController() {
       engine?.classList.toggle("is-in-view", engineVisible && !document.hidden);
       if (!document.hidden) scheduleScroll();
     };
+    const onMotionPreference = () => scheduleScroll();
 
     window.addEventListener("scroll", scheduleScroll, { passive: true });
     hero?.addEventListener("pointermove", onPointerMove, { passive: true });
     hero?.addEventListener("pointerleave", onPointerLeave);
     document.addEventListener("visibilitychange", onVisibilityChange);
+    reducedMotion.addEventListener("change", onMotionPreference);
     updateScroll();
 
     return () => {
@@ -158,12 +207,22 @@ export function MotionController() {
       hero?.removeEventListener("pointermove", onPointerMove);
       hero?.removeEventListener("pointerleave", onPointerLeave);
       document.removeEventListener("visibilitychange", onVisibilityChange);
-      hero?.style.removeProperty("--hero-scroll");
-      hero?.style.removeProperty("--pointer-x");
-      hero?.style.removeProperty("--pointer-y");
-      engine?.classList.remove("is-in-view");
+      reducedMotion.removeEventListener("change", onMotionPreference);
       if (controllerId === activeController) {
+        hero?.style.removeProperty("--hero-scroll");
+        hero?.style.removeProperty("--pointer-x");
+        hero?.style.removeProperty("--pointer-y");
+        engine?.classList.remove("is-in-view");
+        c2Regions.forEach((region) => {
+          region.removeAttribute("data-in-view");
+          region.style.removeProperty("--section-progress");
+        });
+        journey?.style.removeProperty("--journey-progress");
+        milestones.forEach((milestone) =>
+          milestone.removeAttribute("data-resolved"),
+        );
         delete root.dataset.motion;
+        delete root.dataset.c2;
         header?.classList.remove("is-scrolled");
       }
     };

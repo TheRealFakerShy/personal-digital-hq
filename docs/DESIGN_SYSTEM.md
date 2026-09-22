@@ -108,6 +108,12 @@ Motion may clarify hierarchy, transitions, or data changes. It should be brief, 
 - Do not autoplay heavy video or audio.
 - Keep interaction feedback immediate.
 
+### Lower-homepage color and motion arc
+
+Selected Threads accelerates the editorial rhythm with offset plates and signal-colored edges before Life changes the material language. The Life transition deliberately crosses cool blue and violet, muted rose and copper, and finally ivory rather than switching to one warm background. Now uses a restrained position rail; Journey uses a chronological progress rail; Contact converges all four signal accents with the warm palette into a quiet horizon and aperture.
+
+At widths above 900px, plate depth and scroll-linked progress provide the fullest composition. Tablet reduces offsets and travel. Mobile removes plate travel and keeps every module in natural single-column order. Enhancement never controls content visibility. Reduced motion removes spatial travel and progressive line drawing while preserving the static color progression, hierarchy, and focus treatment.
+
 ## Core component families
 
 - site header and global navigation;

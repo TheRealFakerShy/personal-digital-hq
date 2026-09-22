@@ -9,9 +9,11 @@ export function ContactClosing({
     <section
       className="contact-closing section-pad"
       aria-labelledby="contact-title"
+      data-c2-region="contact"
     >
-      <div className="contact-mark" aria-hidden="true">
-        LJL
+      <div className="contact-aperture" aria-hidden="true">
+        <span className="contact-horizon" />
+        <div className="contact-mark">LJL</div>
       </div>
       <div>
         <p className="eyebrow">{content.label}</p>
