@@ -35,6 +35,59 @@ test("required viewports have complete content and no runtime or overflow errors
   expect(errors).toEqual([]);
 });
 
+test("the compact header activates after scrolling", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => window.scrollTo(0, 600));
+  await expect(page.locator(".site-header")).toHaveClass(/is-scrolled/);
+});
+
+test("fine-pointer input is frame-coalesced into hero variables", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.mouse.move(1120, 360);
+  await expect
+    .poll(() =>
+      page.locator(".hero").evaluate((hero) => {
+        const x = (hero as HTMLElement).style.getPropertyValue("--pointer-x");
+        const y = (hero as HTMLElement).style.getPropertyValue("--pointer-y");
+        return Boolean(x && y && (x !== "0.000" || y !== "0.000"));
+      }),
+    )
+    .toBe(true);
+});
+
+test("reduced motion ignores pointer input", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.mouse.move(1120, 360);
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      ),
+  );
+  expect(
+    await page.locator(".hero").evaluate((hero) => [
+      (hero as HTMLElement).style.getPropertyValue("--pointer-x"),
+      (hero as HTMLElement).style.getPropertyValue("--pointer-y"),
+    ]),
+  ).toEqual(["", ""]);
+});
+
+test("signal stage is sticky only on capable desktop layouts", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await expect(page.locator(".signal-stage")).toHaveCSS("position", "sticky");
+  for (const viewport of [
+    { width: 768, height: 1024 },
+    { width: 390, height: 844 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await expect(page.locator(".signal-stage")).toHaveCSS("position", "relative");
+  }
+});
+
 test("the four signal states activate in document order", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
@@ -88,6 +141,47 @@ test("English and Chinese home routes receive equivalent enhancement", async ({
       "data-active-signal",
       "work",
     );
+  }
+});
+
+test("homepage state is cleaned on navigation and reinitialized on return", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.evaluate(() => window.scrollTo(0, 600));
+  await expect(page.locator(".site-header")).toHaveClass(/is-scrolled/);
+  await page
+    .getByRole("navigation")
+    .getByRole("link", { name: "Work", exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/work$/);
+  await expect(page.locator("html")).not.toHaveAttribute("data-motion", "enhanced");
+  await expect(page.locator(".site-header")).not.toHaveClass(/is-scrolled/);
+  await page.locator(".brand").click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator("html")).toHaveAttribute("data-motion", "enhanced");
+  await expect(page.locator(".signal-engine")).toHaveAttribute(
+    "data-active-signal",
+    "work",
+  );
+});
+
+test("both locales avoid horizontal overflow on desktop and mobile", async ({
+  page,
+}) => {
+  for (const route of ["/", "/zh"]) {
+    for (const viewport of [
+      { width: 1440, height: 900 },
+      { width: 390, height: 844 },
+    ]) {
+      await page.setViewportSize(viewport);
+      await page.goto(route);
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth - window.innerWidth,
+        ),
+      ).toBeLessThanOrEqual(0);
+    }
   }
 });
 

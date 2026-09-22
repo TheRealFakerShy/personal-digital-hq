@@ -3,9 +3,11 @@
 import { useEffect } from "react";
 
 const SIGNALS = ["work", "formula-1", "gaming", "life"] as const;
+let activeController = 0;
 
 export function MotionController() {
   useEffect(() => {
+    const controllerId = ++activeController;
     const root = document.documentElement;
     const header = document.querySelector<HTMLElement>(".site-header");
     const hero = document.querySelector<HTMLElement>(".hero");
@@ -23,6 +25,9 @@ export function MotionController() {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     let frame = 0;
+    let pointerFrame = 0;
+    let pointerX = 0;
+    let pointerY = 0;
     let heroVisible = true;
     let engineVisible = false;
 
@@ -114,17 +119,21 @@ export function MotionController() {
       if (!hero || !heroVisible || !finePointer.matches || reducedMotion.matches)
         return;
       const rect = hero.getBoundingClientRect();
-      hero.style.setProperty(
-        "--pointer-x",
-        (((event.clientX - rect.left) / rect.width - 0.5) * 2).toFixed(3),
-      );
-      hero.style.setProperty(
-        "--pointer-y",
-        (((event.clientY - rect.top) / rect.height - 0.5) * 2).toFixed(3),
-      );
+      pointerX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+      pointerY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+      if (!pointerFrame) {
+        pointerFrame = window.requestAnimationFrame(() => {
+          pointerFrame = 0;
+          if (!heroVisible || reducedMotion.matches || document.hidden) return;
+          hero.style.setProperty("--pointer-x", pointerX.toFixed(3));
+          hero.style.setProperty("--pointer-y", pointerY.toFixed(3));
+        });
+      }
     };
 
     const onPointerLeave = () => {
+      if (pointerFrame) window.cancelAnimationFrame(pointerFrame);
+      pointerFrame = 0;
       hero?.style.setProperty("--pointer-x", "0");
       hero?.style.setProperty("--pointer-y", "0");
     };
@@ -142,12 +151,21 @@ export function MotionController() {
 
     return () => {
       if (frame) window.cancelAnimationFrame(frame);
+      if (pointerFrame) window.cancelAnimationFrame(pointerFrame);
       regionObserver.disconnect();
       storyObserver.disconnect();
       window.removeEventListener("scroll", scheduleScroll);
       hero?.removeEventListener("pointermove", onPointerMove);
       hero?.removeEventListener("pointerleave", onPointerLeave);
       document.removeEventListener("visibilitychange", onVisibilityChange);
+      hero?.style.removeProperty("--hero-scroll");
+      hero?.style.removeProperty("--pointer-x");
+      hero?.style.removeProperty("--pointer-y");
+      engine?.classList.remove("is-in-view");
+      if (controllerId === activeController) {
+        delete root.dataset.motion;
+        header?.classList.remove("is-scrolled");
+      }
     };
   }, []);
 

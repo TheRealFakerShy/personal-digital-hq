@@ -33,16 +33,33 @@ The Phase A implementation confirms this baseline without selecting a production
 
 ## Current phase
 
-**Production engineering foundation.** The repository contains a static-first application shell, bilingual route skeleton, initial MDX content structure, tests, and governance documents. No production deployment has been created.
+Phase A and Phase B are accepted. Phase C1, the core progressive-enhancement choreography, is implemented and under review; Phase C2 remains pending. No production custom-domain release is claimed.
 
 ## Local development
 
+Install the exact dependency tree:
+
 ~~~sh
-npm install
+npm ci
+~~~
+
+Install Playwright's Chromium browser once per development environment:
+
+~~~sh
+npm run browser:install
+~~~
+
+Linux CI or a fresh Linux container can install Chromium and its system packages together with `npx playwright install --with-deps chromium`. The ordinary command above avoids attempting to install Linux packages on macOS.
+
+Start local development with:
+
+~~~sh
 npm run dev
 ~~~
 
-Run all quality gates with `npm run check`. A successful build writes a portable static site to `out/`.
+Run the complete quality gate with `npm run check`. It performs one production build, generated-output tests, and browser tests. A successful build writes a portable static site to `out/`.
+
+Run browser QA independently from a clean checkout or clean build state with `npm run test:browser`; that command creates the production export before starting Playwright.
 
 Canonical section routes are `/work`, `/formula-1`, `/gaming`, `/life`, `/about`, `/now`, and `/contact`. Simplified Chinese counterparts use the `/zh/` prefix.
 
