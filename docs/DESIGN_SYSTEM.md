@@ -6,19 +6,28 @@ Direction and constraints, not a finished visual specification. Final tokens req
 
 ## Brand
 
-**Public identity:** Jinglin Li × LJL
+**Public identity:** Ronaldo Li
 
-The name and initials form a hybrid brand:
+**Formal identity:** Jinglin Li / 李京霖
 
-- **Jinglin Li** provides clarity, credibility, and searchability.
-- **LJL** provides a compact personal mark and a more expressive voice.
-- Neither is a separate persona; the experience should feel like one coherent person.
+**Visual monogram:** LJL
+
+**Gaming identity:** TheFakerShy
+
+The naming hierarchy represents one person across different contexts:
+
+- **Ronaldo Li** is the primary public identity.
+- **Jinglin Li / 李京霖** is the formal identity.
+- **LJL** is the visual monogram.
+- **TheFakerShy** is the gaming identity.
+
+These are contextual expressions of one coherent identity, not separate personas.
 
 ## Homepage composition
 
 The first screen must give equal conceptual weight to:
 
-1. Career & projects
+1. Work & Learning
 2. Formula 1
 3. Gaming
 4. Life
@@ -36,7 +45,7 @@ The first screen must give equal conceptual weight to:
 
 ## Visual direction to explore
 
-A likely direction is precise editorial structure with restrained technical cues and selective high-energy moments inspired by racing and games. This is a hypothesis, not a locked theme.
+The approved direction is dark, cinematic, precise, premium, and personal. Orbital/lens geometry and restrained telemetry references support the editorial hierarchy rather than becoming decoration.
 
 Avoid:
 
@@ -72,6 +81,13 @@ The system should define semantic tokens rather than hard-coded page colors:
 
 Pillar accents must remain accessible and should not turn the four dimensions into unrelated microsites.
 
+Initial signal tokens are:
+
+- Work: `#C8FF4A`
+- Formula 1: `#FF705E`
+- Gaming: `#B99CFF`
+- Life: `#58C9FF`
+
 ## Layout
 
 - Mobile-first responsive behavior.
@@ -80,6 +96,7 @@ Pillar accents must remain accessible and should not turn the four dimensions in
 - Stable spacing scale and grid.
 - Homepage composition must retain four-way balance on small screens.
 - Avoid layout shifts from fonts, images, or embedded content.
+- Let content determine page length; do not create empty dark sections to imply sophistication.
 
 ## Motion
 

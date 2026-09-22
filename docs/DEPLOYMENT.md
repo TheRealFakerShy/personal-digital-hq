@@ -133,3 +133,7 @@ Do not deploy until:
 2. the technical spike confirms the output mode;
 3. production candidates have been tested for mainland China access;
 4. cost, portability, and compliance tradeoffs are recorded in [DECISIONS.md](DECISIONS.md).
+
+## Phase A boundary
+
+The application is configured to produce an `out/` static artifact solely to verify portability. No hosting adapter, deployment workflow, provider account, DNS record, or domain purchase is configured. The canonical URL in metadata is descriptive and does not indicate that the site is live.

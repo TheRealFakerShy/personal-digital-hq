@@ -1,6 +1,6 @@
 # Personal Digital HQ
 
-The long-term personal website and digital headquarters for **Jinglin Li × LJL**.
+The long-term personal website and digital headquarters for **Ronaldo Li** (formally Jinglin Li / 李京霖), with the **LJL** monogram.
 
 This repository is the source of truth for the site's code, content model, design system, architecture, and deployment decisions.
 
@@ -8,7 +8,7 @@ This repository is the source of truth for the site's code, content model, desig
 
 The homepage introduces four equal dimensions of the same person:
 
-- Career & projects
+- Work & learning
 - Formula 1
 - Gaming
 - Life
@@ -21,18 +21,30 @@ The site is not a conventional portfolio with personal interests hidden behind t
 
 The initial site should be inexpensive and operationally simple. Content that can be built statically should remain static. Accounts, comments, databases, search services, APIs, and other dynamic systems are added only when a concrete product need justifies their cost and complexity.
 
-## Proposed technical baseline
+## Technical baseline
 
-- Next.js
-- TypeScript
-- MDX
+- Next.js App Router with static export
+- TypeScript in strict mode
+- File-based bilingual MDX
+- Scoped React components and global design tokens
 - GitHub as the long-term source of truth
 
-The framework choice remains provisional until the first implementation milestone. Production hosting must be evaluated for real-world accessibility in mainland China; ChatGPT Sites is not the assumed production environment.
+The Phase A implementation confirms this baseline without selecting a production host. Production hosting must be evaluated for real-world accessibility in mainland China; no DNS or deployment work is part of this phase.
 
 ## Current phase
 
-**Foundation only.** The repository currently contains planning and governance documents. No production deployment has been created.
+**Production engineering foundation.** The repository contains a static-first application shell, bilingual route skeleton, initial MDX content structure, tests, and governance documents. No production deployment has been created.
+
+## Local development
+
+~~~sh
+npm install
+npm run dev
+~~~
+
+Run all quality gates with `npm run check`. A successful build writes a portable static site to `out/`.
+
+Canonical section routes are `/work`, `/formula-1`, `/gaming`, `/life`, `/about`, `/now`, and `/contact`. Simplified Chinese counterparts use the `/zh/` prefix.
 
 ## Documentation
 

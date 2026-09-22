@@ -38,8 +38,10 @@ Dates should use ISO 8601. File names and IDs should use stable ASCII slugs.
 
 Canonical identity and site-wide metadata:
 
-- public name: Jinglin Li;
+- public name: Ronaldo Li;
+- formal name: Jinglin Li / 李京霖;
 - compact mark: LJL;
+- gaming identity: TheFakerShy;
 - short and long biographies by locale;
 - location wording suitable for public display;
 - approved public links;
@@ -54,7 +56,7 @@ Sensitive contact details and private records do not belong in the public reposi
 The four top-level dimensions:
 
 - `work`
-- `f1`
+- `formula-1`
 - `gaming`
 - `life`
 
@@ -132,7 +134,7 @@ slug: race-strategy-explorer
 locale: en
 status: draft
 summary: An interactive exploration of Formula 1 race strategy.
-pillar: f1
+pillar: formula-1
 kind: lab
 publishedAt: 2026-09-21
 updatedAt: 2026-09-21
@@ -145,23 +147,19 @@ tags:
 
 Translated versions share the same `id` and use separate locale files. A translation is not assumed to be identical in tone or examples, but facts and publication status must not silently diverge.
 
-Suggested file organization:
+Implemented file organization:
 
 ~~~text
 content/
   en/
-    writing/
-    projects/
-    timeline/
     now/
-    lab/
   zh/
-    writing/
-    projects/
-    timeline/
     now/
-    lab/
 ~~~
+
+Collections are added with representative content, not as empty folders. English uses canonical unprefixed routes; Simplified Chinese uses the `/zh` route prefix. Every public route has an explicit counterpart, so there is no silent per-field fallback.
+
+The internal locale key `zh` maps to Simplified Chinese. Public document language and hreflang metadata use the more specific `zh-CN` value; `zh` is not emitted as the HTML language identifier.
 
 ## Taxonomy
 

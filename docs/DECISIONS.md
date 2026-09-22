@@ -5,14 +5,14 @@ This file records durable product and technical decisions. New entries should in
 ## D-001 — Hybrid public identity
 
 - **Date:** 2026-09-21
-- **Status:** Accepted
+- **Status:** Superseded by D-011
 - **Decision:** Use **Jinglin Li × LJL** as the public identity.
 - **Consequences:** Full name supports clarity and searchability; LJL provides a compact personal mark. Brand work must keep them coherent rather than creating separate personas.
 
 ## D-002 — Four equal homepage dimensions
 
 - **Date:** 2026-09-21
-- **Status:** Accepted
+- **Status:** Superseded by D-013
 - **Decision:** Career/projects, Formula 1, gaming, and life receive equal conceptual prominence in the homepage first screen.
 - **Consequences:** The information architecture must prevent professional material from swallowing the personal dimensions while still serving recruiters and collaborators clearly.
 
@@ -30,12 +30,12 @@ This file records durable product and technical decisions. New entries should in
 - **Decision:** GitHub is the long-term source of truth for code, durable content, and project documentation.
 - **Consequences:** Important decisions must not live only in chats or deployment dashboards. Secrets and private personal data remain outside Git.
 
-## D-005 — Provisional implementation stack
+## D-005 — Implementation stack
 
 - **Date:** 2026-09-21
-- **Status:** Proposed
-- **Decision:** Begin evaluation with Next.js, TypeScript, and MDX.
-- **Consequences:** This is the working baseline, not an irreversible commitment. The first implementation spike must confirm static output, localization, content authoring, performance, and host compatibility.
+- **Status:** Accepted
+- **Decision:** Use the Next.js App Router, strict TypeScript, static export, and file-based MDX. Keep pages server-first and avoid an animation runtime until a concrete interaction requires one.
+- **Consequences:** The initial site is configured to emit portable static files, supports explicit English and Simplified Chinese URLs, and keeps the shell server-first. Successful output and hosting compatibility must be demonstrated by the quality gates rather than assumed.
 
 ## D-006 — Production hosting is not ChatGPT Sites by default
 
@@ -74,14 +74,40 @@ This file records durable product and technical decisions. New entries should in
 
 ## Open decisions
 
-- primary domain and defensive registrations;
+- defensive domain registrations;
 - final information architecture and route labels;
 - visual direction and typography;
-- framework confirmation;
-- English/Chinese URL and fallback strategy;
 - production hosting and DNS;
 - analytics and privacy posture;
 - contact mechanism;
 - media storage;
 - search implementation;
 - conditions for accounts and comments.
+
+## D-011 — Public identity and domain
+
+- **Date:** 2026-09-22
+- **Status:** Accepted
+- **Decision:** Use Ronaldo Li as the primary public identity, Jinglin Li / 李京霖 as the formal identity, LJL as the visual monogram, TheFakerShy as the gaming identity, and `ronaldoli.com` as the canonical domain.
+- **Consequences:** Metadata and interface copy use this hierarchy. Domain registration, DNS, and deployment remain outside Phase A.
+
+## D-012 — Bilingual URL model
+
+- **Date:** 2026-09-22
+- **Status:** Accepted
+- **Decision:** English occupies unprefixed canonical routes and Simplified Chinese occupies matching `/zh/` routes.
+- **Consequences:** Each language is directly linkable and indexable. Initial route content has a complete counterpart rather than silently mixing locales.
+
+## D-013 — Four signal system
+
+- **Date:** 2026-09-22
+- **Status:** Accepted
+- **Decision:** Use Work & Learning, Formula 1, Gaming, and Life & Notes as equal editorial signals with the approved color tokens.
+- **Consequences:** Navigation and the homepage preserve equal prominence. Color supports labels and structure but never carries meaning alone.
+
+## D-014 — Canonical Formula 1 route
+
+- **Date:** 2026-09-22
+- **Status:** Accepted
+- **Decision:** Use `/formula-1` and `/zh/formula-1` as the public Formula 1 routes; do not expose `/f1` as a second canonical route.
+- **Consequences:** Navigation, metadata, the sitemap, documentation, and tests use the descriptive route consistently.
