@@ -25,10 +25,10 @@ The roadmap is outcome-based. Dates are intentionally omitted until scope and av
 - [x] Add MDX content samples, metadata boundaries, and automated quality scripts.
 - [x] Install the pinned dependencies and commit the npm lockfile.
 - [x] Pass formatting, linting, strict type checking, production build, and generated-output tests.
-- [ ] Archive the unchanged execution blueprint when its source attachment is available.
+- [x] Archive the unchanged execution blueprint and record its checksum.
 - [x] Complete real-browser visual, keyboard, responsive, language-switching, and reduced-motion QA.
 
-**Exit criteria:** automated quality gates pass, every generated route has a visible first render, the canonical blueprint is archived, and real-browser QA is complete. Phase A is not yet fully accepted while the archival blueprint check remains pending.
+**Exit criteria:** automated quality gates pass, every generated route has a visible first render, the canonical blueprint is archived, and real-browser QA is complete. Phase A is accepted; Phase B is the next implementation milestone.
 
 ## Phase 1 — Product and information architecture
 
