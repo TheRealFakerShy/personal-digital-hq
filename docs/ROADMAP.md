@@ -15,6 +15,21 @@ The roadmap is outcome-based. Dates are intentionally omitted until scope and av
 
 **Exit criteria:** project principles, open decisions, and next phase are understandable without relying on chat history.
 
+## Phase A — Production engineering foundation
+
+**Outcome:** a reviewable, static-first application with intentional routes and bilingual structure.
+
+- [x] Establish the Next.js App Router and strict TypeScript baseline.
+- [x] Add English and Simplified Chinese route skeletons.
+- [x] Add accessible navigation, layout primitives, tokens, and reduced-motion behavior.
+- [x] Add MDX content samples, metadata boundaries, and automated quality scripts.
+- [x] Install the pinned dependencies and commit the npm lockfile.
+- [x] Pass formatting, linting, strict type checking, production build, and generated-output tests.
+- [x] Archive the unchanged execution blueprint and record its checksum.
+- [x] Complete real-browser visual, keyboard, responsive, language-switching, and reduced-motion QA.
+
+**Exit criteria:** automated quality gates pass, every generated route has a visible first render, the canonical blueprint is archived, and real-browser QA is complete. Phase A is accepted; Phase B is the next implementation milestone.
+
 ## Phase 1 — Product and information architecture
 
 **Outcome:** clear audiences, content priorities, and navigation.
@@ -33,7 +48,7 @@ The roadmap is outcome-based. Dates are intentionally omitted until scope and av
 
 **Outcome:** a usable visual and interaction language.
 
-- Explore Jinglin Li × LJL identity lockups.
+- Apply the approved Ronaldo Li / LJL public hierarchy while preserving Jinglin Li / 李京霖 as the formal identity.
 - Build mood-board directions.
 - Select typography with Chinese and English coverage.
 - Define semantic color, spacing, layout, and motion tokens.

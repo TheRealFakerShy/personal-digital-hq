@@ -2,11 +2,11 @@
 
 ## Status
 
-Foundation draft. This document records the intended system shape before application code is introduced.
+Accepted Phase A baseline. This document records the implemented application shape and its intended evolution.
 
 ## Goals
 
-- Give Jinglin Li × LJL a durable, owned home on the web.
+- Give Ronaldo Li / Jinglin Li / 李京霖 and the LJL monogram a durable, owned home on the web.
 - Present career/projects, Formula 1, gaming, and life as equal dimensions.
 - Support bilingual content and future interactive work without forcing dynamic infrastructure into V1.
 - Keep early operating cost and maintenance low.
@@ -30,17 +30,17 @@ A feature may become dynamic when it needs one or more of:
 
 Dynamic features should be isolated behind explicit interfaces so the static site remains useful if a service is unavailable.
 
-## Proposed baseline
+## Implemented baseline
 
-- **Framework:** Next.js
-- **Language:** TypeScript
+- **Framework:** Next.js App Router with static export
+- **Language:** TypeScript with strict checking
 - **Content:** MDX plus validated front matter
 - **Source control:** GitHub
 - **Rendering:** static generation by default; server or edge rendering only by exception
 - **Media:** repository assets initially; object storage when scale or editorial workflow requires it
 - **Data:** files first; a managed database only when relational or transactional needs appear
 
-This stack is provisional until the first implementation spike confirms framework and hosting compatibility.
+The framework and content stack are accepted for Phase A. Hosting compatibility remains a separate decision and no provider-specific configuration is included.
 
 ## Logical layers
 
@@ -58,16 +58,15 @@ The information architecture is not final, but implementation should be able to 
 
 - `/` — four-dimension introduction and primary navigation
 - `/work` — career, projects, case studies, and CV entry points
-- `/f1` — Formula 1 writing, analysis, data, and experiments
+- `/formula-1` — Formula 1 writing, analysis, data, and experiments
 - `/gaming` — games, reflections, guides, and projects
 - `/life` — personal writing, travel, photography, and current interests
-- `/writing` — cross-domain publication index
-- `/lab` — interactive tools and experiments
 - `/about` — identity and timeline
 - `/now` — current focus
-- `/archive` — chronological history
+- `/contact` — intentionally non-transactional contact entry point
+- `/zh/...` — Simplified Chinese counterparts for every public route
 
-Final routes and labels will be decided through information-architecture work, not assumed from this list.
+These routes form the initial public skeleton. Writing, lab, archive, and detail routes should be added only when representative content justifies them.
 
 ## Suggested repository shape
 
@@ -77,14 +76,16 @@ components/           shared UI components
 content/
   en/                 English MDX
   zh/                 Chinese MDX
-lib/                  schemas, loaders, utilities, integrations
+lib/                  typed site data, schemas, loaders, utilities
+motion/               progressive-enhancement motion policy and utilities
+metadata/             metadata policy and future editorial helpers
 public/               stable public assets
 styles/               global styles and design tokens
 docs/                 durable project decisions
 tests/                automated checks
 ~~~
 
-Do not create empty scaffolding solely to match this proposal. Add directories when implementation begins.
+Directories contain an implementation, content sample, or an explicit boundary document rather than empty scaffolding.
 
 ## Localization
 

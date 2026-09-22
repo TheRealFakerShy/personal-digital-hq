@@ -1,0 +1,68 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+
+const routes = ["work", "formula-1", "gaming", "life", "about", "now", "contact"];
+const outputPath = (locale, route = "") => {
+  if (locale === "zh" && !route) return new URL("../out/zh.html", import.meta.url);
+  const prefix = locale === "zh" ? "zh/" : "";
+  return new URL(`../out/${prefix}${route ? `${route}.html` : "index.html"}`, import.meta.url);
+};
+
+async function rendered(locale, route) {
+  return readFile(outputPath(locale, route), "utf8");
+}
+
+test("the static export contains every canonical bilingual route", async () => {
+  for (const locale of ["en", "zh"]) {
+    for (const route of ["", ...routes]) {
+      const html = await rendered(locale, route);
+      assert.match(html, /<main id="main-content">/);
+      assert.doesNotMatch(html, /data-next-error-message/);
+    }
+  }
+});
+
+test("documents and navigation use the active language", async () => {
+  const english = await rendered("en", "work");
+  assert.match(english, /<html lang="en">/);
+  assert.match(english, /aria-label="Primary navigation"/);
+  assert.match(english, /href="\/zh\/work"/);
+  assert.match(english, />Work &amp; Learning</);
+
+  const chinese = await rendered("zh", "work");
+  assert.match(chinese, /<html lang="zh-CN">/);
+  assert.match(chinese, /aria-label="主导航"/);
+  assert.match(chinese, /href="\/work"/);
+  assert.match(chinese, />工作与学习</);
+});
+
+test("the Chinese home uses one canonical URL without a trailing slash", async () => {
+  const english = await rendered("en", "");
+  const chinese = await rendered("zh", "");
+  const sitemap = await readFile(new URL("../out/sitemap.xml", import.meta.url), "utf8");
+
+  assert.match(english, /class="language-link"[^>]*href="\/zh"/);
+  assert.match(chinese, /rel="canonical" href="https:\/\/ronaldoli\.com\/zh"/);
+  assert.match(chinese, /hrefLang="zh-CN" href="https:\/\/ronaldoli\.com\/zh"/);
+  assert.match(sitemap, /<loc>https:\/\/ronaldoli\.com\/zh<\/loc>/);
+  assert.doesNotMatch(sitemap, /<loc>https:\/\/ronaldoli\.com\/zh\/<\/loc>/);
+});
+
+test("the canonical Formula 1 route replaces the f1 shorthand", async () => {
+  const sitemap = await readFile(new URL("../out/sitemap.xml", import.meta.url), "utf8");
+  assert.match(sitemap, /\/formula-1</);
+  assert.match(sitemap, /\/zh\/formula-1</);
+  assert.doesNotMatch(sitemap, /\/f1(?:<|\/)/);
+});
+
+test("the bilingual now pages render content imported from MDX", async () => {
+  assert.match(await rendered("en", "now"), /Building the foundation/);
+  assert.match(await rendered("zh", "now"), /建立基础/);
+});
+
+test("essential styles preserve visible content and reduced motion", async () => {
+  const css = await readFile(new URL("../styles/globals.css", import.meta.url), "utf8");
+  assert.doesNotMatch(css, /opacity:\s*0(?:[;\s}]|$)/);
+  assert.match(css, /prefers-reduced-motion/);
+});

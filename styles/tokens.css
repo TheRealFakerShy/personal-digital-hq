@@ -1,0 +1,27 @@
+:root {
+  color-scheme: dark;
+  --canvas: #080a0d;
+  --surface: #111419;
+  --text: #f4f3ee;
+  --muted: #a7abb2;
+  --line: #ffffff1f;
+  --line-strong: #ffffff52;
+  --focus: #c8ff4a;
+  --work: #c8ff4a;
+  --formula-1: #ff705e;
+  --gaming: #b99cff;
+  --life: #58c9ff;
+  --font-sans: Inter, "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --step-0: clamp(1rem, .96rem + .18vw, 1.1rem);
+  --step-1: clamp(1.2rem, 1.08rem + .55vw, 1.55rem);
+  --step-2: clamp(1.5rem, 1.28rem + 1vw, 2.2rem);
+  --step-3: clamp(2rem, 1.56rem + 2vw, 3.4rem);
+  --step-5: clamp(3.6rem, 2.3rem + 5.8vw, 8rem);
+  --space-5: clamp(2rem, 5vw, 4rem);
+  --space-6: clamp(3rem, 8vw, 7rem);
+  --space-7: clamp(5rem, 11vw, 10rem);
+  --gutter: clamp(1.15rem, 4vw, 4rem);
+  --wide: 92rem;
+  --reading: 46rem;
+}
