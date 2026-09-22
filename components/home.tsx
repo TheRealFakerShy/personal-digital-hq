@@ -3,6 +3,7 @@ import { FieldNotes } from "@/components/home/field-notes";
 import { Hero } from "@/components/home/hero";
 import { IdentityAndThesis } from "@/components/home/identity-thesis";
 import { JourneyTimeline } from "@/components/home/journey-timeline";
+import { MotionController } from "@/components/home/motion-controller";
 import { NowSnapshot } from "@/components/home/now-snapshot";
 import { SelectedThreads } from "@/components/home/selected-threads";
 import { SignalStoryEngine } from "@/components/home/signal-story-engine";
@@ -14,6 +15,7 @@ export function Home({ locale }: { locale: Locale }) {
 
   return (
     <div className="home" lang={content.lang}>
+      <MotionController />
       <Hero content={content.hero} locale={locale} />
       <IdentityAndThesis identity={content.identity} thesis={content.thesis} />
       <SignalStoryEngine content={content.signalEngine} locale={locale} />

@@ -101,3 +101,23 @@ test("homepage language switching is route-matched and content is server-rendere
   assert.doesNotMatch(chinese, /opacity:\s*0|visibility:\s*hidden/);
   assert.doesNotMatch(english, /<script[^>]+src=[^>]*(home|signal)/i);
 });
+
+test("Phase C1 enhancement hooks preserve a complete semantic signal story", async () => {
+  for (const locale of ["en", "zh"]) {
+    const html = await rendered(locale, "");
+    assert.match(html, /class="signal-stage" data-active-signal="work"/);
+    assert.match(html, /data-signal="work" aria-current="true"/);
+    for (const signal of ["formula-1", "gaming", "life"]) {
+      assert.match(html, new RegExp(`data-signal="${signal}"`));
+    }
+    assert.doesNotMatch(html, /aria-live=/);
+  }
+});
+
+test("motion CSS enhances only after hydration and has explicit static fallbacks", async () => {
+  const css = await readFile(new URL("../styles/globals.css", import.meta.url), "utf8");
+  assert.match(css, /html\[data-motion="enhanced"\]/);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
+  assert.match(css, /\.signal-stage\s*\{[\s\S]*position:\s*sticky/);
+  assert.match(css, /@media \(max-width:\s*900px\)[\s\S]*\.signal-stage\s*\{[\s\S]*position:\s*relative/);
+});

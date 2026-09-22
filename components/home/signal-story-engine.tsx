@@ -21,15 +21,23 @@ export function SignalStoryEngine({
         <h2 id="signals-title">{content.title}</h2>
       </header>
       <div className="signal-layout">
-        <div className="signal-stage">
+        <div className="signal-stage" data-active-signal="work">
           <SignalCore compact />
-          <p>{content.stageCaption}</p>
+          <div className="signal-instrument" aria-hidden="true">
+            <span className="signal-instrument__index">01 / 04</span>
+            <span className="signal-instrument__name">
+              {content.items[0].label}
+            </span>
+          </div>
+          <p className="signal-stage-caption">{content.stageCaption}</p>
         </div>
         <div className="signal-stories">
           {content.items.map((signal, index) => (
             <article
               className={`signal-story signal-${signal.id}`}
               key={signal.id}
+              data-signal={signal.id}
+              aria-current={index === 0 ? "true" : undefined}
             >
               <div className="signal-number">
                 <span>0{index + 1}</span>
