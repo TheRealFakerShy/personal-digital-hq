@@ -33,6 +33,31 @@ test("Now is dated, Contact is bounded, and language switches preserve routes", 
   await expect(page.locator("form,input,button")).toHaveCount(0);
 });
 
+test("Contact full-bleed bands do not overflow a stable scrollbar gutter", async ({ page }) => {
+  await page.setViewportSize({ width: 1365, height: 768 });
+  for (const route of ["/contact", "/zh/contact"]) {
+    await page.goto(route);
+    await page.addStyleTag({ content: "html { scrollbar-gutter: stable; } body { min-height: 200vh; }" });
+    const layout = await page.locator(".contact-channel").evaluate((section) => {
+      const rect = section.getBoundingClientRect();
+      const style = getComputedStyle(section);
+      return {
+        documentWidth: document.documentElement.clientWidth,
+        scrollWidth: document.documentElement.scrollWidth,
+        left: rect.left,
+        right: rect.right,
+        background: style.backgroundColor,
+        boxShadow: style.boxShadow,
+      };
+    });
+    expect(layout.scrollWidth).toBeLessThanOrEqual(layout.documentWidth);
+    expect(layout.left).toBeGreaterThanOrEqual(0);
+    expect(layout.right).toBeLessThanOrEqual(layout.documentWidth);
+    expect(layout.background).toBe("rgb(17, 17, 17)");
+    expect(layout.boxShadow).not.toBe("none");
+  }
+});
+
 test("reduced motion and keyboard focus preserve the composed pages", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/about");

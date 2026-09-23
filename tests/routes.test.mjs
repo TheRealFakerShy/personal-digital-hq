@@ -107,7 +107,22 @@ test("Phase D2 current facts, contact boundary, localization, and discovery stay
   const component = await readFile(new URL("../components/profile-page.tsx", import.meta.url), "utf8");
   assert.equal((source.match(/satisfies Record<ProfileId, ProfileContent>/g) ?? []).length, 2);
   assert.doesNotMatch(source, /\.\.\.en(?:\.|\[)/);
+  assert.match(source, /journeyOverline: "Route \/ 04"/);
+  assert.match(source, /journeyOverline: "路径 \/ 04"/);
+  assert.match(source, /channelOverline: "GitHub \/ Public context"/);
+  assert.match(source, /channelOverline: "GitHub \/ 公开背景"/);
+  assert.match(source, /heroMark: heroDateMark\(currentSnapshots\.en\)/);
+  assert.match(source, /heroMark: heroDateMark\(currentSnapshots\.zh\)/);
+  assert.match(source, /snapshot\.updatedAt\.slice\(5, 7\)/);
+  assert.doesNotMatch(source, /Date\.now|new Date/);
   assert.doesNotMatch(component, /同一系统|Names in the same system|唯一公开渠道|One public channel/);
+  assert.doesNotMatch(component, /Route \/ 04|GitHub \/ Public context|09·23/);
+  assert.match(await rendered("en", "about"), />Route \/ 04</);
+  assert.match(await rendered("zh", "about"), />路径 \/ 04</);
+  assert.match(await rendered("en", "contact"), />GitHub \/ Public context</);
+  assert.match(await rendered("zh", "contact"), />GitHub \/ 公开背景</);
+  assert.match(await rendered("en", "now"), />09·23<\/span>/);
+  assert.match(await rendered("zh", "now"), />09·23<\/span>/);
 });
 
 test("essential styles preserve visible content and reduced motion", async () => {
