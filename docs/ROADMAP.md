@@ -63,6 +63,27 @@ The roadmap is outcome-based. Dates are intentionally omitted until scope and av
 
 **Exit criteria:** Phase C is complete only after both C1 and C2 are accepted. Phase C2 is accepted on the strength of generated-output tests, the full Chromium suite, and production-export visual QA at the five required viewport sizes; deployment and production release remain separate future work.
 
+## Phase D — Rich topic pages
+
+Phase C is accepted and merged. Phase D proceeds in reviewable increments rather than implying that the original broad roadmap phases are complete.
+
+### Phase D1 — Bilingual pillar landing architecture (current milestone)
+
+- [x] Replace the Work, Formula 1, Gaming, and Life placeholders with authored bilingual landing experiences.
+- [x] Add a typed pillar-content model, shared semantic components, and four materially distinct responsive compositions.
+- [x] Add localized metadata, route-matched language and cross-pillar links, generated-output coverage, and production-export browser coverage.
+- [x] Keep representative threads honest and noninteractive until approved detail content exists.
+
+D1 advances the route, localization, and cross-linking outcomes anticipated by the original broad Phase 1, and the four pillar entry points anticipated by broad Phase 4. Those long-horizon phases are not marked complete: content inventory, representative detail material, and launch-quality review remain open.
+
+### Phase D2 — Supporting section pages
+
+Refine About, Now, and Contact without introducing dynamic infrastructure or changing the established pillar scope.
+
+### Phase D3 — Approved representative detail content
+
+Add representative case-study, Formula 1 analysis, gaming, and life detail pages only when truthful, privacy-reviewed source material exists. No empty routes or placeholder publications should precede that approval.
+
 ## Phase 1 — Product and information architecture
 
 **Outcome:** clear audiences, content priorities, and navigation.

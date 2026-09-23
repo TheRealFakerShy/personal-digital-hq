@@ -2,7 +2,7 @@
 
 ## Status
 
-Foundation model for a file-based MDX system. Fields may change after real content samples are tested.
+Foundation model for a file-based MDX system, extended by the implemented Phase D1 typed bilingual pillar model. Publishable-detail fields remain provisional until real content samples are approved.
 
 ## Principles
 
@@ -61,6 +61,12 @@ The four top-level dimensions:
 - `life`
 
 A pillar contains a stable ID, localized label and description, accent token, primary destinations, and optional featured content. Ordering should preserve equal homepage prominence.
+
+### Implemented pillar landing content
+
+Phase D1 pillar landings use a deliberately small typed model in `lib/pillar-content.ts`, separate from speculative publishable collections. Each localized record contains a stable pillar ID, locale, navigation name, overline, title, thesis, introductory paragraphs, three editorial lenses, one approved representative thread, an evidence or privacy disclosure, related existing-route links, localized metadata, and a stable visual variant token. Every field is rendered by the current pages.
+
+English and Simplified Chinese records share stable IDs and factual scope, but their phrasing is authored for each language. There is no silent fallback. Representative threads are previews rather than published items: they have no fabricated dates, slugs, statuses, or detail links. Richer publication entities and detail routes remain deferred until approved source material exists.
 
 ### Project / case study
 

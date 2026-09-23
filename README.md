@@ -33,7 +33,7 @@ The Phase A implementation confirms this baseline without selecting a production
 
 ## Current phase
 
-Phase A and Phase B are accepted. Phase C1, the core progressive-enhancement choreography, is implemented and under review; Phase C2 remains pending. No production custom-domain release is claimed.
+Phase A and Phase B are accepted, and the complete Phase C homepage choreography (C1 and C2) is accepted and merged. Phase D1—the four bilingual pillar landing pages—is the current implementation milestone. It advances, but does not complete, the original broad Phase 1 information-architecture and Phase 4 content-site outcomes. No production custom-domain release is claimed.
 
 ## Local development
 
