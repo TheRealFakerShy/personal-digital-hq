@@ -111,3 +111,10 @@ This file records durable product and technical decisions. New entries should in
 - **Status:** Accepted
 - **Decision:** Use `/formula-1` and `/zh/formula-1` as the public Formula 1 routes; do not expose `/f1` as a second canonical route.
 - **Consequences:** Navigation, metadata, the sitemap, documentation, and tests use the descriptive route consistently.
+
+## D-015 — Static profile pages and public contact boundary
+
+- **Date:** 2026-09-23
+- **Status:** Accepted for Phase D2
+- **Decision:** About is an identity-and-method map, Now is an explicitly dated and manually reviewed static snapshot, and Contact uses the public GitHub profile `TheRealFakerShy` as its only channel.
+- **Consequences:** One typed localized snapshot feeds both homepage and Now. No live status, form, private contact detail, availability claim, response promise, or runtime locale fallback is introduced. D3 detail content remains deferred until truthful, privacy-reviewed representative material exists.

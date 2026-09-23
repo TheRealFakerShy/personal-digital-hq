@@ -1,3 +1,4 @@
+import { currentSnapshots } from "@/lib/current-snapshot";
 import type { Locale, RouteKey } from "@/lib/site";
 
 export type Signal = {
@@ -168,18 +169,7 @@ export const homeContent: Record<Locale, HomeContent> = {
         },
       ],
     },
-    now: {
-      label: "Now / 22 September 2026",
-      title: "Current coordinates",
-      updatedAt: "2026-09-22",
-      displayDate: "Updated 22 September 2026",
-      items: [
-        { label: "Learning", value: "Management at NUS" },
-        { label: "Building", value: "This personal digital home" },
-        { label: "Following", value: "Formula 1" },
-        { label: "Playing", value: "Final Fantasy XIV and current games" },
-      ],
-    },
+    now: currentSnapshots.en,
     journey: {
       label: "Personal journey",
       title: "A route, not a résumé.",
@@ -301,18 +291,7 @@ export const homeContent: Record<Locale, HomeContent> = {
         { title: "片刻", body: "餐食、街道、观察与值得带往以后的一段交谈。" },
       ],
     },
-    now: {
-      label: "此刻 / 2026 年 9 月 22 日",
-      title: "当前坐标",
-      updatedAt: "2026-09-22",
-      displayDate: "更新于 2026 年 9 月 22 日",
-      items: [
-        { label: "正在学习", value: "NUS 管理学" },
-        { label: "正在构建", value: "这座个人数字家园" },
-        { label: "正在关注", value: "一级方程式" },
-        { label: "正在游玩", value: "《最终幻想 XIV》与近期游戏" },
-      ],
-    },
+    now: currentSnapshots.zh,
     journey: {
       label: "个人旅程",
       title: "这是一条路径，不是一份简历。",
