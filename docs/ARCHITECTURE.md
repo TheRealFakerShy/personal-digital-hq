@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted Phase A and Phase B foundations, with the complete Phase C1 and C2 progressive-enhancement choreography accepted and merged. Phase D1 is the current implementation milestone. This document records the implemented application shape and its intended evolution.
+Accepted Phase A and Phase B foundations, with Phase C and Phase D1 accepted and merged. Phase D2 is the current implementation milestone. This document records the implemented application shape and its intended evolution.
 
 ## Goals
 
@@ -78,7 +78,17 @@ Phase D1 replaces the four pillar placeholders with substantial bilingual Server
 
 The public-fact boundary remains strict. Work distinguishes the Kopi & Co academic prototype from commercial outcomes; Formula 1 separates fact, observation, evidence-backed judgment, and interpretation; Gaming uses only the approved TheFakerShy and Final Fantasy XIV high-end PvE frame without game assets; Life names Singapore only at city level and excludes residential or relationship detail. No employer, client, metric, award, private contact, invented publication, or fabricated media claim is introduced. Representative threads are semantic previews, not fake links or publication records.
 
-D1 advances parts of the original broad Phase 1 information architecture and Phase 4 content-site outcomes, but neither broad phase is complete. About, Now, and Contact refinement is reserved for D2. Representative case-study, race-analysis, gaming, and life detail routes remain D3 work until approved material exists; this avoids empty collections and dead routes.
+D1 advances parts of the original broad Phase 1 information architecture and Phase 4 content-site outcomes, but neither broad phase is complete. It is accepted and merged. Representative case-study, race-analysis, gaming, and life detail routes remain D3 work until approved material exists; this avoids empty collections and dead routes.
+
+## Phase D2 profile-page boundary
+
+Phase D2 replaces the About, Now, and Contact placeholders with three bilingual Server Component experiences. `lib/profile-content.ts` uses focused About, Now, and Contact types in a discriminated union; both locale collections independently satisfy the complete contract. `components/profile-page.tsx` shares the hero and related-route semantics while delegating to materially different identity-map, temporal-ledger, and quiet-threshold compositions. Components render supplied labels and never branch on locale copy.
+
+`lib/current-snapshot.ts` is the single authority for the overlapping homepage and Now facts. Its explicit ISO review date and four localized threads feed both surfaces; no browser, build, or deployment clock derives the date. Now is a manually reviewed static snapshot, not live presence, telemetry, an availability state, or a promised update schedule.
+
+The public-fact boundary is limited to identities, institutions, pillars, principles, and current threads already approved in the repository. GitHub’s `TheRealFakerShy` profile is the only published contact channel and is described as public context, not private messaging. D2 adds no form, email address, response promise, dynamic service, private detail, or unsupported outcome. English and Chinese are independently authored, use stable IDs, and have no runtime fallback.
+
+All meaningful content is present in generated HTML. Desktop permits page-specific asymmetry, tablet simplifies grids, and mobile follows natural single-column DOM order while retaining distinct treatments. Focus styles, skip navigation, semantic headings and time markup, no-JavaScript output, and reduced-motion static composition remain first-class constraints.
 
 ## Initial route model
 

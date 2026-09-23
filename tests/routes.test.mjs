@@ -67,9 +67,62 @@ test("the canonical Formula 1 route replaces the f1 shorthand", async () => {
   assert.doesNotMatch(sitemap, /\/f1(?:<|\/)/);
 });
 
-test("the bilingual now pages render content imported from MDX", async () => {
-  assert.match(await rendered("en", "now"), /Building the foundation/);
-  assert.match(await rendered("zh", "now"), /建立基础/);
+test("the bilingual now pages render the authoritative dated snapshot", async () => {
+  assert.match(await rendered("en", "now"), /Four current threads/);
+  assert.match(await rendered("zh", "now"), /四条当前线索/);
+});
+
+test("Phase D2 exports six authored, distinct, complete profile documents", async () => {
+  const expected = { en: { about: "Names in the same system", now: "not a live dashboard", contact: "One public channel" }, zh: { about: "同一系统中的名字", now: "不是实时仪表盘", contact: "唯一公开渠道" } };
+  const variants = { about: "identity-map", now: "temporal-ledger", contact: "quiet-threshold" };
+  for (const locale of ["en", "zh"]) for (const route of ["about", "now", "contact"]) {
+    const html = await rendered(locale, route);
+    assert.match(html, new RegExp(`data-profile-variant="${variants[route]}"`));
+    assert.match(html, new RegExp(expected[locale][route], "i"));
+    assert.equal((html.match(/<h1/g) ?? []).length, 1);
+    assert.ok(html.indexOf("<h1") < html.indexOf("<h2"));
+    assert.doesNotMatch(html, /intentionally concise|establishing the engineering foundation|coming soon|首批内容正在准备|即将开放/i);
+    assert.doesNotMatch(html, /href="#"|<form|<input|<button|aria-live=/);
+  }
+});
+
+test("Phase D2 current facts, contact boundary, localization, and discovery stay explicit", async () => {
+  for (const locale of ["en", "zh"]) {
+    const prefix = locale === "zh" ? "/zh" : "";
+    const now = await rendered(locale, "now");
+    const home = await rendered(locale, "");
+    const contact = await rendered(locale, "contact");
+    assert.match(now, /<time dateTime="2026-09-23">/);
+    for (const fact of locale === "zh" ? ["NUS 管理学", "这座个人数字总部", "一级方程式", "最终幻想 XIV"] : ["Management at NUS", "This Personal Digital HQ", "Formula 1", "Final Fantasy XIV"]) { assert.match(now, new RegExp(fact)); assert.match(home, new RegExp(fact)); }
+    assert.match(contact, /href="https:\/\/github\.com\/TheRealFakerShy"/);
+    assert.doesNotMatch(contact, /mailto:|tel:|response within|回复时间[^。]*承诺/);
+    for (const route of ["about", "now", "contact"]) {
+      const html = await rendered(locale, route);
+      const alternate = locale === "zh" ? `/${route}` : `/zh/${route}`;
+      assert.match(html, new RegExp(`class="language-link"[^>]*href="${alternate}"`));
+      assert.match(html, new RegExp(`rel="canonical" href="https://ronaldoli\\.com${prefix}/${route}"`));
+    }
+  }
+  const source = await readFile(new URL("../lib/profile-content.ts", import.meta.url), "utf8");
+  const component = await readFile(new URL("../components/profile-page.tsx", import.meta.url), "utf8");
+  assert.equal((source.match(/satisfies Record<ProfileId, ProfileContent>/g) ?? []).length, 2);
+  assert.doesNotMatch(source, /\.\.\.en(?:\.|\[)/);
+  assert.match(source, /journeyOverline: "Route \/ 04"/);
+  assert.match(source, /journeyOverline: "路径 \/ 04"/);
+  assert.match(source, /channelOverline: "GitHub \/ Public context"/);
+  assert.match(source, /channelOverline: "GitHub \/ 公开背景"/);
+  assert.match(source, /heroMark: heroDateMark\(currentSnapshots\.en\)/);
+  assert.match(source, /heroMark: heroDateMark\(currentSnapshots\.zh\)/);
+  assert.match(source, /snapshot\.updatedAt\.slice\(5, 7\)/);
+  assert.doesNotMatch(source, /Date\.now|new Date/);
+  assert.doesNotMatch(component, /同一系统|Names in the same system|唯一公开渠道|One public channel/);
+  assert.doesNotMatch(component, /Route \/ 04|GitHub \/ Public context|09·23/);
+  assert.match(await rendered("en", "about"), />Route \/ 04</);
+  assert.match(await rendered("zh", "about"), />路径 \/ 04</);
+  assert.match(await rendered("en", "contact"), />GitHub \/ Public context</);
+  assert.match(await rendered("zh", "contact"), />GitHub \/ 公开背景</);
+  assert.match(await rendered("en", "now"), />09·23<\/span>/);
+  assert.match(await rendered("zh", "now"), />09·23<\/span>/);
 });
 
 test("essential styles preserve visible content and reduced motion", async () => {
@@ -97,10 +150,10 @@ test("both homepages contain the complete Phase B module sequence and core copy"
   }
   assert.match(english, /Three outlets\. One Monday decision\./);
   assert.match(english, /Management at NUS/);
-  assert.match(english, /<time dateTime="2026-09-22">Updated 22 September 2026<\/time>/);
+  assert.match(english, /<time dateTime="2026-09-23">Reviewed 23 September 2026<\/time>/);
   assert.match(chinese, /三家门店，一个周一决策。/);
   assert.match(chinese, /NUS 管理学/);
-  assert.match(chinese, /<time dateTime="2026-09-22">更新于 2026 年 9 月 22 日<\/time>/);
+  assert.match(chinese, /<time dateTime="2026-09-23">复核于 2026 年 9 月 23 日<\/time>/);
 });
 
 test("homepage language switching is route-matched and content is server-rendered", async () => {
@@ -145,7 +198,7 @@ test("Phase C2 lower-homepage output stays semantic, localized, and ordered", as
     }
     assert.equal((html.match(/data-c2-thread=/g) ?? []).length, 3);
     assert.equal((html.match(/data-c2-milestone=/g) ?? []).length, 4);
-    assert.match(html, /<time dateTime="2026-09-22">/);
+    assert.match(html, /<time dateTime="2026-09-23">/);
     assert.doesNotMatch(html, /aria-live=/);
   }
   assert.match(await rendered("en", ""), /A wider aperture\./);

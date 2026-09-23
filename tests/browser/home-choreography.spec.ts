@@ -232,8 +232,8 @@ test("threads stay semantic and Now keeps one localized ISO date", async ({
   page,
 }) => {
   for (const [route, date] of [
-    ["/", "Updated 22 September 2026"],
-    ["/zh", "更新于 2026 年 9 月 22 日"],
+    ["/", "Reviewed 23 September 2026"],
+    ["/zh", "复核于 2026 年 9 月 23 日"],
   ]) {
     await page.goto(route);
     const threads = page.locator("[data-c2-thread]");
@@ -242,7 +242,7 @@ test("threads stay semantic and Now keeps one localized ISO date", async ({
       await expect(threads.nth(index)).toHaveAttribute("href", /.+/);
     }
     const time = page.locator(".now time");
-    await expect(time).toHaveAttribute("datetime", "2026-09-22");
+    await expect(time).toHaveAttribute("datetime", "2026-09-23");
     await expect(time).toHaveText(date);
   }
 });

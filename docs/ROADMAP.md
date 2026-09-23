@@ -67,7 +67,7 @@ The roadmap is outcome-based. Dates are intentionally omitted until scope and av
 
 Phase C is accepted and merged. Phase D proceeds in reviewable increments rather than implying that the original broad roadmap phases are complete.
 
-### Phase D1 — Bilingual pillar landing architecture (current milestone)
+### Phase D1 — Bilingual pillar landing architecture (accepted and merged)
 
 - [x] Replace the Work, Formula 1, Gaming, and Life placeholders with authored bilingual landing experiences.
 - [x] Add a typed pillar-content model, shared semantic components, and four materially distinct responsive compositions.
@@ -78,7 +78,14 @@ D1 advances the route, localization, and cross-linking outcomes anticipated by t
 
 ### Phase D2 — Supporting section pages
 
-Refine About, Now, and Contact without introducing dynamic infrastructure or changing the established pillar scope.
+**Current milestone:** implement distinct bilingual About, Now, and Contact experiences without dynamic infrastructure or changing the established pillar scope.
+
+- [x] Add an identity-and-method About map with all four pillars discoverable.
+- [x] Add a dated, manually reviewed Now ledger backed by the homepage’s single snapshot authority.
+- [x] Add a low-noise Contact threshold using GitHub as the only approved public channel.
+- [x] Preserve explicit localization, static rendering, responsive composition, accessibility, and route-matched discovery metadata.
+
+D2 does not complete Phase D or the original broad Phase 1 or Phase 4. Deployment and production release remain separate work.
 
 ### Phase D3 — Approved representative detail content
 

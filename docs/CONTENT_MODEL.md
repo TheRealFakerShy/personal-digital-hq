@@ -2,7 +2,7 @@
 
 ## Status
 
-Foundation model for a file-based MDX system, extended by the implemented Phase D1 typed bilingual pillar model. Publishable-detail fields remain provisional until real content samples are approved.
+Foundation model for a file-based MDX system, extended by the accepted Phase D1 pillar model and current Phase D2 profile-page model. Publishable-detail fields remain provisional until real content samples are approved.
 
 ## Principles
 
@@ -67,6 +67,14 @@ A pillar contains a stable ID, localized label and description, accent token, pr
 Phase D1 pillar landings use a deliberately small typed model in `lib/pillar-content.ts`, separate from speculative publishable collections. Each localized record contains a stable pillar ID, locale, navigation name, overline, title, thesis, introductory paragraphs, three editorial lenses, one approved representative thread, an evidence or privacy disclosure, related existing-route links, localized metadata, and a stable visual variant token. Every field is rendered by the current pages.
 
 English and Simplified Chinese records share stable IDs and factual scope, but their phrasing is authored for each language. There is no silent fallback. Representative threads are previews rather than published items: they have no fabricated dates, slugs, statuses, or detail links. Richer publication entities and detail routes remain deferred until approved source material exists.
+
+### Implemented profile pages and current snapshot
+
+`lib/profile-content.ts` defines focused, fully consumed About, Now, and Contact records rather than one optional-field template. Stable route IDs connect counterparts; English and Chinese records are complete independent literals with no record spreading or runtime locale fallback. Shared metadata and related-route shapes are reused only where both pages consume them.
+
+`lib/current-snapshot.ts` owns the sole localized current snapshot used by both the homepage and `/now`. The ISO effective date is editorial data, rendered with semantic `time`, and never computed from client, deployment, or build time. It records learning at NUS, building this Personal Digital HQ, following Formula 1, and playing Final Fantasy XIV and current games. It is intentionally static and manually reviewed.
+
+Contact content stores a label for the site-configured GitHub destination rather than duplicating its URL. GitHub is the only approved public channel. Private contact details, forms, availability, response promises, and speculative channels are excluded.
 
 ### Project / case study
 
