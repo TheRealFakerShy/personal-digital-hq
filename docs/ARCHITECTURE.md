@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted Phase A and Phase B foundations, with the Phase C1 and Phase C2 progressive-enhancement choreography implemented. This document records the implemented application shape and its intended evolution.
+Accepted Phase A and Phase B foundations, with the complete Phase C1 and C2 progressive-enhancement choreography accepted and merged. Phase D1 is the current implementation milestone. This document records the implemented application shape and its intended evolution.
 
 ## Goals
 
@@ -69,6 +69,16 @@ The enhancement boundary is deliberately CSS-variable driven: the controller sup
 Phase C2 extends that same boundary from Selected Threads through Contact. Server components expose content-free `data-c2-*` hooks. The controller computes bounded progress only for intersecting regions, resolves journey milestones in document order, and writes controller-owned custom properties. Teardown disconnects both observers, cancels both possible animation frames, removes listeners, and—behind the controller-instance guard—removes every Phase C1/C2 attribute, class, and custom property it owns.
 
 The lower arc moves from layered cool editorial plates through an intermediate four-signal-to-copper Life field, then into a present-position Now instrument, a progressively resolving Journey rail, and a settling contact aperture. Desktop retains the fullest depth; tablet shortens offsets and removes sticky lower-page requirements; mobile is a natural single-column flow. No JavaScript and reduced motion both retain the complete, warm static composition. Phase C uses no animation library, canvas, WebGL, video, external media, remote font, or scroll interception.
+
+## Phase D1 pillar-page boundary
+
+Phase D1 replaces the four pillar placeholders with substantial bilingual Server Component pages. `lib/pillar-content.ts` owns the typed, locale-specific model and stable `work`, `formula-1`, `gaming`, and `life` IDs. It contains only fields rendered now: identity and navigation labels, thesis and introduction, editorial lenses, one approved representative thread with an evidence or privacy note, related existing routes, localized metadata, and a stable composition variant. English and Chinese are authored counterparts with aligned facts rather than field-by-field machine translations.
+
+`components/pillar-page.tsx` owns semantic shared structure: one page heading, hero, lenses, representative thread, disclosure note, and related-path navigation. CSS keyed by the stable variant supplies materially different rooms: Work uses a measured decision grid; Formula 1 uses directional timing lines; Gaming reverses the hero and layers encounter loops; Life uses warm, organic field-note geometry. Meaningful content does not depend on JavaScript, and no new client boundary was added. Desktop retains asymmetry, tablet simplifies geometry, and mobile follows semantic single-column order while preserving each room's distinct signal field. Reduced motion is a complete static composition.
+
+The public-fact boundary remains strict. Work distinguishes the Kopi & Co academic prototype from commercial outcomes; Formula 1 separates fact, observation, evidence-backed judgment, and interpretation; Gaming uses only the approved TheFakerShy and Final Fantasy XIV high-end PvE frame without game assets; Life names Singapore only at city level and excludes residential or relationship detail. No employer, client, metric, award, private contact, invented publication, or fabricated media claim is introduced. Representative threads are semantic previews, not fake links or publication records.
+
+D1 advances parts of the original broad Phase 1 information architecture and Phase 4 content-site outcomes, but neither broad phase is complete. About, Now, and Contact refinement is reserved for D2. Representative case-study, race-analysis, gaming, and life detail routes remain D3 work until approved material exists; this avoids empty collections and dead routes.
 
 ## Initial route model
 

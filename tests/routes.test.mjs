@@ -163,3 +163,43 @@ test("Phase C2 CSS keeps static and reduced-motion compositions complete", async
   );
   assert.doesNotMatch(css, /scroll-snap-type|visibility:\s*hidden/);
 });
+
+test("Phase D1 exports eight authored pillar documents with shared semantics and distinct variants", async () => {
+  const expected = {
+    en: { work: "Turn complexity into choices", "formula-1": "finishing order is only the beginning", gaming: "A first clear proves completion", life: "Attention is how an ordinary moment" },
+    zh: { work: "把复杂问题转化", "formula-1": "完赛顺序", gaming: "首次通关证明", life: "因为留心" },
+  };
+  for (const locale of ["en", "zh"]) {
+    for (const pillar of ["work", "formula-1", "gaming", "life"]) {
+      const html = await rendered(locale, pillar);
+      assert.match(html, new RegExp(`data-pillar-variant="${pillar}"`));
+      assert.match(html, new RegExp(expected[locale][pillar], "i"));
+      assert.equal((html.match(/<h1/g) ?? []).length, 1);
+      assert.ok(html.indexOf("<h1") < html.indexOf("<h2"));
+      assert.equal((html.match(/class="pillar-lenses"/g) ?? []).length, 1);
+      assert.equal((html.match(/class="pillar-thread"/g) ?? []).length, 1);
+      assert.equal((html.match(/class="pillar-related"/g) ?? []).length, 1);
+      assert.doesNotMatch(html, /href="#"|href=""|Coming soon|即将推出/);
+      for (const sibling of ["work", "formula-1", "gaming", "life"].filter((id) => id !== pillar)) {
+        const prefix = locale === "zh" ? "/zh" : "";
+        assert.match(html, new RegExp(`href="${prefix}/${sibling}"`));
+      }
+    }
+  }
+});
+
+test("Phase D1 pillar metadata, language switches, and sitemap remain route-matched", async () => {
+  const sitemap = await readFile(new URL("../out/sitemap.xml", import.meta.url), "utf8");
+  for (const pillar of ["work", "formula-1", "gaming", "life"]) {
+    const english = await rendered("en", pillar);
+    const chinese = await rendered("zh", pillar);
+    assert.match(english, new RegExp(`rel="canonical" href="https://ronaldoli\\.com/${pillar}"`));
+    assert.match(english, new RegExp(`hrefLang="zh-CN" href="https://ronaldoli\\.com/zh/${pillar}"`));
+    assert.match(english, new RegExp(`class="language-link"[^>]*href="/zh/${pillar}"`));
+    assert.match(chinese, new RegExp(`rel="canonical" href="https://ronaldoli\\.com/zh/${pillar}"`));
+    assert.match(chinese, new RegExp(`hrefLang="en" href="https://ronaldoli\\.com/${pillar}"`));
+    assert.match(chinese, new RegExp(`class="language-link"[^>]*href="/${pillar}"`));
+    assert.match(sitemap, new RegExp(`<loc>https://ronaldoli\\.com/${pillar}</loc>`));
+    assert.match(sitemap, new RegExp(`<loc>https://ronaldoli\\.com/zh/${pillar}</loc>`));
+  }
+});

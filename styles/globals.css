@@ -1133,3 +1133,121 @@ html[data-motion="enhanced"] .contact-aperture { transform: scale(calc(0.94 + va
     animation: none;
   }
 }
+
+/* Phase D1 pillar rooms */
+.pillar {
+  --pillar-accent: var(--work);
+  --pillar-soft: color-mix(in srgb, var(--pillar-accent) 12%, transparent);
+  isolation: isolate;
+  overflow: clip;
+}
+.pillar--formula-1 { --pillar-accent: var(--formula-1); }
+.pillar--gaming { --pillar-accent: var(--gaming); }
+.pillar--life { --pillar-accent: #e6aa77; color: #f7eee4; background: linear-gradient(180deg, #151416, #211916 58%, #121010); }
+.pillar-hero,
+.pillar-lenses,
+.pillar-thread,
+.pillar-related { max-width: var(--wide); margin-inline: auto; padding-inline: var(--gutter); }
+.pillar-hero {
+  position: relative;
+  min-height: 44rem;
+  padding-block: clamp(5rem, 9vw, 9rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(20rem, .9fr);
+  grid-template-areas: "copy signal" "intro signal";
+  gap: 3rem clamp(3rem, 8vw, 9rem);
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.pillar-hero__copy { grid-area: copy; align-self: end; }
+.pillar-hero h1 { max-width: 10ch; }
+.pillar-thesis { max-width: 34rem; margin: 2rem 0 0; font-size: var(--step-1); }
+.pillar-introduction { grid-area: intro; align-self: start; max-width: 42rem; color: var(--muted); }
+.pillar-introduction p:first-child { color: var(--text); }
+.pillar-signal { grid-area: signal; position: relative; min-height: 30rem; border: 1px solid var(--line); overflow: hidden; background: linear-gradient(135deg, var(--pillar-soft), transparent 62%); }
+.pillar-signal i { position: absolute; display: block; border: 1px solid color-mix(in srgb, var(--pillar-accent) 58%, transparent); }
+.pillar-signal span { position: absolute; right: 1.25rem; bottom: 1rem; color: var(--pillar-accent); font: .62rem var(--font-mono); letter-spacing: .12em; }
+.pillar-signal--work { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 25% 25%; }
+.pillar-signal--work i:nth-child(1) { inset: 18% 15% auto; height: 1px; }
+.pillar-signal--work i:nth-child(2) { inset: 18% auto 18% 32%; width: 1px; }
+.pillar-signal--work i:nth-child(3) { width: 7rem; height: 7rem; right: 17%; bottom: 18%; background: var(--pillar-soft); }
+.pillar--formula-1 .pillar-hero { grid-template-columns: minmax(18rem, .72fr) minmax(0, 1.28fr); }
+.pillar-signal--formula-1 { transform: skewX(-4deg); background: repeating-linear-gradient(168deg, transparent 0 3.4rem, var(--pillar-soft) 3.45rem 3.55rem); }
+.pillar-signal--formula-1 i { left: 8%; right: 8%; height: 1px; transform: skewX(-22deg); }
+.pillar-signal--formula-1 i:nth-child(1) { top: 25%; }
+.pillar-signal--formula-1 i:nth-child(2) { top: 50%; left: 20%; border-color: var(--pillar-accent); }
+.pillar-signal--formula-1 i:nth-child(3) { top: 75%; left: 34%; }
+.pillar--gaming .pillar-hero { grid-template-areas: "signal copy" "signal intro"; }
+.pillar-signal--gaming { border-radius: 2.5rem 0 2.5rem 0; background: radial-gradient(circle at 50%, var(--pillar-soft), transparent 58%); }
+.pillar-signal--gaming i { inset: 12%; border-radius: 1.8rem; }
+.pillar-signal--gaming i:nth-child(2) { inset: 25%; }
+.pillar-signal--gaming i:nth-child(3) { inset: 39%; background: var(--pillar-soft); box-shadow: 0 0 4rem var(--pillar-soft); }
+.pillar--life .pillar-hero { grid-template-columns: minmax(0, 1.25fr) minmax(18rem, .75fr); min-height: 48rem; }
+.pillar--life .pillar-thesis { color: #f1d2b8; }
+.pillar-signal--life { border: 0; border-radius: 44% 56% 36% 64%; background: radial-gradient(circle at 35% 28%, #58c9ff2b, transparent 29%), radial-gradient(circle at 68% 66%, #e6aa7738, transparent 35%), #ffffff08; }
+.pillar-signal--life i { width: 46%; aspect-ratio: 1; border-radius: 50%; }
+.pillar-signal--life i:nth-child(1) { top: 8%; left: 14%; }
+.pillar-signal--life i:nth-child(2) { top: 34%; right: 8%; border-radius: 44% 56%; }
+.pillar-signal--life i:nth-child(3) { bottom: 4%; left: 17%; border-radius: 62% 38%; }
+.pillar-lenses { padding-block: clamp(5rem, 9vw, 9rem); display: grid; grid-template-columns: .7fr 1.3fr; gap: var(--space-6); }
+.pillar-section-heading h2 { max-width: 12ch; }
+.pillar-lenses ol { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.pillar-lenses li { display: grid; grid-template-columns: 4rem minmax(10rem, .7fr) 1.3fr; gap: 1rem; padding: 2rem 0; border-bottom: 1px solid var(--line); }
+.pillar-lenses li span { color: var(--pillar-accent); font: .68rem var(--font-mono); }
+.pillar-lenses li p { margin: 0; color: var(--muted); }
+.pillar--formula-1 .pillar-lenses li { border-bottom-color: color-mix(in srgb, var(--pillar-accent) 30%, transparent); }
+.pillar--gaming .pillar-lenses li:nth-child(2) { margin-left: 2rem; }
+.pillar--gaming .pillar-lenses li:nth-child(3) { margin-left: 4rem; }
+.pillar--life .pillar-lenses ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; border: 0; }
+.pillar--life .pillar-lenses li { display: block; min-height: 19rem; padding: 1.5rem; border: 1px solid #f0d2b32b; background: #fff7ee08; }
+.pillar--life .pillar-lenses li h3 { margin-top: 4rem; }
+.pillar--life .pillar-lenses li p { margin-top: 1rem; }
+.pillar-thread { padding-block: clamp(5rem, 10vw, 10rem); border-block: 1px solid var(--line); background: linear-gradient(120deg, var(--pillar-soft), transparent 55%); display: grid; grid-template-columns: .45fr 1fr .55fr; gap: clamp(2rem, 5vw, 6rem); align-items: start; }
+.pillar-thread h2 { max-width: 16ch; }
+.pillar-thread div p { max-width: 41rem; color: var(--muted); font-size: var(--step-1); }
+.pillar-thread aside { padding: 1.25rem; border-left: 2px solid var(--pillar-accent); color: var(--muted); font-size: .85rem; }
+.pillar--formula-1 .pillar-thread { background: linear-gradient(100deg, transparent 0 18%, var(--pillar-soft) 18% 19%, transparent 19% 72%, var(--pillar-soft) 72% 73%, transparent 73%); }
+.pillar--gaming .pillar-thread { border-radius: 3rem 3rem 0 0; }
+.pillar--life .pillar-thread { background: #f3dfc910; }
+.pillar-related { padding-block: clamp(5rem, 8vw, 8rem); }
+.pillar-related h2 { margin-bottom: 3rem; }
+.pillar-related ul { display: grid; grid-template-columns: repeat(2, 1fr); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.pillar-related li { border-bottom: 1px solid var(--line); }
+.pillar-related li:nth-child(odd) { border-right: 1px solid var(--line); }
+.pillar-related a { min-height: 8rem; padding: 1.4rem; display: grid; grid-template-columns: 1fr auto; align-content: center; gap: .5rem 2rem; }
+.pillar-related a:hover { background: var(--pillar-soft); }
+.pillar-related a span { color: var(--pillar-accent); font-size: var(--step-1); }
+.pillar-related a small { color: var(--muted); }
+.pillar-related a b { grid-row: 1 / 3; grid-column: 2; align-self: center; color: var(--pillar-accent); }
+@media (max-width: 900px) {
+  .pillar-hero { min-height: auto; grid-template-columns: 1fr 1fr; grid-template-areas: "copy signal" "intro intro"; gap: 3rem 2rem; }
+  .pillar--gaming .pillar-hero { grid-template-areas: "signal copy" "intro intro"; }
+  .pillar--formula-1 .pillar-hero, .pillar--life .pillar-hero { grid-template-columns: 1fr 1fr; min-height: auto; }
+  .pillar-signal { min-height: 22rem; }
+  .pillar-lenses { grid-template-columns: 1fr; }
+  .pillar-thread { grid-template-columns: .5fr 1.5fr; }
+  .pillar-thread aside { grid-column: 2; }
+  .pillar--life .pillar-lenses ol { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 620px) {
+  .pillar-hero, .pillar--gaming .pillar-hero, .pillar--formula-1 .pillar-hero, .pillar--life .pillar-hero { grid-template-columns: 1fr; grid-template-areas: "copy" "signal" "intro"; padding-top: 4rem; }
+  .pillar-hero h1 { font-size: clamp(3.25rem, 17vw, 5rem); }
+  .pillar-signal { min-height: 16rem; }
+  .pillar--formula-1 .pillar-signal { min-height: 12rem; }
+  .pillar--gaming .pillar-signal { min-height: 19rem; }
+  .pillar--life .pillar-signal { min-height: 20rem; width: 92%; justify-self: center; }
+  .pillar-lenses { gap: 3rem; }
+  .pillar-lenses li { grid-template-columns: 2.5rem 1fr; }
+  .pillar-lenses li p { grid-column: 2; }
+  .pillar--gaming .pillar-lenses li:nth-child(n) { margin-left: 0; }
+  .pillar--life .pillar-lenses ol { display: grid; grid-template-columns: 1fr; }
+  .pillar--life .pillar-lenses li { min-height: auto; }
+  .pillar--life .pillar-lenses li h3 { margin-top: 2.5rem; }
+  .pillar-thread { grid-template-columns: 1fr; }
+  .pillar-thread aside { grid-column: auto; }
+  .pillar-related ul { grid-template-columns: 1fr; }
+  .pillar-related li:nth-child(odd) { border-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pillar-signal--formula-1 { transform: none; }
+}
