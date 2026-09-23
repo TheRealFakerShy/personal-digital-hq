@@ -203,3 +203,32 @@ test("Phase D1 pillar metadata, language switches, and sitemap remain route-matc
     assert.match(sitemap, new RegExp(`<loc>https://ronaldoli\\.com/zh/${pillar}</loc>`));
   }
 });
+
+test("Phase D1 localization is explicit and supplies localized UI instrumentation", async () => {
+  const labels = {
+    en: { lenses: "Editorial lenses", related: "Related paths", evidence: "Evidence and disclosure note" },
+    zh: { lenses: "编辑视角", related: "相关路径", evidence: "证据与说明" },
+  };
+  const instrumentation = {
+    work: "INPUT / CHOICE",
+    "formula-1": "S1 / S2 / S3",
+    gaming: "PULL / LEARN / REPEAT",
+    life: "NOTICE / KEEP",
+  };
+  for (const locale of ["en", "zh"]) {
+    for (const pillar of ["work", "formula-1", "gaming", "life"]) {
+      const html = await rendered(locale, pillar);
+      assert.match(html, new RegExp(`>${labels[locale].lenses}<`));
+      assert.match(html, new RegExp(`>${labels[locale].related}<`));
+      assert.match(html, new RegExp(`aria-label="${labels[locale].evidence}"`));
+      assert.match(html, new RegExp(`>${instrumentation[pillar].replaceAll("/", "\\/")}<`));
+    }
+  }
+
+  const contentSource = await readFile(new URL("../lib/pillar-content.ts", import.meta.url), "utf8");
+  const componentSource = await readFile(new URL("../components/pillar-page.tsx", import.meta.url), "utf8");
+  assert.doesNotMatch(contentSource, /\.\.\.en(?:\.|\[)/);
+  assert.doesNotMatch(contentSource, /navigationName/);
+  assert.equal((contentSource.match(/satisfies Record<PillarId, PillarContent>/g) ?? []).length, 2);
+  assert.doesNotMatch(componentSource, /Editorial lenses|编辑视角|Evidence and disclosure note|证据与说明|Related paths|相关路径/);
+});
