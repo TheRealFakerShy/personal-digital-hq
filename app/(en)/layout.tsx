@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { siteUrl } from "@/lib/site";
 import "@/styles/globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ronaldoli.com"),
+  metadataBase: new URL(siteUrl),
   title: { default: "Ronaldo Li — Personal Digital HQ", template: "%s — Ronaldo Li" },
   description: "One mind. Four signals: work, Formula 1, gaming, and life.",
   alternates: { canonical: "/", languages: { en: "/", "zh-CN": "/zh" } },
