@@ -91,6 +91,11 @@ D2 does not complete Phase D or the original broad Phase 1 or Phase 4. Deploymen
 
 Add representative case-study, Formula 1 analysis, gaming, and life detail pages only when truthful, privacy-reviewed source material exists. No empty routes or placeholder publications should precede that approval.
 
+- [x] Add the first bilingual representative case study for the Kopi & Co prototype sprint.
+- [x] Separate shared team authorship, synthetic academic evidence, AI assistance, and management judgement explicitly.
+- [x] Keep the full prototype and submitted documents out of the public repository until team attribution and publication scope are approved.
+- [ ] Add one privacy-reviewed representative detail page for each of Formula 1, Gaming, and Life.
+
 ## Phase 1 — Product and information architecture
 
 **Outcome:** clear audiences, content priorities, and navigation.
