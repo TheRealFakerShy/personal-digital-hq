@@ -1,0 +1,9 @@
+{
+    "redirects": [
+      {
+        "source": "ronaldoli.com",
+        "destination": "https://www.ronaldoli.com",
+        "statusCode": 301
+      }
+    ]
+}
