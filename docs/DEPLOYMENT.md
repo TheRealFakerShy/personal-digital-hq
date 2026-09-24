@@ -2,7 +2,7 @@
 
 ## Status
 
-No deployment has been created. This document defines evaluation rules and a future release process; it does not select a production host.
+The initial production release is live on Tencent Cloud EdgeOne Makers in the global availability zone excluding mainland China. `www.ronaldoli.com` is the canonical host; `ronaldoli.com` redirects permanently to it. Both custom domains have managed HTTPS certificates. Production and preview environments are separated, and a second global project that includes mainland China is reserved but has no public-domain traffic until filing and migration decisions are complete.
 
 ## Objectives
 
@@ -79,11 +79,11 @@ Developer machine, fixture data, and no production credentials.
 
 ### Preview
 
-Per-change review environment when the selected host supports it. Preview URLs must not expose private draft content or secrets.
+EdgeOne Makers preview environment connected to the preview branch. Preview URLs must not expose private draft content or secrets.
 
 ### Production
 
-The public domain and approved runtime configuration. Production changes should come from reviewed commits and a reproducible build.
+The `main` production environment serves `https://www.ronaldoli.com`. Production changes should come from reviewed commits and a reproducible build.
 
 ## Future release flow
 
@@ -114,9 +114,9 @@ Accounts, comments, search, APIs, databases, analytics, or object storage may be
 
 ## Launch checklist
 
-- [ ] Production provider selected through documented evidence.
+- [x] Initial production provider and non-mainland acceleration region selected.
 - [ ] Mainland China and global tests completed.
-- [ ] Domain, DNS, and TLS verified.
+- [x] Canonical domain, redirect, DNS, and managed TLS verified.
 - [ ] Legal/compliance needs reviewed for the selected infrastructure and features.
 - [ ] Secrets configured outside Git.
 - [ ] Third-party fonts, scripts, embeds, and APIs tested from target regions.
@@ -127,13 +127,13 @@ Accounts, comments, search, APIs, databases, analytics, or object storage may be
 
 ## Current decision gate
 
-Do not deploy until:
+The non-mainland production release is intentionally reversible. Do not route the public domain through mainland China nodes until:
 
-1. information architecture and representative content exist;
-2. the technical spike confirms the output mode;
-3. production candidates have been tested for mainland China access;
-4. cost, portability, and compliance tradeoffs are recorded in [DECISIONS.md](DECISIONS.md).
+1. an ICP filing is complete and accepted for the intended site scope;
+2. the same source revision passes preview validation in the mainland-capable project;
+3. mainland and global tests show a material benefit;
+4. API, data-location, privacy, moderation, cost, and rollback implications are recorded in [DECISIONS.md](DECISIONS.md).
 
-## Phase A boundary
+## Current hosting boundary
 
-The application is configured to produce an `out/` static artifact solely to verify portability. No hosting adapter, deployment workflow, provider account, DNS record, or domain purchase is configured. The canonical URL in metadata is descriptive and does not indicate that the site is live.
+The application produces a portable `out/` static artifact and is currently deployed through EdgeOne Makers. The repository remains the source of truth. Hosting-specific behavior is limited to `edgeone.json`, environment bindings, managed certificates, and DNS; content and domain ownership are not coupled to the provider.

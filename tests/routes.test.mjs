@@ -43,10 +43,10 @@ test("the Chinese home uses one canonical URL without a trailing slash", async (
   const sitemap = await readFile(new URL("../out/sitemap.xml", import.meta.url), "utf8");
 
   assert.match(english, /class="language-link"[^>]*href="\/zh"/);
-  assert.match(chinese, /rel="canonical" href="https:\/\/ronaldoli\.com\/zh"/);
-  assert.match(chinese, /hrefLang="zh-CN" href="https:\/\/ronaldoli\.com\/zh"/);
-  assert.match(sitemap, /<loc>https:\/\/ronaldoli\.com\/zh<\/loc>/);
-  assert.doesNotMatch(sitemap, /<loc>https:\/\/ronaldoli\.com\/zh\/<\/loc>/);
+  assert.match(chinese, /rel="canonical" href="https:\/\/www.ronaldoli\.com\/zh"/);
+  assert.match(chinese, /hrefLang="zh-CN" href="https:\/\/www.ronaldoli\.com\/zh"/);
+  assert.match(sitemap, /<loc>https:\/\/www.ronaldoli\.com\/zh<\/loc>/);
+  assert.doesNotMatch(sitemap, /<loc>https:\/\/www.ronaldoli\.com\/zh\/<\/loc>/);
 });
 
 test("both homepage documents opt into Next.js smooth-scroll route handling", async () => {
@@ -70,6 +70,22 @@ test("the canonical Formula 1 route replaces the f1 shorthand", async () => {
 test("the bilingual now pages render the authoritative dated snapshot", async () => {
   assert.match(await rendered("en", "now"), /Four current threads/);
   assert.match(await rendered("zh", "now"), /四条当前线索/);
+});
+
+test("profile metadata uses the canonical host without duplicating the public identity", async () => {
+  assert.match(await rendered("en", "about"), /<title>About — Ronaldo Li<\/title>/);
+  assert.match(await rendered("zh", "about"), /<title>关于 — Ronaldo Li<\/title>/);
+  assert.match(await rendered("en", "contact"), /<title>Contact — Ronaldo Li<\/title>/);
+  assert.match(await rendered("zh", "contact"), /<title>联系 — Ronaldo Li<\/title>/);
+
+  for (const locale of ["en", "zh"]) {
+    for (const route of ["about", "now", "contact"]) {
+      assert.doesNotMatch(
+        await rendered(locale, route),
+        /<title>[^<]*Ronaldo Li[^<]*Ronaldo Li[^<]*<\/title>/,
+      );
+    }
+  }
 });
 
 test("Phase D2 exports six authored, distinct, complete profile documents", async () => {
@@ -100,7 +116,7 @@ test("Phase D2 current facts, contact boundary, localization, and discovery stay
       const html = await rendered(locale, route);
       const alternate = locale === "zh" ? `/${route}` : `/zh/${route}`;
       assert.match(html, new RegExp(`class="language-link"[^>]*href="${alternate}"`));
-      assert.match(html, new RegExp(`rel="canonical" href="https://ronaldoli\\.com${prefix}/${route}"`));
+      assert.match(html, new RegExp(`rel="canonical" href="https://www.ronaldoli\\.com${prefix}/${route}"`));
     }
   }
   const source = await readFile(new URL("../lib/profile-content.ts", import.meta.url), "utf8");
@@ -145,7 +161,7 @@ test("both homepages contain the complete Phase B module sequence and core copy"
     assert.match(html, /Ronaldo Li/);
     assert.match(html, /Jinglin Li \/ 李京霖/);
     assert.match(html, /TheFakerShy/);
-    assert.match(html, /ronaldoli\.com/);
+    assert.match(html, /www.ronaldoli\.com/);
     for (const signal of ["signal-work", "signal-formula-1", "signal-gaming", "signal-life"]) assert.match(html, new RegExp(signal));
   }
   assert.match(english, /Three outlets\. One Monday decision\./);
@@ -246,14 +262,14 @@ test("Phase D1 pillar metadata, language switches, and sitemap remain route-matc
   for (const pillar of ["work", "formula-1", "gaming", "life"]) {
     const english = await rendered("en", pillar);
     const chinese = await rendered("zh", pillar);
-    assert.match(english, new RegExp(`rel="canonical" href="https://ronaldoli\\.com/${pillar}"`));
-    assert.match(english, new RegExp(`hrefLang="zh-CN" href="https://ronaldoli\\.com/zh/${pillar}"`));
+    assert.match(english, new RegExp(`rel="canonical" href="https://www.ronaldoli\\.com/${pillar}"`));
+    assert.match(english, new RegExp(`hrefLang="zh-CN" href="https://www.ronaldoli\\.com/zh/${pillar}"`));
     assert.match(english, new RegExp(`class="language-link"[^>]*href="/zh/${pillar}"`));
-    assert.match(chinese, new RegExp(`rel="canonical" href="https://ronaldoli\\.com/zh/${pillar}"`));
-    assert.match(chinese, new RegExp(`hrefLang="en" href="https://ronaldoli\\.com/${pillar}"`));
+    assert.match(chinese, new RegExp(`rel="canonical" href="https://www.ronaldoli\\.com/zh/${pillar}"`));
+    assert.match(chinese, new RegExp(`hrefLang="en" href="https://www.ronaldoli\\.com/${pillar}"`));
     assert.match(chinese, new RegExp(`class="language-link"[^>]*href="/${pillar}"`));
-    assert.match(sitemap, new RegExp(`<loc>https://ronaldoli\\.com/${pillar}</loc>`));
-    assert.match(sitemap, new RegExp(`<loc>https://ronaldoli\\.com/zh/${pillar}</loc>`));
+    assert.match(sitemap, new RegExp(`<loc>https://www.ronaldoli\\.com/${pillar}</loc>`));
+    assert.match(sitemap, new RegExp(`<loc>https://www.ronaldoli\\.com/zh/${pillar}</loc>`));
   }
 });
 

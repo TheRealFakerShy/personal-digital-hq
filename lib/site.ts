@@ -2,6 +2,8 @@ export const routes = ["work", "formula-1", "gaming", "life", "about", "now", "c
 export type RouteKey = (typeof routes)[number];
 export type Locale = "en" | "zh";
 
+export const siteUrl = "https://www.ronaldoli.com";
+
 export const publicLinks = {
   github: "https://github.com/TheRealFakerShy",
 } as const;

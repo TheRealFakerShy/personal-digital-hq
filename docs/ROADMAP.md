@@ -149,13 +149,12 @@ Add representative case-study, Formula 1 analysis, gaming, and life detail pages
 
 **Outcome:** a measured and reversible production deployment.
 
-- Define target regions and performance expectations.
-- Compare eligible hosts, DNS, CDN, cost, portability, and compliance.
-- Test from mainland China and relevant global locations.
-- Decide whether an ICP filing or mainland infrastructure is justified.
-- Configure preview and production environments.
-- Add monitoring, backups, and rollback.
-- Connect the chosen domain only after validation.
+- [x] Select EdgeOne Makers global availability zone excluding mainland China as the reversible initial production route.
+- [x] Connect the apex and `www` domains, managed HTTPS, canonical redirect, and separate preview/production environments.
+- [ ] Test representative pages from mainland China and relevant global locations across networks and times.
+- [ ] Decide whether an ICP filing and mainland-capable expansion are justified by measured audience and performance.
+- [ ] Add production monitoring, documented rollback checks, and source-to-deployment traceability.
+- [ ] Revalidate API, data-location, privacy, compliance, and cost boundaries before introducing dynamic services.
 
 **Exit criteria:** documented deployment decision, verified production release, and rollback procedure.
 

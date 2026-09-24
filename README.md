@@ -29,11 +29,11 @@ The initial site should be inexpensive and operationally simple. Content that ca
 - Scoped React components and global design tokens
 - GitHub as the long-term source of truth
 
-The Phase A implementation confirms this baseline without selecting a production host. Production hosting must be evaluated for real-world accessibility in mainland China; no DNS or deployment work is part of this phase.
+The initial production release is hosted on Tencent Cloud EdgeOne Makers in the global availability zone excluding mainland China. Source and content remain portable static output; mainland reachability is being measured before any ICP-backed expansion.
 
 ## Current phase
 
-Phase A and Phase B are accepted, the complete Phase C homepage choreography is accepted and merged, and Phase D1’s bilingual pillar pages are accepted and merged. Phase D2—the bilingual About, Now, and Contact experiences—is the current implementation milestone. It advances, but does not complete, Phase D or the original broad Phase 1 and Phase 4 outcomes. No production custom-domain release is claimed.
+Phases A through D2 are accepted and merged. The initial custom-domain release is live on EdgeOne Makers’ global availability zone excluding mainland China, with separate production and preview environments. Launch hardening and measured mainland/global validation now precede Phase D3 representative detail content.
 
 ## Local development
 
@@ -78,4 +78,4 @@ Canonical section routes are `/work`, `/formula-1`, `/gaming`, `/life`, `/about`
 2. Prefer portable, standards-based content and infrastructure.
 3. Avoid introducing a service before its value is clear.
 4. Keep private information and secrets out of Git.
-5. Test mainland China and global access before selecting production hosting.
+5. Continue testing mainland China and global access before expanding to mainland infrastructure.
