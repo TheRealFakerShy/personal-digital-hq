@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { SensitivityMap } from "@/components/formula-1/sensitivity-map";
 import { createStrategyLocation } from "@/lib/strategy-location";
 import type { Locale } from "@/lib/site";
 import { decodeStrategyState, encodeStrategy, referenceAt, strategyBounds, strategyCsv, strategyPresets, strategySeries, type StrategyInputs, type StrategyKey, type StrategyState } from "@/lib/strategy-model";
@@ -114,6 +115,7 @@ export function StrategyLab({ locale }: { locale: Locale }) {
         {reduced && <p className="strategy-motion-note">{t.reduced}</p>}
       </div>
     </div>
+    <SensitivityMap inputs={p} onChoose={update} locale={locale} ready={hydrated} />
     <div className="strategy-actions"><button type="button" disabled={!hydrated} onClick={download}>{t.export} ↓</button><button type="button" disabled={!hydrated} onClick={share}>{reference ? t.sharePair : t.share} ↗</button></div>
     {shared.url && <div className="strategy-share"><p role="status">{shared.copied ? t.shareReady : t.shareManual}</p><label htmlFor="strategy-share-url">{t.link}</label><input id="strategy-share-url" readOnly value={shared.url} onFocus={event => event.target.select()} /></div>}
     <details className="strategy-method"><summary>{t.model}</summary><p>{t.explanation}</p><p className="strategy-formula">{t.formula}</p><p>{t.boundary}</p><div className="strategy-table-wrap" tabIndex={0} role="region" aria-label={t.chart}><table><caption>{t.chart} · {t.seconds}</caption><thead><tr><th scope="col">{t.lap}</th><th scope="col">{t.chase}</th><th scope="col">{t.stay}</th><th scope="col">{t.recovered}</th>{referenceRows && <th scope="col">{t.reference}</th>}</tr></thead><tbody>{rows.map(row => <tr key={row.lap}><th scope="row">{row.lap}</th><td>{row.gap.toFixed(2)}</td><td>{row.stay.toFixed(2)}</td><td>{row.recovered.toFixed(2)}</td>{referenceRows && <td>{referenceRows[row.lap].gap.toFixed(2)}</td>}</tr>)}</tbody></table></div></details>

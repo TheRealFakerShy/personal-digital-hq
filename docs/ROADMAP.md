@@ -264,3 +264,15 @@ PR #13 is merged. This batch delivers:
 - [ ] Review EdgeOne preview, squash-merge, and verify production.
 
 The next substantial batch can add a compact published-content index and a visual sensitivity map for the strategy desk. These can use existing content and require no new user input or service. Life's visual story still needs a specifically selected public-safe original photo/story; a further Work case needs final evidence and contribution attribution. Reuse known submissions before asking for duplicates. Measure actual production loading before introducing additional media-heavy effects.
+
+### Context, atlas, sensitivity and motion — 16 October 2026
+
+PR #14 is merged. This batch delivers:
+
+- [x] English Skyfrond naming; direct fish/wiki links and curated bilingual context docks for Gaming and F1.
+- [x] Published signal atlas, interest filters, shared content inventory and discovery from Home/footer.
+- [x] Keyboard-operable 42-cell strategy sensitivity map, current/B application and break-even threshold.
+- [x] Scene-specific scroll/hover choreography with static/reduced-motion behavior and route cleanup.
+- [ ] EdgeOne preview review, owner squash-and-merge, and production verification.
+
+Next useful steps: add a small native glossary for unfamiliar terms, compare meaningful sensitivity slices or export the map, and improve the atlas as more real stories exist. Keep new external links attached to a concrete visitor question and verify their exact item/race identity. New Life media still needs a specific approved original; a further Work case still needs final evidence and contribution attribution. These source needs do not block continued refinement of existing content.

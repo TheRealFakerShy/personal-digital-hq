@@ -9,16 +9,16 @@ function SignalField({ label, variant }: { label: string; variant: PillarContent
 export function PillarPage({ content }: { content: PillarContent }) {
   const locale = content.locale;
   return <article className={`pillar pillar--${content.variant}`} lang={locale === "zh" ? "zh-CN" : "en"} data-pillar-variant={content.variant}>
-    <header className="pillar-hero">
+    <header className="pillar-hero" data-motion-scene="hero">
       <div className="pillar-hero__copy"><p className="eyebrow">{content.overline}</p><h1>{content.title}</h1><p className="pillar-thesis">{content.thesis}</p></div>
       <SignalField label={content.ui.instrumentation} variant={content.variant} />
       <div className="pillar-introduction">{content.introduction.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
     </header>
-    <section className="pillar-lenses" aria-labelledby={`${content.id}-lenses`}>
+    <section className="pillar-lenses" data-motion-scene="section" aria-labelledby={`${content.id}-lenses`}>
       <div className="pillar-section-heading"><p className="eyebrow">{content.ui.lensesOverline}</p><h2 id={`${content.id}-lenses`}>{content.lensesHeading}</h2></div>
       <ol>{content.lenses.map((lens, index) => <li key={lens.title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{lens.title}</h3><p>{lens.body}</p></li>)}</ol>
     </section>
-    <section className="pillar-thread" aria-labelledby={`${content.id}-thread`}>
+    <section className="pillar-thread" data-motion-scene="section" aria-labelledby={`${content.id}-thread`}>
       <p className="eyebrow">{content.thread.marker}</p><div><h2 id={`${content.id}-thread`}>{content.thread.title}</h2><p>{content.thread.body}</p>{content.thread.href && content.thread.cta ? <Link className="pillar-thread__link" href={content.thread.href}>{content.thread.cta}<span aria-hidden="true">↗</span></Link> : null}</div><aside aria-label={content.ui.evidenceNote}>{content.thread.note}</aside>
     </section>
     <nav className="pillar-related" aria-labelledby={`${content.id}-related`}>
@@ -27,3 +27,4 @@ export function PillarPage({ content }: { content: PillarContent }) {
     </nav>
   </article>;
 }
+

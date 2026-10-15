@@ -178,3 +178,13 @@ The reading guide is a compact sticky rail below the global header. Its signal a
 The strategy comparison panel separates fixed A assumptions from editable B. Both curves share axes and horizon; A is dotted cyan, B solid F1 red, and the equal-pace baseline is dashed. Readable text, an explicit time difference, and an extra lap-table column complement the graph.
 
 Share-card composition is 1200 × 630: LJL/Ronaldo signature, signal label, two-line localized title, concise description, and an original geometric study. Work uses three overlapping screens; F1 joins orbital position/pace and a symbolic chase; Gaming uses opportunities and a probability motif. These are editorial illustrations, not measured datasets. Source content is in `design/article-cards.json`; run `npm run assets:share` with an installed Playwright browser and a CJK-capable font for regeneration. The PNGs are delivered directly from `public/social/`.
+
+## Exploration surfaces — 16 October 2026
+
+Context docks are editorial exits, not raw URL lists: source/language badges, a clear destination, a one-sentence purpose and a directional action. Community sources are not labeled official. Use local CSS geometry rather than remote favicons. Pointer highlights are supplementary; keyboard focus and native links remain complete. The fish-name heading is itself a precise hyperlink.
+
+The signal atlas uses a large editorial headline, the actual three-story inventory, local share-card artwork, interest filters, and two direct experiment entrances. Home selected threads and the footer expose it without crowding the global route list.
+
+The sensitivity map uses signed values and a table structure as well as two color families. It has one tab stop among cells, arrow-key inspection and Enter/Space application. Horizontal scrolling is contained on narrow screens. The current/B assumption changes on selection; the user must explicitly pin A to start comparison.
+
+Scene motion is distinct by material: orbital rotation for F1, dimensional signal geometry for pillars, shallow screen-frame depth for Kopi, and pointer glints for contextual resources and atlas cards. Typography has a brief spatial arrival, with no hidden-text dependency. Full interactive instruments stay stable. Reduced motion disables these effects, and JavaScript-disabled pages remain fully readable.
