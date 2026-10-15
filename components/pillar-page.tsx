@@ -19,7 +19,7 @@ export function PillarPage({ content }: { content: PillarContent }) {
       <ol>{content.lenses.map((lens, index) => <li key={lens.title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{lens.title}</h3><p>{lens.body}</p></li>)}</ol>
     </section>
     <section className="pillar-thread" aria-labelledby={`${content.id}-thread`}>
-      <p className="eyebrow">{content.thread.marker}</p><div><h2 id={`${content.id}-thread`}>{content.thread.title}</h2><p>{content.thread.body}</p></div><aside aria-label={content.ui.evidenceNote}>{content.thread.note}</aside>
+      <p className="eyebrow">{content.thread.marker}</p><div><h2 id={`${content.id}-thread`}>{content.thread.title}</h2><p>{content.thread.body}</p>{content.thread.href && content.thread.cta ? <Link className="pillar-thread__link" href={content.thread.href}>{content.thread.cta}<span aria-hidden="true">↗</span></Link> : null}</div><aside aria-label={content.ui.evidenceNote}>{content.thread.note}</aside>
     </section>
     <nav className="pillar-related" aria-labelledby={`${content.id}-related`}>
       <p className="eyebrow">{content.ui.relatedOverline}</p><h2 id={`${content.id}-related`}>{content.relatedHeading}</h2>

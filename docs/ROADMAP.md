@@ -91,6 +91,13 @@ D2 does not complete Phase D or the original broad Phase 1 or Phase 4. Deploymen
 
 Add representative case-study, Formula 1 analysis, gaming, and life detail pages only when truthful, privacy-reviewed source material exists. No empty routes or placeholder publications should precede that approval.
 
+- [x] Add the first bilingual representative case study for the Kopi & Co prototype sprint.
+- [x] Separate shared team authorship, synthetic academic evidence, AI assistance, and management judgement explicitly.
+- [x] Keep the full prototype and submitted documents out of the public repository until team attribution and publication scope are approved.
+- [ ] Add one privacy-reviewed representative detail page for each of Formula 1, Gaming, and Life.
+
+PR #9 revision (15 October): correct detail-route language switching and the three-business-decision brief; distinguish personal/group/retrospective attribution; add full-resolution screenshot viewing, a direct homepage case link, CV-grounded About background, and the current snapshot. Merge and EdgeOne deployment validation remain release steps. See `CONTENT_SOURCES.md` for evidence boundaries.
+
 ## Phase 1 — Product and information architecture
 
 **Outcome:** clear audiences, content priorities, and navigation.
@@ -185,3 +192,4 @@ Each capability requires a decision record covering need, data, privacy, moderat
 - a separate commercial surface.
 
 Commerce, payments, and regulated or licensed activity are separate product/compliance decisions and are not implied by this roadmap.
+

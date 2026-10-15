@@ -22,7 +22,7 @@ export function SelectedThreads({
       <div className="thread-list">
         {content.items.map((thread, index) => (
           <Link
-            href={hrefFor(locale, thread.signal)}
+            href={thread.href ?? hrefFor(locale, thread.signal)}
             className={`thread signal-${thread.signal}`}
             key={thread.title}
             data-c2-thread={index + 1}
@@ -42,3 +42,4 @@ export function SelectedThreads({
     </section>
   );
 }
+

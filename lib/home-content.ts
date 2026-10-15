@@ -10,6 +10,7 @@ export type Signal = {
   link: string;
 };
 export type Thread = {
+  href?: string;
   signal: Signal["id"];
   label: string;
   title: string;
@@ -91,7 +92,7 @@ export const homeContent: Record<Locale, HomeContent> = {
           kicker: "Systems / Decisions",
           thesis: "Turn complexity into decisions people can use.",
           proof:
-            "Cornell MEng and NUS MiM shape the lens. Kopi & Co explores a decision system for three outlets—without pretending a case study is a commercial result.",
+            "Cornell MEng and NUS MiM shape the lens. Kopi & Co puts it to work: a transparent Monday decision system for a 42-outlet café network.",
           link: "Enter Work & Learning",
         },
         {
@@ -130,9 +131,10 @@ export const homeContent: Record<Locale, HomeContent> = {
         {
           signal: "work",
           label: "Kopi & Co",
+          href: "/work/kopi-and-co",
           title: "Three outlets. One Monday decision.",
           summary:
-            "A case-study exploration of how a small operating system can turn a fixed dataset into a clear weekly choice.",
+            "An academic prototype connecting transparent rules, outlet evidence, and a clear weekly operating choice.",
         },
         {
           signal: "formula-1",
@@ -222,7 +224,7 @@ export const homeContent: Record<Locale, HomeContent> = {
           kicker: "系统 / 决策",
           thesis: "把复杂问题转化为真正可用的决定。",
           proof:
-            "Cornell 工程硕士与 NUS 管理学硕士塑造了这套视角。Kopi & Co 是面向三家门店的决策系统案例探索，不虚构商业成果。",
+            "Cornell 工程硕士与 NUS 管理学硕士塑造了这套视角。Kopi & Co 将它用于一张 42 家门店的运营网络，让周一决策透明可解释。",
           link: "进入工作与学习",
         },
         {
@@ -261,9 +263,10 @@ export const homeContent: Record<Locale, HomeContent> = {
         {
           signal: "work",
           label: "Kopi & Co",
+          href: "/zh/work/kopi-and-co",
           title: "三家门店，一个周一决策。",
           summary:
-            "探索一个轻量运营系统，如何从固定数据出发，帮助团队形成清晰、可复盘的每周选择。",
+            "一个把透明规则、门店证据与每周运营选择连接起来的学术原型。",
         },
         {
           signal: "formula-1",
@@ -311,3 +314,4 @@ export const homeContent: Record<Locale, HomeContent> = {
     },
   },
 };
+

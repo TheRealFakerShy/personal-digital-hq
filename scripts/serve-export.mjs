@@ -11,6 +11,9 @@ const types = {
   ".json": "application/json; charset=utf-8",
   ".txt": "text/plain; charset=utf-8",
   ".xml": "application/xml; charset=utf-8",
+  ".webp": "image/webp",
+  ".png": "image/png",
+  ".svg": "image/svg+xml",
 };
 
 createServer(async (request, response) => {
@@ -33,3 +36,4 @@ createServer(async (request, response) => {
 
   response.writeHead(404).end("Not found");
 }).listen(4173, "127.0.0.1");
+
