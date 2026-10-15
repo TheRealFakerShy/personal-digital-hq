@@ -144,3 +144,9 @@ The application produces a portable `out/` static artifact and is currently depl
 The brand/navigation batch remains a static export. Its only optional runtime data request is a visitor-initiated HTTPS GET to `api.open-meteo.com`, after browser geolocation permission. Do not add an API key or site-side location logging. If introducing Content-Security-Policy, account for this optional connect-src and the small pre-paint theme initializer. If introducing Permissions-Policy, allow same-origin geolocation where intended. Denied permission or an unavailable provider must retain the fallback UI.
 
 Before commercializing the site or materially increasing weather traffic, re-evaluate the free endpoint's non-commercial terms and quota. No automatic paid upgrade is configured.
+
+## Default city/weather refinement
+
+D-018 adds default browser requests to https://ipwho.is/ and https://api.open-meteo.com/. No backend or EdgeOne billing feature is introduced. A future CSP must allow these connect-src destinations; preserve the head appearance initializer and same-origin device geolocation where intended. Device location is optional, while default city estimates are sourced from the requesting browser's network IP rather than an IP guessed by site JavaScript.
+
+Coarse IP estimates/weather are cached in the current browser session for 30 minutes. Failures back off instead of repeated automatic retries. Confirm both providers from the production network; quotas or regional connectivity failures should leave clocks, theme fallbacks, reading, and downloads working. Free quotas are not a commitment to unlimited service and no paid fallback is configured.

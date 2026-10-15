@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 for (const prefix of ["", "/zh"]) {
   test(`Kopi detail navigation, business brief, and image viewer ${prefix || "/en"}`, async ({ page }) => {

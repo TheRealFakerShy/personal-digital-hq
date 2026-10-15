@@ -60,3 +60,25 @@ Technical sources checked on 15–16 October:
 Weather is labeled as modelled conditions and shows the provider's local update time. Attribution stays adjacent to the opt-in control. Browser tests simulate location and provider responses, never the reviewer's real position. The live API request timed out in the review environment; deployment-network connectivity remains a preview check. Denied permission, provider HTTP error, and no-JavaScript behavior are covered.
 
 PR #10 is squash-merged and production Home, Gaming detail, and Chinese Contact returned HTTP 200 with the expected content before this batch. This brand/navigation batch remains subject to preview review and merge.
+
+## Daylight, IP weather, public downloads, and contrast — 16 October 2026
+
+This revision responds to the user's merged-PR #11 feedback. Production Home returned HTTP 200 with the LJL favicon and observatory before editing. Existing system preference behavior was verified against MDN; Apple's Auto appearance can follow Night Shift scheduling or sunrise/sunset, so device-following and location-based scheduling are related but distinct choices.
+
+Additional technical sources:
+
+- Apple Appearance settings: https://support.apple.com/en-au/guide/mac-help/mchlp1225/mac
+- SunCalc API and civil-day/polar conventions: https://github.com/mourner/suncalc/blob/master/README.md
+- ipwhois.io free endpoint/CORS/limits: https://ipwhois.io/documentation
+
+Use SunCalc 2.1.1's typed API, with its redistribution notice retained. Browser tests cover the local 07:00 boundary, Singapore dawn before 07:00, polar summer/winter, manual priority, and a missing-city fallback. Sunlight is an astronomical estimate for the chosen coordinates, not a claim about clouds, terrain or observed brightness.
+
+Both ipwho.is and Open-Meteo returned HTTP 200 with Access-Control-Allow-Origin: * during live HTTP checks using the production Origin header. Earlier timeouts were also observed, so the site retains loading/error states, timeouts, caching and rate-limit backoff. The free IP endpoint is quota-limited (including a shared website allowance for CORS traffic) and does not guarantee uptime. No account/key/payment is configured.
+
+Public download archives include only existing public assets: the LJL brand files plus a bilingual README, and the three already-published Kopi screenshots plus source/attribution notes. The latter distinguishes team interface work, the user's analysis/testing/presentation, synthetic data, and the personal/final prototype branches. Original submitted HTML, declarations, prompt logs, full CVs and unrelated photos are excluded. Archive contents and integrity were inspected, and the browser download and case viewer were exercised.
+
+A focused Library/history lookup did not identify a definite group photograph for this website. No substitute group image was invented or published. A concrete photo/file selection can be integrated later under the user's new media-publication direction.
+
+Contrast refinements retain the palette but strengthen functional outlines, muted copy, metadata sizing, chart bars, orbital strokes, and active navigation. Life's atmospheric gradient now sits behind stable reading surfaces; Kopi's paper labels and dark-background evidence label use separate appropriate accents. Rendered text contrast is inspected after transition settling, with responsive visual checks; this is not a blanket accessibility certification.
+
+Final rendered-text spot audit: 40 page/theme combinations (ten surfaces, both languages, both materials) were scanned after transition settling, with no remaining flagged text/background pairs under the audit's 4.5:1 normal-text and 3:1 large-text thresholds. The audit composites solid ancestor backgrounds and is supplemented by visual review for gradients, so it is deliberately narrower than an automated WCAG conformance claim.

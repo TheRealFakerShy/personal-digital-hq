@@ -158,3 +158,11 @@ The LJL Confluence mark uses three letter paths on a shared grid: two angular L 
 Navigation is a floating frame with a fine signal seam, larger wordmark, corner brackets on hover/current state, and separate social, appearance, and language controls. At compact widths the full route list remains horizontally scrollable. Menus use native details/summary, with Escape and outside dismissal enhancements.
 
 Dark mode retains cinematic materials; light mode uses warm paper, forest ink, and darker signal colors. Theme materials extend through cards, pillar rooms, profile pages, Kopi, and the observatory rather than applying inversion. Warm editorial transitions remain intentional. The observatory provides two 24-hour dial motifs, actual local calendar dates, and optional weather; it is not a live-status indicator.
+
+## Daylight and legibility refinement — 16 October 2026
+
+Keep three top-level appearance choices. Auto exposes separate system, local schedule, and sunrise/sunset sources with an active basis and readable fallback. The popover scrolls within short viewports. A local schedule means 07:00 inclusive to 19:00 exclusive in the browser's configured zone; solar mode uses the selected estimated/permitted location and displays that provenance.
+
+Use stronger functional borders than decorative separators. Utility outlines, card boundaries, clock ticks, chart bars and download rows must remain distinguishable in both materials. Increase small zone/footnote/caption text to a practical reading size. Selected navigation combines weight, border, and accent corners. Preserve atmospheric imagery behind dedicated stable reading panels when a changing gradient would weaken text contrast.
+
+About's public resources connect the LJL kit and Kopi evidence to real downloads. Each public screenshot also has a direct download affordance. Keep the full-resolution viewer and existing bilingual case navigation intact.

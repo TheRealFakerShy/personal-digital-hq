@@ -25,7 +25,7 @@ export function KopiCaseStudy({ content }: { content: KopiCaseContent }) {
         <div className="kopi-section-lead"><p className="eyebrow">{content.systemLabel}</p><h2 id="kopi-system-heading">{content.systemHeading}</h2><p>{content.systemBody}</p></div>
         <div className="kopi-screens">{content.screens.map((screen) => <figure key={screen.number}>
           <div className="kopi-screen-frame"><ScreenshotViewer src={screen.image} alt={screen.alt} label={content.ui.enlarge} closeLabel={content.ui.close} originalLabel={content.ui.original} priority={screen.number === "01"} /></div>
-          <figcaption><span>{screen.number}</span><div><h3>{screen.title}</h3><p>{screen.body}</p></div></figcaption>
+          <figcaption><span>{screen.number}</span><div><h3>{screen.title}</h3><p>{screen.body}</p><a className="kopi-evidence-download" href={screen.image} download>{content.locale === "zh" ? "下载此图" : "Download this screen"} ↓</a></div></figcaption>
         </figure>)}</div>
       </section>
 
