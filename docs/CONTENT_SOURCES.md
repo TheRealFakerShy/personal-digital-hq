@@ -82,3 +82,16 @@ A focused Library/history lookup did not identify a definite group photograph fo
 Contrast refinements retain the palette but strengthen functional outlines, muted copy, metadata sizing, chart bars, orbital strokes, and active navigation. Life's atmospheric gradient now sits behind stable reading surfaces; Kopi's paper labels and dark-background evidence label use separate appropriate accents. Rendered text contrast is inspected after transition settling, with responsive visual checks; this is not a blanket accessibility certification.
 
 Final rendered-text spot audit: 40 page/theme combinations (ten surfaces, both languages, both materials) were scanned after transition settling, with no remaining flagged text/background pairs under the audit's 4.5:1 normal-text and 3:1 large-text thresholds. The audit composites solid ancestor backgrounds and is supplemented by visual review for gradients, so it is deliberately narrower than an automated WCAG conformance claim.
+
+## Hungary 2019 study, strategy desk, and brand boundary — 16 October 2026
+
+Primary sources read for this batch (both published 4 August 2019):
+
+1. FIA race report: https://www.fia.com/news/f1-hamilton-defeats-verstappen-tight-strategic-battle-hungary — Verstappen's lap-25 hard-tyre stop, Hamilton's lap-31 first stop, lap-48 second stop for mediums and approximately 19-second rejoin gap, lap-67 pass and eventual win.
+2. Formula 1 driver account: https://www.formula1.com/en/latest/article/i-was-on-the-limit-all-the-way-says-hamilton-after-thrilling-hungarian-gp.3Dm7RunbvvpnUJM6Z17gz9 — Hamilton's account of brake cooling and passing difficulty.
+
+The article paraphrases a small set of facts with numbered source links; it does not reproduce photographs, timing datasets, quotations or team graphics. Its interpretation is original editorial reasoning. Defaults are explicitly synthetic assumptions, not fitted race data: initial gap 2 s, pit loss 20 s, first-lap advantage 0.7 s, advantage growth 0.04 s per elapsed lap, 22 remaining laps, no traffic cost. The model has no connection to the actual 2019 lap times, despite the article's historical inspiration. Negative projected gaps continue relative-time arithmetic and do not predict overtaking.
+
+The owner's new instruction supersedes the earlier public brand archive decision. Distribution files were moved from `public/` to private-repository `design/brand/`; export checks verify absence of the old endpoints. The site mark/favicon and the already-authorized Kopi archive remain. No private biography, location, or unpublished project submission was added.
+
+Validation: build, TypeScript, ESLint, formatting, 25 static checks and 68 Playwright checks passed. New checks cover the strategy arithmetic, hostile/partial shared inputs, current-parameter CSV export, restored scenario links, keyboard controls, manual replay, reduced motion, no-JavaScript results/table, brand endpoint removal, localized reading paths, and 360–1440 px layouts in both materials. A settled-text contrast spot audit of 16 page/theme combinations (F1, About, Kopi and Gaming in both languages and themes) reported no flagged pairs; solid-background compositing is not a full accessibility certification. Desktop/light/dark and Chinese mobile screenshots were reviewed.

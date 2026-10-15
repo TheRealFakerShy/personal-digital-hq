@@ -153,7 +153,7 @@ Tokens should be host- and framework-independent where practical. Record signifi
 
 ## Brand/navigation release — 16 October 2026
 
-The LJL Confluence mark uses three letter paths on a shared grid: two angular L forms flank a returning J curve; a small square acts as a signal accent. `lib/brand.ts` is the geometry authority. The mark appears in navigation, the Signal Core, the contact aperture, the footer, and the favicon. Transparent ink/paper SVGs and a presentation board are in `public/brand/`; preserve the full viewBox as clear space and do not stretch the mark. The mark remains legible without its accent color.
+The LJL Confluence mark uses three letter paths on a shared grid: two angular L forms flank a returning J curve; a small square acts as a signal accent. `lib/brand.ts` is the geometry authority. The mark appears in navigation, the Signal Core, the contact aperture, the footer, and the favicon. Owner-only ink/paper SVGs and a presentation board are in `design/brand/`; preserve the full viewBox as clear space and do not stretch the mark. The mark remains legible without its accent color.
 
 Navigation is a floating frame with a fine signal seam, larger wordmark, corner brackets on hover/current state, and separate social, appearance, and language controls. At compact widths the full route list remains horizontally scrollable. Menus use native details/summary, with Escape and outside dismissal enhancements.
 
@@ -165,4 +165,8 @@ Keep three top-level appearance choices. Auto exposes separate system, local sch
 
 Use stronger functional borders than decorative separators. Utility outlines, card boundaries, clock ticks, chart bars and download rows must remain distinguishable in both materials. Increase small zone/footnote/caption text to a practical reading size. Selected navigation combines weight, border, and accent corners. Preserve atmospheric imagery behind dedicated stable reading panels when a changing gradient would weaken text contrast.
 
-About's public resources connect the LJL kit and Kopi evidence to real downloads. Each public screenshot also has a direct download affordance. Keep the full-resolution viewer and existing bilingual case navigation intact.
+About's public resources connect the F1 strategy experiment and the downloadable Kopi evidence. LJL distribution assets are owner-only in `design/brand/`, outside the exported site. Each public screenshot also has a direct download affordance. Keep the full-resolution viewer and existing bilingual case navigation intact.
+
+## Strategy study and reading paths — 16 October 2026
+
+Use the F1 signal accent against shared ink/paper materials. The race study uses an original orbital position/pace graphic and a three-node source-backed timeline; the laboratory is a separate framed instrument. Controls and charts must expose assumptions, units, a data table, and the distinction between a time crossing and an overtake. No animation starts automatically. Playback pauses in hidden tabs; reduced motion retains manual lap inspection. Graph lines differ by pattern as well as color. Related-reading cards connect the three published details in both languages.

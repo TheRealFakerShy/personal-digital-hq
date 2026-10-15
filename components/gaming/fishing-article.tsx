@@ -1,3 +1,4 @@
+import { RelatedReading } from "@/components/related-reading";
 import Link from "next/link";
 import type { FishingContent } from "@/lib/fishing-content";
 import { ProbabilityLab } from "@/components/gaming/probability-lab";
@@ -11,5 +12,6 @@ export function FishingArticle({ content }: { content: FishingContent }) {
     <ProbabilityLab locale={content.locale} />
     <section className="fishing-learning" aria-labelledby="fishing-learning-title"><h2 id="fishing-learning-title">{content.learningHeading}</h2><ol>{content.learning.map(item => <li key={item.title}><h3>{item.title}</h3><p>{item.body}</p></li>)}</ol></section>
     <footer className="fishing-close"><h2>{content.closingHeading}</h2><p>{content.closing}</p><p className="fishing-disclosure">{content.disclosure}</p><Link href={`${prefix}/work`}>{content.workLink} ↗</Link><Link href={`${prefix}/gaming`}>← {content.back}</Link></footer>
+    <RelatedReading locale={content.locale} current="gaming" />
   </article>;
 }

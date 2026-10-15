@@ -1,3 +1,4 @@
+import { RelatedReading } from "@/components/related-reading";
 import Link from "next/link";
 import { ScreenshotViewer } from "@/components/work/screenshot-viewer";
 import type { KopiCaseContent } from "@/lib/kopi-case-content";
@@ -53,6 +54,7 @@ export function KopiCaseStudy({ content }: { content: KopiCaseContent }) {
       </section>
 
       <footer className="kopi-close"><p className="eyebrow">{content.closeLabel}</p><h2>{content.closeHeading}</h2><p>{content.closeBody}</p><Link href={workHref}>← {content.back}</Link></footer>
+    <RelatedReading locale={content.locale} current="work" />
     </article>
   );
 }

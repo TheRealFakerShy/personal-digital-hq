@@ -146,3 +146,11 @@ This file records durable product and technical decisions. New entries should in
 - **IP weather:** The user explicitly requested default IP-based city/weather. A browser GET to ipwho.is estimates the city, then Open-Meteo supplies modelled weather for rounded coordinates. Display city plus IP-estimate provenance; do not retain or display the raw IP. Requests omit credentials/referrer. Share and deduplicate work across header/footer, cache only coarse IP city and weather in sessionStorage for 30 minutes, and apply a five-minute failed-IP cooldown. Weather 403/429 responses get a five-minute backoff.
 - **Device override:** Keep explicit browser geolocation. Denial preserves any IP estimate, including a lookup still pending. Device coordinates are rounded before weather use and never written to the site cache. Changing location invalidates stale requests. This supersedes D-017's opt-in-only weather rule and its no-location-storage statement specifically for coarse IP estimates.
 - **Wording:** Use Your time / Ronaldo’s time and 你的时间 / Ronaldo 的时间. The owner's configured zone remains Asia/Singapore; this is not a live location feed.
+
+## D-019 — Owner-only identity assets and a portable strategy desk
+
+- **Date:** 2026-10-16 (Singapore)
+- **Status:** Accepted for the strategy review batch
+- **Decision:** Remove public LJL kit, standalone mark, and brand-board downloads at the owner's request. Preserve originals in `design/brand/` in the private repository; retain the inline site mark and public favicon. Keep Kopi evidence downloads available.
+- **Strategy:** Publish a bilingual Hungary 2019 study grounded in FIA/F1 reports. Keep documented history separate from the deterministic teaching model. Its equal-pace stay-out baseline, linear advantage trend, constant traffic cost, and omitted race factors must remain visible. A crossing is a time catch, never a promised pass or win.
+- **Portability:** The desk runs entirely in the browser with no additional dependency, backend, paid service, telemetry feed, or social embed. Versioned URL fragments encode only validated numerical inputs. CSV export includes assumptions and model boundaries. Static content, default results and the lap table survive without JavaScript.
