@@ -137,3 +137,10 @@ The non-mainland production release is intentionally reversible. Do not route th
 ## Current hosting boundary
 
 The application produces a portable `out/` static artifact and is currently deployed through EdgeOne Makers. The repository remains the source of truth. Hosting-specific behavior is limited to `edgeone.json`, environment bindings, managed certificates, and DNS; content and domain ownership are not coupled to the provider.
+
+
+## Optional browser weather integration
+
+The brand/navigation batch remains a static export. Its only optional runtime data request is a visitor-initiated HTTPS GET to `api.open-meteo.com`, after browser geolocation permission. Do not add an API key or site-side location logging. If introducing Content-Security-Policy, account for this optional connect-src and the small pre-paint theme initializer. If introducing Permissions-Policy, allow same-origin geolocation where intended. Denied permission or an unavailable provider must retain the fallback UI.
+
+Before commercializing the site or materially increasing weather traffic, re-evaluate the free endpoint's non-commercial terms and quota. No automatic paid upgrade is configured.

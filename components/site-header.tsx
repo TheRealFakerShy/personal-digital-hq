@@ -1,17 +1,16 @@
 import Link from "next/link";
-import { hrefFor, navigation, routes, type Locale, type RouteKey } from "@/lib/site";
+import { BrandMark } from "@/components/brand-mark";
+import { HeaderControls } from "@/components/header-controls";
+import { UiIcon } from "@/components/ui-icon";
+import { hrefFor, navigation, publicLinks, routes, type Locale, type RouteKey } from "@/lib/site";
 
 export function SiteHeader({ locale, route, alternateHref }: { locale: Locale; route?: RouteKey; alternateHref?: string }) {
   const labels = navigation[locale];
   const alternative = locale === "en" ? "zh" : "en";
-  return (
-    <header className="site-header">
-      <Link className="brand" href={hrefFor(locale)} aria-label={locale === "en" ? "Ronaldo Li, home" : "Ronaldo Li，首页"}><span aria-hidden="true">LJL</span><strong>Ronaldo Li</strong></Link>
-      <nav aria-label={locale === "en" ? "Primary navigation" : "主导航"}>
-        <ul>{routes.map((item) => <li key={item}><Link href={hrefFor(locale, item)} aria-current={route === item ? "page" : undefined}>{labels[item]}</Link></li>)}</ul>
-      </nav>
-      <Link className="language-link" href={alternateHref ?? hrefFor(alternative, route)} lang={alternative === "zh" ? "zh-CN" : "en"} hrefLang={alternative === "zh" ? "zh-CN" : "en"} aria-label={locale === "en" ? "阅读此页的中文版" : "Read this page in English"}>{locale === "en" ? "中文" : "English"}</Link>
-    </header>
-  );
+  const zh = locale === "zh";
+  return <header className="site-header">
+    <Link className="brand" href={hrefFor(locale)} aria-label={zh ? "Ronaldo Li，首页" : "Ronaldo Li, home"}><BrandMark /><div><strong>Ronaldo Li</strong><small>PERSONAL DIGITAL HQ</small></div></Link>
+    <nav aria-label={zh ? "主导航" : "Primary navigation"}><ul>{routes.map((item, i) => <li key={item}><Link href={hrefFor(locale, item)} data-nav-signal={item} aria-current={route === item ? "page" : undefined}><span className="nav-index" aria-hidden="true">0{i + 1}</span>{labels[item]}</Link></li>)}</ul></nav>
+    <div className="header-utilities"><a className="utility-button social-button" href={publicLinks.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn / Jinglin (Ronaldo) Li" title="LinkedIn"><UiIcon name="linkedin" /></a><a className="utility-button social-button" href={publicLinks.github} target="_blank" rel="noreferrer" aria-label="GitHub / TheRealFakerShy" title="GitHub"><UiIcon name="github" /></a><span className="utility-divider" aria-hidden="true" /><HeaderControls locale={locale} /><details className="header-menu language-menu"><summary className="utility-button" aria-label={zh ? "选择语言" : "Choose language"}><UiIcon name="globe" /><span>{zh ? "中" : "EN"}</span><i aria-hidden="true">⌄</i></summary><div className="header-popover"><p className="menu-caption">{zh ? "阅读语言" : "Reading language"}</p><span className="language-current" aria-current="true">{zh ? "简体中文" : "English"}<b aria-hidden="true">✓</b></span><Link className="language-link" href={alternateHref ?? hrefFor(alternative, route)} lang={zh ? "en" : "zh-CN"} hrefLang={zh ? "en" : "zh-CN"}>{zh ? "English" : "简体中文"}<span aria-hidden="true">↗</span></Link><p className="menu-note">{zh ? "切换语言，留在同一篇内容。" : "Switch language. Keep your place in the story."}</p></div></details></div>
+  </header>;
 }
-

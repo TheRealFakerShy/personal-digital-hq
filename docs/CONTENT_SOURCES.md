@@ -43,3 +43,20 @@ The first bilingual Gaming detail is based on the user's prior first-person Chin
 The probability experiment is an illustrative constant-probability, independent-window model: `P(at least one success) = 1 - (1 - p)^n`. The initial 20% parameter is hypothetical, not a measured or inferred game catch rate. Percentile window counts are rounded up. A personal success story does not calibrate the model. The interface states these limits beside the controls and retains a labeled fixed example without JavaScript.
 
 No game API, proprietary game imagery, additional dependency, backend, or paid service is introduced. Future game-mechanics guides or current patch-specific claims need separately verified sources.
+
+## Brand, appearance, and visitor observatory — 16 October 2026
+
+The user explicitly requested logo design, richer navigation, separate language selection, light/dark/automatic appearance, social icons, visitor/reference clocks, and optional location/weather. The logo is an original code-native vector construction using the established LJL identity. `lib/brand.ts` is the path source for the component, ink/paper/favicon assets, and presentation board.
+
+No visitor location is inferred from a time-zone label. Singapore is an editorial reference, not a live owner feed. Browser time is not a trusted time service. Native Intl handles local calendar dates and current offsets; tests cover Singapore, Kathmandu, and New York summer/winter dates.
+
+Technical sources checked on 15–16 October:
+
+- MDN prefers-color-scheme: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-color-scheme
+- MDN Intl.DateTimeFormat: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat
+- Open-Meteo forecast/current weather docs: https://open-meteo.com/en/docs
+- Open-Meteo pricing and use limits: https://open-meteo.com/en/pricing and https://open-meteo.com/en/terms
+
+Weather is labeled as modelled conditions and shows the provider's local update time. Attribution stays adjacent to the opt-in control. Browser tests simulate location and provider responses, never the reviewer's real position. The live API request timed out in the review environment; deployment-network connectivity remains a preview check. Denied permission, provider HTTP error, and no-JavaScript behavior are covered.
+
+PR #10 is squash-merged and production Home, Gaming detail, and Chinese Contact returned HTTP 200 with the expected content before this batch. This brand/navigation batch remains subject to preview review and merge.

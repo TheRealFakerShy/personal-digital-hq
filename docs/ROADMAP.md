@@ -208,3 +208,15 @@ The current review batch adds LinkedIn/GitHub discovery across Home, About, and 
 For the F1 batch, the most useful optional input is one race/question you care about; a source-backed editorial direction can otherwise be proposed. For Life, select a small set of public-safe images or one story. New Work cases need final deliverables, your own contribution, team attribution, and the permitted publication scope. A public portrait or a downloadable CV is optional and needs an explicit choice of the public asset; the already uploaded full CVs are not automatically published.
 
 Existing CVs, final Kopi materials, prior first-person discussions, repository decisions, and the supplied LinkedIn URL should be reused before requesting duplicates. Prior conversation retrieval may surface only part of the history; unresolved facts must remain omissions or targeted questions rather than invented continuity.
+
+### Brand and global experience release — 16 October 2026
+
+The user's new global-experience priorities advance before the next editorial feature:
+
+- [x] Original LJL vector identity, light/dark assets, presentation board, and favicon.
+- [x] Richer responsive navigation, dedicated language menu, and public social icon links.
+- [x] Light/dark/automatic appearance with local persistence and no-JavaScript fallback.
+- [x] Visitor clock, configured owner-reference clock, current time difference, and optional attributed weather.
+- [ ] Confirm EdgeOne preview live network/permission behavior, then merge and verify production.
+
+The next editorial batch remains a sourced F1 feature with a purposeful visual comparison. Life photography/writing and cross-pillar reading discovery follow when public-safe material is ready. No new biography was needed for this release. The reference time zone can be changed in `lib/local-time.ts` when the desired editorial reference changes.

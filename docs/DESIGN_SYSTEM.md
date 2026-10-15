@@ -149,3 +149,12 @@ Target WCAG 2.2 AA for public pages.
 When implementation begins, define tokens for color, typography, spacing, radius, borders, elevation, motion duration/easing, breakpoints, content widths, and z-index layers.
 
 Tokens should be host- and framework-independent where practical. Record significant changes in [DECISIONS.md](DECISIONS.md).
+
+
+## Brand/navigation release — 16 October 2026
+
+The LJL Confluence mark uses three letter paths on a shared grid: two angular L forms flank a returning J curve; a small square acts as a signal accent. `lib/brand.ts` is the geometry authority. The mark appears in navigation, the Signal Core, the contact aperture, the footer, and the favicon. Transparent ink/paper SVGs and a presentation board are in `public/brand/`; preserve the full viewBox as clear space and do not stretch the mark. The mark remains legible without its accent color.
+
+Navigation is a floating frame with a fine signal seam, larger wordmark, corner brackets on hover/current state, and separate social, appearance, and language controls. At compact widths the full route list remains horizontally scrollable. Menus use native details/summary, with Escape and outside dismissal enhancements.
+
+Dark mode retains cinematic materials; light mode uses warm paper, forest ink, and darker signal colors. Theme materials extend through cards, pillar rooms, profile pages, Kopi, and the observatory rather than applying inversion. Warm editorial transitions remain intentional. The observatory provides two 24-hour dial motifs, actual local calendar dates, and optional weather; it is not a live-status indicator.
