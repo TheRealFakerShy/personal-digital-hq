@@ -15,6 +15,12 @@ export type KopiCaseContent = {
   briefHeading: string;
   briefBody: readonly string[];
   decisions: readonly Decision[];
+  contributionHeading: string;
+  contributionIntro: string;
+  contributions: readonly { title: string; body: string }[];
+  lineageHeading: string;
+  lineage: readonly { title: string; body: string }[];
+  ui: { brief: string; disclosure: string; can: string; cannot: string; response: string; enlarge: string; close: string; original: string };
   systemLabel: string;
   systemHeading: string;
   systemBody: string;
@@ -58,13 +64,26 @@ const en: KopiCaseContent = {
   ],
   decisions: [
     { number: "01", title: "Which three outlets?", body: "A small intervention queue, not a wall of metrics." },
-    { number: "02", title: "What is wrong there?", body: "Evidence for the flag — and evidence that rules out weaker explanations." },
-    { number: "03", title: "What changes this week?", body: "A bounded management ask that stays inside the resolution of the data." },
-    { number: "04", title: "Interrogate the rule", body: "Retune the policy, preview the consequence, and recompute all 42 outlets." },
+    { number: "02", title: "Where should labour hours move?", body: "Use weekly evidence to support a bounded review of hours for the coming fortnight." },
+    { number: "03", title: "Which product lines need action?", body: "Distinguish Review from Pull using the final group's explicitly synthetic product data." },
+  ],
+  ui: { brief: "The brief", disclosure: "Process / attribution", can: "Can establish", cannot: "Cannot establish", response: "Design response", enlarge: "Enlarge screenshot", close: "Close screenshot", original: "Open full image" },
+  contributionHeading: "My contribution: the discipline behind the screen",
+  contributionIntro: "My personal prototype branch focused on problem framing, analytical rules, AI-assisted iteration, and critical review. The three screens shown in this case belong to the shared Group 1 final submission.",
+  contributions: [
+    { title: "Keep the evidence fixed", body: "I held the personal branch to its 504-row outlet-week dataset, distinguished flagging from ranking, and challenged product or roster recommendations that the available fields could not justify." },
+    { title: "Challenge the AI output", body: "I audited formulas, rule behaviour, explanations, charts, and interaction states. Corrections included complaint tie-breaking, an inflated percentage, an inappropriate negative chart axis, and wording that overstated the shortlist." },
+    { title: "Make the reasoning presentable", body: "I worked on structured prompts and presentation framing. Later reflection revisited the information gaps and workflow; those retrospective interpretations are distinguished from methods documented during the original sprint." },
+  ],
+  lineageHeading: "Three versions, clearly separated",
+  lineage: [
+    { title: "Personal prototype", body: "A fixed synthetic outlet-week dataset: 504 observations across 42 outlets and 12 weeks. Its outlet IDs and results belong to that branch." },
+    { title: "Group 1 final", body: "A separate synthetic master dataset: 3,024 product-level rows, 22 fields, and six product categories across 42 outlets and 12 weeks. It contains 28 Singapore, seven Johor Bahru, and seven Kuala Lumpur outlets. Outlet IDs differ from the personal branch, so this is not a simple extension of the same CSV." },
+    { title: "Later reflection", body: "The subsequent managerial problem-solving case re-examined the project. New analytical framings are retrospective, rather than claims about how the original sprint was conducted." },
   ],
   systemLabel: "The operating surface",
   systemHeading: "Three screens, one line of reasoning",
-  systemBody: "The interface moves from attention, to evidence, to policy. The same data and applied rules must remain consistent across all three screens.",
+  systemBody: "The workflow moves from prioritising visits, to inspecting evidence, to interrogating policy. Retuning the rules closes the loop: all 42 outlets must be evaluated again. These are interaction steps supporting the three business decisions above.",
   screens: [
     { number: "01", title: "Monday decisions", body: "The network collapses into three intervention visits, each with one reason and the number that proves it.", image: "/work/kopi-and-co/screen-1.webp", alt: "Kopi & Co Monday decisions screen showing the top three intervention outlets and what needs action." },
     { number: "02", title: "Outlet briefing", body: "A flagged outlet can be read against its own history, comparable peers, or the whole network. The lens changes; the flag does not.", image: "/work/kopi-and-co/screen-2.webp", alt: "Kopi & Co outlet briefing for Mapletree Business City showing labour productivity evidence and comparison lenses." },
@@ -88,10 +107,10 @@ const en: KopiCaseContent = {
   disclosureBody: [
     "This was an AI-assisted prototype sprint. The team used generative tools for implementation, revision, prompt engineering, and presentation production, while recording the prompts, failures, corrections, and human decisions in the submitted declaration.",
     "The most important work was evaluative: rejecting unsupported precision, correcting examples against the data, separating observed evidence from management judgement, and testing whether the interface actually recomputed its decisions.",
-    "The figures shown here come from a synthetic academic dataset and a declared synthetic product-level enrichment layer. They are not live operating results.",
+    "The figures pictured here belong to the final group’s synthetic product-level dataset. They are not live operating results, and they should not be read as results from my earlier personal dataset.",
   ],
   teamHeading: "A shared Group 1 submission",
-  teamBody: "This page presents the outcome as team work and does not claim sole authorship. Individual contributions are intentionally not separated until the public attribution has been reviewed with the team.",
+  teamBody: "The final prototype and presentation were a shared eight-person submission. My personal branch and later reflection are described separately above; the final interface is credited to the group.",
   team: ["Aryaman Agrawal", "Bachtsevanos Konstantinos", "Chen Qianlei", "Li Jinglin", "Lou Jingchang", "Lu Jiayu", "Mao Ting", "Utkarsh Tyagi"],
   closeLabel: "The lasting lesson",
   closeHeading: "A quiet dashboard does not necessarily mean a healthy business.",
@@ -120,13 +139,26 @@ const zh: KopiCaseContent = {
   ],
   decisions: [
     { number: "01", title: "先去看哪三家门店？", body: "一份小而明确的干预队列，而不是指标墙。" },
-    { number: "02", title: "那里究竟出了什么问题？", body: "既解释为何预警，也展示哪些常见解释并不成立。" },
-    { number: "03", title: "本周要改变什么？", body: "只提出数据粒度能够支持的有限管理要求。" },
-    { number: "04", title: "质疑规则", body: "调整政策、预览影响，再对全部 42 家门店重新计算。" },
+    { number: "02", title: "劳动工时应如何调整？", body: "用周度证据支持未来两周的有限工时复核。" },
+    { number: "03", title: "哪些产品线需要处理？", body: "以小组终稿中明确声明的合成产品数据，区分 Review 与 Pull。" },
+  ],
+  ui: { brief: "任务约束", disclosure: "过程 / 贡献", can: "能够支持", cannot: "无法支持", response: "设计回应", enlarge: "放大截图", close: "关闭截图", original: "打开完整图片" },
+  contributionHeading: "我的贡献：界面背后的判断",
+  contributionIntro: "我的个人原型分支聚焦问题界定、分析规则、AI 辅助迭代与批判性复核。本页展示的三块屏幕属于第 1 组共同完成的最终提交。",
+  contributions: [
+    { title: "固定证据边界", body: "个人分支始终以 504 行门店周度数据为边界，区分触发预警与排序，并质疑现有字段无法支持的产品和精确排班建议。" },
+    { title: "审视 AI 输出", body: "我检查公式、规则行为、解释、图表与交互状态；修正包括投诉排序的同分处理、夸大的百分比、不合理的负数坐标轴，以及对名单范围表达过度的措辞。" },
+    { title: "让推理能被讲清", body: "我参与结构化提示词与演示叙事的整理。后来的反思重新审视了信息缺口和工作流；这些事后解释与原型冲刺当时记录的方法保持区分。" },
+  ],
+  lineageHeading: "三个版本，清晰区分",
+  lineage: [
+    { title: "个人原型", body: "固定的合成门店周度数据：42 家门店、12 周，共 504 条观察。门店编号和分析结果只对应这一分支。" },
+    { title: "第 1 组终稿", body: "另一份合成主数据：3,024 行产品级记录、22 个字段、6 类产品，覆盖 42 家门店和 12 周；门店分布为新加坡 28 家、新山 7 家、吉隆坡 7 家。它与个人分支的门店编号不同，不能说成在同一 CSV 上简单扩充产品列。" },
+    { title: "后续反思", body: "之后的管理问题解决案例重新审视了这个项目。新引入的分析框架属于事后反思，不倒推为原型冲刺当时已经采用的方法。" },
   ],
   systemLabel: "运营界面",
   systemHeading: "三块屏幕，一条推理链",
-  systemBody: "界面从注意力分配，走向证据，再走向规则。三块屏幕必须共享一致的数据与已应用规则。",
+  systemBody: "工作流从确定访问优先级，走向证据，再走向规则质询。修改规则后，对全部 42 家门店重新计算，形成闭环；这些交互步骤服务于前面的三个业务决定。",
   screens: [
     { number: "01", title: "周一决策", body: "把整张网络压缩为三家干预门店；每张卡只保留一个理由和证明它的数字。", image: "/work/kopi-and-co/screen-1.webp", alt: "Kopi & Co 周一决策界面，展示三家优先干预门店及行动事项。" },
     { number: "02", title: "门店简报", body: "同一预警可以相对自身历史、同类门店或整个网络解释。比较视角会变，预警本身不会。", image: "/work/kopi-and-co/screen-2.webp", alt: "Kopi & Co Mapletree Business City 门店简报，展示劳动生产率证据和比较视角。" },
@@ -150,10 +182,10 @@ const zh: KopiCaseContent = {
   disclosureBody: [
     "这是一次 AI 辅助的原型冲刺。团队使用生成式工具参与实现、修改、提示词工程与演示制作，并在提交的声明中记录了提示词、失败、修正与人工决定。",
     "真正关键的是评估工作：拒绝没有证据支持的精确度，以数据纠正示例，把观察证据与管理判断分开，并验证界面是否真的重新计算决策。",
-    "本页数字来自合成的学术数据集，以及已明确说明的合成产品层；它们不是实时经营结果。",
+    "截图中的数字来自小组终稿的合成产品级数据；它们不是实时经营结果，也不能当作个人分支早期数据的分析结果。",
   ],
   teamHeading: "第 1 组共同提交",
-  teamBody: "本页以团队成果呈现，不主张个人独立完成。在团队共同复核公开署名方式前，暂不拆分个人贡献。",
+  teamBody: "最终原型与演示为八人共同提交。本页在上文单独说明我的个人分支与后续反思，最终界面归属于小组共同成果。",
   team: ["Aryaman Agrawal", "Bachtsevanos Konstantinos", "Chen Qianlei", "Li Jinglin", "Lou Jingchang", "Lu Jiayu", "Mao Ting", "Utkarsh Tyagi"],
   closeLabel: "最终留下的判断",
   closeHeading: "安静的仪表盘，并不一定代表健康的业务。",
@@ -163,3 +195,4 @@ const zh: KopiCaseContent = {
 };
 
 export const kopiCaseContent = { en, zh } as const;
+

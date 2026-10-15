@@ -108,7 +108,7 @@ test("Phase D2 current facts, contact boundary, localization, and discovery stay
     const now = await rendered(locale, "now");
     const home = await rendered(locale, "");
     const contact = await rendered(locale, "contact");
-    assert.match(now, /<time dateTime="2026-09-23">/);
+    assert.match(now, /<time dateTime="2026-10-15">/);
     for (const fact of locale === "zh" ? ["NUS 管理学", "这座个人数字总部", "一级方程式", "最终幻想 XIV"] : ["Management at NUS", "This Personal Digital HQ", "Formula 1", "Final Fantasy XIV"]) { assert.match(now, new RegExp(fact)); assert.match(home, new RegExp(fact)); }
     assert.match(contact, /href="https:\/\/github\.com\/TheRealFakerShy"/);
     assert.doesNotMatch(contact, /mailto:|tel:|response within|回复时间[^。]*承诺/);
@@ -137,8 +137,8 @@ test("Phase D2 current facts, contact boundary, localization, and discovery stay
   assert.match(await rendered("zh", "about"), />路径 \/ 04</);
   assert.match(await rendered("en", "contact"), />GitHub \/ Public context</);
   assert.match(await rendered("zh", "contact"), />GitHub \/ 公开背景</);
-  assert.match(await rendered("en", "now"), />09·23<\/span>/);
-  assert.match(await rendered("zh", "now"), />09·23<\/span>/);
+  assert.match(await rendered("en", "now"), />10·15<\/span>/);
+  assert.match(await rendered("zh", "now"), />10·15<\/span>/);
 });
 
 test("essential styles preserve visible content and reduced motion", async () => {
@@ -166,10 +166,10 @@ test("both homepages contain the complete Phase B module sequence and core copy"
   }
   assert.match(english, /Three outlets\. One Monday decision\./);
   assert.match(english, /Management at NUS/);
-  assert.match(english, /<time dateTime="2026-09-23">Reviewed 23 September 2026<\/time>/);
+  assert.match(english, /<time dateTime="2026-10-15">Reviewed 15 October 2026<\/time>/);
   assert.match(chinese, /三家门店，一个周一决策。/);
   assert.match(chinese, /NUS 管理学/);
-  assert.match(chinese, /<time dateTime="2026-09-23">复核于 2026 年 9 月 23 日<\/time>/);
+  assert.match(chinese, /<time dateTime="2026-10-15">复核于 2026 年 10 月 15 日<\/time>/);
 });
 
 test("homepage language switching is route-matched and content is server-rendered", async () => {
@@ -214,7 +214,7 @@ test("Phase C2 lower-homepage output stays semantic, localized, and ordered", as
     }
     assert.equal((html.match(/data-c2-thread=/g) ?? []).length, 3);
     assert.equal((html.match(/data-c2-milestone=/g) ?? []).length, 4);
-    assert.match(html, /<time dateTime="2026-09-23">/);
+    assert.match(html, /<time dateTime="2026-10-15">/);
     assert.doesNotMatch(html, /aria-live=/);
   }
   assert.match(await rendered("en", ""), /A wider aperture\./);
@@ -301,3 +301,4 @@ test("Phase D1 localization is explicit and supplies localized UI instrumentatio
   assert.equal((contentSource.match(/satisfies Record<PillarId, PillarContent>/g) ?? []).length, 2);
   assert.doesNotMatch(componentSource, /Editorial lenses|编辑视角|Evidence and disclosure note|证据与说明|Related paths|相关路径/);
 });
+

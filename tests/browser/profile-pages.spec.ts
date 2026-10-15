@@ -26,7 +26,7 @@ test("D2 pages retain complete semantic output without JavaScript", async ({ bro
 
 test("Now is dated, Contact is bounded, and language switches preserve routes", async ({ page }) => {
   await page.goto("/now");
-  await expect(page.locator('time[datetime="2026-09-23"]')).toBeVisible();
+  await expect(page.locator('time[datetime="2026-10-15"]')).toBeVisible();
   await expect(page.locator(".language-link")).toHaveAttribute("href", "/zh/now");
   await page.goto("/contact");
   await expect(page.locator('a[href="https://github.com/TheRealFakerShy"]')).toBeVisible();
@@ -67,3 +67,4 @@ test("reduced motion and keyboard focus preserve the composed pages", async ({ p
   await page.keyboard.press("Enter");
   await expect(page.locator("#main-content")).toBeFocused();
 });
+

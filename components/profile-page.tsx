@@ -1,13 +1,19 @@
 import Link from "next/link";
 import type { AboutContent, ContactContent, NowContent, ProfileContent } from "@/lib/profile-content";
 import { hrefFor, navigation, publicLinks } from "@/lib/site";
+import { aboutBackground } from "@/lib/about-background";
+
+function Background({ locale }: { locale: "en" | "zh" }) {
+  const background = aboutBackground[locale];
+  return <section className="about-background" aria-labelledby="about-background-heading"><header><p className="eyebrow">{background.educationLabel} / {background.experienceLabel}</p><h2 id="about-background-heading">{background.heading}</h2><p>{background.introduction}</p></header><div className="about-background__columns">{[{ heading: background.educationLabel, items: background.education }, { heading: background.experienceLabel, items: background.experience }].map((group) => <div key={group.heading}><h3>{group.heading}</h3><ol>{group.items.map((item) => <li key={item.title}><span>{item.period}</span><h4>{item.title}</h4><strong>{item.detail}</strong><p>{item.body}</p></li>)}</ol></div>)}</div></section>;
+}
 
 function Related({ content }: { content: ProfileContent }) {
   return <nav className="profile-related" aria-labelledby={`${content.id}-related`}><p className="eyebrow">{content.relatedHeading}</p><h2 id={`${content.id}-related`}>{content.relatedHeading}</h2><ul>{content.related.map((item) => <li key={item.route}><Link href={hrefFor(content.locale, item.route)}><strong>{navigation[content.locale][item.route]}</strong><span>{item.description}</span><b aria-hidden="true">↗</b></Link></li>)}</ul></nav>;
 }
 
 function About({ content }: { content: AboutContent }) {
-  return <><section className="about-identities" aria-labelledby="about-identities"><h2 id="about-identities">{content.identityHeading}</h2><ol>{content.identities.map((item) => <li key={item.mark}><span aria-hidden="true">{item.mark}</span><strong>{item.name}</strong><small>{item.role}</small></li>)}</ol></section><section className="about-pillars" aria-labelledby="about-pillars"><h2 id="about-pillars">{content.pillarsHeading}</h2><div>{content.pillars.map((item, index) => <Link key={item.route} href={hrefFor(content.locale, item.route)}><small>0{index + 1}</small><strong>{item.label}</strong><span>{item.description}</span></Link>)}</div></section><section className="about-method" aria-labelledby="about-method"><h2 id="about-method">{content.methodHeading}</h2><ol>{content.methods.map((item) => <li key={item.name}><h3>{item.name}</h3><p>{item.body}</p></li>)}</ol></section><section className="about-journey" aria-labelledby="about-journey"><div><p className="eyebrow">{content.journeyOverline}</p><h2 id="about-journey">{content.journeyHeading}</h2><p>{content.journeyBody}</p></div><ol>{content.journey.map((place) => <li key={place}>{place}</li>)}</ol></section></>;
+  return <><section className="about-identities" aria-labelledby="about-identities"><h2 id="about-identities">{content.identityHeading}</h2><ol>{content.identities.map((item) => <li key={item.mark}><span aria-hidden="true">{item.mark}</span><strong>{item.name}</strong><small>{item.role}</small></li>)}</ol></section><Background locale={content.locale} /><section className="about-pillars" aria-labelledby="about-pillars"><h2 id="about-pillars">{content.pillarsHeading}</h2><div>{content.pillars.map((item, index) => <Link key={item.route} href={hrefFor(content.locale, item.route)}><small>0{index + 1}</small><strong>{item.label}</strong><span>{item.description}</span></Link>)}</div></section><section className="about-method" aria-labelledby="about-method"><h2 id="about-method">{content.methodHeading}</h2><ol>{content.methods.map((item) => <li key={item.name}><h3>{item.name}</h3><p>{item.body}</p></li>)}</ol></section><section className="about-journey" aria-labelledby="about-journey"><div><p className="eyebrow">{content.journeyOverline}</p><h2 id="about-journey">{content.journeyHeading}</h2><p>{content.journeyBody}</p></div><ol>{content.journey.map((place) => <li key={place}>{place}</li>)}</ol></section></>;
 }
 
 function Now({ content }: { content: NowContent }) {
@@ -21,3 +27,4 @@ function Contact({ content }: { content: ContactContent }) {
 export function ProfilePage({ content }: { content: ProfileContent }) {
   return <article className={`profile profile--${content.id}`} lang={content.locale === "zh" ? "zh-CN" : "en"} data-profile-variant={content.variant}><header className="profile-hero"><div><p className="eyebrow">{content.overline}</p><h1>{content.title}</h1></div><div><p className="profile-thesis">{content.thesis}</p><p>{content.introduction}</p></div><span aria-hidden="true">{content.heroMark}</span></header>{content.id === "about" ? <About content={content} /> : content.id === "now" ? <Now content={content} /> : <Contact content={content} />}<Related content={content} /></article>;
 }
+

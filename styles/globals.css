@@ -1308,6 +1308,39 @@ html[data-motion="enhanced"] .contact-aperture { transform: scale(calc(0.94 + va
 @media (prefers-reduced-motion:reduce) { .profile * { scroll-behavior:auto !important; transition:none !important; animation:none !important; } }
 
 /* Phase D3: Kopi & Co representative case study. */
+.about-background { padding-block:4rem 6rem; border-bottom:1px solid var(--line); }
+.about-background > header { max-width:46rem; margin-bottom:4rem; }
+.about-background > header > p:last-child { color:var(--muted); font-size:var(--step-1); }
+.about-background__columns { display:grid; grid-template-columns:1fr 1.25fr; gap:clamp(2rem,6vw,6rem); }
+.about-background__columns > div > h3 { color:var(--work); font:700 .875rem/1.4 var(--font-mono); text-transform:uppercase; letter-spacing:.08em; }
+.about-background ol { list-style:none; margin:1.5rem 0 0; padding:0; border-top:1px solid var(--line); }
+.about-background li { position:relative; padding:1.7rem 0; border-bottom:1px solid var(--line); }
+.about-background li > span { color:var(--muted); font:400 .875rem/1.4 var(--font-mono); }
+.about-background h4 { margin:.65rem 0 .35rem; font-size:clamp(1.4rem,2.3vw,2rem); line-height:1.15; letter-spacing:-.035em; }
+.about-background li > strong { font-size:1rem; font-weight:500; }
+.about-background li > p { color:var(--muted); margin-bottom:0; }
+.kopi-contribution { width:min(100%,var(--wide)); margin-inline:auto; padding:0 var(--gutter) clamp(6rem,10vw,10rem); }
+.kopi-contribution > h2 { max-width:19ch; }
+.kopi-contribution > p { max-width:48rem; color:var(--muted); font-size:var(--step-1); }
+.kopi-contribution ol { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); list-style:none; padding:0; margin:3rem 0 5rem; border-block:1px solid var(--line); }
+.kopi-contribution li { padding:2rem; border-right:1px solid var(--line); }
+.kopi-contribution li:last-child { border-right:0; }
+.kopi-contribution li p,.kopi-lineage p { color:var(--muted); }
+.kopi-lineage-heading { color:var(--work); margin-bottom:2rem; }
+.kopi-lineage { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2rem; }
+.kopi-lineage h4 { font-size:1.125rem; margin:0; }
+.kopi-lineage article { padding-top:1.5rem; border-top:1px solid var(--work); }
+.kopi-screen-link { display:block; position:relative; color:inherit; }
+.kopi-screen-zoom { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.8rem; color:var(--kopi-muted); font-size:.875rem; }
+.kopi-screen-zoom b { color:var(--kopi-gold); font-size:1.25rem; }
+.kopi-lightbox { width:min(94vw,96rem); max-width:94vw; max-height:94svh; margin:auto; padding:1rem; border:1px solid var(--kopi-rule); color:var(--kopi-ink); background:var(--kopi-paper); }
+.kopi-lightbox::backdrop { background:#080a0deb; }
+.kopi-lightbox img { display:block; width:100%; height:auto; }
+.kopi-lightbox__toolbar { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1rem; font-size:1rem; }
+.kopi-lightbox__toolbar a { color:inherit; text-decoration:underline; }
+.kopi-lightbox__toolbar button { padding:.65rem 1rem; font:inherit; color:inherit; background:transparent; border:1px solid currentColor; cursor:pointer; }
+.kopi-lightbox__toolbar button:focus-visible { outline:3px solid var(--kopi-gold); outline-offset:3px; }
+@media (max-width:900px) { .about-background__columns { grid-template-columns:1fr; } .kopi-contribution ol,.kopi-lineage { grid-template-columns:1fr; } .kopi-contribution li { border-right:0; border-bottom:1px solid var(--line); padding:1.75rem 0; } .kopi-contribution li:last-child { border-bottom:0; } }
 .pillar-thread__link { display:inline-flex; align-items:center; gap:.75rem; margin-top:1.5rem; padding-bottom:.45rem; border-bottom:1px solid var(--pillar-accent); color:var(--pillar-accent); font:700 .78rem/1 var(--font-mono); letter-spacing:.08em; text-transform:uppercase; }
 .pillar-thread__link span { transition:transform .2s ease; }
 .pillar-thread__link:hover span { transform:translate(.2rem,-.2rem); }
@@ -1321,7 +1354,8 @@ html[data-motion="enhanced"] .contact-aperture { transform: scale(calc(0.94 + va
 .kopi-hero__topline { display:flex; justify-content:space-between; padding-block:1rem; border-block:1px solid var(--line); color:var(--muted); font:700 .68rem/1 var(--font-mono); letter-spacing:.11em; text-transform:uppercase; }
 .kopi-hero__topline a { color:inherit; }
 .kopi-hero__grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(18rem,.85fr); gap:clamp(2rem,7vw,8rem); align-items:center; padding-block:clamp(4rem,8vw,8rem); }
-.kopi-hero__copy h1 { margin:.6rem 0 1.5rem; font-size:clamp(5rem,15vw,14rem); line-height:.72; letter-spacing:-.085em; }
+.kopi-hero__copy h1 { margin:.6rem 0 1.5rem; font-size:clamp(5rem,12vw,11.5rem); line-height:.92; letter-spacing:-.07em; }
+.kopi-case:lang(zh-CN) h2 { line-height:1.2; letter-spacing:-.03em; }
 .kopi-thesis { max-width:19ch; margin:0; color:var(--work); font-size:clamp(1.6rem,3.2vw,3.25rem); line-height:1.03; letter-spacing:-.04em; }
 .kopi-context { max-width:44rem; margin:2rem 0 0; color:var(--muted); font-size:var(--step-1); }
 .kopi-forty { position:relative; aspect-ratio:1; display:grid; place-content:center; border:1px solid var(--line); border-radius:50%; text-align:center; background:radial-gradient(circle,#c8ff4a13 0 48%,transparent 49%); }
@@ -1425,3 +1459,4 @@ html[data-motion="enhanced"] .contact-aperture { transform: scale(calc(0.94 + va
   .kopi-forty::after { animation:none; }
   .pillar-thread__link span { transition:none; }
 }
+

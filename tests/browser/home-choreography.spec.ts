@@ -232,8 +232,8 @@ test("threads stay semantic and Now keeps one localized ISO date", async ({
   page,
 }) => {
   for (const [route, date] of [
-    ["/", "Reviewed 23 September 2026"],
-    ["/zh", "复核于 2026 年 9 月 23 日"],
+    ["/", "Reviewed 15 October 2026"],
+    ["/zh", "复核于 2026 年 10 月 15 日"],
   ]) {
     await page.goto(route);
     const threads = page.locator("[data-c2-thread]");
@@ -242,7 +242,7 @@ test("threads stay semantic and Now keeps one localized ISO date", async ({
       await expect(threads.nth(index)).toHaveAttribute("href", /.+/);
     }
     const time = page.locator(".now time");
-    await expect(time).toHaveAttribute("datetime", "2026-09-23");
+    await expect(time).toHaveAttribute("datetime", "2026-10-15");
     await expect(time).toHaveText(date);
   }
 });
@@ -288,3 +288,4 @@ test("deep-route teardown removes all C2 controller-owned state", async ({ page 
     })),
   ).toEqual({ c2: false, inView: 0, progress: 0, resolved: 0 });
 });
+

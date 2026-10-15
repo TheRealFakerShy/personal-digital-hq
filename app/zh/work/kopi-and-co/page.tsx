@@ -9,5 +9,6 @@ export const metadata: Metadata = {
 };
 
 export default function KopiCasePage() {
-  return <SiteShell locale="zh" route="work"><KopiCaseStudy content={kopiCaseContent.zh} /></SiteShell>;
+  return <SiteShell locale="zh" route="work" alternateHref="/work/kopi-and-co"><KopiCaseStudy content={kopiCaseContent.zh} /></SiteShell>;
 }
+
