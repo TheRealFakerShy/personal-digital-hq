@@ -253,3 +253,14 @@ Next batches, in order of useful impact:
 5. **Production quality:** measure current mobile loading, route sharing and regional network behavior before adding services. Keep enhancements progressive and free by default.
 
 No additional user material is needed for items 1–2. Life needs a concrete public-safe photo/story selection; a new Work case needs final materials and personal/team attribution. Existing CVs and Kopi submissions should not be requested again.
+
+### Reading, comparison and sharing batch — 16 October 2026
+
+PR #13 is merged. This batch delivers:
+
+- [x] Sticky article chapter guides, page-position progress, localized current-section states, native links without JavaScript.
+- [x] Pinned A versus editable B strategy comparison, common horizon/initial gap, dual-curve chart and CSV, validated v2 sharing with v1 compatibility.
+- [x] Six original localized share cards and article-specific Open Graph/Twitter metadata.
+- [ ] Review EdgeOne preview, squash-merge, and verify production.
+
+The next substantial batch can add a compact published-content index and a visual sensitivity map for the strategy desk. These can use existing content and require no new user input or service. Life's visual story still needs a specifically selected public-safe original photo/story; a further Work case needs final evidence and contribution attribution. Reuse known submissions before asking for duplicates. Measure actual production loading before introducing additional media-heavy effects.

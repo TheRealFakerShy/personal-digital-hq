@@ -1,0 +1,23 @@
+{
+  "work": {
+    "path": "/work/kopi-and-co",
+    "accent": "#c8ff4a",
+    "label": "01 / WORK & LEARNING",
+    "en": { "lines": ["Three outlets.", "One decision."], "description": "Kopi & Co · Evidence, constraints, and a Monday operating choice.", "eyebrow": "ACADEMIC CASE STUDY", "footnote": "SYSTEMS / STRATEGY / DECISIONS" },
+    "zh": { "lines": ["三家门店，", "一个周一决策。"], "description": "Kopi & Co · 让证据与约束抵达一个可执行的选择。", "eyebrow": "学术案例 / 工作与学习", "footnote": "系统 / 战略 / 决策" }
+  },
+  "formula-1": {
+    "path": "/formula-1/the-cost-of-a-stop",
+    "accent": "#ff705e",
+    "label": "02 / FORMULA 1",
+    "en": { "lines": ["The cost", "of a stop."], "description": "A Hungary 2019 race study. An interactive strategy desk.", "eyebrow": "RACE STUDY / INTERACTIVE EXPERIMENT", "footnote": "POSITION / PACE / POSSIBILITY" },
+    "zh": { "lines": ["一次进站", "的代价。"], "description": "2019 匈牙利站研究，与可以亲手调整的策略实验台。", "eyebrow": "比赛研究 / 交互实验", "footnote": "位置 / 速度 / 可能性" }
+  },
+  "gaming": {
+    "path": "/gaming/windows-and-chance",
+    "accent": "#b99cff",
+    "label": "03 / GAMING",
+    "en": { "lines": ["Prepared,", "still uncertain."], "description": "A FFXIV fishing story about preparation, opportunity, and chance.", "eyebrow": "FIELD NOTE / PROBABILITY EXPERIMENT", "footnote": "PREPARATION / OPPORTUNITY / CHANCE" },
+    "zh": { "lines": ["准备之后，", "仍有随机。"], "description": "从一次 FF14 捕鱼经历，走进准备、机会与概率。", "eyebrow": "游戏札记 / 概率实验", "footnote": "准备 / 机会 / 随机" }
+  }
+}

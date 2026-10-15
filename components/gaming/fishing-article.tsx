@@ -1,3 +1,4 @@
+import { ReadingGuide } from "@/components/reading-guide";
 import { RelatedReading } from "@/components/related-reading";
 import Link from "next/link";
 import type { FishingContent } from "@/lib/fishing-content";
@@ -5,12 +6,13 @@ import { ProbabilityLab } from "@/components/gaming/probability-lab";
 
 export function FishingArticle({ content }: { content: FishingContent }) {
   const prefix = content.locale === "zh" ? "/zh" : "";
-  return <article className="fishing-article" lang={content.locale === "zh" ? "zh-CN" : "en"}>
+  return <article id="gaming-article" tabIndex={-1} className="fishing-article" lang={content.locale === "zh" ? "zh-CN" : "en"}>
     <header className="fishing-hero"><Link href={`${prefix}/gaming`}>← {content.back}</Link><p className="eyebrow">{content.overline}</p><h1>{content.title}</h1><p className="fishing-thesis">{content.thesis}</p><p>{content.introduction}</p></header>
-    <section className="fishing-story" aria-labelledby="fishing-story-title"><div><p className="eyebrow">01 / {content.locale === "zh" ? "真实观察" : "An observation"}</p><h2 id="fishing-story-title">{content.storyHeading}</h2></div><div>{content.story.map(text => <p key={text}>{text}</p>)}</div></section>
-    <section className="fishing-layers" aria-labelledby="fishing-layers-title"><h2 id="fishing-layers-title">{content.layersHeading}</h2><ol>{content.layers.map((layer, i) => <li key={layer.title}><span>0{i + 1}</span><h3>{layer.title}</h3><p>{layer.body}</p></li>)}</ol></section>
+    <ReadingGuide locale={content.locale} kind="gaming" />
+    <section className="fishing-story" aria-labelledby="fishing-story-title"><div><p className="eyebrow">01 / {content.locale === "zh" ? "真实观察" : "An observation"}</p><h2 tabIndex={-1} data-reading-section="" id="fishing-story-title">{content.storyHeading}</h2></div><div>{content.story.map(text => <p key={text}>{text}</p>)}</div></section>
+    <section className="fishing-layers" aria-labelledby="fishing-layers-title"><h2 tabIndex={-1} data-reading-section="" id="fishing-layers-title">{content.layersHeading}</h2><ol>{content.layers.map((layer, i) => <li key={layer.title}><span>0{i + 1}</span><h3>{layer.title}</h3><p>{layer.body}</p></li>)}</ol></section>
     <ProbabilityLab locale={content.locale} />
-    <section className="fishing-learning" aria-labelledby="fishing-learning-title"><h2 id="fishing-learning-title">{content.learningHeading}</h2><ol>{content.learning.map(item => <li key={item.title}><h3>{item.title}</h3><p>{item.body}</p></li>)}</ol></section>
+    <section className="fishing-learning" aria-labelledby="fishing-learning-title"><h2 tabIndex={-1} data-reading-section="" id="fishing-learning-title">{content.learningHeading}</h2><ol>{content.learning.map(item => <li key={item.title}><h3>{item.title}</h3><p>{item.body}</p></li>)}</ol></section>
     <footer className="fishing-close"><h2>{content.closingHeading}</h2><p>{content.closing}</p><p className="fishing-disclosure">{content.disclosure}</p><Link href={`${prefix}/work`}>{content.workLink} ↗</Link><Link href={`${prefix}/gaming`}>← {content.back}</Link></footer>
     <RelatedReading locale={content.locale} current="gaming" />
   </article>;

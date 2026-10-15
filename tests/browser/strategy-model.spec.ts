@@ -1,5 +1,5 @@
 import { test, expect } from './fixtures';
-import { decodeStrategy, encodeStrategy, strategyCsv, strategyPresets, strategySeries } from '../../lib/strategy-model';
+import { decodeStrategy, decodeStrategyState, encodeStrategy, referenceAt, strategyCsv, strategyPresets, strategySeries } from '../../lib/strategy-model';
 
 test('A constant 1 s advantage recovers a 20 s stop in 20 laps, but a 2 s initial deficit needs 22', () => {
   const rows = strategySeries({gap:2,pit:20,pace:1,trend:0,laps:22,traffic:0});
@@ -26,4 +26,25 @@ test('CSV carries assumptions and elapsed-lap zero, without disguising projectio
   expect(csv).toContain('pit_loss_s=20');
   expect(csv).toContain('0,22.000,2.000,0.000');
   expect(csv).toContain('22,-2.640,2.000,24.640');
+});
+
+test('Comparison shares the horizon and initial deficit while keeping pinned performance assumptions',()=>{
+  const current={...strategyPresets.traffic,gap:5,laps:10};
+  const reference=referenceAt(current,strategyPresets.surge);
+  expect(reference).toEqual({...strategyPresets.surge,gap:5,laps:10});
+  const currentEnd=strategySeries(current).at(-1)!.gap;
+  const referenceEnd=strategySeries(reference).at(-1)!.gap;
+  expect(currentEnd-referenceEnd).toBeCloseTo(3);
+  expect(decodeStrategyState(encodeStrategy(current,reference))).toEqual({current,reference});
+  const csv=strategyCsv(current,reference);
+  expect(csv).toContain('reference_gap_s,reference_recovered_s');
+  expect(csv).toContain('shared_laps=10');
+});
+
+test('Comparison links reject incomplete or duplicated numeric assumptions and retain v1 compatibility',()=>{
+  const hash=encodeStrategy(strategyPresets.traffic,strategyPresets.surge);
+  expect(decodeStrategyState(hash.replace('&b.pit=20',''))).toBeNull();
+  expect(decodeStrategyState(hash+'&b.pit=22')).toBeNull();
+  expect(decodeStrategyState(hash+'&lab=v1')).toBeNull();
+  expect(decodeStrategyState(encodeStrategy(strategyPresets.surge))?.reference).toBeNull();
 });

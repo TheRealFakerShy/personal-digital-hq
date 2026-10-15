@@ -22,19 +22,27 @@ export function strategySeries(p: StrategyInputs) {
   });
 }
 
-export function encodeStrategy(p: StrategyInputs) {
-  const query = new URLSearchParams({ lab: "v1" });
+export type StrategyState = { current: StrategyInputs; reference: StrategyInputs | null };
+
+/** Both cars are compared over the same horizon and initial deficit. */
+export function referenceAt(p: StrategyInputs, reference: StrategyInputs) {
+  return { ...reference, gap: p.gap, laps: p.laps };
+}
+
+export function encodeStrategy(p: StrategyInputs, reference?: StrategyInputs | null) {
+  const query = new URLSearchParams({ lab: reference ? "v2" : "v1" });
   for (const key of Object.keys(strategyBounds) as StrategyKey[]) query.set(key, String(p[key]));
+  if (reference) for (const key of Object.keys(strategyBounds) as StrategyKey[]) query.set(`b.${key}`, String(referenceAt(p, reference)[key]));
   return `#${query}`;
 }
 
 /** Reject partial, nonfinite, out-of-range, and off-step scenarios. */
-export function decodeStrategy(hash: string): StrategyInputs | null {
-  const query = new URLSearchParams(hash.replace(/^#/, ""));
-  if (query.get("lab") !== "v1") return null;
+function decodeInputs(query: URLSearchParams, prefix = ""): StrategyInputs | null {
   const result = {} as StrategyInputs;
   for (const key of Object.keys(strategyBounds) as StrategyKey[]) {
-    const raw = query.get(key);
+    const values = query.getAll(`${prefix}${key}`);
+    if (values.length !== 1) return null;
+    const raw = values[0];
     if (raw === null || !raw.trim()) return null;
     const value = Number(raw);
     const [min, max, step] = strategyBounds[key];
@@ -44,13 +52,31 @@ export function decodeStrategy(hash: string): StrategyInputs | null {
   return result;
 }
 
-export function strategyCsv(p: StrategyInputs) {
+export function decodeStrategyState(hash: string): StrategyState | null {
+  if (hash.length > 2048) return null;
+  const query = new URLSearchParams(hash.replace(/^#/, ""));
+  const version = query.get("lab");
+  if (query.getAll("lab").length !== 1 || (version !== "v1" && version !== "v2")) return null;
+  const current = decodeInputs(query);
+  const reference = version === "v2" ? decodeInputs(query, "b.") : null;
+  if (!current || (version === "v2" && !reference)) return null;
+  return { current, reference: reference ? referenceAt(current, reference) : null };
+}
+
+export function decodeStrategy(hash: string): StrategyInputs | null {
+  return decodeStrategyState(hash)?.current ?? null;
+}
+
+export function strategyCsv(p: StrategyInputs, reference?: StrategyInputs | null) {
+  const ref = reference ? referenceAt(p, reference) : null;
+  const refRows = ref ? strategySeries(ref) : null;
   return [
-    "# Ronaldo Li — illustrative strategy model v1; not race telemetry",
+    `# Ronaldo Li — illustrative strategy model ${ref ? "v2 comparison" : "v1"}; not race telemetry`,
     `# gap_before_stop_s=${p.gap};pit_loss_s=${p.pit};first_lap_advantage_s=${p.pace};advantage_change_s_per_lap=${p.trend};traffic_cost_s_per_lap=${p.traffic};remaining_laps=${p.laps}`,
+    ...(ref ? [`# A_reference:pit_loss_s=${ref.pit};first_lap_advantage_s=${ref.pace};advantage_change_s_per_lap=${ref.trend};traffic_cost_s_per_lap=${ref.traffic};shared_gap_s=${ref.gap};shared_laps=${ref.laps}`] : []),
     "# Equal-pace stay-out baseline. Negative gap is a time projection, not a predicted overtake.",
-    "elapsed_laps,chase_gap_s,stay_gap_s,recovered_s",
-    ...strategySeries(p).map(row => `${row.lap},${row.gap.toFixed(3)},${row.stay.toFixed(3)},${row.recovered.toFixed(3)}`),
+    `elapsed_laps,chase_gap_s,stay_gap_s,recovered_s${ref ? ",reference_gap_s,reference_recovered_s" : ""}`,
+    ...strategySeries(p).map((row, i) => `${row.lap},${row.gap.toFixed(3)},${row.stay.toFixed(3)},${row.recovered.toFixed(3)}${refRows ? `,${refRows[i].gap.toFixed(3)},${refRows[i].recovered.toFixed(3)}` : ""}`),
     "",
   ].join("\n");
 }

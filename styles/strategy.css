@@ -37,6 +37,20 @@
 .strategy-lab header p:not(.eyebrow) { color:var(--muted); max-width:35rem; }
 .strategy-model-badge { max-width:15rem; padding:.8rem 1rem; border:1px solid var(--line-strong); border-radius:.3rem; color:var(--muted); font:.7rem/1.8 var(--font-mono); }
 .strategy-presets { display:flex; gap:.5rem; flex-wrap:wrap; margin:2rem 0; }
+.strategy-comparison { margin:0 0 2rem; padding:1.3rem; border:1px solid var(--line-strong); border-radius:.4rem; background:var(--canvas); display:grid; grid-template-columns:1fr auto; gap:1rem 2rem; }
+.strategy-comparison h3 { margin:0 0 .5rem; font-size:1rem; }
+.strategy-comparison p { color:var(--muted); font-size:.8rem; max-width:48rem; margin:0; }
+.strategy-comparison-buttons { display:flex; flex-wrap:wrap; gap:.5rem; align-content:start; }
+.strategy-reference { grid-column:1/-1; display:grid; grid-template-columns:1.5fr 1fr; gap:2rem; padding-top:1.2rem; border-top:1px solid var(--line-strong); }
+.strategy-reference strong { color:var(--life); font-size:.85rem; }
+.strategy-reference dl { margin:1rem 0 0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
+.strategy-reference dt { font-size:.65rem; color:var(--muted); }
+.strategy-reference dd { margin:.3rem 0 0; font:.8rem/1.5 var(--font-mono); }
+.strategy-comparison-outcome { padding-left:1.5rem; border-left:1px solid var(--line-strong); }
+.strategy-comparison-outcome span,.strategy-comparison-outcome small { display:block; font-size:.7rem; color:var(--muted); }
+.strategy-comparison-outcome output { display:block; margin:.5rem 0; font:500 1.25rem/1.5 var(--font-mono); }
+.strategy-reference-line { fill:none; stroke:var(--life); stroke-width:2; stroke-dasharray:3 5; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
+.strategy-legend .reference-key::before { border-color:var(--life); border-top-style:dotted; }
 .strategy-lab button { cursor:pointer; padding:.7rem 1rem; border:1px solid var(--line-strong); border-radius:.3rem; background:var(--canvas); color:var(--text); font:inherit; font-size:.85rem; }
 .strategy-lab button:hover { border-color:var(--strategy-accent); }
 .strategy-presets button[aria-pressed="true"] { border-color:var(--strategy-accent); background:color-mix(in srgb,var(--strategy-accent) 10%,var(--canvas)); box-shadow:inset 0 -2px var(--strategy-accent); }
@@ -114,6 +128,10 @@
   .strategy-results dd { font-size:1.25rem; }
 }
 @media (max-width:700px) {
+  .strategy-comparison { grid-template-columns:1fr; padding:1rem; }
+  .strategy-reference { grid-template-columns:1fr; gap:1rem; }
+  .strategy-reference dl { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .strategy-comparison-outcome { padding:1rem 0 0; border-left:0; border-top:1px solid var(--line-strong); }
   .strategy-hero-grid { grid-template-columns:1fr; gap:2rem; }
   .strategy-orbit { min-height:18rem; max-width:25rem; width:100%; margin:auto; }
   .strategy-orbit > strong { font-size:4.2rem; }

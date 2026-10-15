@@ -1,0 +1,30 @@
+import type { Locale } from "@/lib/site";
+
+export const readingGuides = {
+  work: [
+    ["kopi-brief-heading", "The decision", "决策"],
+    ["kopi-system-heading", "The prototype", "原型"],
+    ["kopi-lessons-heading", "Lessons", "反思"],
+    ["kopi-boundaries-heading", "Boundaries", "边界"],
+    ["kopi-contribution-heading", "My contribution", "个人贡献"],
+    ["kopi-disclosure-heading", "Authorship", "作品说明"],
+  ],
+  "formula-1": [
+    ["history-title", "The race", "比赛"],
+    ["reading-title", "The trade-off", "策略权衡"],
+    ["strategy-desk", "Strategy desk", "策略实验台"],
+    ["lessons-title", "Lessons", "启发"],
+    ["strategy-sources", "Sources", "来源"],
+  ],
+  gaming: [
+    ["fishing-story-title", "The catch", "一次钓获"],
+    ["fishing-layers-title", "Opportunity", "机会链"],
+    ["probability-title", "Probability lab", "概率实验"],
+    ["fishing-learning-title", "Next attempt", "下一次尝试"],
+  ],
+} as const;
+
+export type ReadingGuideKey = keyof typeof readingGuides;
+export function guideSections(key: ReadingGuideKey, locale: Locale) {
+  return readingGuides[key].map(([id, en, zh]) => ({ id, label: locale === "zh" ? zh : en }));
+}

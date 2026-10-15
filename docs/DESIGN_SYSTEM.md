@@ -170,3 +170,11 @@ About's public resources connect the F1 strategy experiment and the downloadable
 ## Strategy study and reading paths — 16 October 2026
 
 Use the F1 signal accent against shared ink/paper materials. The race study uses an original orbital position/pace graphic and a three-node source-backed timeline; the laboratory is a separate framed instrument. Controls and charts must expose assumptions, units, a data table, and the distinction between a time crossing and an overtake. No animation starts automatically. Playback pauses in hidden tabs; reduced motion retains manual lap inspection. Graph lines differ by pattern as well as color. Related-reading cards connect the three published details in both languages.
+
+## Reading rail, comparison and share cards — 16 October 2026
+
+The reading guide is a compact sticky rail below the global header. Its signal accent ties it to the article; chapter numbers, current-state borders and horizontal overflow keep it useful at narrow widths. Header and rail measurements set fragment-target clearance, accounting for the existing document scroll padding. Never create fake read-time, completion badges or persisted reading history.
+
+The strategy comparison panel separates fixed A assumptions from editable B. Both curves share axes and horizon; A is dotted cyan, B solid F1 red, and the equal-pace baseline is dashed. Readable text, an explicit time difference, and an extra lap-table column complement the graph.
+
+Share-card composition is 1200 × 630: LJL/Ronaldo signature, signal label, two-line localized title, concise description, and an original geometric study. Work uses three overlapping screens; F1 joins orbital position/pace and a symbolic chase; Gaming uses opportunities and a probability motif. These are editorial illustrations, not measured datasets. Source content is in `design/article-cards.json`; run `npm run assets:share` with an installed Playwright browser and a CJK-capable font for regeneration. The PNGs are delivered directly from `public/social/`.

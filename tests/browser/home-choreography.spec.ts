@@ -44,6 +44,7 @@ test("the compact header activates after scrolling", async ({ page }) => {
 test("fine-pointer input is frame-coalesced into hero variables", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-motion", "enhanced");
   await page.mouse.move(1120, 360);
   await expect
     .poll(() =>
