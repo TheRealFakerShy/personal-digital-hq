@@ -13,7 +13,8 @@
     "test:browser:built": "playwright test",
     "browser:install": "playwright install chromium",
     "format:check": "node scripts/check-format.mjs",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm run build && npm run test:static && npm run test:browser:built"
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run build && npm run test:static && npm run test:browser:built",
+    "assets:share": "node scripts/generate-share-cards.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "3.1.1",

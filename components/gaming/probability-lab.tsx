@@ -23,7 +23,7 @@ export function ProbabilityLab({ locale }: { locale: Locale }) {
   const percent = (v: number) => `${(100 * v).toFixed(1)}%`;
 
   return <section className="probability-lab" aria-labelledby="probability-title">
-    <header><p className="eyebrow">{t.label}</p><h2 id="probability-title">{t.title}</h2><p>{t.note}</p></header>
+    <header><p className="eyebrow">{t.label}</p><h2 tabIndex={-1} data-reading-section="" id="probability-title">{t.title}</h2><p>{t.note}</p></header>
     {!hydrated && <p>{t.noJs}</p>}
     <fieldset className="probability-controls" disabled={!hydrated}>
       <label htmlFor="window-chance"><span>{t.chance}<strong>{chance}%</strong></span><input id="window-chance" type="range" min="1" max="80" value={chance} onChange={event => setChance(Number(event.target.value))} /></label>

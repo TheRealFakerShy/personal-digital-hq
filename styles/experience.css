@@ -1,4 +1,31 @@
 /* The Atelier frame: shared brand, controls, and visitor observatory. */
+.reading-guide { --reader-accent:var(--work); position:sticky; top:var(--reader-top,7rem); z-index:30; display:flex; align-items:center; gap:1.4rem; padding:.65rem 1rem; margin:1.5rem var(--gutter); border:1px solid var(--line-strong); border-radius:.5rem; color:var(--text); background:var(--header-glass); backdrop-filter:blur(18px); box-shadow:0 .5rem 1.5rem var(--header-shadow); }
+.reading-guide[data-signal="formula-1"] { --reader-accent:var(--formula-1); }
+.reading-guide[data-signal="gaming"] { --reader-accent:var(--gaming); }
+.reading-guide-label { display:flex; flex-direction:column; flex-shrink:0; gap:.2rem; font:.55rem/1.4 var(--font-mono); letter-spacing:.07em; color:var(--muted); }
+.reading-guide-label output { color:var(--reader-accent); font-size:.8rem; letter-spacing:0; }
+.reading-guide nav { order:0; flex:1; width:auto; min-width:0; overflow-x:auto; margin:0; scrollbar-width:thin; scrollbar-color:var(--line-strong) transparent; }
+.reading-guide ol { display:flex; list-style:none; gap:.2rem; padding:0; margin:0; width:max-content; }
+.reading-guide nav a { display:flex; align-items:center; gap:.5rem; white-space:nowrap; min-height:2.75rem; padding:.5rem .8rem; border:1px solid transparent; border-radius:.25rem; color:var(--muted); font-size:.75rem; }
+.reading-guide nav a span { color:var(--reader-accent); font:.6rem var(--font-mono); }
+.reading-guide nav a[aria-current="location"] { color:var(--text); border-color:var(--reader-accent); background:color-mix(in srgb,var(--reader-accent) 8%,var(--canvas)); }
+.reading-guide nav a:hover { color:var(--text); border-color:var(--line-strong); }
+.reading-guide-top { display:grid; place-items:center; flex-shrink:0; width:2.75rem; height:2.75rem; border:1px solid var(--line-strong); border-radius:.3rem; font-size:1.2rem; }
+.reading-guide-track { position:absolute; bottom:-1px; left:.5rem; right:.5rem; height:2px; overflow:hidden; visibility:hidden; }
+.reading-guide[data-enhanced] .reading-guide-track { visibility:visible; }
+.reading-guide-track i { display:block; height:100%; background:var(--reader-accent); transform:scaleX(var(--reading-progress,0)); transform-origin:left; }
+/* The shared document already supplies 10rem of scroll-padding. */
+article [data-reading-section],article[id$="-article"] { scroll-margin-top:max(0px,calc(var(--reading-offset,14rem) - 10rem)); }
+.fishing-article .reading-guide { margin-inline:0; }
+@media (max-width:700px) {
+  .reading-guide { top:var(--reader-top,8.5rem); gap:.65rem; padding:.45rem .6rem; }
+  .reading-guide-label > span { display:none; }
+  .reading-guide-label output { font-size:.65rem; }
+  .reading-guide nav a { padding:.5rem .7rem; }
+  .reading-guide nav a span { display:none; }
+  .reading-guide-top { width:2.3rem; }
+}
+@media print { .reading-guide { display:none; } }
 .related-reading { padding:var(--space-5) var(--gutter) var(--space-6); border-top:1px solid var(--line-strong); }
 .related-reading h2 { max-width:30ch; font-size:var(--step-2); line-height:1.3; letter-spacing:-.035em; margin:1rem 0 2rem; }
 .related-reading > div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
