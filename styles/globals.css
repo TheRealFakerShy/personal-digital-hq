@@ -248,7 +248,7 @@ html[data-motion="enhanced"] .hero-copy {
   position: absolute;
   right: var(--gutter);
   bottom: 1.4rem;
-  color: #ffffff55;
+  color: var(--muted);
   font: 0.58rem/1.7 var(--font-mono);
   letter-spacing: 0.1em;
   text-align: right;
@@ -283,7 +283,7 @@ html[data-motion="enhanced"] .hero-copy {
     );
   box-shadow:
     0 0 7rem color-mix(in srgb, var(--core-accent) 10%, transparent),
-    inset 0 0 5rem #000;
+    inset 0 0 5rem var(--core-shadow, #000);
   transform: rotateX(var(--core-rx)) rotateY(var(--core-ry)) rotateZ(var(--core-rz));
   transform-style: preserve-3d;
   transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -314,7 +314,7 @@ html[data-motion="enhanced"] .hero-art .signal-core {
 .core-orbit {
   position: absolute;
   inset: 7%;
-  border: 1px solid #ffffff42;
+  border: 1px solid var(--line-strong);
   border-radius: 50%;
   transform: rotate(28deg) scaleY(0.42);
   transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -344,7 +344,7 @@ html[data-motion="enhanced"] .hero-art .signal-core {
   width: 22%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: #0c1015;
+  background: var(--surface);
   border: 1px solid var(--line-strong);
   box-shadow: 0 0 2rem #ffffff20;
   font: 700 0.9rem var(--font-mono);
@@ -610,7 +610,7 @@ html[data-motion="enhanced"] .signal-story[aria-current="true"] {
   position: relative;
   border-top: 1px solid var(--line);
   background:
-    linear-gradient(180deg, transparent 0 62%, #16171a 100%),
+    linear-gradient(180deg, transparent 0 62%, var(--thread-tail, #16171a) 100%),
     radial-gradient(circle at 82% 35%, #58c9ff0b, transparent 35%);
   overflow: clip;
 }
@@ -640,7 +640,7 @@ html[data-motion="enhanced"] .signal-story[aria-current="true"] {
   padding: 2.25rem clamp(1rem, 3vw, 3rem);
   border: 1px solid var(--line);
   border-left: 2px solid color-mix(in srgb, var(--accent) 66%, transparent);
-  background: linear-gradient(105deg, #171a20 0%, #101217 75%);
+  background: linear-gradient(105deg, var(--plate-a, #171a20) 0%, var(--plate-b, #101217) 75%);
   box-shadow: 0 1.2rem 3rem #00000030;
   transform: translate3d(var(--plate-offset), 0, 0);
   transition: border-color 220ms ease, background-color 220ms ease,
@@ -660,7 +660,7 @@ html[data-motion="enhanced"] .thread {
   z-index: 5;
   border-color: color-mix(in srgb, var(--accent) 70%, #ffffff 10%);
   background: linear-gradient(105deg,
-    color-mix(in srgb, var(--accent) 9%, #171a20), #101217 75%);
+    color-mix(in srgb, var(--accent) 9%, var(--plate-a, #171a20)), var(--plate-b, #101217) 75%);
 }
 .thread-index,
 .thread-arrow {

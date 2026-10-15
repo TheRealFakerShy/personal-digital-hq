@@ -32,7 +32,8 @@ test('Gaming navigation and probability experiment update from actual keyboard i
   await page.keyboard.press('Home');
   await expect(page.locator('.probability-results output').first()).toHaveText('5.9%');
   await expect(page.locator('.probability-percentiles dd').first()).toHaveText('69 windows');
-  await page.locator('.language-link').click();
+  await page.locator('.language-menu summary').click();
+    await page.locator('.language-link').click();
   await expect(page).toHaveURL(/\/zh\/gaming\/windows-and-chance$/);
   await expect(page.locator('.probability-lab')).toContainText('不是 FF14 实测掉率');
 });
@@ -60,7 +61,7 @@ test('Article and public profiles remain useful without JavaScript', async ({ br
   const context = await browser.newContext({javaScriptEnabled:false});
   const page = await context.newPage();
   await page.goto('/zh/about');
-  await expect(page.locator(`a[href="${linkedin}"]`)).toBeVisible();
+  await expect(page.locator(`main a[href="${linkedin}"]`)).toBeVisible();
   await page.goto('/zh/gaming/windows-and-chance');
   await expect(page.locator('.fishing-story')).toContainText('碧空之心');
   await expect(page.locator('.probability-lab')).toContainText('固定示例');

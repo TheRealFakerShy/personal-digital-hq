@@ -8,6 +8,7 @@ for (const prefix of ["", "/zh"]) {
     await expect(page.locator('.kopi-brief ol > li')).toHaveCount(3);
     const alternate = prefix ? "/work/kopi-and-co" : "/zh/work/kopi-and-co";
     await expect(page.locator('.language-link')).toHaveAttribute('href', alternate);
+    await page.locator('.language-menu summary').click();
     await page.locator('.language-link').click();
     await expect(page).toHaveURL(new RegExp(`${alternate}$`));
     const image = page.locator('.kopi-screen-link').first();

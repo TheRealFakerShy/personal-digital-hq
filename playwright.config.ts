@@ -8,6 +8,7 @@ export default defineConfig({
   use: {
     baseURL: "http://127.0.0.1:4173",
     browserName: "chromium",
+    colorScheme: "dark",
   },
   webServer: {
     command: "node scripts/serve-export.mjs",
@@ -15,3 +16,4 @@ export default defineConfig({
     reuseExistingServer: true,
   },
 });
+

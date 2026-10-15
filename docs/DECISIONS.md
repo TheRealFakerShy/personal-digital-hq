@@ -126,3 +126,13 @@ This file records durable product and technical decisions. New entries should in
 - **Status:** Accepted for the profile/Gaming review batch
 - **Decision:** Extend D-015's public-channel boundary with the user's explicitly supplied LinkedIn URL. Reuse authored public-profile links across Home, About, and Contact; retain the uploaded CVs as the source of existing biography. Add a local, illustrative probability experiment to the first Gaming article.
 - **Consequences:** LinkedIn and GitHub have distinct visitor purposes. No private contact details, public CV download, embedded social SDK, live game data, backend, or operating cost is introduced. The probability model must remain explicitly hypothetical and useful without JavaScript. This supersedes the GitHub-only channel choice in D-015, while preserving its other boundaries.
+
+## D-017 — Brand frame, local appearance, and visitor observatory
+
+- **Date:** 2026-10-16 (Singapore)
+- **Status:** Accepted for the brand/navigation review batch
+- **Decision:** Use an original vector LJL mark and a shared floating navigation frame. Keep language, appearance, and public social links independently discoverable. Offer Light mode / Dark mode / Auto, localized as 浅色模式 / 深色模式 / 自动. Auto follows the device's color-scheme preference, including a device-managed schedule; it does not guess sunrise or ask for location.
+- **Consequences:** A small head initializer resolves appearance before paint. Manual preference is browser-local, with storage-denied and cross-tab handling. Static CSS supplies automatic appearance without JavaScript. All existing content and canonical routes remain available.
+- **Visitor clock:** Read the browser's IANA time zone and clock locally. Compare with the explicitly configured `Asia/Singapore` reference zone, not the owner's live position or presence. Compute current offsets with Intl for DST and fractional-hour zones. No external request or geolocation is needed for clocks.
+- **Weather:** Only an explicit visitor button requests browser geolocation. Send coordinates rounded to two decimal places directly to Open-Meteo, without credentials/referrer. Keep results in component memory; no location enters site storage or a site backend. One successful request per mounted component, no polling, bounded location/network timeouts, denied/unavailable states, and visible attribution. No API key, subscription, database, or paid service is added.
+- **Operating boundary:** Open-Meteo's free endpoint is for non-commercial use and is quota-limited without an uptime guarantee. Review before introducing commercial services or substantial traffic. Weather failure does not affect the static site, clocks, navigation, or appearance.

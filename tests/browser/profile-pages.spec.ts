@@ -29,8 +29,8 @@ test("Now is dated, Contact is bounded, and language switches preserve routes", 
   await expect(page.locator('time[datetime="2026-10-15"]')).toBeVisible();
   await expect(page.locator(".language-link")).toHaveAttribute("href", "/zh/now");
   await page.goto("/contact");
-  await expect(page.locator('a[href="https://github.com/TheRealFakerShy"]')).toBeVisible();
-  await expect(page.locator("form,input,button")).toHaveCount(0);
+  await expect(page.locator('main a[href="https://github.com/TheRealFakerShy"]')).toBeVisible();
+  await expect(page.locator("main form,main input,main button")).toHaveCount(0);
 });
 
 test("Contact full-bleed bands do not overflow a stable scrollbar gutter", async ({ page }) => {

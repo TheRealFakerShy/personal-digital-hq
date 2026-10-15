@@ -1,3 +1,4 @@
+import { BrandMark } from "@/components/brand-mark";
 import { PublicProfiles } from "@/components/public-profiles";
 import type { Locale } from "@/lib/site";
 import type { HomeContent } from "@/lib/home-content";
@@ -16,7 +17,7 @@ export function ContactClosing({
     >
       <div className="contact-aperture" aria-hidden="true">
         <span className="contact-horizon" />
-        <div className="contact-mark">LJL</div>
+        <div className="contact-mark"><BrandMark /></div>
       </div>
       <div>
         <p className="eyebrow">{content.label}</p>

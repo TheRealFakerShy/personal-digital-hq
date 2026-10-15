@@ -56,6 +56,7 @@ test("pillar content is complete without JavaScript and under reduced motion", a
 
 test("language switching, cross-pillar paths, skip link, and focus remain functional", async ({ page }) => {
   await page.goto("/gaming");
+  await page.locator(".language-menu summary").click();
   await page.locator(".language-link").click();
   await expect(page).toHaveURL(/\/zh\/gaming$/);
   await page.getByRole("link", { name: /工作与学习/ }).last().click();
@@ -84,3 +85,4 @@ test("homepage links and Phase C route-scroll restoration do not regress", async
   expect(await page.evaluate(() => scrollY)).toBeLessThanOrEqual(2);
   await expect(page.locator("html")).toHaveAttribute("data-motion", "enhanced");
 });
+

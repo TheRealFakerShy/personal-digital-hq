@@ -1,3 +1,5 @@
+import { BrandMark } from "@/components/brand-mark";
+
 export function SignalCore({ compact = false }: { compact?: boolean }) {
   return (
     <div
@@ -9,7 +11,7 @@ export function SignalCore({ compact = false }: { compact?: boolean }) {
       <span className="core-orbit core-orbit--c" />
       <span className="core-axis" />
       <span className="core-center">
-        LJL<small className="core-reading">04 / 01</small>
+        <BrandMark /><small className="core-reading">04 / 01</small>
       </span>
       <i className="core-node node-work" />
       <i className="core-node node-f1" />
@@ -18,3 +20,4 @@ export function SignalCore({ compact = false }: { compact?: boolean }) {
     </div>
   );
 }
+
