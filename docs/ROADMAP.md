@@ -229,7 +229,27 @@ PR #11 is merged. This follow-up implements the user's specific feedback before 
 - [x] Natural bilingual clock labels and default IP-estimated city/weather, with optional device refinement.
 - [x] Shared session cache, deduplication, timeouts, rate-limit backoff, and graceful unknown-city fallback.
 - [x] Stronger theme contrast and stable reading surfaces over atmospheric gradients.
-- [x] About resource cards, brand ZIP, published Kopi screenshot ZIP, and individual evidence downloads.
+- [x] About resource cards, published Kopi screenshot ZIP, and individual evidence downloads. Brand distribution was subsequently made owner-only.
 - [ ] Validate the deployed revision after review and merge.
 
 The next substantial content increment remains the F1 analysis/interactive comparison, followed by cross-pillar reading discovery and approved Life media. A specific group photograph has not been resolved; use the user's selected original rather than guessing from unrelated files.
+
+### Strategy and discovery batch — 16 October 2026
+
+PR #12 is merged. This batch completes the first sourced F1 study and useful cross-pillar reading paths:
+
+- [x] Bilingual Hungary 2019 editorial with primary-source references.
+- [x] Adjustable strategy desk, three scenarios, lap inspection/replay, validated scenario links, and CSV export.
+- [x] Related reading among Kopi, F1, and Gaming; Home, pillar, About and sitemap discovery.
+- [x] Owner-only LJL kit; retain public project/interest downloads.
+- [ ] Review the EdgeOne preview, merge, and verify the production revision.
+
+Next batches, in order of useful impact:
+
+1. **A coherent reading experience:** a compact published-content index, reading progress and section navigation for long details, and route-specific share cards. Three details do not yet justify a search backend.
+2. **A stronger laboratory:** compare a pinned scenario against a second one, and map sensitivity to pace versus pit loss. Add a safety-car or rival-response branch only when its assumptions can be explained clearly.
+3. **Life with original material:** integrate an explicitly selected photograph/story, responsive image sizes and captions. Reuse existing authorized materials first; request only a specific unresolved image if needed.
+4. **More Work depth:** one further case with final evidence, contribution boundaries and lessons; improve Kopi where new material changes the reader's understanding.
+5. **Production quality:** measure current mobile loading, route sharing and regional network behavior before adding services. Keep enhancements progressive and free by default.
+
+No additional user material is needed for items 1–2. Life needs a concrete public-safe photo/story selection; a new Work case needs final materials and personal/team attribution. Existing CVs and Kopi submissions should not be requested again.

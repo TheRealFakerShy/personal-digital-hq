@@ -139,9 +139,10 @@ export const homeContent: Record<Locale, HomeContent> = {
         {
           signal: "formula-1",
           label: "Formula 1",
-          title: "The result is only the beginning.",
+          href: "/formula-1/the-cost-of-a-stop",
+          title: "The cost of a stop.",
           summary:
-            "Reading the race through pace, strategy, evidence, and the championship context the final classification cannot hold.",
+            "Hungary 2019, a strategic trade-off, and a hands-on experiment in the time it takes to catch.",
         },
         {
           signal: "gaming",
@@ -272,9 +273,10 @@ export const homeContent: Record<Locale, HomeContent> = {
         {
           signal: "formula-1",
           label: "一级方程式",
-          title: "比赛结果，只是故事的开始。",
+          href: "/zh/formula-1/the-cost-of-a-stop",
+          title: "一次进站的代价。",
           summary:
-            "越过最终排名，从速度、策略、证据与争冠格局中重新阅读一场比赛。",
+            "从 2019 匈牙利站出发，亲手调整假设，检验一次进站后的追及条件。",
         },
         {
           signal: "gaming",

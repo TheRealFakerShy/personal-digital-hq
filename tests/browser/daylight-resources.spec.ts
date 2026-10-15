@@ -73,8 +73,8 @@ test('Coarse IP cache avoids duplicate location and weather calls across navigat
 test('Public downloads are real, keyboard reachable, and preserve the case viewer', async ({page})=>{
   await page.goto('/about');
   const download=page.waitForEvent('download');
-  await page.locator('a[href="/downloads/ronaldo-li-brand-kit.zip"]').click();
-  expect((await download).suggestedFilename()).toBe('ronaldo-li-brand-kit.zip');
+  await page.locator('a[href="/downloads/kopi-and-co-public-evidence.zip"]').click();
+  expect((await download).suggestedFilename()).toBe('kopi-and-co-public-evidence.zip');
   await page.locator('.public-resources a[href="/work/kopi-and-co"]').click();
   await expect(page.locator('.kopi-evidence-download')).toHaveCount(3);
   await page.locator('.kopi-screen-link').first().click();

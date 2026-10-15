@@ -6,7 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const path = route ? `${locale}/${route}` : locale || "/";
     return { url: `${siteUrl}${path}`, changeFrequency: "monthly" as const, priority: route ? 0.7 : 1 };
   }));
-  const caseStudies = ["/work/kopi-and-co", "/zh/work/kopi-and-co", "/gaming/windows-and-chance", "/zh/gaming/windows-and-chance"].map((path) => ({ url: `${siteUrl}${path}`, changeFrequency: "monthly" as const, priority: 0.8 }));
+  const caseStudies = ["/work/kopi-and-co", "/zh/work/kopi-and-co", "/gaming/windows-and-chance", "/zh/gaming/windows-and-chance", "/formula-1/the-cost-of-a-stop", "/zh/formula-1/the-cost-of-a-stop"].map((path) => ({ url: `${siteUrl}${path}`, changeFrequency: "monthly" as const, priority: 0.8 }));
   return [...sectionPages, ...caseStudies];
 }
 
