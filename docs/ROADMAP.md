@@ -220,3 +220,16 @@ The user's new global-experience priorities advance before the next editorial fe
 - [ ] Confirm EdgeOne preview live network/permission behavior, then merge and verify production.
 
 The next editorial batch remains a sourced F1 feature with a purposeful visual comparison. Life photography/writing and cross-pillar reading discovery follow when public-safe material is ready. No new biography was needed for this release. The reference time zone can be changed in `lib/local-time.ts` when the desired editorial reference changes.
+
+### Daylight and legibility feedback batch — 16 October 2026
+
+PR #11 is merged. This follow-up implements the user's specific feedback before the next F1 editorial batch:
+
+- [x] Separate system-following, fixed local schedule, and calculated sunrise/sunset sources under Auto.
+- [x] Natural bilingual clock labels and default IP-estimated city/weather, with optional device refinement.
+- [x] Shared session cache, deduplication, timeouts, rate-limit backoff, and graceful unknown-city fallback.
+- [x] Stronger theme contrast and stable reading surfaces over atmospheric gradients.
+- [x] About resource cards, brand ZIP, published Kopi screenshot ZIP, and individual evidence downloads.
+- [ ] Validate the deployed revision after review and merge.
+
+The next substantial content increment remains the F1 analysis/interactive comparison, followed by cross-pillar reading discovery and approved Life media. A specific group photograph has not been resolved; use the user's selected original rather than guessing from unrelated files.

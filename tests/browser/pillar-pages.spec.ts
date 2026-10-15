@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 
 const pillars = ["work", "formula-1", "gaming", "life"];
 const viewports = [

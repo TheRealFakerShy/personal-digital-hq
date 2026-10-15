@@ -9,6 +9,8 @@ export default defineConfig({
     baseURL: "http://127.0.0.1:4173",
     browserName: "chromium",
     colorScheme: "dark",
+    timezoneId: "Asia/Singapore",
+    storageState: { cookies: [], origins: [{ origin: "http://127.0.0.1:4173", localStorage: [{ name: "ronaldo-auto-source", value: "system" }] }] },
   },
   webServer: {
     command: "node scripts/serve-export.mjs",

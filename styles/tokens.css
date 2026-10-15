@@ -3,9 +3,9 @@
   --canvas: #080a0d;
   --surface: #111419;
   --text: #f4f3ee;
-  --muted: #a7abb2;
-  --line: #ffffff1f;
-  --line-strong: #ffffff52;
+  --muted: #b4b9bd;
+  --line: #ffffff35;
+  --line-strong: #ffffff80;
   --focus: #c8ff4a;
   --work: #c8ff4a;
   --formula-1: #ff705e;
@@ -25,3 +25,4 @@
   --wide: 92rem;
   --reading: 46rem;
 }
+

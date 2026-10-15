@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 const linkedin = 'https://www.linkedin.com/in/jinglin-ronaldo-li/';
 

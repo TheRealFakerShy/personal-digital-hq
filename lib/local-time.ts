@@ -15,5 +15,5 @@ export function timeDifference(minutes: number, zh: boolean) {
   if (!minutes) return zh ? "此刻，我们的时钟同步。" : "Our clocks are in sync.";
   const n = Math.abs(minutes), h = Math.floor(n / 60), m = n % 60;
   const duration = zh ? `${h ? `${h} 小时` : ""}${m ? ` ${m} 分钟` : ""}`.trim() : `${h ? `${h} h` : ""}${m ? ` ${m} min` : ""}`.trim();
-  return zh ? `你的时间比参考时钟${minutes > 0 ? "快" : "慢"} ${duration}。` : `Your clock is ${duration} ${minutes > 0 ? "ahead of" : "behind"} the reference clock.`;
+  return zh ? `你的时间比我${minutes > 0 ? "快" : "慢"} ${duration}。` : `Your time is ${duration} ${minutes > 0 ? "ahead of" : "behind"} mine.`;
 }

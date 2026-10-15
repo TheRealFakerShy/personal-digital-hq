@@ -1,0 +1,8 @@
+import Link from "next/link";
+import type { Locale } from "@/lib/site";
+import { BrandMark } from "@/components/brand-mark";
+
+export function PublicResources({ locale }: { locale: Locale }) {
+  const zh = locale === "zh";
+  return <section className="public-resources" aria-labelledby="resources-title"><header><p className="eyebrow">{zh ? "公开资料 / 带走一点灵感" : "Public resources / Take something with you"}</p><h2 id="resources-title">{zh ? "从阅读，到留存。" : "From reading to keeping."}</h2></header><div className="resource-grid"><article className="resource-brand"><BrandMark /><div><h3>{zh ? "LJL 品牌素材" : "The LJL identity kit"}</h3><p>{zh ? "浅底与深底矢量标记、网站图标，以及完整品牌展示板。" : "Ink and paper vector marks, the site icon, and the full identity board."}</p><div className="resource-actions"><a href="/downloads/ronaldo-li-brand-kit.zip" download>{zh ? "下载素材包" : "Download the kit"} <span>ZIP ↓</span></a><a href="/brand/ljl-mark-ink.svg" download>{zh ? "墨色标记" : "Ink mark"} <span>SVG ↓</span></a><a href="/brand/ljl-brand-board.png" download>{zh ? "品牌展示板" : "Identity board"} <span>PNG ↓</span></a></div></div></article><article><p className="resource-number" aria-hidden="true">01 / WORK</p><h3>Kopi &amp; Co</h3><p>{zh ? "阅读完整案例，或保存已公开的三屏界面图集。资料保留小组作品与个人贡献的区分。" : "Read the case or keep the three published interface screens, with team authorship and personal contribution clearly distinguished."}</p><div className="resource-actions"><Link href={`${zh ? "/zh" : ""}/work/kopi-and-co`}>{zh ? "进入案例" : "Read the case"} <span>↗</span></Link><a href="/downloads/kopi-and-co-public-evidence.zip" download>{zh ? "下载公开图集" : "Download public screens"} <span>ZIP ↓</span></a></div></article></div></section>;
+}
