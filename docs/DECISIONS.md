@@ -118,3 +118,11 @@ This file records durable product and technical decisions. New entries should in
 - **Status:** Accepted for Phase D2
 - **Decision:** About is an identity-and-method map, Now is an explicitly dated and manually reviewed static snapshot, and Contact uses the public GitHub profile `TheRealFakerShy` as its only channel.
 - **Consequences:** One typed localized snapshot feeds both homepage and Now. No live status, form, private contact detail, availability claim, response promise, or runtime locale fallback is introduced. D3 detail content remains deferred until truthful, privacy-reviewed representative material exists.
+
+
+## D-016 — Public profile routes and an illustrative static tool
+
+- **Date:** 2026-10-15
+- **Status:** Accepted for the profile/Gaming review batch
+- **Decision:** Extend D-015's public-channel boundary with the user's explicitly supplied LinkedIn URL. Reuse authored public-profile links across Home, About, and Contact; retain the uploaded CVs as the source of existing biography. Add a local, illustrative probability experiment to the first Gaming article.
+- **Consequences:** LinkedIn and GitHub have distinct visitor purposes. No private contact details, public CV download, embedded social SDK, live game data, backend, or operating cost is introduced. The probability model must remain explicitly hypothetical and useful without JavaScript. This supersedes the GitHub-only channel choice in D-015, while preserving its other boundaries.

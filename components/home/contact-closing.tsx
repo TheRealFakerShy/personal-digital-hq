@@ -1,8 +1,11 @@
+import { PublicProfiles } from "@/components/public-profiles";
+import type { Locale } from "@/lib/site";
 import type { HomeContent } from "@/lib/home-content";
 
 export function ContactClosing({
-  content,
+  content, locale,
 }: {
+  locale: Locale;
   content: HomeContent["contact"];
 }) {
   return (
@@ -19,14 +22,9 @@ export function ContactClosing({
         <p className="eyebrow">{content.label}</p>
         <h2 id="contact-title">{content.title}</h2>
         <p>{content.body}</p>
-        <a
-          className="button button--primary"
-          href="https://github.com/TheRealFakerShy"
-        >
-          {content.action}
-          <span aria-hidden="true">↗</span>
-        </a>
+        <PublicProfiles locale={locale} compact />
       </div>
     </section>
   );
 }
+

@@ -94,9 +94,10 @@ Add representative case-study, Formula 1 analysis, gaming, and life detail pages
 - [x] Add the first bilingual representative case study for the Kopi & Co prototype sprint.
 - [x] Separate shared team authorship, synthetic academic evidence, AI assistance, and management judgement explicitly.
 - [x] Keep the full prototype and submitted documents out of the public repository until team attribution and publication scope are approved.
-- [ ] Add one privacy-reviewed representative detail page for each of Formula 1, Gaming, and Life.
+- [x] Add the first bilingual Gaming detail with a clearly hypothetical, keyboard-accessible probability experiment.
+- [ ] Add one sourced representative Formula 1 detail and one approved Life detail.
 
-PR #9 revision (15 October): correct detail-route language switching and the three-business-decision brief; distinguish personal/group/retrospective attribution; add full-resolution screenshot viewing, a direct homepage case link, CV-grounded About background, and the current snapshot. Merge and EdgeOne deployment validation remain release steps. See `CONTENT_SOURCES.md` for evidence boundaries.
+PR #9 revision (15 October): correct detail-route language switching and the three-business-decision brief; distinguish personal/group/retrospective attribution; add full-resolution screenshot viewing, a direct homepage case link, CV-grounded About background, and the current snapshot. PR #9 is now squash-merged; production Home, About, and both Kopi detail routes returned HTTP 200 with the expected content on 15 October. See `CONTENT_SOURCES.md` for evidence boundaries.
 
 ## Phase 1 — Product and information architecture
 
@@ -193,3 +194,17 @@ Each capability requires a decision record covering need, data, privacy, moderat
 
 Commerce, payments, and regulated or licensed activity are separate product/compliance decisions and are not implied by this roadmap.
 
+
+## Next release sequence — updated 15 October 2026
+
+The current review batch adds LinkedIn/GitHub discovery across Home, About, and Contact; restrained About reading motion; and the first substantive Gaming article and interactive probability experiment. Both languages ship together. Merge and EdgeOne verification remain release steps.
+
+1. **Make published content easier to explore.** Once several real details exist, add a compact cross-pillar reading index, related-reading paths, and static search only if the inventory warrants it. Prefer useful navigation over empty categories.
+2. **Publish one evidence-led F1 feature.** Select an actual question and season/race, verify primary sources and data reuse conditions, then pair an authored argument with an accessible chart or small static comparison tool. Avoid a live-feed dependency for the first release.
+3. **Give Life a personal visual voice.** Use approved photographs or original writing with captions and image descriptions. Confirm specific public selections before exposing private travel or relationship context.
+4. **Deepen the strongest Work case.** Add verified decision rationale, constraints, and lessons where it improves a visitor's understanding. Add further project cases only with clear personal/team attribution and approved evidence.
+5. **Polish the whole reading system.** Tune typography, transitions, route-specific share imagery, keyboard behavior, and image performance together. Measure production loading and network reach before choosing any additional hosting or monitoring service.
+
+For the F1 batch, the most useful optional input is one race/question you care about; a source-backed editorial direction can otherwise be proposed. For Life, select a small set of public-safe images or one story. New Work cases need final deliverables, your own contribution, team attribution, and the permitted publication scope. A public portrait or a downloadable CV is optional and needs an explicit choice of the public asset; the already uploaded full CVs are not automatically published.
+
+Existing CVs, final Kopi materials, prior first-person discussions, repository decisions, and the supplied LinkedIn URL should be reused before requesting duplicates. Prior conversation retrieval may surface only part of the history; unresolved facts must remain omissions or targeted questions rather than invented continuity.

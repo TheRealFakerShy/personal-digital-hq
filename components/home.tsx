@@ -23,7 +23,8 @@ export function Home({ locale }: { locale: Locale }) {
       <FieldNotes content={content.fieldNotes} />
       <NowSnapshot content={content.now} />
       <JourneyTimeline content={content.journey} />
-      <ContactClosing content={content.contact} />
+      <ContactClosing content={content.contact} locale={locale} />
     </div>
   );
 }
+

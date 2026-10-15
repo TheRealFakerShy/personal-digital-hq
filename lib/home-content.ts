@@ -146,9 +146,10 @@ export const homeContent: Record<Locale, HomeContent> = {
         {
           signal: "gaming",
           label: "Gaming",
-          title: "From first clear to understanding.",
+          href: "/gaming/windows-and-chance",
+          title: "Prepared, still uncertain.",
           summary:
-            "What high-end PvE teaches about iteration, execution, and building a repeatable mental model together.",
+            "A real FFXIV fishing story, layered opportunity, and an experiment in the difference between preparation and luck.",
         },
       ],
     },
@@ -186,7 +187,7 @@ export const homeContent: Record<Locale, HomeContent> = {
     contact: {
       label: "Open channel",
       title: "Ideas travel further in good company.",
-      body: "For thoughtful work, shared interests, or a considered conversation, the public channel is GitHub. No private contact details are published here.",
+      body: "For professional conversations, find me on LinkedIn. For projects and code, follow my public GitHub profile.",
       action: "Visit GitHub / TheRealFakerShy",
     },
   },
@@ -278,9 +279,10 @@ export const homeContent: Record<Locale, HomeContent> = {
         {
           signal: "gaming",
           label: "游戏",
-          title: "从首次通关，到真正理解。",
+          href: "/zh/gaming/windows-and-chance",
+          title: "准备之后，仍有随机。",
           summary:
-            "高难度 PvE 如何教会我们迭代、执行，并共同建立一套可以重复运用的理解。",
+            "从一次真实的 FF14 捕鱼经历出发，拆解机会链，并用小实验理解准备与随机。",
         },
       ],
     },
@@ -309,7 +311,7 @@ export const homeContent: Record<Locale, HomeContent> = {
     contact: {
       label: "保持连接",
       title: "好的想法，在同行中走得更远。",
-      body: "若想交流认真做事的方法、共同兴趣或一个值得展开的话题，可通过 GitHub 找到我。本站不公开私人联系方式。",
+      body: "专业与职业交流可以从 LinkedIn 开始；项目和代码可以通过 GitHub 继续了解。",
       action: "前往 GitHub / TheRealFakerShy",
     },
   },
