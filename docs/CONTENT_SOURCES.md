@@ -1,6 +1,6 @@
 # Public content sources and attribution
 
-Reviewed: 15 October 2026. This record accompanies the PR #9 revision; production changes only after merge.
+Reviewed: 15 October 2026. PR #9 is merged and its production routes were checked on 15 October. The next profile and Gaming batch remains a preview until merge.
 
 ## About
 
@@ -27,3 +27,19 @@ The 15 October snapshot records the final regular semester at NUS, ongoing case 
 ## Efficient release workflow
 
 Group closely related, verified changes into one preview release. Run the quality gate once, then repeat only checks affected by actual failures or subsequent edits. Keep production merge as the user's final release action. Record the exact reviewed commit and distinguish local browser validation from host-level deployment verification.
+
+## Public profiles and About motion
+
+The user explicitly supplied and authorized `https://www.linkedin.com/in/jinglin-ronaldo-li/` on 15 October. Home, About, and Contact share one typed public-profile configuration. LinkedIn is the professional-conversation route; GitHub is the projects-and-code route. The private website repository is not promoted as a contact destination.
+
+LinkedIn returned HTTP 999 during review. No inaccessible profile fields, endorsements, employment updates, or inferred identity matches were copied. The existing uploaded CVs remain the source for biographical summaries. No LinkedIn SDK, tracking embed, scraping dependency, or new runtime service is added.
+
+About section motion progressively enhances visible content and respects reduced motion, preference changes, and route cleanup.
+
+## Gaming: windows and chance
+
+The first bilingual Gaming detail is based on the user's prior first-person Chinese-server FFXIV account: 碧空之心 took at least five or six windows; the successful target catch came immediately after the prerequisite and intuition trigger. It does not publish a complete character history, account assets, housing location, or other players' identities.
+
+The probability experiment is an illustrative constant-probability, independent-window model: `P(at least one success) = 1 - (1 - p)^n`. The initial 20% parameter is hypothetical, not a measured or inferred game catch rate. Percentile window counts are rounded up. A personal success story does not calibrate the model. The interface states these limits beside the controls and retains a labeled fixed example without JavaScript.
+
+No game API, proprietary game imagery, additional dependency, backend, or paid service is introduced. Future game-mechanics guides or current patch-specific claims need separately verified sources.

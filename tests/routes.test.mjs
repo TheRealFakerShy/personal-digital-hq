@@ -89,7 +89,7 @@ test("profile metadata uses the canonical host without duplicating the public id
 });
 
 test("Phase D2 exports six authored, distinct, complete profile documents", async () => {
-  const expected = { en: { about: "Names in the same system", now: "not a live dashboard", contact: "One public channel" }, zh: { about: "同一系统中的名字", now: "不是实时仪表盘", contact: "唯一公开渠道" } };
+  const expected = { en: { about: "Names in the same system", now: "not a live dashboard", contact: "Two ways to start" }, zh: { about: "同一系统中的名字", now: "不是实时仪表盘", contact: "从两条路径开始" } };
   const variants = { about: "identity-map", now: "temporal-ledger", contact: "quiet-threshold" };
   for (const locale of ["en", "zh"]) for (const route of ["about", "now", "contact"]) {
     const html = await rendered(locale, route);
@@ -125,18 +125,18 @@ test("Phase D2 current facts, contact boundary, localization, and discovery stay
   assert.doesNotMatch(source, /\.\.\.en(?:\.|\[)/);
   assert.match(source, /journeyOverline: "Route \/ 04"/);
   assert.match(source, /journeyOverline: "路径 \/ 04"/);
-  assert.match(source, /channelOverline: "GitHub \/ Public context"/);
-  assert.match(source, /channelOverline: "GitHub \/ 公开背景"/);
+  assert.match(source, /channelOverline: "LinkedIn \/ GitHub"/);
+  assert.match(source, /channelOverline: "LinkedIn \/ GitHub"/);
   assert.match(source, /heroMark: heroDateMark\(currentSnapshots\.en\)/);
   assert.match(source, /heroMark: heroDateMark\(currentSnapshots\.zh\)/);
   assert.match(source, /snapshot\.updatedAt\.slice\(5, 7\)/);
   assert.doesNotMatch(source, /Date\.now|new Date/);
   assert.doesNotMatch(component, /同一系统|Names in the same system|唯一公开渠道|One public channel/);
-  assert.doesNotMatch(component, /Route \/ 04|GitHub \/ Public context|09·23/);
+  assert.doesNotMatch(component, /Route \/ 04|LinkedIn \/ GitHub|09·23/);
   assert.match(await rendered("en", "about"), />Route \/ 04</);
   assert.match(await rendered("zh", "about"), />路径 \/ 04</);
-  assert.match(await rendered("en", "contact"), />GitHub \/ Public context</);
-  assert.match(await rendered("zh", "contact"), />GitHub \/ 公开背景</);
+  assert.match(await rendered("en", "contact"), />LinkedIn \/ GitHub</);
+  assert.match(await rendered("zh", "contact"), />LinkedIn \/ GitHub</);
   assert.match(await rendered("en", "now"), />10·15<\/span>/);
   assert.match(await rendered("zh", "now"), />10·15<\/span>/);
 });
