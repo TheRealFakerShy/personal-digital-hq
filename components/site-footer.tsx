@@ -1,8 +1,9 @@
+import Link from "next/link";
 import { VisitorObservatory } from "@/components/visitor-observatory";
 import { BrandMark } from "@/components/brand-mark";
 import type { Locale } from "@/lib/site";
 
 export function SiteFooter({ locale }: { locale: Locale }) {
-  return <><VisitorObservatory locale={locale} /><footer className="site-footer"><p><BrandMark /> · Ronaldo Li / Jinglin Li / 李京霖 · TheFakerShy</p><p>{locale === "en" ? "A resilient, static-first personal home." : "一座可靠、静态优先的个人主页。"}</p></footer></>;
+  return <><VisitorObservatory locale={locale} /><footer className="site-footer"><p><BrandMark /> · Ronaldo Li / Jinglin Li / 李京霖 · TheFakerShy</p><p><Link className="footer-atlas" href={`${locale === "zh" ? "/zh" : ""}/explore`}>{locale === "zh" ? "探索信号图谱" : "Explore the signal atlas"} ↗</Link></p></footer></>;
 }
 

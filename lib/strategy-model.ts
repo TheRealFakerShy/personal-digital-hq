@@ -22,6 +22,21 @@ export function strategySeries(p: StrategyInputs) {
   });
 }
 
+export const sensitivityPits = [10, 15, 20, 25, 30, 35] as const;
+export const sensitivityPaces = [0, .5, 1, 1.5, 2, 2.5, 3] as const;
+
+/** First-lap advantage that exactly recovers the deficit at the chosen finish. */
+export function strategyBreakEven(p: StrategyInputs) {
+  return (p.gap + p.pit) / p.laps + p.traffic - p.trend * (p.laps - 1) / 2;
+}
+
+export function strategySensitivity(p: StrategyInputs) {
+  return sensitivityPits.flatMap(pit => sensitivityPaces.map(pace => {
+    const inputs = { ...p, pit, pace };
+    return { pit, pace, gap: strategySeries(inputs).at(-1)!.gap };
+  }));
+}
+
 export type StrategyState = { current: StrategyInputs; reference: StrategyInputs | null };
 
 /** Both cars are compared over the same horizon and initial deficit. */

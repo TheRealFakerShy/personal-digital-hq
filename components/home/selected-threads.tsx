@@ -39,6 +39,7 @@ export function SelectedThreads({
           </Link>
         ))}
       </div>
+      <Link className="atlas-entry" href={`${locale === "zh" ? "/zh" : ""}/explore`}>{locale === "zh" ? "打开完整信号图谱" : "Open the complete signal atlas"}<span aria-hidden="true">↗</span></Link>
     </section>
   );
 }

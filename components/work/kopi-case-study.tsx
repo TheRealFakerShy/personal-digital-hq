@@ -9,7 +9,7 @@ export function KopiCaseStudy({ content }: { content: KopiCaseContent }) {
 
   return (
     <article id="work-article" tabIndex={-1} className="kopi-case" lang={content.locale === "zh" ? "zh-CN" : "en"}>
-      <header className="kopi-hero">
+      <header className="kopi-hero" data-motion-scene="hero">
         <div className="kopi-hero__topline"><Link href={workHref}>{content.breadcrumb}</Link><span>CASE / 01</span></div>
         <div className="kopi-hero__grid">
           <div className="kopi-hero__copy"><p className="eyebrow">{content.overline}</p><h1>{content.title}</h1><p className="kopi-thesis">{content.thesis}</p><p className="kopi-context">{content.context}</p></div>
@@ -19,12 +19,12 @@ export function KopiCaseStudy({ content }: { content: KopiCaseContent }) {
       </header>
     <ReadingGuide locale={content.locale} kind="work" />
 
-      <section className="kopi-brief" aria-labelledby="kopi-brief-heading">
+      <section className="kopi-brief" data-motion-scene="section" aria-labelledby="kopi-brief-heading">
         <div><p className="eyebrow">{content.ui.brief}</p><h2 tabIndex={-1} data-reading-section="" id="kopi-brief-heading">{content.briefHeading}</h2>{content.briefBody.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
         <ol>{content.decisions.map((decision) => <li key={decision.number}><span>{decision.number}</span><h3>{decision.title}</h3><p>{decision.body}</p></li>)}</ol>
       </section>
 
-      <section className="kopi-system" aria-labelledby="kopi-system-heading">
+      <section className="kopi-system" data-motion-scene="section" aria-labelledby="kopi-system-heading">
         <div className="kopi-section-lead"><p className="eyebrow">{content.systemLabel}</p><h2 tabIndex={-1} data-reading-section="" id="kopi-system-heading">{content.systemHeading}</h2><p>{content.systemBody}</p></div>
         <div className="kopi-screens">{content.screens.map((screen) => <figure key={screen.number}>
           <div className="kopi-screen-frame"><ScreenshotViewer src={screen.image} alt={screen.alt} label={content.ui.enlarge} closeLabel={content.ui.close} originalLabel={content.ui.original} priority={screen.number === "01"} /></div>
@@ -32,7 +32,7 @@ export function KopiCaseStudy({ content }: { content: KopiCaseContent }) {
         </figure>)}</div>
       </section>
 
-      <section className="kopi-lessons" aria-labelledby="kopi-lessons-heading">
+      <section className="kopi-lessons" data-motion-scene="section" aria-labelledby="kopi-lessons-heading">
         <div className="kopi-section-lead kopi-section-lead--dark"><p className="eyebrow">{content.lessonsLabel}</p><h2 tabIndex={-1} data-reading-section="" id="kopi-lessons-heading">{content.lessonsHeading}</h2></div>
         <ol>{content.lessons.map((lesson) => <li key={lesson.number}><div className="kopi-lesson-index"><span>{lesson.number}</span><small>{lesson.label}</small></div><div><h3>{lesson.title}</h3><p>{lesson.body}</p><strong>{lesson.correction}</strong></div></li>)}</ol>
       </section>

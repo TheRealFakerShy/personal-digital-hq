@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { siteUrl } from "@/lib/site";
 import "@/styles/globals.css";
 import "@/styles/experience.css";
+import "@/styles/exploration.css";
 import { themeInit } from "@/lib/theme";
 
 export const metadata: Metadata = {

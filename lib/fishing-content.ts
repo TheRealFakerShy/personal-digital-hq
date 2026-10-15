@@ -16,7 +16,7 @@ export const fishingContent: Record<Locale, FishingContent> = {
     title: "Prepared, still uncertain.",
     thesis: "A fishing window is an opportunity. It is not a promise.",
     introduction: "High-end encounters reward repeatable execution. Fishing adds a different lesson: preparation can improve an attempt without controlling its outcome. Both belong in how I think about mastery.",
-    storyHeading: "One catch: 碧空之心",
+    storyHeading: "One catch: Skyfrond",
     story: [
       "The successful attempt felt almost abrupt. After the prerequisite fish and the intuition trigger, I landed the target on the first cast of that intuition phase. The final moment was short; reaching it had taken at least five or six windows.",
       "That contrast matters. Earlier opportunities could be consumed by the prerequisite, the wrong bite, a mooching detour, or an escape. Counting only the final cast erases the part of the experience that made the catch difficult.",

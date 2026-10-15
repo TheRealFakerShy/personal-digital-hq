@@ -61,9 +61,9 @@ test('Reading-guide handlers clean up on route changes and reduced motion keeps 
   await expect(page.locator('.reading-guide a[aria-current="location"]')).toHaveText('03策略实验台');
   await page.locator('.related-reading a[href="/zh/gaming/windows-and-chance"]').click();
   await expect(page.locator('.reading-guide')).toHaveCount(1);
-  await expect(page.locator('.reading-guide a')).toHaveCount(5);
+  await expect(page.locator('.reading-guide a')).toHaveCount(6);
   await page.locator('.reading-guide nav a').last().click();
-  await expect(page.locator('.reading-guide a[aria-current="location"]')).toHaveAttribute('href','#fishing-learning-title');
+  await expect(page.locator('.reading-guide a[aria-current="location"]')).toHaveAttribute('href','#gaming-context-title');
 });
 
 test('Chapter links work without JavaScript and do not report fictitious reading progress',async({browser})=>{
