@@ -19,7 +19,7 @@ export function CityObservatory({locale}:{locale:Locale}){
   const [a,b]=pair.map(id=>cities.find(city=>city.id===id)!) as [City,City];
   const metric=metrics.find(m=>m.id===metricId)!,left=data[a.id][metric.provider],right=data[b.id][metric.provider],times=commonTimes(left,right),index=Math.min(hour,Math.max(0,times.length-1)),selected=times[index];
   const allValues=times.flatMap(t=>[valueAt(left,metricId,t),valueAt(right,metricId,t)]).filter((v):v is number=>v!==null);
-  const low=allValues.length?Math.min(...allValues):0,high=allValues.length?Math.max(...allValues):1,pad=Math.max((high-low)*.12,1),min=metricId==="temperature_2m"?low-pad:Math.max(0,low-pad),max=high+pad;
+  const low=allValues.length?Math.min(...allValues):0,high=allValues.length?Math.max(...allValues):1,pad=Math.max((high-low)*.12,1),min=metricId==="precipitation_probability"?0:metricId==="temperature_2m"?low-pad:Math.max(0,low-pad),max=metricId==="precipitation_probability"?100:high+pad;
   const x=(i:number)=>56+i/Math.max(1,times.length-1)*700,y=(v:number)=>260-(v-min)/(max-min)*210;
   function path(city:City){const forecast=data[city.id][metric.provider];let connected=false;return times.map((t,i)=>{const v=valueAt(forecast,metricId,t);if(v===null){connected=false;return"";}const command=connected?"L":"M";connected=true;return`${command}${x(i).toFixed(2)} ${y(v).toFixed(2)}`;}).join(" ");}
   function selectCity(slot:0|1,id:CityId){request.current?.abort();request.current=null;setLoading(false);setMessage("");setHour(0);setPair(old=>{const next:[CityId,CityId]=[...old];if(id===old[slot===0?1:0])next[slot===0?1:0]=old[slot];next[slot]=id;return next;});}
