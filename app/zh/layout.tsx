@@ -14,6 +14,7 @@ import "@/styles/race-data.css";
 import "@/styles/field-notebooks.css";
 import "@/styles/life-expansion.css";
 import "@/styles/city-creative.css";
+import "@/styles/systems-fieldbook.css";
 import { themeInit } from "@/lib/theme";
 
 export const metadata: Metadata = {

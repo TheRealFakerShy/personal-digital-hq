@@ -1,6 +1,6 @@
 const origin=new URL(process.argv[2]||'https://www.ronaldoli.com');
 if(!['http:','https:'].includes(origin.protocol)||origin.username||origin.password)throw Error('Provide an HTTP(S) site origin without credentials.');
-const checks=[['/life','field-notes-title'],['/life/play','layer-game-console'],['/life/notes/one-centimetre-short','life-note--tower'],['/gaming/art-notebook','art-collection'],['/explore','content-library']];
+const checks=[['/work/sustainable-education','systems-map'],['/work','project-fieldbook'],['/life','field-notes-title'],['/life/play','layer-game-console'],['/life/notes/one-centimetre-short','life-note--tower'],['/gaming/art-notebook','art-collection'],['/explore','content-library']];
 let failed=false;
 try {
   const url=new URL('/build-info.json',origin);url.searchParams.set('check',String(Date.now()));
