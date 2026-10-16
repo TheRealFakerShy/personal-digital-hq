@@ -1,9 +1,9 @@
 import type { Locale } from "@/lib/site";
 
 type NoteCopy = { category: string; title: string; deck: string; facts: readonly [string, string, string]; paragraphs: readonly string[]; takeaway: string; nextLabel: string };
-export type LifeNote = { slug: string; date: string; motif: "walk" | "kitchen" | "tower" | "interface"; href: string; en: NoteCopy; zh: NoteCopy };
+export type LifeNote = { slug: string; date: string; motif: "walk" | "kitchen" | "tower" | "interface" | "air"; href: string; en: NoteCopy; zh: NoteCopy };
 
-export const lifeNotes: readonly LifeNote[] = [
+const notes: readonly LifeNote[] = [
   {
     slug: "singapore-on-foot", date: "2026-02-06", motif: "walk", href: "/life/notes/singapore-on-foot",
     en: { category: "Singapore / Everyday life", title: "A city, one walk at a time.", deck: "Long walks, Sentosa days and a coconut shake at the end. A small piece of my Singapore routine.", facts: ["Singapore", "February 2026", "On foot"], paragraphs: [
@@ -36,14 +36,14 @@ export const lifeNotes: readonly LifeNote[] = [
   },
   {
     slug: "one-centimetre-short", date: "2026-09-30", motif: "tower", href: "/life/notes/one-centimetre-short",
-    en: { category: "Campus / Teamwork", title: "One centimetre short.", deck: "A spaghetti-and-egg challenge: a 22 cm target, one egg and a structure that reached 21 cm.", facts: ["22 cm target", "21 cm reached", "One egg"], paragraphs: [
-      "Our group chose a target of 22 centimetres with one egg in the Spaghetti & Eggs classroom challenge. We reached 21 centimetres. The best group managed 22 centimetres with one egg. A single centimetre made the comparison very easy to remember.",
+    en: { category: "Campus / Teamwork", title: "A 21-centimetre tower.", deck: "Our group chose option 3A in a spaghetti-and-egg challenge and built a 21 cm structure. What I kept from the experience.", facts: ["Our choice: 3A", "Our result: 21 cm", "Spaghetti & Eggs"], paragraphs: [
+      "Our group chose option 3A in the Spaghetti & Eggs classroom challenge and reached 21 centimetres. The best group reached 22 centimetres with one egg. Those were different configurations; what I remember most is how much I enjoyed working together.",
       "What I enjoyed most was working on something together. The result was visible in front of us, and the difference between an idea and a structure that actually stood up was immediate.",
       "Looking back, an earlier measurement and a test of the structure would have been useful. Once the target is concrete, feedback should be concrete too. An encouraging impression of the design is less helpful than finding out where it bends or how high it really is.",
       "I have kept this small classroom story alongside the more elaborate projects because it gives the same question a physical form: when should we stop discussing a plan and test it? The original browser game linked below takes that question in a different direction, with alignment and shrinking room for error.",
     ], takeaway: "Measure early enough that there is still time to change the structure.", nextLabel: "Try One More Layer" },
-    zh: { category: "校园 / 小组合作", title: "差一厘米。", deck: "一次意面与鸡蛋的搭塔挑战：目标 22 厘米，放一个鸡蛋，最后做到了 21 厘米。", facts: ["目标 22 厘米", "实际 21 厘米", "一个鸡蛋"], paragraphs: [
-      "Spaghetti & Eggs 课堂挑战里，我们组选了 22 厘米、一个鸡蛋的方案，最后搭到了 21 厘米。表现最好的一组做到了 22 厘米，同样放一个鸡蛋。就差这么一厘米，反而特别好记。",
+    zh: { category: "校园 / 小组合作", title: "一座 21 厘米的塔。", deck: "意面与鸡蛋的课堂挑战里，我们选择了 3A 方案，最后搭到 21 厘米。比高度更值得记住的，还有一起动手的过程。", facts: ["选择 3A 方案", "完成 21 厘米", "Spaghetti & Eggs"], paragraphs: [
+      "Spaghetti & Eggs 课堂挑战里，我们组选了 3A 方案，最后搭到了 21 厘米。表现最好的一组做到了 22 厘米，放了一个鸡蛋。方案各有不同，而这次让我最开心的，是大家一起动手的过程。",
       "这次活动最有意思的地方，是大家一起动手。设计到底行不行，东西能不能立住，摆在眼前就知道。讨论时听起来合理的想法，真正搭起来，马上就有了反馈。",
       "回头看，如果更早量一下高度、试一下结构，应该会更有帮助。有了明确的目标，就需要同样具体的检查。觉得它看着还不错，终究不如知道它哪里会弯、到底有多高。",
       "我想把这件小事和正式的项目放在一起，因为它把一个问题变得很直观：什么时候该先停下来试试，再继续完善？下面的原创小游戏换了种玩法，让你在一层层对齐的过程中，感受余量是怎样慢慢变小的。",
@@ -64,8 +64,29 @@ export const lifeNotes: readonly LifeNote[] = [
       "这些反馈都能变成具体的改动。一个更好理解的按钮、一段顺口的中文、一份点开就能读的简历，都会影响访问体验。我希望漂亮的视觉和日常使用中的舒服，能一起越做越好。",
     ], takeaway: "好看的页面，也要经得起反复使用。", nextLabel: "看看这些细节背后的判断" },
   },
+
+  {
+    slug:"a-grey-sky-and-a-longer-question",date:"2026-10-15",motif:"air",href:"/life/notes/a-grey-sky-and-a-longer-question",
+    en:{category:"Singapore / A question worth following",title:"A grey sky, and a longer question.",deck:"A hazy-looking day in Singapore sent me back to a subject I had not thought about for a while: Beijing’s air.",facts:["Singapore · October 2026","An observation, then a question","Readings and time scales"],paragraphs:[
+      "Singapore had been looking grey when I brought up the air quality in October. It also made me realise how long it had been since I had stopped to think about Beijing’s history with haze.",
+      "I wanted to go beyond remembering the bad years. What changed, how much changed, and how should we judge the result? I asked about the history, the policies, the longer-term figures and how the experience had been discussed elsewhere.",
+      "One useful place to start is the measure itself. NEA publishes one-hour PM₂.₅ concentrations alongside the 24-hour PSI. One is a concentration, the other an index; a single hour and an annual average answer different questions.",
+      "The Beijing figures below give that longer view a concrete starting point: 89.5 micrograms per cubic metre in 2013 and 30.5 in 2024, a reduction of 65.9%. That is a substantial change in the annual mean. It is also a reason to keep the year, the unit and the original source attached to the number.",
+      "This is one of the things I enjoy about following a question: an ordinary observation can turn into a much bigger piece of learning. The grey sky was the beginning of the conversation. Understanding what the numbers mean is where the investigation starts to become useful.",
+    ],takeaway:"Keep the unit, the time period and the source beside the number.",nextLabel:"Back to Life & Notes"},
+    zh:{category:"新加坡 / 从一个问题聊起",title:"天空灰蒙蒙的，然后呢？",deck:"新加坡的一天，让我重新想起北京的雾霾，也想认真看看这些年到底发生了什么变化。",facts:["新加坡 · 2026 年 10 月","从眼前的观察出发","读数、单位与时间范围"],paragraphs:[
+      "十月聊起空气质量时，我觉得新加坡最近灰蒙蒙的。顺着这个话题，又想起北京过去的雾霾：好像已经很久没有专门回头想过这件事了。",
+      "我想了解的不只是当年有多严重，还包括后来具体做了什么、改善有多大，以及应该怎样评价。我也想看看，其他地方如何讨论北京的经验，又有哪些东西可以借鉴。",
+      "查这些问题时，先弄懂指标很有帮助。新加坡 NEA 同时发布 1 小时 PM₂.₅ 浓度和 24 小时 PSI；一个是浓度，一个是指数。某一小时的变化和一年平均下来如何，也需要分开看。",
+      "北京的两组历史年均值，给这个问题提供了一个具体起点：2013 年是每立方米 89.5 微克，2024 年是 30.5 微克，下降了 65.9%。这是很明显的长期变化。看这些数字时，我也会把年份、单位和原始来源一起留下来。",
+      "我喜欢这种顺着一个问题继续查下去的过程。最开始只是觉得眼前的天空有点灰，聊着聊着，就会想知道一段历史、一些政策和数字背后的意思。日常里的一个小观察，也能打开很大的话题。",
+    ],takeaway:"看一个数字，也看看它的单位、时间范围和来源。",nextLabel:"回到生活与随笔"},
+  },
 ];
 
+export const lifeNotes = [...notes].sort((a,b)=>b.date.localeCompare(a.date));
 export const noteFor = (slug: string) => lifeNotes.find(note => note.slug === slug);
 export function noteDate(date: string, locale: Locale) { return new Intl.DateTimeFormat(locale === "zh" ? "zh-CN" : "en-GB", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(`${date}T12:00:00Z`)); }
-export function noteNext(note: LifeNote) { return note.motif === "tower" ? "/life/play" : note.motif === "interface" ? "/work#decision-notebook" : lifeNotes[lifeNotes.indexOf(note) + 1].href; }
+export function noteNext(note: LifeNote) {
+  return ({walk:"/life/notes/a-small-kitchen-plan",kitchen:"/life/notes/one-centimetre-short",tower:"/life/play",interface:"/work#decision-notebook",air:"/life"} as const)[note.motif];
+}

@@ -49,8 +49,8 @@ test('Leaving the tab pauses play; resuming is an explicit action',async({page,c
 });
 
 test('Life entry links reach complete stories; language switch keeps the selected story',async({page})=>{
-  await page.goto('/zh/life');await page.getByRole('link',{name:/差一厘米。/}).click();await expect(page).toHaveURL(/\/zh\/life\/notes\/one-centimetre-short$/);await expect(page.getByRole('heading',{level:1})).toHaveText('差一厘米。');await expect(page.locator('.note-body')).toContainText('21 厘米');
-  await page.getByLabel('选择语言').click();await page.getByRole('link',{name:'English',exact:true}).click();await expect(page).toHaveURL(/\/life\/notes\/one-centimetre-short$/);await expect(page.getByRole('heading',{level:1})).toHaveText('One centimetre short.');
+  await page.goto('/zh/life');await page.getByRole('link',{name:/一座 21 厘米的塔。/}).click();await expect(page).toHaveURL(/\/zh\/life\/notes\/one-centimetre-short$/);await expect(page.getByRole('heading',{level:1})).toHaveText('一座 21 厘米的塔。');await expect(page.locator('.note-body')).toContainText('21 厘米');
+  await page.getByLabel('选择语言').click();await page.getByRole('link',{name:'English',exact:true}).click();await expect(page).toHaveURL(/\/life\/notes\/one-centimetre-short$/);await expect(page.getByRole('heading',{level:1})).toHaveText('A 21-centimetre tower.');
 });
 
 test('Decision lenses filter genuine entries, open the reflection and connect to its story',async({page})=>{

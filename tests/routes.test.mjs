@@ -89,7 +89,7 @@ test("profile metadata uses the canonical host without duplicating the public id
 });
 
 test("Phase D2 exports six authored, distinct, complete profile documents", async () => {
-  const expected = { en: { about: "Names in the same system", now: "not a live dashboard", contact: "Two ways to start" }, zh: { about: "你可能见过的几个名字", now: "更新于上方日期", contact: "从两条路径开始" } };
+  const expected = { en: { about: "The names you will see here", now: "What I’m working on and following", contact: "Two ways to start" }, zh: { about: "你可能见过的几个名字", now: "更新于上方日期", contact: "从两条路径开始" } };
   const variants = { about: "identity-map", now: "temporal-ledger", contact: "quiet-threshold" };
   for (const locale of ["en", "zh"]) for (const route of ["about", "now", "contact"]) {
     const html = await rendered(locale, route);
@@ -141,7 +141,7 @@ test("Phase D2 current facts, contact boundary, localization, and discovery stay
   assert.match(source, /heroMark: heroDateMark\(currentSnapshots\.zh\)/);
   assert.match(source, /snapshot\.updatedAt\.slice\(5, 7\)/);
   assert.doesNotMatch(source, /Date\.now|new Date/);
-  assert.doesNotMatch(component, /同一系统|Names in the same system|唯一公开渠道|One public channel/);
+  assert.doesNotMatch(component, /同一系统|The names you will see here|唯一公开渠道|One public channel/);
   assert.doesNotMatch(component, /Route \/ 04|LinkedIn \/ GitHub|09·23/);
   assert.match(await rendered("en", "about"), />Route \/ 04</);
   assert.match(await rendered("zh", "about"), />路径 \/ 04</);
@@ -255,7 +255,7 @@ test("Phase D1 exports eight authored pillar documents with shared semantics and
       assert.match(html, new RegExp(expected[locale][pillar], "i"));
       assert.equal((html.match(/<h1/g) ?? []).length, 1);
       assert.ok(html.indexOf("<h1") < html.indexOf("<h2"));
-      if(pillar === "life") { assert.match(html,/id="field-notes-title"/); assert.equal((html.match(/class="journal-card"/g)??[]).length,4); }
+      if(pillar === "life") { assert.match(html,/id="field-notes-title"/); assert.equal((html.match(/class="journal-card"/g)??[]).length,5); }
       else { assert.equal((html.match(/class="pillar-lenses"/g) ?? []).length, 1); assert.equal((html.match(/class="pillar-thread"/g) ?? []).length, 1); }
       assert.equal((html.match(/class="pillar-related"/g) ?? []).length, 1);
       assert.doesNotMatch(html, /href="#"|href=""|Coming soon|即将推出/);
