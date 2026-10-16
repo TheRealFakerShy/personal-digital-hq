@@ -14,6 +14,7 @@ export const readingGuides = {
     ["reading-title", "The trade-off", "策略权衡"],
     ["strategy-desk", "Strategy desk", "策略实验台"],
     ["sensitivity-title", "Decision map", "策略地图"],
+    ["decision-title", "Decision room", "决策推演"],
     ["lessons-title", "Lessons", "启发"],
     ["strategy-sources", "Sources", "来源"],
     ["formula-1-context-title", "Go deeper", "延伸资料"],

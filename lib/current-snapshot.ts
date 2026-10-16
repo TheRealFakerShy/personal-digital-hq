@@ -35,7 +35,7 @@ const zh = {
   updatedAt: "2026-10-15",
   displayDate: "复核于 2026 年 10 月 15 日",
   items: [
-    { id: "learning", label: "学习", value: "NUS 管理学", detail: "NUS 最后一个常规学期，把管理、数字化转型与结构化问题解决连接起来。", route: "work" },
+    { id: "learning", label: "学习", value: "新加坡国立大学管理学", detail: "在新加坡国立大学（NUS）的最后一个常规学期，把管理、数字化转型与结构化问题解决连接起来。", route: "work" },
     { id: "building", label: "构建", value: "这座个人数字总部", detail: "整理 Kopi & Co 案例，把更具体的经历带进这处公共空间。", route: "about" },
     { id: "following", label: "关注", value: "一级方程式", detail: "关注速度、策略、证据，以及更长的争冠语境。", route: "formula-1" },
     { id: "playing", label: "游玩", value: "最终幻想 XIV 与近期游戏", detail: "在迭代、共同执行与逐步理解中继续练习。", route: "gaming" },

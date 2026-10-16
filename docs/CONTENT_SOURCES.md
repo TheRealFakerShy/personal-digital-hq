@@ -6,7 +6,7 @@ Reviewed: 15 October 2026. PR #9 is merged and its production routes were checke
 
 The user supplied English and Chinese CVs dated 6 August 2026. Public summaries use their education, role descriptions, and dates. The NUS degree remains expected December 2026. Four roles are selected rather than presented as an exhaustive CV.
 
-The PDFs, phone number, email, and internal project improvement estimates are not published. Providing a CV for authoring does not create a downloadable CV endpoint.
+The initial biography release omitted the PDFs, direct contact details and internal improvement estimates. On 16 October 2026 the owner explicitly authorized both complete 20260806 CVs for online reading. The public reader now includes their original experience and estimates, with their original qualifications (internal estimates / expected dates), and removes the contact line containing email and phone. The original PDFs are not served. See the public-reader source record below.
 
 ## Kopi & Co
 
@@ -119,3 +119,31 @@ Official newcomer background was read at `https://na.finalfantasyxiv.com/craftin
 No new personal facts, project hosting claims, private submissions, game assets or photographs are published. LJL distribution files remain outside the static export. The atlas reuses existing approved share cards; all sensitivity inputs remain illustrative.
 
 Validation: formatting, ESLint, TypeScript, static export and 30 static checks passed. The 91-check browser suite passed 90 checks initially; its sole failure was the existing assertion that the last Gaming chapter was still the learning section. The chapter list now ends at the new field guide; that expectation was updated and its focused rerun passed. New checks cover localized fish links/new-tab labeling, atlas filtering and locale transitions, map arithmetic/keyboard application with fixed-A preservation, scene progress/route cleanup/reduced motion, no-JavaScript content and 360–1440 px layouts in both languages/themes. Desktop and mobile screenshots were reviewed. A settled solid-background text audit of 24 page/theme combinations reported zero flagged pairs; gradient/transform visuals were additionally reviewed, and this is not a blanket accessibility certification.
+
+
+## Public CV reading editions — 16 October 2026
+
+Explicit owner request: publish both previously supplied CVs for reading, preferably without a simple download control. Exact originals were retrieved by filename, materialized, extracted, and visually inspected (four pages per language):
+
+- `Jinglin_Li_CV_20260806.pdf` SHA-256 `107599479a3cdf69749b8e3d5e64e94a87ecdd325330a333fe4914c913fedcf3`.
+- `李京霖_中文简历_20260806.pdf` SHA-256 `d2583f775465046dc508a04aa821c0e5e4eee6cc97cee9ddb54c3308a5545085`.
+
+`public/cv/` contains eight locally rendered WebP pages, not the originals. `lib/cv-pages.json` contains text extracted from the same clean derivative. Both remove the complete direct-contact line; the name, LinkedIn, experience, claims and source dates remain. The edition date is visible on all reader routes; the original expected NUS completion date is not silently changed. No new autobiographical material was inferred from other conversations. Full original PDFs and intermediate derivatives remain outside the repository. `scripts/prepare-cv-preview.py` fails closed if the expected contact-line/page structure changes; regeneration requires the original files and a fresh visual/privacy check. PyMuPDF/Pillow are authoring tools, not site runtime dependencies.
+
+Reading previews are not DRM: visible images and text can be saved technically. No native PDF browser toolbar, PDF SDK, Adobe account, obvious CV download action or additional runtime provider is introduced. Layout mode retains the original typography on white paper in both themes; text mode follows the site theme, supports find/highlight and screen readers. All four pages and full text survive without JavaScript.
+
+## Chinese names and F1 companion — 16 October 2026
+
+University names across Chinese Home, Work, About, Now and the Kopi introduction use the owner-supplied Chinese CV names (康奈尔大学、新加坡国立大学、印第安纳大学伯明顿分校); English remains unchanged. Moreau Catholic retains its original name rather than inventing an unverified Chinese school name.
+
+Chinese race prose uses 维斯塔潘 and 汉密尔顿; first mention pairs the full Chinese name with English. Verified against Honda China's own F1 history (`https://www.honda.com.cn/F1-history.html`) and its Max Verstappen announcement (`https://www.honda.com.cn/news/20221010_1.html`); the official F1 Store also uses 刘易斯·汉密尔顿 / 马克斯·维斯塔潘. FIA and DRS are expanded in the Chinese article. Bernie Collins has no newly asserted Chinese transliteration; her former Aston Martin strategy role is explained.
+
+The official F1 article already linked in the context dock identifies the 15 November 2024 F1 Explains episode with Bernie Collins. Episode identity is independently matched on its publisher feed and Apple Podcasts:
+
+- `https://audioboom.com/posts/8607911-inside-the-f1-pit-lane-with-bernie-collins`
+- `https://podcasts.apple.com/us/podcast/inside-the-f1-pit-lane-with-bernie-collins/id1683133020?i=1000677022318`
+- Apple's embed documentation: `https://podcasters.apple.com/support/5619-apple-podcasts-embed-player`.
+
+The player is requested only after a visitor clicks, has no autoplay permission, can be removed to stop it, and has a persistent external episode link. The research fetcher could not load the embed endpoint itself; real playback and regional availability remain a deployment/browser check, not a claimed test result. The authored copy is a brief contextual introduction, not an episode transcript or downloaded audio.
+
+The decision room shares the existing deterministic strategy model. Three conditions have explicit assumptions and no assigned probabilities. No real race telemetry, win likelihood or unseen author experience is fabricated.

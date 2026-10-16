@@ -109,7 +109,7 @@ test("Phase D2 current facts, contact boundary, localization, and discovery stay
     const home = await rendered(locale, "");
     const contact = await rendered(locale, "contact");
     assert.match(now, /<time dateTime="2026-10-15">/);
-    for (const fact of locale === "zh" ? ["NUS 管理学", "这座个人数字总部", "一级方程式", "最终幻想 XIV"] : ["Management at NUS", "This Personal Digital HQ", "Formula 1", "Final Fantasy XIV"]) { assert.match(now, new RegExp(fact)); assert.match(home, new RegExp(fact)); }
+    for (const fact of locale === "zh" ? ["新加坡国立大学管理学", "这座个人数字总部", "一级方程式", "最终幻想 XIV"] : ["Management at NUS", "This Personal Digital HQ", "Formula 1", "Final Fantasy XIV"]) { assert.match(now, new RegExp(fact)); assert.match(home, new RegExp(fact)); }
     assert.match(contact, /href="https:\/\/github\.com\/TheRealFakerShy"/);
     assert.doesNotMatch(contact, /mailto:|tel:|response within|回复时间[^。]*承诺/);
     for (const route of ["about", "now", "contact"]) {
@@ -168,7 +168,7 @@ test("both homepages contain the complete Phase B module sequence and core copy"
   assert.match(english, /Management at NUS/);
   assert.match(english, /<time dateTime="2026-10-15">Reviewed 15 October 2026<\/time>/);
   assert.match(chinese, /三家门店，一个周一决策。/);
-  assert.match(chinese, /NUS 管理学/);
+  assert.match(chinese, /新加坡国立大学管理学/);
   assert.match(chinese, /<time dateTime="2026-10-15">复核于 2026 年 10 月 15 日<\/time>/);
 });
 

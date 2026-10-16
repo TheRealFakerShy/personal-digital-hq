@@ -161,3 +161,54 @@
   .strategy-hero-grid,.strategy-console { display:block; }
   .strategy-lab { break-inside:avoid; }
 }
+
+/* Choice-led stress testing and a deliberately on-demand listening room. */
+.decision-room { padding:var(--space-6) var(--gutter); border-top:1px solid var(--line-strong); background:var(--surface); }
+.decision-room header { max-width:55rem; }
+.decision-room h2,.podcast-room h2 { font-size:var(--step-3); line-height:1.2; letter-spacing:-.04em; margin:1rem 0 1.5rem; }
+.decision-room .eyebrow,.podcast-room .eyebrow { color:var(--formula-1); }
+.decision-room header > p:last-child { color:var(--muted); }
+.decision-horizon { border:0; padding:0; margin:2rem 0 1.5rem; display:flex; gap:.6rem; flex-wrap:wrap; }
+.decision-horizon legend { margin-bottom:.8rem; color:var(--muted); font-size:.8rem; }
+.decision-horizon button,.podcast-actions button { min-height:2.75rem; padding:.7rem 1.2rem; border:1px solid var(--line-strong); border-radius:.3rem; color:var(--text); background:var(--canvas); cursor:pointer; font:inherit; font-size:.85rem; }
+.decision-horizon button[aria-pressed="true"] { background:var(--formula-1); color:var(--canvas); border-color:var(--formula-1); }
+.decision-calls { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.decision-calls button { display:flex; flex-direction:column; align-items:flex-start; gap:.8rem; padding:1.5rem; text-align:left; color:var(--text); background:var(--canvas); border:1px solid var(--line-strong); border-radius:.5rem; cursor:pointer; font:inherit; transition:box-shadow 180ms ease,border-color 180ms ease; }
+.decision-calls button[aria-pressed="true"] { border-color:var(--formula-1); box-shadow:inset 4px 0 var(--formula-1); }
+.decision-calls small { color:var(--formula-1); font:.7rem var(--font-mono); }
+.decision-calls strong { font-size:var(--step-1); }
+.decision-calls span { color:var(--muted); font-size:.9rem; }
+.decision-verdict { min-height:4rem; margin:1.5rem 0; padding:1rem; border-left:2px solid var(--formula-1); font-size:.9rem; background:var(--canvas); }
+.decision-worlds { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+.decision-worlds article { min-width:0; padding:1.5rem; background:var(--canvas); border:1px solid var(--line-strong); border-radius:.4rem; }
+.decision-worlds h3 { font-size:1rem; line-height:1.6; min-height:3.2rem; }
+.decision-worlds svg { display:block; width:100%; height:6rem; overflow:visible; margin:1rem 0; }
+.decision-worlds polyline { fill:none; stroke:var(--formula-1); stroke-width:2; }
+.decision-worlds .decision-zero { stroke:var(--line-strong); stroke-width:1; }
+.decision-worlds .decision-stay { stroke:var(--text); stroke-width:1.5; stroke-dasharray:4 4; }
+.decision-assumptions { color:var(--muted); font:.7rem/1.8 var(--font-mono); }
+.decision-worlds dl { display:grid; gap:.5rem; margin:1.5rem 0; }
+.decision-worlds dl > div { display:flex; justify-content:space-between; gap:.5rem; padding:.65rem; border:1px solid var(--line); border-radius:.25rem; }
+.decision-worlds dl > div[data-picked] { border-color:var(--formula-1); background:color-mix(in srgb,var(--formula-1) 8%,var(--canvas)); }
+.decision-worlds dt { font-size:.75rem; color:var(--muted); }
+.decision-worlds dd { font:.85rem var(--font-mono); margin:0; }
+.decision-worlds a { font-size:.75rem; color:var(--formula-1); }
+.decision-method { margin:1.5rem 0; max-width:95ch; font-size:.8rem; color:var(--muted); }
+.decision-glossary { margin-top:2rem; border-block:1px solid var(--line-strong); padding:1rem 0; }
+.decision-glossary summary { cursor:pointer; padding:.5rem 0; }
+.decision-glossary dl { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem; }
+.decision-glossary dt { font-weight:650; font-size:.9rem; margin:1rem 0; }
+.decision-glossary dd { margin:0; color:var(--muted); font-size:.85rem; }
+.podcast-room { display:grid; grid-template-columns:12rem minmax(0,1fr); gap:2rem; padding:var(--space-5) var(--gutter); border-top:1px solid var(--line-strong); }
+.podcast-wave { display:flex; align-items:center; justify-content:center; gap:4px; height:12rem; padding:1rem; border:1px solid var(--line-strong); border-radius:50%; background:var(--surface); }
+.podcast-wave i { width:3px; background:var(--formula-1); border-radius:1rem; }
+.podcast-room h2 { font-size:var(--step-2); }
+.podcast-room p:not(.eyebrow) { color:var(--muted); max-width:70ch; }
+.podcast-actions { display:flex; align-items:center; flex-wrap:wrap; gap:1rem; margin:1.5rem 0 1rem; }
+.podcast-actions a { font-size:.85rem; color:var(--formula-1); }
+.podcast-room .podcast-notice { font-size:.75rem; }
+.podcast-frame { width:100%; height:250px; border:0; border-radius:12px; grid-column:1 / -1; background:#fff; }
+.decision-room button:disabled,.podcast-actions button:disabled { opacity:.45; cursor:default; }
+@media (max-width:950px) { .decision-worlds { grid-template-columns:1fr; } .decision-worlds h3 { min-height:0; } .decision-worlds svg { max-width:24rem; } .decision-glossary dl { grid-template-columns:1fr; } }
+@media (max-width:600px) { .decision-calls { grid-template-columns:1fr; } .podcast-room { grid-template-columns:1fr; } .podcast-wave { width:8rem; height:8rem; } }
+@media (prefers-reduced-motion:reduce) { .decision-calls button { transition:none; } }

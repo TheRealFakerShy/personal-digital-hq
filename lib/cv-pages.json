@@ -1,0 +1,183 @@
+{
+  "en": {
+    "sourceDate": "2026-08-06",
+    "pages": [
+      {
+        "image": "/cv/en-1.webp",
+        "width": 1547,
+        "height": 2189,
+        "blocks": [
+          "JINGLIN (RONALDO) LI",
+          "LinkedIn: https://www.linkedin.com/in/jinglin-ronaldo-li/",
+          "PROFESSIONAL PROFILE",
+          "Management and systems engineering graduate student with experience spanning business requirements, process \noptimization, internal operations, product engineering, software product design, and data analysis. Skilled at translating \nambiguous policies and stakeholder needs into structured workflows, field definitions, calculation logic, documentation, and \nacceptance criteria, and at coordinating across management, finance, HR, operations, and engineering teams.",
+          "EDUCATION",
+          "National University of Singapore (NUS) Business School, Singapore \nJan 2026 - Expected Dec 2026 \nMaster of Science in Management",
+          "• Focus: General management, digital transformation, consumer insights, negotiation, organizational leadership, and",
+          "structured managerial problem solving. \n• Selected Coursework: Customer Centricity; Negotiations; Understanding Consumers; Digital Transformation in the Era",
+          "of Artificial Intelligence; Managerial Problem Solving; Leading People and Organisations.",
+          "Cornell University, Ithaca, NY, USA \nAug 2022 - Dec 2023 \nMaster of Engineering in Systems Engineering",
+          "• Cumulative GPA: 3.87/4.00 \n• Selected Coursework: Model-Based Systems Engineering; Project Management of Complex Systems; Project",
+          "Management and Leadership for Complex Systems; Systems Architecture; Computational Optimization; Big Data \nTechnologies; Entrepreneurship for Engineers; Design Thinking for Complex Systems.",
+          "Indiana University Bloomington, Bloomington, IN, USA \nAug 2018 - Dec 2021 \nBachelor of Science in Informatics, Business Cognate",
+          "• Cumulative GPA: 3.78/4.00 \n• Selected Coursework: Python Programming; Front-End Web Programming; Database Management with MySQL and",
+          "SQL Server; Sociotechnical Ethics; Microeconomics; Macroeconomics; Accounting and Finance.",
+          "PROFESSIONAL EXPERIENCE",
+          "Hangzhou Huizhi Artificial Intelligence Co., Ltd. \nHangzhou, China \nBusiness Requirements, Documentation & Process Optimization Intern, Marketing Department \nApr 2026 - Jul 2026 \n• Translated management policies and stakeholder input into implementation-ready requirements for 8+ internal",
+          "workflows, including travel and general expense reimbursement, employee loans, maintenance-order billing, contract \ninvoicing and payment, attendance and field-work management, offboarding, AI access authorization, and social \ninsurance/housing fund administration. \n• Produced end-to-end requirements reports, field dictionaries, Excel-based interface mock-ups, calculation flowcharts,",
+          "permission matrices, exception-handling rules, data traceability logic, and acceptance criteria for development and \ntesting. \n• Clarified complex business calculations, including city-transport reimbursement, accommodation and meal-subsidy rules,",
+          "first-in-first-out loan offsetting, maintenance-order settlement and payment traceability, and monthly employee social-\ninsurance changes, converting ambiguous policies into testable system logic. \n• Coordinated with the general manager, marketing, finance, HR/administration, and development/testing teams to validate",
+          "requirements, resolve ambiguities, support development handoffs, and track modules through testing and iteration."
+        ]
+      },
+      {
+        "image": "/cv/en-2.webp",
+        "width": 1547,
+        "height": 2189,
+        "blocks": [
+          "Chengdu Zhonghuan Flow Controls Mfg. Co., Ltd. \nChengdu, China \nInternal Operations & Business Development Assistant \nFeb 2025 - Dec 2025 \n• Supported the executive responsible for internal controls and operations in company-wide management, operational",
+          "review, and process-optimization initiatives across warehouse, production, procurement, material staging, and assembly-\npreparation activities. \n• Analyzed three fiscal years of operating information and helped redesign warehouse and material-planning workflows;",
+          "internal project estimates indicated approximately 30-35% higher warehouse efficiency, up to 50% lower pre-assembly \nerror risk, and about 20% less time spent collecting materials before assembly. \n• Prepared management analyses, progress tracking, and cross-functional follow-up with production, procurement,",
+          "warehouse, and related functions, helping reduce manufacturing-related order-delay risk and improve internal \ncoordination. \n• Accompanied company leadership on domestic and international business trips for market development, customer visits,",
+          "project inspections, and business discussions; captured client and project information and supported subsequent internal \nfollow-up.",
+          "Honeywell (China) Advanced Solutions Co., Ltd. - Global Engineering Services Center \nChongqing, China \nProduct Engineering Intern \nJun 2023 - Aug 2023 \n• Collaborated with a four-member engineering team and six internal stakeholders to design, implement, and test a",
+          "virtualization environment supporting the Honeywell Experion system. \n• Completed a virtualization testing project within five days; the solution was estimated to reduce engineering setup and",
+          "training effort by 15-25 hours and improve hardware utilization by approximately 10-20%. \n• Applied systems engineering and Lean Six Sigma concepts to project decision support and workflow improvement, while",
+          "gaining cross-functional exposure to DCS, PLM, migration services, software/virtual server deployment, and automation \nengineering.",
+          "Diamond Equity Research LLC \nNew York, NY / Remote \nProduct Management & Data Analysis Intern \nOct 2021 \n• Analyzed company KPIs, preferred-stock performance, cash flows, balance sheets, income statements, valuation metrics,",
+          "and expected returns to identify investment opportunities; three recommendations were adopted by the leadership team. \n• Researched business models, competitors, customers, macroeconomic conditions, and growth prospects, synthesizing",
+          "findings through Excel-based analyses and presentation materials. \n• Presented data-supported conclusions and recommendations to the leadership team, supporting investment research and",
+          "portfolio decision making.",
+          "Siemens Industry Software (Shanghai) Co., Ltd. \nShanghai, China \nProduct Design Intern \nJun 2021 - Aug 2021 \n• Gathered and translated client requirements into the initial design of a web-based application for a building-management",
+          "use case, coordinating scope changes and project timelines with stakeholders. \n• Created early-stage interface and front-end prototypes using HTML and CSS, converting construction-management",
+          "requirements into functional product concepts and design documentation. \n• Developed client-specific product statements and requirement documentation, adapting deliverables to sudden additions",
+          "and changes in project scope.",
+          "MAJOR PROJECT & RESEARCH EXPERIENCE",
+          "Cornell University Sustainable Design (CUSD) - Sustainable Education Project \nIthaca, NY \nCommunity Team Lead; Sustainability Team & Building Team Integrator \nFall 2022 - Fall 2023 \n• Contributed across three semesters to a 34-member interdisciplinary team developing a near-self-sustaining and budget-",
+          "conscious school concept for Nepal, integrating community, sustainability, building, budget, and systems perspectives. \n• Led community-oriented coordination and integrated sustainability and building workstreams; analyzed environmental,",
+          "social, economic, construction, and stakeholder factors affecting the feasibility of sustainable education. \n• Developed project reports, plans, design initiatives, systems architecture, construction concepts, and sustainability",
+          "recommendations; contributed to a final report approved by Cornell Systems Engineering and presented to project \nstakeholders.",
+          "Pedestrian Greenway Optimization System - Systems Architecture Research Project \nIthaca, NY \nTeam Research, SYSEN 5400 \nSpring 2023 \n• Applied systems architecture and optimization concepts to evaluate pedestrian-greenway design, operational trade-offs,",
+          "stakeholder needs, and system performance. \n• Used Python and R to generate and analyze randomized datasets, identify system patterns, and support evidence-based",
+          "design conclusions and recommendations."
+        ]
+      },
+      {
+        "image": "/cv/en-3.webp",
+        "width": 1547,
+        "height": 2189,
+        "blocks": [
+          "CUSD Sustainable Education Project Management Plan \nIthaca, NY \nIndividual Project Management Plan, SYSEN 5190 \nFall 2022 \n• Developed an individual project management plan for the ongoing sustainable-education initiative, linking short- and",
+          "long-term milestones with scope, schedule, organizational responsibilities, configuration management, quality \nmanagement, and verification/validation planning. \n• Applied systems engineering and project-management methods to assess project status, risk, governance, stakeholder",
+          "alignment, and execution priorities.",
+          "Common Delivery Process and Service Optimization Project Management Plan \nIthaca, NY \nTeam Project Management Research & Analysis, SYSEN 5930 \nFall 2023 \n• Co-developed a project management plan to optimize a traditional delivery and service process, covering stakeholder",
+          "analysis, needs-to-goals traceability, organizational structure, work breakdown structures, schedule, labor cost, budget, \nand risk management. \n• Integrated systems engineering and project-management methodologies to propose a structured and measurable",
+          "improvement approach for complex service delivery."
+        ]
+      },
+      {
+        "image": "/cv/en-4.webp",
+        "width": 1547,
+        "height": 2189,
+        "blocks": [
+          "ADDITIONAL ACADEMIC PROJECTS",
+          "• Aircraft Landing Risk, Cargo Operations Optimization, and Aviation Accident Analysis - applied systems analysis,",
+          "behavioral modeling, risk assessment, and optimization methods to aviation operations (SYSEN 5200). \n• Model-Based Engineering Tools and INCOSE Analysis - evaluated MBSE tools, modeling approaches, and professional",
+          "systems-engineering frameworks (SYSEN 5100). \n• NYC Citi Bike Availability and Profit Optimization - formulated an optimization model addressing station capacity,",
+          "bicycle availability, parking allocation, and profit objectives (CHEME/SYSEN 6880). \n• Cherry Street Business Improvement District Web and Social-Media Branding - developed design-thinking concepts for",
+          "digital presence, stakeholder engagement, and place branding (SYSEN 5740).",
+          "SKILLS, CERTIFICATIONS & LANGUAGES",
+          "Business Requirements & Process: Business requirements analysis, process mapping, workflow design, field and data-rule \ndefinition, calculation logic, documentation, stakeholder management, cross-functional collaboration, acceptance criteria, \nUAT/test support, and continuous improvement. \nProject & Systems Engineering: Systems architecture, model-based systems engineering, project planning, PMP/SEMP \ndocumentation, WBS, risk management, configuration management, quality management, verification & validation, test \nmanagement, Agile, Scrum, Kanban, and Six Sigma. \nData & Technology: Microsoft Excel, Word, PowerPoint, Access, Python, R, MySQL, SQL Server, HTML, CSS, \nJavaScript, GAMS, virtualization, and basic web application prototyping. \nCertification: INCOSE Associate Systems Engineering Professional (ASEP). \nLanguages: Mandarin Chinese (native); English (fluent).",
+          "SELECTED DELIVERABLES & METHODS",
+          "• Business-analysis deliverables: business requirements reports, field dictionaries, interface mock-ups, process maps,",
+          "calculation flowcharts, decision rules, permission matrices, exception-handling logic, traceability structures, and \nacceptance criteria. \n• Project-management deliverables: stakeholder maps, needs-to-goals traceability, work breakdown structures, schedules,",
+          "budgets, risk plans, configuration and quality plans, and verification/validation strategies. \n• Analytical methods: KPI and trend analysis, financial-statement analysis, optimization modeling, systems architecture,",
+          "randomized data generation, scenario comparison, and evidence-based recommendation development. \n• Collaboration methods: policy review, stakeholder interviews, requirement clarification, cross-functional workshops,",
+          "development handoff, test feedback, issue tracking, and iterative refinement.",
+          "CAREER INTERESTS",
+          "Areas of Interest: Systems engineering management, project/program management, digital transformation, business \nanalysis, enterprise operations, and process optimization."
+        ]
+      }
+    ]
+  },
+  "zh": {
+    "sourceDate": "2026-08-06",
+    "pages": [
+      {
+        "image": "/cv/zh-1.webp",
+        "width": 1547,
+        "height": 2189,
+        "blocks": [
+          "李京霖（Jinglin “Ronaldo” Li）",
+          "LinkedIn（领英）：https://www.linkedin.com/in/jinglin-ronaldo-li/",
+          "个人概述",
+          "具备管理学与系统工程复合背景，拥有业务需求分析、流程优化、内部运营、产品工程、软件产品设计及数据分析\n经验。擅长将模糊制度、复杂计算规则和多方诉求转化为可开发、可测试、可验收的业务流程、字段规则、计算逻\n辑与需求文档，并能够在管理层、财务、人事行政、运营及工程技术团队之间开展跨部门协同。",
+          "教育背景",
+          "新加坡国立大学（NUS）商学院，新加坡 \n2026 年1 月 - 预计2026 年12 月 \n管理学理学硕士",
+          "• 学习方向：综合管理、数字化转型、消费者洞察、商务谈判、组织领导与结构化管理问题解决。 \n• 主要课程：以客户为中心、谈判、消费者洞察、人工智能时代的数字化转型、管理问题解决、人员与组织领导。",
+          "康奈尔大学，美国纽约州伊萨卡 \n2022 年8 月 - 2023 年12 月 \n系统工程工程硕士",
+          "• 累计平均绩点/总平均绩点（Cumulative GPA）：3.87/4.00。 \n• 主要方向：偏向项目管理的系统工程，系统工程非传统意义上的纯理工方向，而更是理论和实际结合的类似于\n六西格玛和项目管理的系统性思维方向。 \n• 主要课程：基于模型的系统工程（偏管理/六西格玛方向非纯工程方向）、复杂系统项目管理、复杂系统项目\n管理与领导力、系统架构、计算优化、大数据技术、工程师创业、复杂系统设计思维。",
+          "印第安纳大学伯明顿分校，美国印第安纳州伯明顿 \n2018 年8 月 - 2021 年12 月 \n信息学理学学士（Business Cognate - 商科复合方向）",
+          "• 累计平均绩点/总平均绩点（Cumulative GPA）：3.78/4.00。 \n• 主要课程：Python 编程、前端网页开发、MySQL 与SQL Server 数据库管理、社会技术伦理、微观经济学、宏\n观经济学、会计与金融。",
+          "工作与实习经历",
+          "杭州慧智人工智能有限公司 \n杭州 \n市场部需求文案与流程优化实习生 \n2026 年4 月 - 2026 年7 月",
+          "• 将公司制度、管理层意见及业务部门需求转化为可开发落地的系统需求，覆盖差旅及其他费用报销、员工借款、\n按维护单结算的维保合同、合同开票与回款、考勤与外出管理、离职优化、AI 授权、社保及公积金信息管理\n等8 项以上内部管理流程。 \n• 独立或主导整理端到端业务需求报告、字段字典、Excel 界面原型、计算流程图、权限矩阵、异常处理规则、\n数据追溯关系和验收标准，为开发和测试提供可直接执行的需求依据。 \n• 梳理市内车费报销、住宿及餐补、借款先进先出冲抵、维护单结算与开票回款追踪、社保公积金月度增减员等\n复杂规则，将口径不清的制度要求拆解为可计算、可校验、可测试的系统逻辑。 \n• 与总经理、市场、财务、人事行政以及开发测试团队持续沟通，完成业务口径确认、需求澄清、开发交底、问\n题反馈及提测跟进，推动多个内部管理模块进入开发或测试阶段。"
+        ]
+      },
+      {
+        "image": "/cv/zh-2.webp",
+        "width": 1547,
+        "height": 2189,
+        "blocks": [
+          "成都中寰流体控制设备股份有限公司 \n成都 \n内控运营与业务拓展实习/助理 \n2025 年2 月 - 2025 年12 月",
+          "• 协助负责公司内控及运营管理的领导推进企业内部管理、经营复盘与流程优化项目，涉及仓储、生产、采购、",
+          "物料准备及装配前作业等环节。 \n• 分析公司近三个财年的运营数据并参与仓储及物料计划流程优化；根据项目内部测算，相关改进使仓储效率提\n升约30%-35%，装配前差错风险降低最高约50%，装配前物料收集耗时减少约20%。 \n• 负责管理分析、项目进度跟踪及生产、采购、仓储等部门之间的协调跟进，协助降低制造环节导致的订单延期\n风险，提升内部协作效率。 \n• 随公司管理层赴国内外开展市场拓展、客户拜访、项目考察及商务交流，记录客户与项目信息，协助后续内部\n研判、资料整理和业务推进。",
+          "霍尼韦尔（中国）高科技有限公司全球工程服务中心 \n重庆 \n产品工程实习生 \n2023 年6 月 - 2023 年8 月",
+          "• 与4 人工程团队及6 名内部业务相关方协作，参与支持Honeywell Experion 系统的虚拟化工程环境设计、实\n施与测试。 \n• 在5 天内完成虚拟化测试项目；项目预计可减少工程配置及培训耗时15-25 小时，并提升约10%-20%的硬件资\n源利用效率。 \n• 运用系统工程与精益六西格玛思路参与项目决策支持和流程优化，并接触DCS、PLM、系统迁移、虚拟服务器\n部署及自动化工程等跨专业业务。",
+          "Diamond Equity Research LLC \n美国纽约 / 远程",
+          "产品管理与数据分析实习生 \n2021 年10 月",
+          "• 分析企业KPI、优先股表现、现金流、资产负债表、利润表、估值指标及预期回报，识别投资机会；提出的3\n项股票建议被管理层采纳。 \n• 研究商业模式、竞争对手、客户、宏观经济环境及增长前景，通过Excel 分析和汇报材料形成结构化研究结论。 \n• 向管理层汇报数据支持的投资判断与建议，为投资研究及组合决策提供依据。",
+          "西门子工业软件（上海）有限公司 \n上海 \n产品设计实习生 \n2021 年6 月 - 2021 年8 月",
+          "• 参与面向楼宇管理场景的Web 应用需求项目，将客户需求转化为初步产品方案，并与相关方协调范围变更和项\n目时间安排。 \n• 使用HTML 与CSS 完成早期界面和前端原型设计，将建设管理中的BMS 需求转化为可演示的产品概念和设计文\n档。 \n• 编写面向客户的产品说明与需求文档，并根据项目过程中临时增加或变化的需求及时调整交付内容。",
+          "主要项目与研究经历",
+          "康奈尔大学可持续设计（CUSD）- 可持续教育项目 \n美国纽约州伊萨卡 \n社区团队负责人；可持续发展团队与建筑团队跨团队协调人 \n2022 年秋 - 2023 年秋",
+          "• 连续三个学期参与由34 名本科生、研究生及导师组成的跨学科团队，为尼泊尔学校设计接近自给自足且兼顾\n预算约束的可持续教育与校园建设方案。 \n• 负责社区视角协调，并整合可持续发展与建筑工作流，分析环境、社会、经济、施工及利益相关方因素对可持\n续教育可行性的影响。 \n• 参与编制项目计划、系统架构、建设方案、设计提案及可持续性建议；最终报告获得康奈尔系统工程项目认可\n并向利益相关方汇报。"
+        ]
+      },
+      {
+        "image": "/cv/zh-3.webp",
+        "width": 1547,
+        "height": 2189,
+        "blocks": [
+          "步行绿道优化系统 - 系统架构研究项目 \n美国纽约州伊萨卡 \n团队研究，SYSEN 5400 \n2023 年春",
+          "• 运用系统架构与优化方法分析步行绿道的设计方案、运行权衡、利益相关方需求及系统绩效。",
+          "• 使用Python 和R 生成并分析随机化数据集，识别系统规律，为设计结论和优化建议提供数据支持。",
+          "CUSD 可持续教育项目管理计划 \n美国纽约州伊萨卡 \n个人项目管理计划，SYSEN 5190 \n2022 年秋",
+          "• 围绕持续推进的可持续教育项目编制个人项目管理计划，将短期与长期里程碑同范围、进度、组织职责、配置",
+          "管理、质量管理及验证确认计划相衔接。 \n• 运用系统工程与项目管理方法分析项目状态、风险、治理机制、利益相关方协同及执行重点。",
+          "通用交付流程与服务优化项目管理计划 \n美国纽约州伊萨卡 \n团队项目管理研究与分析，SYSEN 5930 \n2023 年秋",
+          "• 共同编制传统交付与服务流程优化项目管理计划，涵盖利益相关方分析、需求到目标追溯、组织结构、工作分\n解结构、进度、人工成本、预算及风险管理。 \n• 结合系统工程和项目管理方法，为复杂服务交付提出结构化、可衡量的改进路径。"
+        ]
+      },
+      {
+        "image": "/cv/zh-4.webp",
+        "width": 1547,
+        "height": 2189,
+        "blocks": [
+          "其他学术项目",
+          "• 航空器着陆风险、货运作业优化与航空事故分析：运用系统分析、行为建模、风险评估及优化方法研究航空运\n行问题（SYSEN 5200）。 \n• 基于模型的工程工具及INCOSE 分析：评估MBSE 工具、建模方法和专业系统工程框架（SYSEN 5100）。 \n• 纽约Citi Bike 停车、车辆可用性及利润优化：围绕站点容量、车辆可用性、停车分配和利润目标建立优化模\n型（CHEME/SYSEN 6880）。 \n• Cherry Street 商业改善区网站与社交媒体品牌设计：运用设计思维提出数字化展示、利益相关方互动及区域\n品牌方案（SYSEN 5740）。",
+          "专业技能、认证与语言技能",
+          "业务需求与流程：业务需求分析、流程建模、工作流设计、字段与数据规则定义、计算逻辑、需求文档、利益相关\n方管理、跨部门协同、验收标准、UAT/测试支持及持续改进。",
+          "项目与系统工程：系统架构、基于模型的系统工程、项目规划、PMP/SEMP 文档、WBS、风险管理、配置管理、质量\n管理、验证与确认、测试管理、敏捷、Scrum、看板及六西格玛。",
+          "数据与技术工具：Microsoft Excel、Word、PowerPoint、Access、Python、R、MySQL、SQL Server、HTML、CSS、\nJavaScript、GAMS、虚拟化及基础Web 应用原型。",
+          "专业认证：INCOSE 系统工程师助理认证（Associate Systems Engineering Professional，ASEP）。",
+          "语言能力：中文普通话（母语）；英语（流利）。",
+          "代表性的方法论和解决思路",
+          "• 业务分析：业务需求报告、字段字典表单、界面原型、流程图、计算逻辑、决策规则、权限矩阵、异常处理、\n数据追溯结构及验收标准。 \n• 项目管理：利益相关方规划和示意、需求到目标追溯、工作分解结构、进度与预算、风险计划、配置与质量计\n划、验证与确认策略。 \n• 分析方法：KPI 与趋势分析、财务报表分析、优化建模、系统架构、随机数据生成、场景比较及基于证据的建\n议形成。 \n• 协作方法：制度研究、利益相关方访谈、需求澄清、跨部门研讨、开发交底、测试反馈、问题跟踪及迭代完善。",
+          "求职方向",
+          "重点方向：系统工程管理、项目/项目群管理、数字化转型、业务分析、企业运营及流程优化。"
+        ]
+      }
+    ]
+  }
+}

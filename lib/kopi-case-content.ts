@@ -122,7 +122,7 @@ const en: KopiCaseContent = {
 const zh: KopiCaseContent = {
   locale: "zh",
   breadcrumb: "工作与学习 / 学术案例",
-  overline: "NUS BMS5121 · 原型冲刺 · 第 1 组 · 2026",
+  overline: "新加坡国立大学（NUS）BMS5121 · 原型冲刺 · 第 1 组 · 2026",
   title: "Kopi & Co",
   thesis: "四十分钟不是限制，而是设计任务本身。",
   context: "为区域连锁咖啡运营设计的一套决策支持原型：把十二周门店数据转化为一次可审视、可质疑、可执行的周一运营讨论。",
