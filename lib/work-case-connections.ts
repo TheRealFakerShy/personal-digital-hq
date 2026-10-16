@@ -1,0 +1,9 @@
+import type {Locale} from "@/lib/site";
+export type WorkCaseId="kopi"|"requirements"|"sustainability";
+type CaseCopy={title:string;question:string;focus:string;connection:string;link:string};
+export const workCaseConnections:{id:WorkCaseId;path:string;en:CaseCopy;zh:CaseCopy}[]=[
+  {id:"kopi",path:"/work/kopi-and-co",en:{title:"Kopi & Co",question:"What can this dataset help someone decide?",focus:"A Monday operating decision",connection:"Inspect the prototype, then compare what the individual branch and final group artifact can support.",link:"Read the prototype case"},zh:{title:"Kopi & Co",question:"现有数据，能支持怎样的决定？",focus:"周一运营会议的决策",connection:"先操作原型，再看个人分支和小组终稿的数据分别能回答哪些问题。",link:"阅读原型案例"}},
+  {id:"requirements",path:"/work/requirements-to-rules",en:{title:"From requirements to acceptance",question:"Can the next person implement and check the request?",focus:"A shared rule and a check",connection:"Follow a business request through fields, rules, exception handling and acceptance examples.",link:"Follow the requirements case"},zh:{title:"从需求到验收",question:"别人能照着需求实现，也能照着标准验收吗？",focus:"规则怎么写、结果怎么验",connection:"从业务要求出发，看看字段定义、处理规则、异常流程和验收样例怎样对应。",link:"阅读需求案例"}},
+  {id:"sustainability",path:"/work/sustainable-education",en:{title:"Designing a school as a system",question:"Who and what else does a design choice affect?",focus:"A concept across teams",connection:"Look at community, building, sustainability and budget together, then rehearse a change in the assumptions.",link:"Explore the systems case"},zh:{title:"从社区需求出发，设计一所学校",question:"改动一项设计，还有谁、还有什么会受影响？",focus:"不同团队怎样协调方案",connection:"把社区、建筑、可持续性和预算放在一起考虑，再用假设情境练习处理变更。",link:"阅读系统工程案例"}},
+];
+export const workConnectionsHeading:Record<Locale,string>={en:"Three projects. Three ways to test a decision.",zh:"三个项目，怎样检查自己的判断？"};

@@ -4,14 +4,14 @@ import test from 'node:test';
 
 const articles={work:'work/kopi-and-co','formula-1':'formula-1/the-cost-of-a-stop',gaming:'gaming/windows-and-chance'};
 
-test('All six article exports contain valid native chapter links and a named reading guide',async()=>{
-  for(const prefix of ['', 'zh/']) for(const path of Object.values(articles)) {
+test('All eight article exports contain valid native chapter links and a named reading guide',async()=>{
+  for(const prefix of ['', 'zh/']) for(const path of [...Object.values(articles),'work/sustainable-education']) {
     const html=await readFile(`out/${prefix}${path}.html`,'utf8');
     const guide=html.match(/<aside[^>]*class="reading-guide"[\s\S]*?<\/aside>/)?.[0];
     assert.ok(guide);
     for(const [,id] of guide.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes(`id="${id}"`),`${prefix}${path}: ${id}`);
     assert.match(guide,/aria-label="(?:Article sections|文章章节)"/);
-    assert.match(guide,/>INDEX</);
+    assert.match(guide,/>(?:INDEX|目录)</);
   }
 });
 

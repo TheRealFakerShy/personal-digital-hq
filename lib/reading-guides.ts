@@ -1,6 +1,15 @@
 import type { Locale } from "@/lib/site";
 
 export const readingGuides = {
+  sustainability: [
+    ["systems-context-title", "The project", "项目背景"],
+    ["systems-contributions-title", "My role", "我的参与"],
+    ["systems-deliverables-title", "Plans & deliverables", "计划与成果"],
+    ["systems-map-title", "System map", "关系图"],
+    ["change-rehearsal-title", "Change rehearsal", "变更练习"],
+    ["systems-reflection-title", "Reflection", "项目复盘"],
+    ["systems-sources-title", "Sources", "资料来源"],
+  ],
   work: [
     ["kopi-brief-heading", "The decision", "决策"],
     ["kopi-system-heading", "The prototype", "原型"],

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRef, useState, useSyncExternalStore } from "react";
 import type { Locale } from "@/lib/site";
+import {cvReadingBlocks} from "@/lib/cv-text";
 
 type CvPage = { image: string; width: number; height: number; blocks: string[] };
 const subscribe = () => () => {};
@@ -22,7 +23,8 @@ function Highlight({ text, query }: { text: string; query: string }) {
   return <>{parts}{text.slice(from)}</>;
 }
 
-export function CvReader({ locale, documentLanguage, pages }: { locale: Locale; documentLanguage: Locale; pages: CvPage[] }) {
+export function CvReader({ locale, documentLanguage, pages: sourcePages }: { locale: Locale; documentLanguage: Locale; pages: CvPage[] }) {
+  const pages=sourcePages.map(page=>({...page,blocks:cvReadingBlocks(page.blocks,documentLanguage)}));
   const zh = locale === "zh";
   const ready = useSyncExternalStore(subscribe, client, server);
   const [mode, setMode] = useState<"layout" | "text">("layout");
@@ -71,7 +73,7 @@ export function CvReader({ locale, documentLanguage, pages }: { locale: Locale; 
     {!ready && <p className="cv-reader-note">{zh ? "所有页面和文字均可直接阅读；开启 JavaScript 后可使用缩放、查找与全屏。" : "All pages and text are readable below. Enable JavaScript for zoom, search and fullscreen."}</p>}
     <p className="cv-reader-note">{zh ? "版式区域可独立滚动；手机上建议使用文字阅读。按 Esc 退出浏览器全屏。" : "Scroll inside the document. On a phone, try Text view. Press Esc to leave browser fullscreen."}</p>
     <div ref={stage} className="cv-stage" hidden={mode !== "layout"} tabIndex={0} role="region" aria-label={zh ? "简历原稿版式预览" : "CV original-layout preview"} onScroll={() => syncPage(stage.current)}>
-      {pages.map((p, i) => <figure key={p.image} className="cv-sheet" data-cv-page={i + 1} style={{ width: `${zoom}%` }}><figcaption>{zh ? "第 " : "Page "}{i + 1} / {pages.length}</figcaption><Image unoptimized src={p.image} width={p.width} height={p.height} loading={i === 0 ? "eager" : "lazy"} alt={zh ? `简历第 ${i + 1} 页。完整可访问文字见下方「阅读文字」。` : `CV page ${i + 1}. Accessible text is available under Read the text below.`} /></figure>)}
+      {pages.map((p, i) => <figure key={p.image} className="cv-sheet" data-cv-page={i + 1} style={{ width: `${zoom}%` }}><figcaption>{zh ? "第 " : "Page "}{i + 1} / {pages.length}</figcaption><Image unoptimized src={p.image} width={p.width} height={p.height} loading={i === 0 ? "eager" : "lazy"} alt={zh ? `简历第 ${i + 1} 页。完整文字可在「文字阅读」视图或下方文字区域查看。` : `CV page ${i + 1}. Accessible text is available under Read the text below.`} /></figure>)}
     </div>
     <div ref={text} onScroll={() => syncPage(text.current)} className="cv-text" hidden={mode !== "text" && ready} tabIndex={0} role="region" aria-label={zh ? "简历文字" : "CV text"} lang={documentLanguage === "zh" ? "zh-CN" : "en"}>
       {pages.map((p, i) => <section key={p.image} data-cv-page={i + 1}><h2>{zh ? "第 " : "Page "}{i + 1} / {pages.length}</h2>{p.blocks.map((block, j) => <p key={j}><Highlight text={block} query={search} /></p>)}</section>)}

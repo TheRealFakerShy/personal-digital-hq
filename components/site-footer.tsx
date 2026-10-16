@@ -4,6 +4,6 @@ import { BrandMark } from "@/components/brand-mark";
 import type { Locale } from "@/lib/site";
 
 export function SiteFooter({ locale }: { locale: Locale }) {
-  return <><VisitorObservatory locale={locale} /><footer className="site-footer"><p><BrandMark /> · Ronaldo Li / Jinglin Li / 李京霖 · TheFakerShy</p><p><Link className="footer-atlas" href={`${locale === "zh" ? "/zh" : ""}/explore`}>{locale === "zh" ? "探索信号图谱" : "Explore the signal atlas"} ↗</Link></p></footer></>;
+  return <><VisitorObservatory locale={locale} /><footer className="site-footer"><p><BrandMark /> · Ronaldo Li / Jinglin Li / 李京霖 · TheFakerShy</p><p><Link className="footer-atlas" href={`${locale === "zh" ? "/zh" : ""}/explore`}>{locale === "zh" ? "探索全部内容" : "Explore the signal atlas"} ↗</Link></p></footer></>;
 }
 

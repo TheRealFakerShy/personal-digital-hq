@@ -48,7 +48,7 @@ test('Language switch stays on the strategy article and related reading stays lo
   await page.locator('.language-link').click();
   await expect(page).toHaveURL('/zh'+route);
   await expect(page.locator('h1')).toHaveText('一次进站的代价。');
-  await expect(page.locator('[data-result="catch"]')).toHaveText('圈 21');
+  await expect(page.locator('[data-result="catch"]')).toHaveText('第 21 圈');
   await expect(page.locator('.related-reading a').first()).toHaveAttribute('href','/zh/work/kopi-and-co');
 });
 

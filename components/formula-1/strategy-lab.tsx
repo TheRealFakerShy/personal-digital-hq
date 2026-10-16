@@ -22,14 +22,14 @@ const copy = {
   },
   zh: {
     label: "02 / 可以动手的思想实验", title: "坐上策略席。", intro: "用位置换速度。改变一个假设，看看追及窗口如何移动。", note: "示例假设 · 并非 2019 匈牙利站复盘数据或比赛预测。",
-    pin: "将当前方案固定为 A", clear: "移除对照", reference: "A · 固定假设", exploring: "B · 正在探索", comparison: "对照两份选择", common: "初始差距与剩余圈数共用。调整 B 时，A 的进站损失、速度、趋势及交通假设保持固定。", vs: "终点时 B 与 A 相比", faster: "秒更快", slower: "秒更慢", same: "预计时间相同", sharePair: "分享这组对照",
-    presets: "示例情景", surge: "后程加速", traffic: "交通代价", converge: "胎速趋同",
-    gap: "进站前的差距", pit: "进站通道时间损失", pace: "首圈速度优势", trend: "每圈优势变化量", laps: "剩余圈数", trafficLabel: "每圈交通损失",
-    catch: "首次模拟追及", none: "剩余圈数内未追及", projected: "终点时间差投影", delta: "相比留在赛道的时间收益", lap: "圈", seconds: "秒", behind: "落后", ahead: "领先", equal: "持平", loses: "损失", gains: "收回",
+    pin: "将当前方案固定为 A", clear: "移除对照", reference: "A · 固定假设", exploring: "B · 正在探索", comparison: "比较两套方案", common: "初始差距与剩余圈数共用。调整 B 时，A 的进站损失、速度、趋势及受阻时间假设保持固定。", vs: "终点时 B 与 A 相比", faster: "秒更快", slower: "秒更慢", same: "预计时间相同", sharePair: "分享这组对照",
+    presets: "示例情景", surge: "后程加速", traffic: "车流影响", converge: "胎速趋同",
+    gap: "进站前的差距", pit: "进站通道时间损失", pace: "首圈速度优势", trend: "每圈优势变化量", laps: "剩余圈数", trafficLabel: "每圈受阻损失",
+    catch: "首次模拟追及", none: "剩余圈数内未追及", projected: "预计完赛时间差", delta: "相比留在赛道的时间收益", lap: "圈", seconds: "秒", behind: "落后", ahead: "领先", equal: "持平", loses: "损失", gains: "收回",
     chart: "随已行驶圈数变化的预计差距（秒）", chase: "进站后追击", stay: "留在赛道 · 等速", zero: "追及线", axis: "已行驶圈数", inspect: "检查已行驶圈数", replay: "回放", pause: "暂停", export: "导出情景 CSV", share: "分享当前情景", shareReady: "情景链接已复制。", shareManual: "情景链接已生成，可在下方选中复制。", link: "情景链接", reduced: "已启用减少动态效果。可以拖动圈数滑块检查曲线。", noJs: "启用 JavaScript 后可调整参数。当前固定示例假设差距 2 秒、进站损失 20 秒、剩余 22 圈。",
-    model: "展开模型与逐圈数据", explanation: "留在赛道的基线假定与领跑者等速，因此差距恒定。进站后，速度优势每圈线性变化，并扣除固定的每圈交通损失。随着长距离推进，速度优势可以为正，也可以为负。",
-    formula: "n 圈后差距 = 初始差距 + 进站损失 − n ×（首圈优势 − 交通损失）− 每圈优势变化量 × n × (n − 1) / 2。",
-    boundary: "穿过零点表示模型已收回时间差，不代表完成超车。交点之后仍按相对时间继续投影。暖胎、油量、轮胎悬崖、对手进站、事故及比赛规则均未建模。", recovered: "已收回时间", inputHint: "除圈数外均以秒计。正趋势使优势逐圈增长，负趋势使优势逐圈消退。",
+    model: "展开模型与逐圈数据", explanation: "留在赛道的基线假定与领跑者等速，因此差距恒定。进站后，速度优势每圈线性变化，并扣除固定的每圈受阻损失。随着长距离推进，速度优势可以为正，也可以为负。",
+    formula: "n 圈后差距 = 初始差距 + 进站损失 − n ×（首圈优势 − 受阻损失）− 每圈优势变化量 × n × (n − 1) / 2。",
+    boundary: "穿过零点表示模型已收回时间差，不代表完成超车。追上后，曲线继续显示模型计算的相对时间差。暖胎、油量、轮胎悬崖、对手进站、事故及比赛规则均未建模。", recovered: "已收回时间", inputHint: "除圈数外均以秒计。正趋势使优势逐圈增长，负趋势使优势逐圈消退。",
   },
 } as const;
 
@@ -103,7 +103,7 @@ export function StrategyLab({ locale }: { locale: Locale }) {
     <div className="strategy-console">
       <fieldset className="strategy-inputs" disabled={!hydrated}><legend>{locale === "zh" ? "设置假设" : "Set the assumptions"}</legend><p>{t.inputHint}</p>{keys.map(key => <label key={key} htmlFor={`strategy-${key}`}><span>{key === "traffic" ? t.trafficLabel : t[key]}<output>{p[key].toFixed(key === "trend" ? 2 : key === "laps" ? 0 : 1)}{key !== "laps" && ` ${t.seconds}`}</output></span><input id={`strategy-${key}`} type="range" min={strategyBounds[key][0]} max={strategyBounds[key][1]} step={strategyBounds[key][2]} value={p[key]} onChange={event => update({ ...p, [key]: Number(event.target.value) })} /></label>)}</fieldset>
       <div className="strategy-instruments">
-        <dl className="strategy-results" aria-live="polite" aria-atomic="true"><div><dt>{t.catch}</dt><dd data-result="catch">{catchLap === undefined ? t.none : `${t.lap} ${catchLap}`}</dd></div><div><dt>{t.projected}</dt><dd data-result="gap">{signed(last.gap)}</dd></div><div><dt>{t.delta}</dt><dd data-result="gain">{Math.abs(gain).toFixed(1)} {t.seconds} {gain < 0 ? t.loses : t.gains}</dd></div></dl>
+        <dl className="strategy-results" aria-live="polite" aria-atomic="true"><div><dt>{t.catch}</dt><dd data-result="catch">{catchLap === undefined ? t.none : locale === "zh" ? `第 ${catchLap} 圈` : `${t.lap} ${catchLap}`}</dd></div><div><dt>{t.projected}</dt><dd data-result="gap">{signed(last.gap)}</dd></div><div><dt>{t.delta}</dt><dd data-result="gain">{Math.abs(gain).toFixed(1)} {t.seconds} {gain < 0 ? t.loses : t.gains}</dd></div></dl>
         <figure className="strategy-chart"><figcaption>{t.chart}</figcaption><svg viewBox="0 0 760 350" role="img" aria-label={`${t.chart}. ${t.lap} ${current.lap}: ${signed(current.gap)}.`}>
           {[0, 1, 2, 3].map(i => { const value = high - (high - low) * i / 3; return <g className="strategy-grid" key={i}><line x1="56" x2="724" y1={y(value)} y2={y(value)} /><text x="47" y={y(value) + 4} textAnchor="end">{value.toFixed(0)}</text></g>; })}
           <line className="strategy-zero" x1="56" x2="724" y1={y(0)} y2={y(0)} /><line className="strategy-stay" x1="56" x2="724" y1={y(p.gap)} y2={y(p.gap)} /><polyline className="strategy-chase" points={points} />{referenceRows && <polyline className="strategy-reference-line" points={referenceRows.map(row => `${x(row.lap)},${y(row.gap)}`).join(" ")} />}

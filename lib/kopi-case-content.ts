@@ -144,7 +144,7 @@ const zh: KopiCaseContent = {
   ],
   ui: { brief: "任务约束", disclosure: "过程 / 贡献", can: "能够支持", cannot: "无法支持", response: "设计回应", enlarge: "放大截图", close: "关闭截图", original: "打开完整图片" },
   contributionHeading: "我的贡献：界面背后的判断",
-  contributionIntro: "我的个人原型分支聚焦问题界定、分析规则、AI 辅助迭代与批判性复核。本页展示的三块屏幕属于第 1 组共同完成的最终提交。",
+  contributionIntro: "我的个人原型分支聚焦问题界定、分析规则、AI 辅助迭代与批判性复核。本页展示的三个界面来自第 1 组共同提交的最终原型。",
   contributions: [
     { title: "先弄清数据能回答什么", body: "在个人分支里，我用 504 条门店周度记录分析问题，区分预警条件和排序规则，也检查这些字段能否支持产品或排班建议。" },
     { title: "审视 AI 输出", body: "我检查公式、规则行为、解释、图表与交互状态；修正包括投诉排序的同分处理、夸大的百分比、不合理的负数坐标轴，以及对名单范围表达过度的措辞。" },
@@ -157,7 +157,7 @@ const zh: KopiCaseContent = {
     { title: "后续反思", body: "后续的管理问题解决案例再次分析了这个项目，并引入新的分析框架。这里呈现的是项目结束后的思考。" },
   ],
   systemLabel: "运营界面",
-  systemHeading: "三块屏幕，一条推理链",
+  systemHeading: "三个界面，串起一次决策",
   systemBody: "先选出优先走访的门店，再查看具体问题，最后检查筛选规则。规则一改，42 家门店的结果就重新计算，方便管理者比较调整前后的差别。",
   screens: [
     { number: "01", title: "周一决策", body: "从全部门店中选出三家优先走访，每张卡片说明原因，并给出对应数据。", image: "/work/kopi-and-co/screen-1.webp", alt: "Kopi & Co 周一决策界面，展示三家优先干预门店及行动事项。" },
