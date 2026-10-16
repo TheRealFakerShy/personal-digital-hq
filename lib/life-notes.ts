@@ -37,13 +37,13 @@ const notes: readonly LifeNote[] = [
   {
     slug: "one-centimetre-short", date: "2026-09-30", motif: "tower", href: "/life/notes/one-centimetre-short",
     en: { category: "Campus / Teamwork", title: "A 21-centimetre tower.", deck: "Our group chose option 3A in a spaghetti-and-egg challenge and built a 21 cm structure. What I kept from the experience.", facts: ["Our choice: 3A", "Our result: 21 cm", "Spaghetti & Eggs"], paragraphs: [
-      "Our group chose option 3A in the Spaghetti & Eggs classroom challenge and reached 21 centimetres. The best group reached 22 centimetres with one egg. Those were different configurations; what I remember most is how much I enjoyed working together.",
+      "Our group chose option 3A in the Spaghetti & Eggs classroom challenge and reached 21 centimetres. The best group reached 22 centimetres with one egg. What I remember most is how much I enjoyed working together.",
       "What I enjoyed most was working on something together. The result was visible in front of us, and the difference between an idea and a structure that actually stood up was immediate.",
       "Looking back, an earlier measurement and a test of the structure would have been useful. Once the target is concrete, feedback should be concrete too. An encouraging impression of the design is less helpful than finding out where it bends or how high it really is.",
       "I have kept this small classroom story alongside the more elaborate projects because it gives the same question a physical form: when should we stop discussing a plan and test it? The original browser game linked below takes that question in a different direction, with alignment and shrinking room for error.",
     ], takeaway: "Measure early enough that there is still time to change the structure.", nextLabel: "Try One More Layer" },
     zh: { category: "校园 / 小组合作", title: "一座 21 厘米的塔。", deck: "意面与鸡蛋的课堂挑战里，我们选择了 3A 方案，最后搭到 21 厘米。比高度更值得记住的，还有一起动手的过程。", facts: ["选择 3A 方案", "完成 21 厘米", "Spaghetti & Eggs"], paragraphs: [
-      "Spaghetti & Eggs 课堂挑战里，我们组选了 3A 方案，最后搭到了 21 厘米。表现最好的一组做到了 22 厘米，放了一个鸡蛋。方案各有不同，而这次让我最开心的，是大家一起动手的过程。",
+      "Spaghetti & Eggs 课堂挑战里，我们组选了 3A 方案，最后搭到了 21 厘米。表现最好的一组做到了 22 厘米，放了一个鸡蛋。这次让我最开心的，是大家一起动手的过程。",
       "这次活动最有意思的地方，是大家一起动手。设计到底行不行，东西能不能立住，摆在眼前就知道。讨论时听起来合理的想法，真正搭起来，马上就有了反馈。",
       "回头看，如果更早量一下高度、试一下结构，应该会更有帮助。有了明确的目标，就需要同样具体的检查。觉得它看着还不错，终究不如知道它哪里会弯、到底有多高。",
       "我想把这件小事和正式的项目放在一起，因为它把一个问题变得很直观：什么时候该先停下来试试，再继续完善？下面的原创小游戏换了种玩法，让你在一层层对齐的过程中，感受余量是怎样慢慢变小的。",

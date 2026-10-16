@@ -79,3 +79,16 @@ Canonical section routes are `/work`, `/formula-1`, `/gaming`, `/life`, `/about`
 3. Avoid introducing a service before its value is clear.
 4. Keep private information and secrets out of Git.
 5. Continue testing mainland China and global access before expanding to mainland infrastructure.
+
+
+## Verify the deployed version
+
+`npm run build` also writes `out/build-info.json` with the build timestamp and Git revision when available. It contains no environment variables, branch names or repository URLs.
+
+After the hosting deployment finishes, run:
+
+```sh
+npm run check:deployment -- https://www.ronaldoli.com
+```
+
+The check reads that build identity and probes the Life, game, note, exhibit and directory pages for their expected content. A successful GitHub merge is separate from a successful hosting deployment; a missing page or old build should be checked in the Tencent Cloud deployment logs.

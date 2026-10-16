@@ -98,10 +98,13 @@ for(const locale of ['','/zh']) for(const theme of ['light','dark']) test(`Readi
 test('A chapter followed before hydration becomes active when the reading guide starts',async({page})=>{
   let released=false;const held:import('@playwright/test').Route[]=[];
   await page.route('**/_next/static/**/*.js',route=>{if(released)return route.continue();held.push(route);});
-  await page.goto('/work/kopi-and-co',{waitUntil:'domcontentloaded'});
-  const link=page.locator('.reading-guide nav a').last();await link.click();
-  await expect(page).toHaveURL(/#kopi-disclosure-heading$/);
-  released=true;await Promise.all(held.map(route=>route.continue()));
-  await expect(page.locator('.reading-guide')).toHaveAttribute('data-enhanced','true');
-  await expect(link).toHaveAttribute('aria-current','location');
+  const release=async()=>{released=true;await Promise.allSettled(held.splice(0).map(route=>route.continue()));};
+  try {
+    await page.goto('/work/kopi-and-co',{waitUntil:'domcontentloaded'});
+    const link=page.locator('.reading-guide nav a').last();
+    // A real click can wait for page load. Release held scripts as soon as the native hash changes.
+    await Promise.all([link.click(),(async()=>{await expect(page).toHaveURL(/#kopi-disclosure-heading$/);await release();})()]);
+    await expect(page.locator('.reading-guide')).toHaveAttribute('data-enhanced','true');
+    await expect(link).toHaveAttribute('aria-current','location');
+  } finally { await release(); }
 });
