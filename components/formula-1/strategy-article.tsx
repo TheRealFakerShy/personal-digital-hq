@@ -1,3 +1,4 @@
+import { ArticleConnections } from "@/components/article-connections";
 import { DecisionRoom } from "@/components/formula-1/decision-room";
 import { PodcastRoom } from "@/components/formula-1/podcast-room";
 import { ExploreFurther } from "@/components/explore-further";
@@ -17,7 +18,7 @@ export function StrategyArticle({ locale }: { locale: Locale }) {
         <div className="strategy-orbit" aria-hidden="true"><div className="strategy-orbit-rings"><i /><i /><i /></div><span>POSITION<br />↕<br />PACE</span><strong>48<span>→</span>67</strong><small>HUNGARY / 2019</small></div>
       </div>
     </header>
-    <ReadingGuide locale={locale} kind="formula-1" />
+    <ReadingGuide locale={locale} kind="formula-1" /><ArticleConnections locale={locale} kind="formula-1" />
     <section className="strategy-history" data-motion-scene="section" aria-labelledby="history-title"><p className="eyebrow">{t.history}</p><h2 tabIndex={-1} data-reading-section="" id="history-title">{t.historyTitle}</h2><ol>{t.timeline.map(item => <li key={item.lap}><span className="strategy-lap"><small>{locale === "zh" ? "圈" : "LAP"}</small>{item.lap}</span><div><h3>{item.title}</h3><p>{item.body}</p></div></li>)}</ol><p className="strategy-observation">{t.observation} <a href="#strategy-sources">{locale === "zh" ? "查看来源 ↓" : "See sources ↓"}</a></p></section>
     <section className="strategy-reading" aria-labelledby="reading-title"><div><p className="eyebrow">{t.interpretation}</p><h2 tabIndex={-1} data-reading-section="" id="reading-title">{t.interpretationTitle}</h2></div><div>{t.analysis.map(text => <p key={text}>{text}</p>)}<p className="strategy-bridge">{t.bridge}</p></div></section>
     <StrategyLab locale={locale} /><DecisionRoom locale={locale} />
