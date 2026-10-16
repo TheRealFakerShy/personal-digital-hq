@@ -1,0 +1,10 @@
+import {directoryItems,directoryLabels} from "@/lib/content-directory";
+import {projectFieldbook} from "@/lib/project-fieldbook";
+import {publishedContent} from "@/lib/published-content";
+import type {Locale} from "@/lib/site";
+export type ReadingItem={id:string;path:string;title:Record<Locale,string>;label:Record<Locale,string>};
+const aliases:Record<string,string>={kopi:"work",strategy:"formula-1",windows:"gaming"};
+export const canonicalReadingId=(id:string)=>Object.hasOwn(aliases,id)?aliases[id]:id;
+export const readingCatalogue:ReadingItem[]=[...publishedContent.map(p=>({id:p.id,path:p.path,title:{en:p.en[0],zh:p.zh[0]},label:{en:p.label,zh:p.label}})),...directoryItems.filter(d=>!aliases[d.id]).map(d=>({id:d.id,path:d.href,title:{en:d.en[0],zh:d.zh[0]},label:{en:directoryLabels.en[d.category],zh:directoryLabels.zh[d.category]}})),...projectFieldbook.map(p=>({id:`project-${p.id}`,path:`/work#project-${p.id}`,title:{en:p.en.title,zh:p.zh.title},label:{en:"Project fieldbook",zh:"项目短档案"}}))];
+export const readingItem=(id:string)=>readingCatalogue.find(item=>item.id===canonicalReadingId(id));
+export const featuredReadingIds=publishedContent.map(p=>p.id as string);

@@ -1,0 +1,2 @@
+export type ScheduledSession={name:string;start:string};
+export function scheduledCountdown(sessions:readonly ScheduledSession[],now:number){const ordered=sessions.filter(s=>Number.isFinite(Date.parse(s.start))).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));const next=ordered.find(s=>Date.parse(s.start)>now);if(!next)return{next:null,minutes:0,days:0,hours:0,remainingMinutes:0};const minutes=Math.ceil((Date.parse(next.start)-now)/60000);return{next,minutes,days:Math.floor(minutes/1440),hours:Math.floor(minutes%1440/60),remainingMinutes:minutes%60};}

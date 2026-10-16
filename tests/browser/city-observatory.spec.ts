@@ -4,6 +4,7 @@ import {cities,commonTimes,forecastCsv,forecastUrl,metrics,parseForecast,valueAt
 import {citySnapshot} from '../../lib/city-observatory-feed';
 import snapshot from '../../lib/city-forecast-snapshot.json';
 
+async function chooseCity(page:import('@playwright/test').Page,slot:number,id:string){const picker=page.locator('.city-picker').nth(slot),name=cities.find(c=>c.id===id)![page.url().includes('/zh/')?'zh':'en'];await picker.getByRole('combobox').focus();await picker.getByRole('option',{name:new RegExp(`^${name}`)}).click();}
 const fixtureNow=new Date('2026-10-16T22:00:00Z');
 test('Six city snapshots have validated UTC axes, source units and separate provenance',()=>{
   expect(cities).toHaveLength(6);
@@ -30,7 +31,7 @@ async function mockFeeds(page:import('@playwright/test').Page,mode:'ok'|'partial
 }
 
 for(const prefix of ['', '/zh'])test(`City selection, keyboard timeline, pollutant metrics and local DST offsets work ${prefix||'en'}`,async({page})=>{
-  await page.clock.setFixedTime(fixtureNow);const calls=await mockFeeds(page);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(`${prefix}/life/city-observatory`);const cityA=page.locator('.city-controls select').nth(0);await expect(cityA).toBeEnabled();await cityA.selectOption('ithaca');await page.locator('.city-controls select').nth(1).selectOption('singapore');await expect(page.locator('.city-moment')).toContainText('12');await expect(page.locator('.city-card').first()).toContainText('UTC−04:00');await page.locator('.city-controls select').nth(2).selectOption('precipitation_probability');await expect(page.locator('.city-chart svg text',{hasText:/^100$/})).toHaveCount(1);await page.locator('.city-controls select').nth(2).selectOption('pm2_5');await expect(page.locator('.city-chart figcaption')).toContainText('μg/m³');const range=page.locator('.city-hour-controls input');await range.focus();await page.keyboard.press('ArrowRight');await expect(range).toHaveValue('1');await page.locator('.city-table summary').focus();await page.keyboard.press('Enter');await expect(page.locator('.city-table tbody tr')).toHaveCount(24);expect(calls).toHaveLength(0);expect(errors).toEqual([]);
+  await page.clock.setFixedTime(fixtureNow);const calls=await mockFeeds(page);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(`${prefix}/life/city-observatory`);const cityA=page.locator('.city-picker').nth(0).getByRole('combobox');await expect(cityA).toBeEnabled();await chooseCity(page,0,'ithaca');await chooseCity(page,1,'singapore');await expect(page.locator('.city-moment')).toContainText('12');await expect(page.locator('.city-card').first()).toContainText('UTC−04:00');await page.locator('.city-controls > label select').selectOption('precipitation_probability');await expect(page.locator('.city-chart svg text',{hasText:/^100$/})).toHaveCount(1);await page.locator('.city-controls > label select').selectOption('pm2_5');await expect(page.locator('.city-chart figcaption')).toContainText('μg/m³');const range=page.locator('.city-hour-controls input');await range.focus();await page.keyboard.press('ArrowRight');await expect(range).toHaveValue('1');await page.locator('.city-table summary').focus();await page.keyboard.press('Enter');await expect(page.locator('.city-table tbody tr')).toHaveCount(24);expect(calls).toHaveLength(0);expect(errors).toEqual([]);
 });
 
 test('Updates are explicit, cached, exportable and restore the original saved dataset',async({page})=>{
@@ -39,7 +40,7 @@ test('Updates are explicit, cached, exportable and restore the original saved da
 });
 
 test('Malformed air data retains its saved forecast while other providers can update',async({page})=>{
-  await page.clock.setFixedTime(fixtureNow);const calls=await mockFeeds(page,'partial');await page.goto('/zh/life/city-observatory');await page.getByRole('button',{name:'更新所选城市',exact:true}).click();await expect(page.locator('.city-feedback')).toContainText('3/4');await expect(page.locator('.city-feedback')).toContainText('新加坡 · 空气');await page.locator('.city-controls select').nth(2).selectOption('pm2_5');await expect(page.locator('.city-provenance').first()).toContainText('保存的预报');await expect(page.locator('.city-provenance').last()).toContainText('本次访问中读取');expect(calls).toHaveLength(4);
+  await page.clock.setFixedTime(fixtureNow);const calls=await mockFeeds(page,'partial');await page.goto('/zh/life/city-observatory');await page.getByRole('button',{name:'更新所选城市',exact:true}).click();await expect(page.locator('.city-feedback')).toContainText('3/4');await expect(page.locator('.city-feedback')).toContainText('新加坡 · 空气');await page.locator('.city-controls > label select').selectOption('pm2_5');await expect(page.locator('.city-provenance').first()).toContainText('保存的预报');await expect(page.locator('.city-provenance').last()).toContainText('本次访问中读取');expect(calls).toHaveLength(4);
 });
 
 test('Provider throttling stops immediate repeated requests and leaves readable saved data',async({page})=>{
@@ -47,11 +48,11 @@ test('Provider throttling stops immediate repeated requests and leaves readable 
 });
 
 test('Changing cities aborts an unfinished refresh and ignores its old responses',async({page})=>{
-  await page.clock.setFixedTime(fixtureNow);let release!:()=>void;const gate=new Promise<void>(r=>{release=r;});let started=0;await page.route(/https:\/\/(api|air-quality-api)\.open-meteo\.com\/v1\//,async route=>{if(!new URL(route.request().url()).searchParams.has('hourly'))return route.fallback();started++;await gate;try{await route.fulfill({json:snapshot.singapore.weather.data});}catch{}});await page.goto('/zh/life/city-observatory');await page.getByRole('button',{name:'更新所选城市',exact:true}).click();await expect.poll(()=>started).toBe(4);await page.locator('.city-controls select').first().selectOption('ithaca');release();await expect(page.locator('.city-card').first()).toContainText('伊萨卡');await expect(page.locator('.city-feedback')).toHaveText('');await expect(page.getByRole('button',{name:'更新所选城市',exact:true})).toBeEnabled();await expect(page.locator('.city-provenance').first()).toContainText('保存的预报');
+  await page.clock.setFixedTime(fixtureNow);let release!:()=>void;const gate=new Promise<void>(r=>{release=r;});let started=0;await page.route(/https:\/\/(api|air-quality-api)\.open-meteo\.com\/v1\//,async route=>{if(!new URL(route.request().url()).searchParams.has('hourly'))return route.fallback();started++;await gate;try{await route.fulfill({json:snapshot.singapore.weather.data});}catch{}});await page.goto('/zh/life/city-observatory');await page.getByRole('button',{name:'更新所选城市',exact:true}).click();await expect.poll(()=>started).toBe(4);await chooseCity(page,0,'ithaca');release();await expect(page.locator('.city-card').first()).toContainText('伊萨卡');await expect(page.locator('.city-feedback')).toHaveText('');await expect(page.getByRole('button',{name:'更新所选城市',exact:true})).toBeEnabled();await expect(page.locator('.city-provenance').first()).toContainText('保存的预报');
 });
 
 test('Expired snapshots are labelled, and both cities remain distinct when swapping selections',async({page})=>{
-  await page.clock.setFixedTime(new Date('2027-01-01T00:00:00Z'));await page.goto('/zh/life/city-observatory');await expect(page.locator('.city-provenance').first()).toContainText('时段已结束');await page.locator('.city-controls select').first().selectOption('beijing');await expect(page.locator('.city-controls select').nth(1)).toHaveValue('singapore');
+  await page.clock.setFixedTime(new Date('2027-01-01T00:00:00Z'));await page.goto('/zh/life/city-observatory');await expect(page.locator('.city-provenance').first()).toContainText('时段已结束');await chooseCity(page,0,'beijing');await expect(page.locator('.city-picker').nth(1).getByRole('combobox')).toHaveValue('新加坡');
 });
 
 test('A narrow screen keeps chart labels readable and lets keyboard users scroll the graph',async({page})=>{

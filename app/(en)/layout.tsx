@@ -15,7 +15,9 @@ import "@/styles/field-notebooks.css";
 import "@/styles/life-expansion.css";
 import "@/styles/city-creative.css";
 import "@/styles/city-observatory.css";
+import "@/styles/worldwide-reading.css";
 import "@/styles/systems-fieldbook.css";
+import { languageInit } from "@/lib/language-preference";
 import { themeInit } from "@/lib/theme";
 
 export const metadata: Metadata = {
@@ -28,7 +30,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: themeInit }} /></head>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: languageInit }} /><script dangerouslySetInnerHTML={{ __html: themeInit }} /></head>
       <body>{children}</body>
     </html>
   );
