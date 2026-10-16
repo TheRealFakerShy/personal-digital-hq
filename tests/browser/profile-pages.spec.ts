@@ -26,11 +26,12 @@ test("D2 pages retain complete semantic output without JavaScript", async ({ bro
 
 test("Now is dated, Contact is bounded, and language switches preserve routes", async ({ page }) => {
   await page.goto("/now");
-  await expect(page.locator('time[datetime="2026-10-15"]')).toBeVisible();
+  await expect(page.locator('time[datetime="2026-10-16"]')).toBeVisible();
   await expect(page.locator(".language-link")).toHaveAttribute("href", "/zh/now");
   await page.goto("/contact");
   await expect(page.locator('main a[href="https://github.com/TheRealFakerShy"]')).toBeVisible();
-  await expect(page.locator("main form,main input,main button")).toHaveCount(0);
+  await expect(page.locator("main .inquiry-desk form")).toHaveCount(1);
+  await expect(page.locator(".contact-cues form,.contact-cues input,.contact-channel button")).toHaveCount(0);
 });
 
 test("Contact full-bleed bands do not overflow a stable scrollbar gutter", async ({ page }) => {

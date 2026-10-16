@@ -11,8 +11,8 @@ test('Gaming names are localized and curated exits preserve exact fish identity 
     assert.ok(html.includes('https://ffxiv.consolegameswiki.com/wiki/Skyfrond'));
     assert.ok(html.includes('https://ff14.huijiwiki.com/wiki/物品:碧空之心'));
     const dock=html.match(/<section class="context-dock"[\s\S]*?<\/section>/)?.[0];
-    assert.ok(dock);assert.equal([...dock.matchAll(/class="context-link"/g)].length,5);
-    assert.equal([...dock.matchAll(/target="_blank" rel="noopener noreferrer"/g)].length,5);
+    assert.ok(dock);assert.equal([...dock.matchAll(/class="context-link"/g)].length,prefix ? 7 : 5);
+    assert.equal([...dock.matchAll(/target="_blank" rel="noopener noreferrer"/g)].length,prefix ? 7 : 5);
     assert.doesNotMatch(dock,/<iframe|<script/);
   }
 });

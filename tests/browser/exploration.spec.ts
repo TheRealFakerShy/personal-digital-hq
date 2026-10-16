@@ -6,7 +6,7 @@ test('English Skyfrond and Chinese fish links are localized, labeled, and open i
   for(const prefix of ['', '/zh']) {
     await page.goto(prefix+'/gaming/windows-and-chance');
     await expect(page.locator('#fishing-story-title')).toContainText(prefix?'碧空之心':'Skyfrond');
-    await expect(page.locator('.context-links a')).toHaveCount(5);
+    await expect(page.locator('.context-links a')).toHaveCount(prefix ? 7 : 5);
     await expect(page.locator('.context-links a[href="https://fish.ffmomola.com/#/wiki/fishing/spot/315/fish/52009"]')).toHaveAttribute('target','_blank');
     for(const link of await page.locator('.context-links a').all()) {
       await expect(link).toHaveAttribute('rel','noopener noreferrer');

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BrandMark } from "@/components/brand-mark";
 import { PublicProfiles } from "@/components/public-profiles";
 import type { Locale } from "@/lib/site";
@@ -24,6 +25,7 @@ export function ContactClosing({
         <h2 id="contact-title">{content.title}</h2>
         <p>{content.body}</p>
         <PublicProfiles locale={locale} compact />
+        <Link className="contact-inquiry-link" href={`${locale === "zh" ? "/zh" : ""}/contact#inquiry-desk`}>{locale === "zh" ? "写一封来信" : "Start an inquiry"} ↗</Link>
       </div>
     </section>
   );
