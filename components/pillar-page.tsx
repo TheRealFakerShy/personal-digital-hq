@@ -1,3 +1,6 @@
+import { LifeJournal } from "@/components/life/life-journal";
+import { GameCabinet } from "@/components/gaming/game-cabinet";
+import { DecisionNotebook } from "@/components/work/decision-notebook";
 import { RequirementsCaseEntry } from "@/components/work/requirements-case";
 import { RaidJournal } from "@/components/gaming/raid-journal";
 import { FishingWindowDesk } from "@/components/gaming/fishing-window-desk";
@@ -21,14 +24,15 @@ export function PillarPage({ content }: { content: PillarContent }) {
       <SignalField label={content.ui.instrumentation} variant={content.variant} />
       <div className="pillar-introduction">{content.introduction.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
     </header>
-    <section className="pillar-lenses" data-motion-scene="section" aria-labelledby={`${content.id}-lenses`}>
+    {content.id === "life" ? <LifeJournal locale={locale} /> : <><section className="pillar-lenses" data-motion-scene="section" aria-labelledby={`${content.id}-lenses`}>
       <div className="pillar-section-heading"><p className="eyebrow">{content.ui.lensesOverline}</p><h2 id={`${content.id}-lenses`}>{content.lensesHeading}</h2></div>
       <ol>{content.lenses.map((lens, index) => <li key={lens.title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{lens.title}</h3><p>{lens.body}</p></li>)}</ol>
     </section>
     <section className="pillar-thread" data-motion-scene="section" aria-labelledby={`${content.id}-thread`}>
       <p className="eyebrow">{content.thread.marker}</p><div><h2 id={`${content.id}-thread`}>{content.thread.title}</h2><p>{content.thread.body}</p>{content.thread.href && content.thread.cta ? <Link className="pillar-thread__link" href={content.thread.href}>{content.thread.cta}<span aria-hidden="true">↗</span></Link> : null}</div><aside aria-label={content.ui.evidenceNote}>{content.thread.note}</aside>
     </section>
-    {content.id === "work" ? <><RequirementsCaseEntry locale={locale} /><WorkflowNotebook locale={locale} /><LearningNetwork locale={locale} /></> : content.id === "formula-1" ? <><RaceWeekend locale={locale} /><RaceDataStudio locale={locale} /></> : content.id === "gaming" ? <><RaidJournal locale={locale} /><FishingWindowDesk locale={locale} /></> : null}
+    </>}
+    {content.id === "work" ? <><RequirementsCaseEntry locale={locale} /><WorkflowNotebook locale={locale} /><DecisionNotebook locale={locale} /><LearningNetwork locale={locale} /></> : content.id === "formula-1" ? <><RaceWeekend locale={locale} /><RaceDataStudio locale={locale} /></> : content.id === "gaming" ? <><RaidJournal locale={locale} /><GameCabinet locale={locale} /><FishingWindowDesk locale={locale} /></> : null}
     <nav data-motion-scene="context" className="pillar-related" aria-labelledby={`${content.id}-related`}>
       <p className="eyebrow">{content.ui.relatedOverline}</p><h2 id={`${content.id}-related`}>{content.relatedHeading}</h2>
       <ul>{content.related.map((item) => <li key={item.route}><Link href={hrefFor(locale, item.route)}><span>{navigation[locale][item.route]}</span><small>{item.description}</small><b aria-hidden="true">↗</b></Link></li>)}</ul>

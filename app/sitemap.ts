@@ -1,3 +1,4 @@
+import { lifeNotes } from "@/lib/life-notes";
 import type { MetadataRoute } from "next";
 import { routes, siteUrl } from "@/lib/site";
 export const dynamic = "force-static";
@@ -7,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return { url: `${siteUrl}${path}`, changeFrequency: "monthly" as const, priority: route ? 0.7 : 1 };
   }));
   const caseStudies = ["/formula-1/telemetry", "/zh/formula-1/telemetry", "/gaming/fish-watch", "/zh/gaming/fish-watch", "/work/requirements-to-rules", "/zh/work/requirements-to-rules", "/cv/english", "/cv/chinese", "/zh/cv/english", "/zh/cv/chinese", "/explore", "/zh/explore", "/work/kopi-and-co", "/zh/work/kopi-and-co", "/gaming/windows-and-chance", "/zh/gaming/windows-and-chance", "/formula-1/the-cost-of-a-stop", "/zh/formula-1/the-cost-of-a-stop"].map((path) => ({ url: `${siteUrl}${path}`, changeFrequency: "monthly" as const, priority: 0.8 }));
-  return [...sectionPages, ...caseStudies];
+  const notes = [...lifeNotes.map(note => note.href), "/life/play"].flatMap(path => ["", "/zh"].map(prefix => ({url:`${siteUrl}${prefix}${path}`,changeFrequency:"monthly" as const,priority:0.8})));
+  return [...sectionPages, ...caseStudies, ...notes];
 }
 

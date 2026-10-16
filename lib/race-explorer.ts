@@ -22,10 +22,17 @@ export function explorerRace(session: ExplorerSession, driverData: unknown, lapD
   if (!laps.length || new Set(laps.map(lap => `${lap.number}-${lap.lap}`)).size !== laps.length) throw new Error("laps");
   return { ...session,checkedAt:new Date(now).toISOString(),drivers:drivers.filter(driver => laps.some(lap => lap.number === driver.number)),laps: laps.sort((a,b) => a.number - b.number || a.lap - b.lap) };
 }
+// Some observed feeds encode an asserted pedal channel as 104. Keep those samples;
+// display throttle on a 0–100 scale and brake as a switch, as in the provider schema.
+export const throttlePercent = (value: unknown): number | null => finite(value,0,104)?Math.min(value,100):null;
+export const brakeState = (value: unknown): number | null => value===0?0:value===100||value===104?100:null;
+export function normaliseLap<T extends {samples:number[][]}>(lap:T):T {
+  return {...lap,samples:lap.samples.map(sample=>[sample[0],sample[1],throttlePercent(sample[2]) ?? sample[2],brakeState(sample[3]) ?? sample[3],sample[4]])};
+}
 export function explorerTelemetry(value: unknown, race: ExplorerRace, lap: ExplorerLap): AnalysisLap {
   const driver = race.drivers.find(driver => driver.number === lap.number); if (!driver) throw new Error("driver");
   const start = Date.parse(lap.start);
-  const samples = rows(value, 10000).filter(row => row.session_key === race.session && row.driver_number === lap.number && date(row.date) && Date.parse(row.date) >= start && Date.parse(row.date) <= start + lap.duration * 1000 && finite(row.speed, 0, 400) && finite(row.throttle, 0, 100) && (row.brake === 0 || row.brake === 100) && Number.isSafeInteger(row.n_gear) && finite(row.n_gear, 0, 8)).map(row => [Math.round((Date.parse(row.date as string) - start) * 1000) / 1000000,row.speed as number,row.throttle as number,row.brake as number,row.n_gear as number]).sort((a,b) => a[0] - b[0]);
+  const samples = rows(value, 10000).filter(row => row.session_key === race.session && row.driver_number === lap.number && date(row.date) && Date.parse(row.date) >= start && Date.parse(row.date) <= start + lap.duration * 1000 && finite(row.speed, 0, 400) && throttlePercent(row.throttle) !== null && brakeState(row.brake) !== null && Number.isSafeInteger(row.n_gear) && finite(row.n_gear, 0, 8)).map(row => [Math.round((Date.parse(row.date as string) - start) * 1000) / 1000000,row.speed as number,throttlePercent(row.throttle)!,brakeState(row.brake)!,row.n_gear as number]).sort((a,b) => a[0] - b[0]);
   const unique = samples.filter((sample,index) => !index || sample[0] !== samples[index-1][0]);
   if (unique.length < 20 || unique.at(-1)![0] - unique[0][0] < lap.duration * .8) throw new Error("telemetry");
   return { ...driver,...lap,samples:unique };

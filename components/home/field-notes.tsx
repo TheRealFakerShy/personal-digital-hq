@@ -1,9 +1,14 @@
 import type { HomeContent } from "@/lib/home-content";
+import Link from "next/link";
+import { lifeNotes } from "@/lib/life-notes";
+import type { Locale } from "@/lib/site";
 
 export function FieldNotes({
   content,
+  locale,
 }: {
   content: HomeContent["fieldNotes"];
+  locale: Locale;
 }) {
   return (
     <section
@@ -23,14 +28,16 @@ export function FieldNotes({
         <p>{content.body}</p>
       </div>
       <div className="field-grid">
-        {content.items.map((item, index) => (
-          <article key={item.title} data-c2-note={index + 1}>
+        {lifeNotes.slice(0,3).map((note, index) => (
+          <article key={note.slug} data-c2-note={index + 1}>
             <span>0{index + 1}</span>
-            <h3>{item.title}</h3>
-            <p>{item.body}</p>
+            <h3><Link href={`${locale === "zh" ? "/zh" : ""}${note.href}`}>{note[locale].title}</Link></h3>
+            <p>{note[locale].deck}</p>
           </article>
         ))}
       </div>
+      <Link className="field-notes-more" href={`${locale === "zh" ? "/zh" : ""}/life`}>{locale === "zh" ? "翻阅全部生活札记" : "Open all field notes"} ↗</Link>
     </section>
   );
 }
+

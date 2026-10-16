@@ -2,13 +2,14 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { TelemetryComparison } from "@/components/formula-1/telemetry-comparison";
-import saved from "@/lib/race-lab-snapshots.json";
-import { circuitChinese, lapKey, type ExplorerRace, type ExplorerSession } from "@/lib/race-explorer";
+import bundled from "@/lib/race-lab-snapshots.json";
+import { circuitChinese, lapKey, normaliseLap, type ExplorerRace, type ExplorerSession } from "@/lib/race-explorer";
 import { loadExplorerLap, loadExplorerRace, loadExplorerSeason } from "@/lib/race-explorer-feed";
 import { driverChinese } from "@/lib/race-weekend";
 import { lapTime, telemetryCsv, type AnalysisLap } from "@/lib/race-analysis";
 import { useHydrated } from "@/lib/use-hydrated";
 import type { Locale } from "@/lib/site";
+const saved=bundled.map(race=>({...race,laps:race.laps.map(normaliseLap)}));
 function storedRace(index: number): ExplorerRace { const race=saved[index];return { ...race,drivers:race.laps.filter((lap,i,all) => all.findIndex(other => other.number===lap.number)===i).map(({number,code,name,team}) => ({number,code,name,team})) }; }
 function defaults(race: ExplorerRace) { const sorted=[...race.laps].sort((a,b) => a.duration-b.duration);const a=sorted.find(lap => race.drivers.find(driver => driver.number===lap.number)?.code==="VER")??sorted[0];const b=sorted.find(lap => lap.number!==a.number && race.drivers.find(driver => driver.number===lap.number)?.code==="LEC")??sorted.find(lap => lapKey(lap)!==lapKey(a))??a;return [lapKey(a),lapKey(b)]; }
 const initial=storedRace(0), initialKeys=defaults(initial);

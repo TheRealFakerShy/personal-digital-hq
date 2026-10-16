@@ -255,8 +255,8 @@ test("Phase D1 exports eight authored pillar documents with shared semantics and
       assert.match(html, new RegExp(expected[locale][pillar], "i"));
       assert.equal((html.match(/<h1/g) ?? []).length, 1);
       assert.ok(html.indexOf("<h1") < html.indexOf("<h2"));
-      assert.equal((html.match(/class="pillar-lenses"/g) ?? []).length, 1);
-      assert.equal((html.match(/class="pillar-thread"/g) ?? []).length, 1);
+      if(pillar === "life") { assert.match(html,/id="field-notes-title"/); assert.equal((html.match(/class="journal-card"/g)??[]).length,4); }
+      else { assert.equal((html.match(/class="pillar-lenses"/g) ?? []).length, 1); assert.equal((html.match(/class="pillar-thread"/g) ?? []).length, 1); }
       assert.equal((html.match(/class="pillar-related"/g) ?? []).length, 1);
       assert.doesNotMatch(html, /href="#"|href=""|Coming soon|即将推出/);
       for (const sibling of ["work", "formula-1", "gaming", "life"].filter((id) => id !== pillar)) {
@@ -297,9 +297,9 @@ test("Phase D1 localization is explicit and supplies localized UI instrumentatio
   for (const locale of ["en", "zh"]) {
     for (const pillar of ["work", "formula-1", "gaming", "life"]) {
       const html = await rendered(locale, pillar);
-      assert.match(html, new RegExp(`>${labels[locale].lenses}<`));
+      if(pillar !== "life") assert.match(html, new RegExp(`>${labels[locale].lenses}<`));
       assert.match(html, new RegExp(`>${labels[locale].related}<`));
-      assert.match(html, new RegExp(`aria-label="${labels[locale].evidence}"`));
+      if(pillar !== "life") assert.match(html, new RegExp(`aria-label="${labels[locale].evidence}"`));
       assert.match(html, new RegExp(`>${instrumentation[pillar].replaceAll("/", "\\/")}<`));
     }
   }
