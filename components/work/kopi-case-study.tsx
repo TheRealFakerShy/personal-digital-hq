@@ -1,3 +1,4 @@
+import { ArticleConnections } from "@/components/article-connections";
 import { ReadingGuide } from "@/components/reading-guide";
 import { RelatedReading } from "@/components/related-reading";
 import Link from "next/link";
@@ -17,7 +18,7 @@ export function KopiCaseStudy({ content }: { content: KopiCaseContent }) {
         </div>
         <dl className="kopi-facts">{content.facts.map((fact) => <div key={fact.label}><dt>{fact.value}</dt><dd>{fact.label}</dd></div>)}</dl>
       </header>
-    <ReadingGuide locale={content.locale} kind="work" />
+    <ReadingGuide locale={content.locale} kind="work" /><ArticleConnections locale={content.locale} kind="work" />
 
       <section className="kopi-brief" data-motion-scene="section" aria-labelledby="kopi-brief-heading">
         <div><p className="eyebrow">{content.ui.brief}</p><h2 tabIndex={-1} data-reading-section="" id="kopi-brief-heading">{content.briefHeading}</h2>{content.briefBody.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>

@@ -1,5 +1,8 @@
 "use client";
 
+import { ConceptAtlas } from "@/components/concept-atlas";
+import { ReadingTrails } from "@/components/reading-trails";
+import { ReadingList } from "@/components/reading-list";
 import Image from "next/image";
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
@@ -17,9 +20,11 @@ export function ArticleAtlas({ locale }: { locale: Locale }) {
   const prefix = zh ? "/zh" : "";
   return <article className="article-atlas">
     <header className="atlas-hero" data-motion-scene="atlas"><p className="eyebrow">{zh ? "探索 / 已发布的故事与实验" : "Explore / Published stories & experiments"}</p><h1>{zh ? "从一个问题，走向另一种可能。" : "Follow a question. Find another possibility."}</h1><p>{zh ? "三个不同的现场，一种持续的好奇。选择你关心的问题，从阅读走进可以亲手检验的想法。" : "Three different arenas. One continuous curiosity. Choose a question, then move from reading to testing an idea yourself."}</p><div className="atlas-count" aria-hidden="true"><strong>03</strong><span>{zh ? "故事 / 案例" : "STORIES / STUDIES"}</span></div></header>
+    <div className="atlas-shortcuts"><a href="#concept-atlas-title">{zh ? "按概念探索" : "Explore by idea"} ↓</a><a href="#reading-trails-title">{zh ? "跟随主题路线" : "Follow a reading trail"} ↓</a><a href="#reading-list">{zh ? "稍后阅读清单" : "Your reading list"} ↓</a></div>
     <section className="atlas-catalogue" aria-labelledby="atlas-catalogue-title"><div className="atlas-catalogue-top"><h2 id="atlas-catalogue-title">{zh ? "让好奇决定方向。" : "Let curiosity choose the route."}</h2><div className="atlas-filters" role="group" aria-label={zh ? "按兴趣筛选" : "Filter by interest"}>{(["all", "work", "formula-1", "gaming"] as const).map(id => <button type="button" key={id} disabled={!ready} aria-pressed={filter === id} onClick={() => setFilter(id)}>{labels[locale][id]} <span>{id === "all" ? "03" : "01"}</span></button>)}</div></div><p className="atlas-result" role="status">{zh ? `${entries.length} 篇已发布内容` : `${entries.length} published ${entries.length === 1 ? "story" : "stories"}`}</p>
       <div className="atlas-grid">{entries.map(item => <Link className="atlas-card" data-signal={item.id} data-motion-scene="card" key={item.id} href={`${prefix}${item.path}`}><div className="atlas-card-image"><Image src={`/social/${item.id}-${locale}.png`} alt="" width={1200} height={630} unoptimized loading="lazy" /></div><div className="atlas-card-copy"><span className="eyebrow">{item.label}</span><h3>{item[locale][0]}</h3><p>{item[locale][1]}</p><small>{item[locale][2]}</small><span className="atlas-card-action">{zh ? "沿这条线索阅读" : "Follow this thread"}<i aria-hidden="true">↗</i></span></div></Link>)}</div>
     </section>
+    <ConceptAtlas locale={locale} /><ReadingTrails locale={locale} /><ReadingList locale={locale} />
     <section className="atlas-laboratory" data-motion-scene="context" aria-labelledby="atlas-lab-title"><div><p className="eyebrow">{zh ? "动手试一试 / 两个实验" : "Try a question / Two experiments"}</p><h2 id="atlas-lab-title">{zh ? "改变一个假设，看看世界如何变化。" : "Change an assumption. Watch the outcome move."}</h2><p>{zh ? "这些实验公开模型与边界，让一次交互产生真正可解释的反馈。" : "Both experiments expose their assumptions and boundaries, so the feedback is something you can reason about."}</p></div><div><Link href={`${prefix}/formula-1/the-cost-of-a-stop#strategy-desk`}>{zh ? "用速度换回位置" : "Trade pace for position"}<span>STRATEGY ↗</span></Link><Link href={`${prefix}/gaming/windows-and-chance#probability-title`}>{zh ? "准备之后还有多少随机？" : "How much uncertainty remains?"}<span>PROBABILITY ↗</span></Link></div></section>
   </article>;
 }
