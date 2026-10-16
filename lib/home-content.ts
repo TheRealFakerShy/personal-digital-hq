@@ -157,7 +157,7 @@ export const homeContent: Record<Locale, HomeContent> = {
     fieldNotes: {
       label: "Life field notes",
       title: "A wider aperture.",
-      body: "Long walks in Singapore, a practical dinner plan and a classroom challenge that ended one centimetre short.",
+      body: "Long walks in Singapore, a practical dinner plan and a classroom tower that reached 21 cm.",
       items: [
         {
           title: "Places",
@@ -291,7 +291,7 @@ export const homeContent: Record<Locale, HomeContent> = {
     fieldNotes: {
       label: "生活现场",
       title: "把视野拉得更宽。",
-      body: "在新加坡走路，琢磨晚饭怎么做，也记下课堂挑战里差的一厘米。生活里具体的小事，都值得留一点位置。",
+      body: "在新加坡走路，琢磨晚饭怎么做，也记下课堂上那座 21 厘米的塔。生活里具体的小事，都值得留一点位置。",
       items: [
         { title: "地点", body: "记录在新加坡生活和读书的日常。" },
         { title: "物件", body: "聊聊真正用得顺手、愿意一直留着的东西。" },

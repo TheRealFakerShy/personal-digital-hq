@@ -13,6 +13,7 @@ import "@/styles/fish-watch.css";
 import "@/styles/race-data.css";
 import "@/styles/field-notebooks.css";
 import "@/styles/life-expansion.css";
+import "@/styles/city-creative.css";
 import { themeInit } from "@/lib/theme";
 
 export const metadata: Metadata = {
