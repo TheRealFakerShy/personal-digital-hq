@@ -1,3 +1,4 @@
+import { PortraitInvitation } from "@/components/portrait-invitation";
 import { ContactClosing } from "@/components/home/contact-closing";
 import { FieldNotes } from "@/components/home/field-notes";
 import { Hero } from "@/components/home/hero";
@@ -20,6 +21,7 @@ export function Home({ locale }: { locale: Locale }) {
       <IdentityAndThesis identity={content.identity} thesis={content.thesis} />
       <SignalStoryEngine content={content.signalEngine} locale={locale} />
       <SelectedThreads content={content.selectedThreads} locale={locale} />
+      <PortraitInvitation locale={locale} />
       <FieldNotes content={content.fieldNotes} />
       <NowSnapshot content={content.now} />
       <JourneyTimeline content={content.journey} />
