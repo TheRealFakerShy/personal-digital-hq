@@ -31,7 +31,10 @@ export function ReadingGuide({ locale, kind }: { locale: Locale; kind: ReadingGu
       const start = Math.max(0, bounds.top + window.scrollY - offset);
       const end = bounds.bottom + window.scrollY - window.innerHeight;
       const percent = Math.round(Math.min(1, Math.max(0, (window.scrollY - start) / Math.max(1, end - start))) * 100);
-      const active = targets.filter(target => target.getBoundingClientRect().top <= offset + 10).at(-1)?.id ?? targets[0]?.id ?? "";
+      // A native jump may happen before hydration supplies the measured offset.
+      // Keep a visible heading active within one navigation row of reading space.
+      const readingBand = offset + Math.max(10, rail!.offsetHeight);
+      const active = targets.filter(target => target.getBoundingClientRect().top <= readingBand).at(-1)?.id ?? targets[0]?.id ?? "";
       setPosition(previous => previous.percent === percent && previous.active === active && previous.enhanced ? previous : { percent, active, enhanced: true });
       if (active !== lastActive) {
         const nav = rail!.querySelector("nav");
@@ -45,10 +48,11 @@ export function ReadingGuide({ locale, kind }: { locale: Locale; kind: ReadingGu
     observer.observe(article); observer.observe(header); observer.observe(rail);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
+    window.addEventListener("hashchange", schedule);
     schedule();
     return () => {
       observer.disconnect(); cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule);
+      window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); window.removeEventListener("hashchange", schedule);
       article.style.removeProperty("--reading-offset"); rail.style.removeProperty("--reader-top");
     };
   }, [kind, locale]);

@@ -92,20 +92,18 @@ test('Device denial retains the IP estimate and weather can recover after provid
   await expect(page.locator('.weather-result')).toContainText('28°C');
 });
 
-test('Every public surface fits the light palette, full header, and observatory in both languages', async ({ page }) => {
+for (const width of [1440,1024,768,390,375]) test(`Public surfaces retain the light palette, header and observatory at ${width}px`, async ({ page }) => {
   const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
   await page.emulateMedia({colorScheme:'light'});
-  await page.addInitScript(()=>localStorage.setItem('ronaldo-theme','light'));
-  for(const width of [1440,1024,768,390,375]) {
-    await page.setViewportSize({width,height:900});
-    for(const prefix of ['', '/zh']) for(const route of ['', '/work','/formula-1','/gaming','/life','/about','/now','/contact','/work/kopi-and-co','/gaming/windows-and-chance']) {
-      await page.goto(`${prefix}${route}`||'/');
-      await expect(page.locator('html')).toHaveAttribute('data-theme','light');
-      expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
-      await expect(page.locator('.brand')).toBeVisible();
-      await expect(page.locator('.header-utilities a').first()).toBeVisible();
-      await expect(page.locator('.visitor-observatory')).toBeVisible();
-    }
+  await page.addInitScript(()=>{if(window===window.top)localStorage.setItem('ronaldo-theme','light');});
+  await page.setViewportSize({width,height:900});
+  for(const prefix of ['', '/zh']) for(const route of ['', '/work','/formula-1','/gaming','/life','/about','/now','/contact','/work/kopi-and-co','/gaming/windows-and-chance','/formula-1/telemetry','/gaming/fish-watch']) {
+    await page.goto(`${prefix}${route}`||'/');
+    await expect(page.locator('html')).toHaveAttribute('data-theme','light');
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
+    await expect(page.locator('.brand')).toBeVisible();
+    await expect(page.locator('.header-utilities a').first()).toBeVisible();
+    await expect(page.locator('.visitor-observatory')).toBeVisible();
   }
   expect(errors).toEqual([]);
 });

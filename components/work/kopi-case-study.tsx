@@ -2,6 +2,7 @@ import { ArticleConnections } from "@/components/article-connections";
 import { ReadingGuide } from "@/components/reading-guide";
 import { RelatedReading } from "@/components/related-reading";
 import Link from "next/link";
+import { PrototypeViewer } from "@/components/work/prototype-viewer";
 import { ScreenshotViewer } from "@/components/work/screenshot-viewer";
 import type { KopiCaseContent } from "@/lib/kopi-case-content";
 
@@ -32,6 +33,8 @@ export function KopiCaseStudy({ content }: { content: KopiCaseContent }) {
           <figcaption><span>{screen.number}</span><div><h3>{screen.title}</h3><p>{screen.body}</p><a className="kopi-evidence-download" href={screen.image} download>{content.locale === "zh" ? "下载此图" : "Download this screen"} ↓</a></div></figcaption>
         </figure>)}</div>
       </section>
+
+      <PrototypeViewer locale={content.locale} />
 
       <section className="kopi-lessons" data-motion-scene="section" aria-labelledby="kopi-lessons-heading">
         <div className="kopi-section-lead kopi-section-lead--dark"><p className="eyebrow">{content.lessonsLabel}</p><h2 tabIndex={-1} data-reading-section="" id="kopi-lessons-heading">{content.lessonsHeading}</h2></div>
