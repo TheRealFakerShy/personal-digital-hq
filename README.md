@@ -91,4 +91,4 @@ After the hosting deployment finishes, run:
 npm run check:deployment -- https://www.ronaldoli.com
 ```
 
-The check reads that build identity and probes the Life, game, note, exhibit and directory pages for their expected content. A successful GitHub merge is separate from a successful hosting deployment; a missing page or old build should be checked in the Tencent Cloud deployment logs.
+The check reads that build identity and probes the Work case and project fieldbook as well as the Life, game, note, exhibit and directory pages for their expected content. A successful GitHub merge is separate from a successful hosting deployment; a missing page or old build should be checked in the Tencent Cloud deployment logs.

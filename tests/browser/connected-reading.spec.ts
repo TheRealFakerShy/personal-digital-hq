@@ -7,7 +7,7 @@ const race='/formula-1/the-cost-of-a-stop';
 
 test('Concept selection supports keyboard, history, reload, localized URLs and exact passage handoff',async({page})=>{
   await page.goto('/explore');
-  const choice=page.locator('.concept-controls button').nth(2);await choice.focus();await page.keyboard.press('Space');
+  const choice=page.locator('.concept-controls button').nth(2);await expect(choice).toBeEnabled();await choice.focus();await expect(choice).toBeFocused();await page.keyboard.press('Space');
   await expect(page).toHaveURL('/explore#concept=uncertainty');await expect(page.locator('.concept-definition h3')).toHaveText('Uncertainty');await expect(page.locator('.concept-connections a')).toHaveCount(2);
   await page.locator('.concept-controls button').nth(4).click();await page.goBack();await expect(choice).toHaveAttribute('aria-pressed','true');
   await page.reload();await expect(choice).toHaveAttribute('aria-pressed','true');

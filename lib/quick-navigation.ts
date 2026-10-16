@@ -7,6 +7,8 @@ export type NavigationEntry = { id: string; href: string; title: string; detail:
 export function navigationEntries(locale: Locale): NavigationEntry[] {
   const zh = locale === "zh", other = zh ? "en" : "zh", prefix = zh ? "/zh" : "";
   const entries: NavigationEntry[] = [
+    {id:"sustainable-education",href:`${prefix}/work/sustainable-education`,title:zh?"Cornell 可持续教育案例":"Cornell sustainable education case",detail:zh?"社区、建筑与可持续性整合；系统关系图与变更演练":"Community, building and sustainability; a system map and change rehearsal",category:zh?"案例":"Case",keywords:"CUSD Nepal school systems 康奈尔 尼泊尔 学校 可持续教育 系统工程",featured:true},
+    {id:"project-fieldbook",href:`${prefix}/work#project-fieldbook`,title:zh?"跨项目短档案":"The project fieldbook",detail:zh?"六项工程、运营、产品与地方品牌经历":"Six engineering, operations, product and place-branding notes",category:zh?"项目":"Projects",keywords:"Cornell greenway delivery Citi Bike Cherry Street Honeywell Siemens 绿道 配送 地方品牌 霍尼韦尔 西门子"},
     { id: "home", href: hrefFor(locale), title: navigation[locale].home, detail: "Ronaldo Li / Jinglin Li / 李京霖", category: zh ? "页面" : "Page", keywords: "home 首页 主页" },
     ...routes.map(route => ({ id: route, href: hrefFor(locale, route), title: navigation[locale][route], detail: route === "about" ? (zh ? "背景、经历与人物侧写" : "Background, experience and perspectives") : navigation[other][route], category: zh ? "页面" : "Page", keywords: `${navigation[other][route]} ${route} ${route === "about" ? "profile 简介 教育 经历" : ""}` })),
     { id: "explore", href: `${prefix}/explore`, title: zh ? "探索全部内容" : "Explore all stories", detail: zh ? "案例、概念、主题路线与阅读清单" : "Stories, concepts, trails and your reading list", category: zh ? "探索" : "Explore", keywords: "explore atlas 探索 图谱", featured: true },
