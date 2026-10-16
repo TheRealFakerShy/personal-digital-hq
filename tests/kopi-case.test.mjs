@@ -4,7 +4,7 @@ import test from "node:test";
 
 const cases = [
   ["out/work/kopi-and-co.html", "Forty minutes is not the limitation", "/zh/work/kopi-and-co"],
-  ["out/zh/work/kopi-and-co.html", "四十分钟不是限制", "/work/kopi-and-co"],
+  ["out/zh/work/kopi-and-co.html", "四十分钟，准备好", "/work/kopi-and-co"],
 ];
 
 test("Kopi & Co case-study routes are exported with reciprocal language discovery", async () => {
@@ -19,3 +19,4 @@ test("Kopi & Co case-study routes are exported with reciprocal language discover
 test("Kopi & Co evidence images are present", async () => {
   await Promise.all([1, 2, 3].map((number) => access(`public/work/kopi-and-co/screen-${number}.webp`)));
 });
+

@@ -196,9 +196,9 @@ export const homeContent: Record<Locale, HomeContent> = {
     lang: "zh-CN",
     hero: {
       overline: "Ronaldo Li · 个人数字总部",
-      title: "一颗心智，四种信号。",
-      statement: "从系统、策略与故事出发，以四种视角持续理解事物如何运转。",
-      primary: "探索四种信号",
+      title: "四种热爱，同一个我。",
+      statement: "记录我的工作与学习，也聊赛车、游戏和生活中的好奇与热爱。",
+      primary: "从兴趣开始",
       secondary: "认识 Ronaldo",
     },
     identity: {
@@ -211,56 +211,56 @@ export const homeContent: Record<Locale, HomeContent> = {
       ],
     },
     thesis: {
-      label: "连接命题",
-      title: "领域不同，理解事物的本能相同。",
-      body: "系统揭示连接，策略指明方向，故事让答案值得被记住。",
+      label: "贯穿其中的好奇心",
+      title: "领域不同，好奇心相通。",
+      body: "把问题想清楚，把选择做扎实，也把过程好好讲出来。",
     },
     signalEngine: {
-      label: "01—04 / 信号系统",
-      title: "四种信号，共享同一条思考主线。",
-      stageCaption: "一颗心智 / 四种视角",
+      label: "01—04 / 我的四个领域",
+      title: "做事的方式，也藏在热爱里。",
+      stageCaption: "同一个我 / 四种视角",
       items: [
         {
           id: "work",
           label: "工作与学习",
           kicker: "系统 / 决策",
-          thesis: "把复杂问题转化为真正可用的决定。",
+          thesis: "把复杂问题理清，让下一步更好做决定。",
           proof:
-            "康奈尔大学工程硕士与新加坡国立大学（NUS）管理学硕士塑造了这套视角。Kopi & Co 将它用于一张 42 家门店的运营网络，让周一决策透明可解释。",
+            "从康奈尔的系统工程到 NUS 的管理学，我一直在学习如何把分析落到实际问题上。Kopi & Co 就是一次尝试：用 42 家门店的数据，帮助管理者安排周一的重点工作。",
           link: "进入工作与学习",
         },
         {
           id: "formula-1",
           label: "一级方程式",
           kicker: "速度 / 取舍",
-          thesis: "终点排名只是阅读比赛的起点。",
+          thesis: "除了谁赢了，我还想知道为什么。",
           proof:
-            "速度与策略必须放进争冠语境。证据先行，并始终区分赛道观察与个人解读。",
+            "看圈速、轮胎和进站，也看车手的选择如何影响一场比赛、一个赛季。",
           link: "进入一级方程式",
         },
         {
           id: "gaming",
           label: "游戏",
           kicker: "迭代 / 精进",
-          thesis: "真正的执行力，来自不断加深的理解。",
+          thesis: "从第一次打过，到每一次都打好。",
           proof:
-            "以 TheFakerShy 之名进入《最终幻想 XIV》高难度 PvE：反复练习、协同执行，并理解从首次通关到稳定掌握之间的距离。",
+            "在《最终幻想 XIV》里，我是 TheFakerShy。打高难、研究远敏、翻 Logs，也会守着鱼皇窗口，等一条迟迟不来的鱼。",
           link: "进入游戏",
         },
         {
           id: "life",
           label: "生活与随笔",
-          kicker: "地点 / 留心",
-          thesis: "在目标之外，也认真感受生活的纹理。",
+          kicker: "城市 / 日常",
+          thesis: "也给日常的小事留点位置。",
           proof:
-            "新加坡是此刻的章节：科技与用心挑选的物件，餐桌与街道，以及值得记下的观察和交谈。",
+            "最近在新加坡读书。课余会留意好用的科技产品、好吃的一餐，以及街头和交谈中值得记下的小事。",
           link: "进入生活与随笔",
         },
       ],
     },
     selectedThreads: {
-      label: "精选线索 / 03",
-      title: "值得继续追踪的问题。",
+      label: "精选内容 / 03",
+      title: "从这几个故事开始。",
       items: [
         {
           signal: "work",
@@ -268,7 +268,7 @@ export const homeContent: Record<Locale, HomeContent> = {
           href: "/zh/work/kopi-and-co",
           title: "三家门店，一个周一决策。",
           summary:
-            "一个把透明规则、门店证据与每周运营选择连接起来的学术原型。",
+            "一个课程小组项目：用门店数据筛选问题，再把分析做成管理者能直接使用的原型。",
         },
         {
           signal: "formula-1",
@@ -276,33 +276,33 @@ export const homeContent: Record<Locale, HomeContent> = {
           href: "/zh/formula-1/the-cost-of-a-stop",
           title: "一次进站的代价。",
           summary:
-            "从 2019 匈牙利站出发，亲手调整假设，检验一次进站后的追及条件。",
+            "回看 2019 年匈牙利站，试着调整圈速与进站参数，看看汉密尔顿为什么追得上。",
         },
         {
           signal: "gaming",
           label: "游戏",
           href: "/zh/gaming/windows-and-chance",
-          title: "准备之后，仍有随机。",
+          title: "准备之后，还要等一口。",
           summary:
-            "从一次真实的 FF14 捕鱼经历出发，拆解机会链，并用小实验理解准备与随机。",
+            "从钓起碧空之心的经历，聊聊前置、窗口、脱钩，以及准备之外的运气。",
         },
       ],
     },
     fieldNotes: {
       label: "生活现场",
       title: "把视野拉得更宽。",
-      body: "并非所有重要之物都以项目或分析出现。有些信号，只需要认真在场。",
+      body: "值得记住的，不只有项目和成绩。也有一顿饭、一条街，以及和朋友聊到忘记时间的晚上。",
       items: [
-        { title: "地点", body: "新加坡，以及仍在展开的当下章节。" },
-        { title: "物件", body: "科技与那些经得起选择、值得留下的东西。" },
-        { title: "片刻", body: "餐食、街道、观察与值得带往以后的一段交谈。" },
+        { title: "地点", body: "记录在新加坡生活和读书的日常。" },
+        { title: "物件", body: "聊聊真正用得顺手、愿意一直留着的东西。" },
+        { title: "片刻", body: "好吃的一餐，路上的见闻，还有值得记住的对话。" },
       ],
     },
     now: currentSnapshots.zh,
     journey: {
       label: "个人旅程",
-      title: "这是一条路径，不是一份简历。",
-      body: "每一处都拓宽了视野：新的学科、新的问题，也带来重新理解全局的方法。",
+      title: "一路走来。",
+      body: "从加利福尼亚、布卢明顿、伊萨卡到新加坡，每一段学习和生活都改变了我看问题的方式。",
       items: [
         { place: "Moreau Catholic", location: "加利福尼亚" },
         { place: "印第安纳大学伯明顿分校", location: "布卢明顿" },
@@ -312,8 +312,8 @@ export const homeContent: Record<Locale, HomeContent> = {
     },
     contact: {
       label: "保持连接",
-      title: "好的想法，在同行中走得更远。",
-      body: "专业与职业交流可以从 LinkedIn 开始；项目和代码可以通过 GitHub 继续了解。",
+      title: "有共同的兴趣，或想一起做点什么？",
+      body: "欢迎聊合作、工作机会，也欢迎交流赛车、游戏和生活。",
       action: "前往 GitHub / TheRealFakerShy",
     },
   },

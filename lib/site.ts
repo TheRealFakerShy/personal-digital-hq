@@ -25,12 +25,12 @@ export const pages = {
     contact: ["Contact", "Professional conversations through LinkedIn, and projects through GitHub."],
   },
   zh: {
-    work: ["工作与学习", "构建系统，持续学习，并记录将它们连接起来的每一次决定。"],
-    "formula-1": ["一级方程式", "从计时线之间，理解策略、工程与赛场故事。"],
-    gaming: ["游戏", "竞技思维、共同世界，以及作为严肃创意语言的游戏。"],
-    life: ["生活与随笔", "记录观察、去过的地方、影像，以及值得保留的微弱信号。"],
-    about: ["关于", "Ronaldo Li 是李京霖（Jinglin Li）的公开身份，LJL 是连接四种信号的视觉标记。"],
-    now: ["此刻", "一份带有日期、由人工复核的当前注意力快照。"],
+    work: ["工作与学习", "分析问题、设计系统，把想法做成可以使用的方案。"],
+    "formula-1": ["一级方程式", "从圈速、轮胎和进站策略，读懂一场比赛。"],
+    gaming: ["游戏", "高难、职业研究与捕鱼：我在国服 FF14 的长期兴趣。"],
+    life: ["生活与随笔", "城市、科技、美食，以及值得记下的日常小事。"],
+    about: ["关于", "认识李京霖，也叫 Jinglin 和 Ronaldo。学习、工作和兴趣，都在这里。"],
+    now: ["此刻", "看看我最近在学什么、做什么，又在关注什么。"],
     contact: ["联系", "通过 LinkedIn 开展专业交流，通过 GitHub 关注项目。"],
   },
 } satisfies Record<Locale, Record<RouteKey, readonly [string, string]>>;

@@ -35,7 +35,7 @@ test('Gaming navigation and probability experiment update from actual keyboard i
   await page.locator('.language-menu summary').click();
     await page.locator('.language-link').click();
   await expect(page).toHaveURL(/\/zh\/gaming\/windows-and-chance$/);
-  await expect(page.locator('.probability-lab')).toContainText('不是 FF14 实测掉率');
+  await expect(page.locator('.probability-lab')).toContainText('假想的每窗成功率');
 });
 
 test('New surfaces fit mobile and desktop and About motion responds to reduced-motion preference', async ({ page }) => {

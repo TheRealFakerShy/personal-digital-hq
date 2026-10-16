@@ -9,6 +9,8 @@ import "@/styles/portrait-navigation.css";
 import "@/styles/signal-expansion.css";
 import "@/styles/cv-entry.css";
 import "@/styles/personal-expansion.css";
+import "@/styles/fish-watch.css";
+import "@/styles/race-data.css";
 import { themeInit } from "@/lib/theme";
 
 export const metadata: Metadata = {

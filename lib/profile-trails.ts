@@ -15,7 +15,7 @@ export const profileTrails: { id: string; signal: string; en: [string, string]; 
   { id: "mastery", signal: "gaming", en: ["How I keep improving", "Shared execution in a raid. Preparation and chance at the water."], zh: ["我如何持续精进", "副本中的共同执行，水边的准备与随机。"], stops: [
     { path: "/gaming#raid-journal", en: ["Meet the player", "Physical ranged, high-end encounters and a linked Logs profile."], zh: ["先认识玩家", "远敏、高难经历，以及可继续查看的 Logs。"] },
     { path: "/gaming/windows-and-chance#fishing-story-title", en: ["Read the catch", "Why the final cast does not tell the whole story."], zh: ["再读一次钓获", "为什么最后一杆不能概括整个过程。"] },
-    { path: "/gaming#fishing-windows", en: ["Watch the next window", "A native clock for selected fishing conditions."], zh: ["看看下一个窗口", "精选鱼种的站内环境窗口时钟。"] },
+    { path: "/gaming/fish-watch", en: ["Watch the next window", "Weather windows for all 36 legendary fish."], zh: ["看看下一个窗口", "看看鱼皇的下一次窗口，还有我尚未完成的目标。"] },
   ] },
 ];
 export function trailPath(path: string, locale: Locale) { return `${locale === "zh" ? "/zh" : ""}${path}`; }

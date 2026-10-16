@@ -54,7 +54,7 @@ export async function fetchRaceSnapshot(now: number, signal: AbortSignal, reques
   }
   return { checkedAt: new Date(now).toISOString(), source: "OpenF1", upcoming, recent };
 }
-export const driverChinese: Record<string, string> = { VER: "维斯塔潘", LEC: "勒克莱尔", HAM: "汉密尔顿", NOR: "诺里斯", PIA: "皮亚斯特里", RUS: "拉塞尔", ANT: "安东内利", ALO: "阿隆索", STR: "斯特罗尔", GAS: "加斯利", OCO: "奥康", BEA: "贝尔曼", HAD: "哈贾尔", LAW: "劳森", ALB: "阿尔本", SAI: "塞恩斯", HUL: "霍肯伯格", BOR: "博托莱托", PER: "佩雷兹", BOT: "博塔斯", COL: "科拉平托", LIN: "林德布拉德" };
+export const driverChinese: Record<string, string> = { TSU: "角田裕毅", VER: "维斯塔潘", LEC: "勒克莱尔", HAM: "汉密尔顿", NOR: "诺里斯", PIA: "皮亚斯特里", RUS: "拉塞尔", ANT: "安东内利", ALO: "阿隆索", STR: "斯特罗尔", GAS: "加斯利", OCO: "奥康", BEA: "贝尔曼", HAD: "哈贾尔", LAW: "劳森", ALB: "阿尔本", SAI: "塞恩斯", HUL: "霍肯伯格", BOR: "博托莱托", PER: "佩雷兹", BOT: "博塔斯", COL: "科拉平托", LIN: "林德布拉德" };
 export const sessionChinese: Record<string, string> = { "Practice 1": "第一次练习赛", "Practice 2": "第二次练习赛", "Practice 3": "第三次练习赛", Qualifying: "排位赛", "Sprint Qualifying": "冲刺排位赛", Sprint: "冲刺赛", Race: "正赛" };
 const escapeIcs = (s: string) => s.replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/;/g, "\\;").replace(/,/g, "\\,");
 function foldIcs(line: string) { let current = "", length = 0; const lines: string[] = []; for (const char of line) { const size = new TextEncoder().encode(char).length; if (length + size > 75) { lines.push(current); current = " "; length = 1; } current += char; length += size; } lines.push(current); return lines.join("\r\n"); }
