@@ -27,7 +27,7 @@ const notes: readonly LifeNote[] = [
       "These were cooking plans and recipe questions. What I want to keep here is the way a meal starts taking shape: check the cupboard, choose a manageable combination, then work out what to buy and when each ingredient goes in.",
       "It is a useful everyday counterweight to a packed study schedule. The question is small, the constraints are concrete, and the answer should make the evening easier. Enough food, a sensible shopping list, less left over.",
     ], takeaway: "Start with the cupboard before making the shopping list.", nextLabel: "A different kind of hands-on challenge" },
-    zh: { category: "日常 / 吃饭这件事", title: "先看看家里有什么，再决定晚饭。", deck: "番茄、鸡蛋、黄油，还有份量和怎么买的问题。记一次很具体的晚饭计划。", facts: ["2026 年 9 月", "晚饭计划", "少买一点，物尽其用"], paragraphs: [
+    zh: { category: "日常 / 吃饭这件事", title: "先看看家里有什么，再决定晚饭。", deck: "番茄、鸡蛋和黄油。吃多少、买多少合适？记一次晚饭计划。", facts: ["2026 年 9 月", "晚饭计划", "少买一点，物尽其用"], paragraphs: [
       "九月有一次，我想做番茄炒蛋，再配黄油煎大虾。家里已经有黄油、鸡蛋和一个番茄。接下来要想的，就是还买多少、做多少合适，以及怎样尽量不浪费。",
       "前几天聊的则更简单：袋装辛拉面，只加生菜和鸡蛋，应该怎么煮。我想知道的不只是放哪些东西，也包括先后顺序，以及那些做的时候容易忽略的小细节。",
       "这些记录里留下的是做饭前的计划和问题。我觉得这个过程本身也挺有意思：先翻翻家里有什么，再选一顿容易安排的饭，最后才决定缺什么、怎么买、什么时候下锅。",
@@ -44,7 +44,7 @@ const notes: readonly LifeNote[] = [
     ], takeaway: "Measure early enough that there is still time to change the structure.", nextLabel: "Try One More Layer" },
     zh: { category: "校园 / 小组合作", title: "一座 21 厘米的塔。", deck: "意面与鸡蛋的课堂挑战里，我们选择了 3A 方案，最后搭到 21 厘米。比高度更值得记住的，还有一起动手的过程。", facts: ["选择 3A 方案", "完成 21 厘米", "Spaghetti & Eggs"], paragraphs: [
       "Spaghetti & Eggs 课堂挑战里，我们组选了 3A 方案，最后搭到了 21 厘米。表现最好的一组做到了 22 厘米，放了一个鸡蛋。这次让我最开心的，是大家一起动手的过程。",
-      "这次活动最有意思的地方，是大家一起动手。设计到底行不行，东西能不能立住，摆在眼前就知道。讨论时听起来合理的想法，真正搭起来，马上就有了反馈。",
+      "动手之后，很多问题就清楚了：设计到底行不行，东西能不能立住，摆在眼前就知道。讨论时听起来合理的想法，真正搭起来，马上就有了反馈。",
       "回头看，如果更早量一下高度、试一下结构，应该会更有帮助。有了明确的目标，就需要同样具体的检查。觉得它看着还不错，终究不如知道它哪里会弯、到底有多高。",
       "我想把这件小事和正式的项目放在一起，因为它把一个问题变得很直观：什么时候该先停下来试试，再继续完善？下面的原创小游戏换了种玩法，让你在一层层对齐的过程中，感受余量是怎样慢慢变小的。",
     ], takeaway: "早点量、早点试，才来得及改。", nextLabel: "玩一局「再搭一层」" },
@@ -57,11 +57,11 @@ const notes: readonly LifeNote[] = [
       "Another is text. Some of the smaller labels needed to be larger. Light and dark themes both needed readable contrast. Friends also pointed out that parts of the Chinese felt too literal. A page can be grammatically translated and still sound awkward to the person reading it.",
       "Those comments changed the work. Chinese names, sentence order, useful link labels, a CV that opens in a reader: these are all part of how a person moves through the site. I want the polished visual moments and the ordinary reading experience to improve together.",
     ], takeaway: "A beautiful page should still feel considered on the tenth visit.", nextLabel: "See the decisions behind the interface" },
-    zh: { category: "科技 / 使用体验", title: "越用，越在意这些小地方。", deck: "自动配色、小字的字号，还有读起来像中文的中文。做这个网站，也让我更具体地讨论设计。", facts: ["浅色 / 深色 / 自动", "中英文阅读", "细节经得起反复使用"], paragraphs: [
+    zh: { category: "科技 / 使用体验", title: "越用，越在意这些小地方。", deck: "自动配色、容易读的小字，还有自然顺畅的中文。做网站的过程，让我更在意这些使用细节。", facts: ["浅色 / 深色 / 自动", "中英文阅读", "细节经得起反复使用"], paragraphs: [
       "做这个网站，让我有了一个很具体的地方去讨论设计。我喜欢大胆的动效、有辨识度的视觉，也会不断碰到一些真正用起来才容易注意到的小问题。",
       "比如自动配色。跟随系统、按本地时间切换、参考日出日落，其实是三种不同的逻辑。我希望访客看得懂，也能随时自己选浅色或深色。",
       "还有文字。电脑上有些小字需要大一点，浅色和深色都要看得清。朋友看过之后，也提醒我有些中文太像直译：字面上没错，读起来却不顺。人名、专有名词和语序，都值得重新推敲。",
-      "这些反馈都能变成具体的改动。一个更好理解的按钮、一段顺口的中文、一份点开就能读的简历，都会影响访问体验。我希望漂亮的视觉和日常使用中的舒服，能一起越做越好。",
+      "这些反馈都能变成具体的改动。一个更好理解的按钮、一段顺口的中文、一份点开就能读的简历，都会影响访问体验。我希望网站既好看，也好用，而且能越用越顺手。",
     ], takeaway: "好看的页面，也要经得起反复使用。", nextLabel: "看看这些细节背后的判断" },
   },
 

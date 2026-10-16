@@ -21,13 +21,13 @@ export const concepts = [
   ] },
   { id: "trade-offs", en: ["Trade-offs", "Improving one thing can cost another. Make the exchange visible before treating a choice as an improvement."], zh: ["权衡", "改善一件事可能需要付出另一种代价。先看清交换了什么，再判断它是否真的更好。"], connections: [
     { kind: "formula-1", anchor: "reading-title", en: "Exchange immediate track position for a different pace profile.", zh: "用眼前的赛道位置，交换之后的圈速优势。" },
-    { kind: "work", anchor: "kopi-brief-heading", en: "Keep priorities and constraints visible when choosing what to address.", zh: "选择处理什么问题时，让优先级和限制保持可见。" },
+    { kind: "work", anchor: "kopi-brief-heading", en: "Keep priorities and constraints visible when choosing what to address.", zh: "先说明优先级和限制，再决定处理哪些问题。" },
   ] },
   { id: "iteration", en: ["Iteration", "A useful next attempt changes something for a reason. Keep the observation that led to the change, not just the latest result."], zh: ["迭代", "下一次尝试应当有理由地改变一些东西。不只留下最新结果，也保留促成调整的观察。"], connections: [
-    { kind: "work", anchor: "kopi-lessons-heading", en: "Follow the lessons from building and checking the prototype.", zh: "跟随原型构建与检验过程中的反思。" },
-    { kind: "gaming", anchor: "fishing-learning-title", en: "Separate what to improve next time from what chance controls.", zh: "区分下次可以改善的执行与无法直接控制的随机。" },
+    { kind: "work", anchor: "kopi-lessons-heading", en: "Follow the lessons from building and checking the prototype.", zh: "看看制作和检查原型后，我有哪些反思。" },
+    { kind: "gaming", anchor: "fishing-learning-title", en: "Separate what to improve next time from what chance controls.", zh: "分清哪些操作下次能改好，哪些结果还要看运气。" },
   ] },
-  { id: "boundaries", en: ["Model boundaries", "A model answers the question it represents. State what it leaves out before carrying its result into a real decision."], zh: ["模型边界", "模型只能回答它所表示的问题。在把结果用于真实决策之前，先说明它省略了什么。"], connections: [
+  { id: "boundaries", en: ["Model boundaries", "A model answers the question it represents. State what it leaves out before carrying its result into a real decision."], zh: ["模型边界", "模型能回答什么，取决于它怎样描述问题。在把结果用于真实决策之前，先说明它省略了什么。"], connections: [
     { kind: "work", anchor: "kopi-boundaries-heading", en: "An academic prototype is not evidence of a deployed business result.", zh: "看看原型里的建议，还需要哪些现场信息才能执行。" },
     { kind: "formula-1", anchor: "lessons-title", en: "A projected catch is not a predicted pass or victory.", zh: "模型里的追及，不等于真实超车或获胜。" },
     { kind: "gaming", anchor: "probability-title", en: "Hypothetical per-window inputs are not measured fish catch rates.", zh: "假设的每窗成功率，不是鱼类的实测掉率。" },

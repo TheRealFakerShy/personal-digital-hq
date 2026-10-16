@@ -21,7 +21,7 @@ test('Bilingual strategy articles have sources, static results, canonicals, disc
     const html=await readFile(`out/${path}.html`,'utf8');
     assert.match(html,/fia\.com\/news\/f1-hamilton/);
     assert.match(html,/formula1\.com\/en\/latest\/article/);
-    assert.match(html,/data-result="catch">(?:Lap|圈) 21</);
+    assert.match(html,/data-result="catch">(?:Lap 21|第 21 圈)</);
     assert.match(html,/not a replay|并非 2019/);
     assert.ok(html.includes(`rel="canonical" href="https://www.ronaldoli.com/${path}"`));
     assert.ok(sitemap.includes(`https://www.ronaldoli.com/${path}`));

@@ -1,3 +1,4 @@
+import {CaseConnections} from "@/components/work/case-connections";
 import { ArticleConnections } from "@/components/article-connections";
 import { ReadingGuide } from "@/components/reading-guide";
 import { RelatedReading } from "@/components/related-reading";
@@ -61,7 +62,7 @@ export function KopiCaseStudy({ content }: { content: KopiCaseContent }) {
 
       <footer className="kopi-close"><p className="eyebrow">{content.closeLabel}</p><h2>{content.closeHeading}</h2><p>{content.closeBody}</p><Link href={workHref}>← {content.back}</Link></footer>
     <RelatedReading locale={content.locale} current="work" />
-    </article>
+    <CaseConnections locale={content.locale} current="kopi"/></article>
   );
 }
 

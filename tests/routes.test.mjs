@@ -89,7 +89,7 @@ test("profile metadata uses the canonical host without duplicating the public id
 });
 
 test("Phase D2 exports six authored, distinct, complete profile documents", async () => {
-  const expected = { en: { about: "The names you will see here", now: "What I’m working on and following", contact: "Two ways to start" }, zh: { about: "你可能见过的几个名字", now: "更新于上方日期", contact: "从两条路径开始" } };
+  const expected = { en: { about: "The names you will see here", now: "What I’m working on and following", contact: "Two ways to start" }, zh: { about: "你可能见过的几个名字", now: "更新于上方日期", contact: "也可以在这里找到我" } };
   const variants = { about: "identity-map", now: "temporal-ledger", contact: "quiet-threshold" };
   for (const locale of ["en", "zh"]) for (const route of ["about", "now", "contact"]) {
     const html = await rendered(locale, route);
