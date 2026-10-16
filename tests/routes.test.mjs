@@ -98,7 +98,10 @@ test("Phase D2 exports six authored, distinct, complete profile documents", asyn
     assert.equal((html.match(/<h1/g) ?? []).length, 1);
     assert.ok(html.indexOf("<h1") < html.indexOf("<h2"));
     assert.doesNotMatch(html, /intentionally concise|establishing the engineering foundation|coming soon|首批内容正在准备|即将开放/i);
-    assert.doesNotMatch(html.match(/<main[^>]*>([\s\S]*?)<\/main>/)[1], /href="#"|<form|<input|<button|aria-live=/);
+    const main = html.match(/<main[^>]*>([\s\S]*?)<\/main>/)[1];
+    assert.doesNotMatch(main, /href="#"|<form|<input|aria-live=/);
+    if (route === "about") assert.equal((main.match(/<button[^>]+disabled=""/g) ?? []).length, 4);
+    else assert.doesNotMatch(main, /<button/);
   }
 });
 

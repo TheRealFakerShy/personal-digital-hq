@@ -5,6 +5,7 @@ import "@/styles/globals.css";
 import "@/styles/experience.css";
 import "@/styles/exploration.css";
 import "@/styles/connections.css";
+import "@/styles/portrait-navigation.css";
 import "@/styles/cv-entry.css";
 import { themeInit } from "@/lib/theme";
 

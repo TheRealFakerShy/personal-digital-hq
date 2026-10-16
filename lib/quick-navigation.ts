@@ -1,0 +1,31 @@
+import { publishedContent } from "@/lib/published-content";
+import { readingGuides } from "@/lib/reading-guides";
+import { hrefFor, navigation, routes, type Locale } from "@/lib/site";
+
+export type NavigationEntry = { id: string; href: string; title: string; detail: string; category: string; keywords: string; featured?: boolean };
+export function navigationEntries(locale: Locale): NavigationEntry[] {
+  const zh = locale === "zh", other = zh ? "en" : "zh", prefix = zh ? "/zh" : "";
+  const entries: NavigationEntry[] = [
+    { id: "home", href: hrefFor(locale), title: navigation[locale].home, detail: "Ronaldo Li / Jinglin Li / 李京霖", category: zh ? "页面" : "Page", keywords: "home 首页 主页" },
+    ...routes.map(route => ({ id: route, href: hrefFor(locale, route), title: navigation[locale][route], detail: route === "about" ? (zh ? "背景、经历与人物侧写" : "Background, experience and perspectives") : navigation[other][route], category: zh ? "页面" : "Page", keywords: `${navigation[other][route]} ${route} ${route === "about" ? "profile 简介 教育 经历" : ""}` })),
+    { id: "explore", href: `${prefix}/explore`, title: zh ? "探索全部内容" : "Explore all stories", detail: zh ? "案例、概念、主题路线与阅读清单" : "Stories, concepts, trails and your reading list", category: zh ? "探索" : "Explore", keywords: "explore atlas 探索 图谱", featured: true },
+    { id: "portrait", href: `${prefix}/about#portrait`, title: zh ? "人物侧写" : "A portrait in four perspectives", detail: zh ? "从四种视角认识我" : "Meet the person behind the work", category: zh ? "人物" : "Profile", keywords: "portrait 人物侧写 系统思考 策略解读 持续精进 日常观察", featured: true },
+    ...publishedContent.flatMap(item => [{ id: `story-${item.id}`, href: `${prefix}${item.path}`, title: item[locale][0], detail: item[locale][2], category: zh ? "故事 / 案例" : "Story / Study", keywords: `${item[other].join(" ")} ${item.id} ${item.id === "gaming" ? "Skyfrond 碧空之心 鱼皇 捕鱼 FF14 FFXIV" : item.id === "formula-1" ? "F1 Hungary 2019 匈牙利 汉密尔顿 维斯塔潘" : "Kopi Co 咖啡 小组 原型"}`, featured: item.id === "work" }, ...readingGuides[item.id].map(([id, en, cn]) => ({ id: `section-${id}`, href: `${prefix}${item.path}#${id}`, title: zh ? cn : en, detail: item[locale][0], category: zh ? "章节 / 实验" : "Section / Experiment", keywords: `${en} ${cn} ${item.id} ${id} ${id === "strategy-desk" ? "compare comparison A B 对比 策略" : id === "probability-title" ? "probability 概率 RNG 随机" : ""}`, featured: id === "strategy-desk" || id === "probability-title" }))]),
+    ...([ ["constraints", "Constraints", "约束"], ["evidence", "Evidence", "证据"], ["uncertainty", "Uncertainty", "不确定性"], ["trade-offs", "Trade-offs", "权衡"], ["iteration", "Iteration", "迭代"], ["boundaries", "Model boundaries", "模型边界"] ] as const).map(([id, en, cn]) => ({ id: `concept-${id}`, href: `${prefix}/explore#concept=${id}`, title: zh ? cn : en, detail: zh ? "互动概念图 · 关联三个案例" : "Concept atlas · connections across three cases", category: zh ? "概念" : "Concept", keywords: `${en} ${cn} concept 概念图 图谱` })),
+    ...(["english", "chinese"] as const).map(edition => ({ id: `cv-${edition}`, href: `${prefix}/cv/${edition}`, title: edition === "english" ? (zh ? "英文简历" : "English CV") : (zh ? "中文简历" : "Chinese CV"), detail: zh ? "简历阅读版 · 2026.08.06" : "CV reading edition · 6 August 2026", category: zh ? "简历" : "CV", keywords: `CV résumé resume 简历 ${edition} ${edition === "english" ? "英文简历 English CV" : "中文简历 Chinese CV"}`, featured: edition === (zh ? "chinese" : "english") })),
+    { id: "reading-list", href: `${prefix}/explore#reading-list`, title: zh ? "稍后阅读清单" : "Your reading list", detail: zh ? "查看和整理收藏的故事" : "Keep stories for another visit", category: zh ? "探索" : "Explore", keywords: "saved bookmark 阅读 清单 收藏" },
+    { id: "trails", href: `${prefix}/explore#reading-trails-title`, title: zh ? "主题阅读路线" : "Themed reading trails", detail: zh ? "跟随一个问题，穿过三个现场" : "Follow a question through three arenas", category: zh ? "探索" : "Explore", keywords: "trails routes 阅读 路线 主题" },
+  ];
+  return entries;
+}
+
+export function normalizeQuery(value: string) { return value.normalize("NFKD").replace(/\p{M}/gu, "").toLocaleLowerCase().trim(); }
+export function searchNavigation(entries: NavigationEntry[], query: string) {
+  const normalized = normalizeQuery(query.slice(0, 160)), tokens = normalized.split(/\s+/).filter(Boolean);
+  if (!tokens.length) return entries.filter(entry => entry.featured);
+  return entries.map((entry, order) => {
+    const title = normalizeQuery(entry.title), text = normalizeQuery(`${entry.title} ${entry.detail} ${entry.category} ${entry.keywords}`);
+    const score = tokens.every(token => text.includes(token)) ? (title === normalized ? 100 : title.startsWith(normalized) ? 70 : title.includes(normalized) ? 50 : 10) : 0;
+    return { entry, score, order };
+  }).filter(item => item.score > 0).sort((a, b) => b.score - a.score || a.order - b.order).map(item => item.entry);
+}
