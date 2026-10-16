@@ -8,6 +8,7 @@ import "@/styles/connections.css";
 import "@/styles/portrait-navigation.css";
 import "@/styles/signal-expansion.css";
 import "@/styles/cv-entry.css";
+import "@/styles/personal-expansion.css";
 import { themeInit } from "@/lib/theme";
 
 export const metadata: Metadata = {
