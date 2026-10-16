@@ -38,10 +38,10 @@ test('Race snapshot joins unique identities, complete sectors and monotonic obse
 for (const prefix of ['', '/zh']) test(`Race studio reveals results, switches tables and inspects observed telemetry ${prefix || 'en'}`, async ({ page }) => {
   let requests = 0; page.on('request', request => { if (request.url().includes('api.openf1.org')) requests++; });
   await page.goto(prefix + '/formula-1#race-data-studio');
-  const studio = page.locator('.race-data-studio'); await expect(studio.locator('table')).not.toBeVisible(); await studio.locator(':scope > details > summary').click();
-  await expect(studio.locator('tbody tr')).toHaveCount(23);
-  await studio.locator('.race-data-tabs').first().getByRole('button').nth(1).click(); await expect(studio.locator('tbody tr')).toHaveCount(11);
-  await studio.locator('.race-data-tabs').first().getByRole('button').nth(2).click(); await expect(studio.locator('tbody tr')).toHaveCount(22);
+  const studio = page.locator('.race-data-studio'); await expect(studio.locator('.race-data-table table')).not.toBeVisible(); await studio.locator(':scope > details > summary').click();
+  await expect(studio.locator('.race-data-table tbody tr')).toHaveCount(23);
+  await studio.locator('.race-data-tabs').first().getByRole('button').nth(1).click(); await expect(studio.locator('.race-data-table tbody tr')).toHaveCount(11);
+  await studio.locator('.race-data-tabs').first().getByRole('button').nth(2).click(); await expect(studio.locator('.race-data-table tbody tr')).toHaveCount(22);
   const slider = studio.locator('input[type="range"]'); await slider.focus(); await slider.press('ArrowRight'); await expect(studio.locator('.telemetry-scrub output')).toHaveText('31.0 s');
   await studio.locator('.race-data-tabs').last().getByRole('button').nth(3).click(); await expect(studio.locator('.telemetry-readout strong').first()).toContainText(prefix ? '挡' : 'gear');
   await studio.locator('svg').click({ position:{x:200,y:80} }); await expect(studio.locator('.telemetry-scrub output')).not.toHaveText('31.0 s');

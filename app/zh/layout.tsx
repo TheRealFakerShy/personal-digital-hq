@@ -11,6 +11,7 @@ import "@/styles/cv-entry.css";
 import "@/styles/personal-expansion.css";
 import "@/styles/fish-watch.css";
 import "@/styles/race-data.css";
+import "@/styles/field-notebooks.css";
 import { themeInit } from "@/lib/theme";
 
 export const metadata: Metadata = {
