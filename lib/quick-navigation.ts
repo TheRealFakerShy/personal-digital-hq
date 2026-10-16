@@ -1,3 +1,4 @@
+import { lifeNotes } from "@/lib/life-notes";
 import { publishedContent } from "@/lib/published-content";
 import { readingGuides } from "@/lib/reading-guides";
 import { hrefFor, navigation, routes, type Locale } from "@/lib/site";
@@ -21,6 +22,10 @@ export function navigationEntries(locale: Locale): NavigationEntry[] {
     { id: "workflow", href: `${prefix}/work#workflow-notebook`, title: zh ? "从需求到验收" : "From requirements to acceptance", detail: zh ? "一个可交互的工作方法演示" : "An interactive working-method demonstration", category: zh ? "实验" : "Experiment", keywords: "workflow rules acceptance 需求 验收 流程 规则" },
     { id: "race-explorer", href: `${prefix}/formula-1/telemetry`, title: zh ? "F1 选站与选圈研究台" : "Race & lap explorer", detail: zh ? "两站八圈起步，可按需读取历史比赛" : "Two races, eight included laps and on-demand history", category: "F1", keywords: "telemetry race lap sector 数据 遥测 分段 选圈 选站", featured: true },
     { id: "prototype", href: `${prefix}/work/kopi-and-co#kopi-live-heading`, title: zh ? "亲手操作 Kopi 原型" : "Try the Kopi prototype", detail: zh ? "小组终稿，三屏业务交互" : "The submitted three-screen group prototype", category: zh ? "作品" : "Work", keywords: "Kopi live prototype demo 原型 演示 小组 终稿" },
+    ...lifeNotes.map(note => ({id:`note-${note.slug}`,href:`${prefix}${note.href}`,title:note[locale].title,detail:note[locale].deck,category:zh?"生活札记":"Field note",keywords:`${note[other].title} ${note.motif} Singapore 新加坡 生活 随笔`,featured:note.motif==="tower"})),
+    {id:"layer-game",href:`${prefix}/life/play`,title:zh?"再搭一层":"One More Layer",detail:zh?"原创搭塔小游戏，八层挑战":"An original eight-layer stacking game",category:zh?"互动":"Play",keywords:"game play mini game stacking 游戏 小游戏 搭塔 意面",featured:true},
+    {id:"decision-notebook",href:`${prefix}/work#decision-notebook`,title:zh?"跨领域判断笔记":"Decisions across disciplines",detail:zh?"六则工作、课堂、生活与游戏复盘":"Six reflections across work, learning, life and play",category:zh?"学习":"Learning",keywords:"judgment decisions notebook 跨课程 判断 复盘 笔记"},
+    {id:"game-cabinet",href:`${prefix}/gaming#game-cabinet`,title:zh?"其他游戏档案":"The game shelf",detail:"Plague Inc. / CatLife",category:zh?"游戏":"Gaming",keywords:"Plague CatLife 瘟疫公司 模拟游戏 成就 BrainRent"},
     { id: "fishing-notebook", href: `${prefix}/gaming/fish-watch#fishing-notebook`, title: zh ? "出钓手记" : "Fishing notebook", detail: zh ? "记录、复盘与备份" : "Notes, review and backups", category: zh ? "游戏" : "Gaming", keywords: "fishing journal notebook 捕鱼 手记 记录 复盘" },
     { id: "race-data", href: `${prefix}/formula-1#race-data-studio`, title: zh ? "F1 积分与单圈遥测" : "F1 standings & lap telemetry", detail: zh ? "新加坡 2026 · 赛后数据研究室" : "Singapore 2026 · post-race data studio", category: "F1", keywords: "leaderboard standings telemetry speed throttle brake 积分榜 遥测 圈速 数据", featured: true },
     { id: "race-weekend", href: `${prefix}/formula-1#race-weekend`, title: zh ? "比赛周末看板" : "Race weekend desk", detail: zh ? "时区、赛程与赛后结果" : "Time zones, sessions and post-race results", category: zh ? "F1" : "F1", keywords: "calendar schedule OpenF1 podium 赛程 赛历 周末 新闻 赛果 日历" },

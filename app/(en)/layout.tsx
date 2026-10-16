@@ -12,6 +12,7 @@ import "@/styles/personal-expansion.css";
 import "@/styles/fish-watch.css";
 import "@/styles/race-data.css";
 import "@/styles/field-notebooks.css";
+import "@/styles/life-expansion.css";
 import { themeInit } from "@/lib/theme";
 
 export const metadata: Metadata = {

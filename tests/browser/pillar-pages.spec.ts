@@ -25,8 +25,8 @@ test("all pillar rooms retain semantic content without overflow at every require
         await page.goto(`${locale}/${pillar}`);
         await expect(page.locator("h1")).toHaveCount(1);
         await expect(page.locator(".pillar-introduction")).toBeVisible();
-        await expect(page.locator(".pillar-lenses li")).toHaveCount(3);
-        await expect(page.locator(".pillar-thread")).toBeVisible();
+        if(pillar === "life") await expect(page.locator(".journal-card")).toHaveCount(4); else await expect(page.locator(".pillar-lenses li")).toHaveCount(3);
+        if(pillar !== "life") await expect(page.locator(".pillar-thread")).toBeVisible();
         await expect(page.locator(".pillar-related li")).toHaveCount(4);
         expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
         expect(await page.locator(".pillar").getAttribute("data-pillar-variant")).toBe(pillar);
@@ -42,8 +42,7 @@ test("pillar content is complete without JavaScript and under reduced motion", a
   for (const locale of ["", "/zh"]) for (const pillar of pillars) {
     await staticPage.goto(`http://127.0.0.1:4173${locale}/${pillar}`);
     await expect(staticPage.locator("h1")).toBeVisible();
-    await expect(staticPage.locator(".pillar-lenses li")).toHaveCount(3);
-    await expect(staticPage.locator(".pillar-thread aside")).toBeVisible();
+    if(pillar === "life") await expect(staticPage.locator(".journal-card")).toHaveCount(4); else {await expect(staticPage.locator(".pillar-lenses li")).toHaveCount(3);await expect(staticPage.locator(".pillar-thread aside")).toBeVisible();}
   }
   await noJs.close();
   await page.emulateMedia({ reducedMotion: "reduce" });

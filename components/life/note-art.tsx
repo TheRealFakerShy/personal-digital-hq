@@ -1,0 +1,9 @@
+import type { LifeNote } from "@/lib/life-notes";
+
+/** Original abstract illustrations; no place, photograph or game asset is reproduced. */
+export function NoteArt({ motif }: { motif: LifeNote["motif"] }) {
+  return <svg className={`note-art note-art--${motif}`} viewBox="0 0 360 240" fill="none" aria-hidden="true">
+    <path className="note-art-grid" d="M0 60H360M0 120H360M0 180H360M60 0V240M120 0V240M180 0V240M240 0V240M300 0V240" />
+    {motif === "walk" ? <><circle className="art-orbit" cx="180" cy="120" r="84" /><path className="art-trail" d="M30 183C94 180 67 74 151 94S207 196 299 59" /><circle className="art-point" cx="151" cy="94" r="8" /><circle cx="299" cy="59" r="5" /><path d="M62 199V164H88V199M103 199V133H135V199M148 199V150H174V199M263 199V141H292V199" /><path d="M25 210H335" /></> : motif === "kitchen" ? <><ellipse className="art-orbit" cx="180" cy="128" rx="105" ry="81" /><ellipse cx="180" cy="128" rx="83" ry="60" /><path className="art-trail" d="M162 90C201 68 229 105 222 134S171 160 146 141S135 105 162 90Z" /><circle className="art-point" cx="182" cy="118" r="17" /><path d="M49 61V176M37 61V95Q49 110 61 95V61M311 61V176M300 61V112H311" /></> : motif === "tower" ? <><path className="art-orbit" d="M41 202H319M180 35V207" /><path d="M86 194L176 54L276 194ZM86 194L208 140L140 111L276 194M140 111L130 194M208 140L176 54" /><ellipse className="art-point" cx="177" cy="45" rx="12" ry="16" /><path className="art-trail" d="M304 197V52M298 52H310M298 197H310" /></> : <><rect className="art-orbit" x="69" y="43" width="222" height="154" rx="12" /><path d="M69 79H291M92 61H139M92 104H169M92 119H147M92 156H173M92 173H158" /><rect x="204" y="101" width="62" height="72" rx="8" /><circle className="art-point" cx="235" cy="128" r="11" /><path className="art-trail" d="M211 156H259M34 216H326" /></>}
+  </svg>;
+}
