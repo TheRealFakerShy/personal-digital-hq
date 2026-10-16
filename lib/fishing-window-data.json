@@ -1,0 +1,189 @@
+{
+  "checkedAt": "2026-10-16",
+  "source": "https://github.com/icykoneko/ff14-fish-tracker-app",
+  "dataBlob": "793f437df783e0189e6d86a1eda7bd34abb58e02",
+  "fish": [
+    {
+      "id": 52009,
+      "name": "Skyfrond",
+      "zh": "碧空之心",
+      "spotId": 315,
+      "spot": "Cenote Jayunja",
+      "previous": [
+        1
+      ],
+      "weather": [
+        7
+      ],
+      "startHour": 16,
+      "endHour": 21,
+      "rates": [
+        [
+          1,
+          15
+        ],
+        [
+          2,
+          55
+        ],
+        [
+          3,
+          70
+        ],
+        [
+          4,
+          85
+        ],
+        [
+          7,
+          100
+        ]
+      ],
+      "prerequisites": [
+        {
+          "name": "Moonmarking Saucer",
+          "count": 1
+        },
+        {
+          "name": "Flawless Saucer",
+          "count": 3
+        }
+      ],
+      "patch": "7.55",
+      "spotZh": "抱拥天坑"
+    },
+    {
+      "id": 49794,
+      "name": "Purse of Riches",
+      "zh": "富裕钱包",
+      "spotId": 296,
+      "spot": "High Tide Harbor",
+      "previous": [
+        3
+      ],
+      "weather": [
+        7
+      ],
+      "startHour": 16,
+      "endHour": 18,
+      "rates": [
+        [
+          1,
+          40
+        ],
+        [
+          2,
+          80
+        ],
+        [
+          3,
+          85
+        ],
+        [
+          4,
+          95
+        ],
+        [
+          7,
+          100
+        ]
+      ],
+      "prerequisites": [],
+      "patch": "7.4",
+      "spotZh": "满潮港"
+    },
+    {
+      "id": 52007,
+      "name": "Ner Lar Dor",
+      "zh": "内拉朵",
+      "spotId": 299,
+      "spot": "Karvarhur the First",
+      "previous": [
+        4
+      ],
+      "weather": [
+        5
+      ],
+      "startHour": 15,
+      "endHour": 16,
+      "rates": [
+        [
+          1,
+          20
+        ],
+        [
+          2,
+          50
+        ],
+        [
+          3,
+          70
+        ],
+        [
+          4,
+          80
+        ],
+        [
+          5,
+          90
+        ],
+        [
+          15,
+          100
+        ]
+      ],
+      "prerequisites": [],
+      "patch": "7.55",
+      "spotZh": "卡瓦胡湖"
+    },
+    {
+      "id": 52008,
+      "name": "Xehabopo'u",
+      "zh": "水没翠玉",
+      "spotId": 302,
+      "spot": "Miyakabek'zu",
+      "previous": [
+        3
+      ],
+      "weather": [
+        8
+      ],
+      "startHour": 13,
+      "endHour": 15,
+      "rates": [
+        [
+          1,
+          25
+        ],
+        [
+          2,
+          60
+        ],
+        [
+          3,
+          75
+        ],
+        [
+          4,
+          85
+        ],
+        [
+          7,
+          95
+        ],
+        [
+          8,
+          100
+        ]
+      ],
+      "prerequisites": [
+        {
+          "name": "Driftwood Catfish",
+          "count": 6
+        }
+      ],
+      "patch": "7.55",
+      "spotZh": "钓场 302"
+    }
+  ]
+}

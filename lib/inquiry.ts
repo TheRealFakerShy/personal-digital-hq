@@ -13,7 +13,7 @@ export function inquiryDraft(data: Inquiry, locale: "en" | "zh") {
   const topic = inquiryLabels[locale][data.topic] ?? inquiryLabels[locale].question;
   const subject = `[ronaldoli.com] ${topic} — ${singleLine(data.name).slice(0, 100)}`;
   const body = `${locale === "zh" ? "你好 Ronaldo，" : "Hello Ronaldo,"}\n\n${data.message.trim().slice(0, 4000)}\n\n---\n${locale === "zh" ? "姓名" : "Name"}: ${singleLine(data.name).slice(0, 100)}\n${locale === "zh" ? "回复邮箱" : "Reply email"}: ${singleLine(data.email).slice(0, 200)}\n${locale === "zh" ? "话题" : "Topic"}: ${topic}\n${locale === "zh" ? "来源" : "From"}: https://www.ronaldoli.com/${locale === "zh" ? "zh/" : ""}contact`;
-  return { subject, body, text: `To: ${contactEmail}\nSubject: ${subject}\n\n${body}`, href: `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}` };
+  return { subject, body, text: `${locale === "zh" ? "收件人：Ronaldo Li" : "To: Ronaldo Li"}\n${locale === "zh" ? "主题" : "Subject"}: ${subject}\n\n${body}`, copyText: `To: ${contactEmail}\nSubject: ${subject}\n\n${body}`, href: `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}` };
 }
 export async function deliverInquiry(endpoint: string, data: Inquiry, locale: "en" | "zh", signal: AbortSignal, request: typeof fetch = fetch) {
   if (!validContactEndpoint(endpoint)) throw new Error("configuration");

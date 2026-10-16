@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SignalDispatch } from "@/components/signal-dispatch";
 import { PortraitInvitation } from "@/components/portrait-invitation";
 import { ContactClosing } from "@/components/home/contact-closing";
@@ -23,6 +24,7 @@ export function Home({ locale }: { locale: Locale }) {
       <SignalStoryEngine content={content.signalEngine} locale={locale} />
       <SelectedThreads content={content.selectedThreads} locale={locale} />
       <PortraitInvitation locale={locale} />
+      <div className="tour-invitation"><p>{locale === "zh" ? "想从你的兴趣出发？" : "Prefer a route shaped around your interests?"}</p><Link href={`${locale === "zh" ? "/zh" : ""}/about#personal-tours`}>{locale === "zh" ? "选择一条人物导览" : "Choose a personal tour"} ↗</Link></div>
       <SignalDispatch locale={locale} />
       <FieldNotes content={content.fieldNotes} />
       <NowSnapshot content={content.now} />

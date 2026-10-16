@@ -102,7 +102,11 @@ test("Phase D2 exports six authored, distinct, complete profile documents", asyn
     assert.doesNotMatch(main, /href="#"|aria-live=/);
     if (route !== "contact") assert.doesNotMatch(main, /<form|<input/);
     else { assert.match(main, /class="inquiry-desk"/); assert.equal((main.match(/<form/g) ?? []).length, 1); }
-    if (route === "about") assert.equal((main.match(/<button[^>]+disabled=""/g) ?? []).length, 4);
+    if (route === "about") {
+      const portraitControls = main.match(/<div class="portrait-controls"[^>]*>([\s\S]*?)<\/div>/)[1];
+      assert.equal((portraitControls.match(/<button[^>]+disabled=""/g) ?? []).length, 4);
+      assert.match(main, /id="personal-tours"/);
+    }
     else if (route !== "contact") assert.doesNotMatch(main, /<button/);
   }
 });
