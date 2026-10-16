@@ -5,6 +5,7 @@ export const fishLinks = {
   chineseWiki: "https://ff14.huijiwiki.com/wiki/物品:碧空之心",
   englishWiki: "https://ffxiv.consolegameswiki.com/wiki/Skyfrond",
   tracker: "https://ff14fish.carbuncleplushy.com/",
+  chineseFisherGuide: "https://ff14.huijiwiki.com/wiki/捕鱼人",
   officialGuide: "https://na.finalfantasyxiv.com/crafting_gathering_guide/fisher/",
 } as const;
 
@@ -40,6 +41,8 @@ export const externalResources: Record<Locale, Record<"gaming" | "formula-1", Co
       intro: "碧空之心的英文名是 Skyfrond。想看看它是什么、理解前置机制，或寻找下一次机会？从你感兴趣的入口开始。",
       note: "外链在新标签页打开。社区工具会持续更新，规划钓获时请核对游戏版本与所在区服。",
       resources: [
+        { href: "https://ff.web.sdo.com/", tag: "中文 / 国服官方", title: "国服官方入口", body: "查看国服公告、版本信息与官方服务；与国际服资料对照时，优先核对国服版本。", action: "前往国服官网" },
+        { href: fishLinks.chineseFisherGuide, tag: "中文 / 灰机维基", title: "从中文职业指南开始", body: "了解国服常用术语、捕鱼机制与职业技能，再回到碧空之心的故事。", action: "阅读中文捕鱼人指南" },
         { href: fishLinks.yugao, tag: "中文 / 鱼糕 V2", title: "直达碧空之心", body: "直接打开这条鱼与对应钓场，不必从首页重新寻找。物品 ID：52009。", action: "打开鱼糕档案" },
         { href: fishLinks.chineseWiki, tag: "中文 / 社区维基", title: "从物品图鉴认识它", body: "进入最终幻想 XIV 中文维基的碧空之心物品页。", action: "查看中文物品页" },
         { href: fishLinks.englishWiki, tag: "EN / COMMUNITY WIKI", title: "Skyfrond", body: "对照英文名称、钓场与条件，沿着词条继续探索。", action: "查看英文图鉴" },

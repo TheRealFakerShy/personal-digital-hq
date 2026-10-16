@@ -99,9 +99,11 @@ test("Phase D2 exports six authored, distinct, complete profile documents", asyn
     assert.ok(html.indexOf("<h1") < html.indexOf("<h2"));
     assert.doesNotMatch(html, /intentionally concise|establishing the engineering foundation|coming soon|首批内容正在准备|即将开放/i);
     const main = html.match(/<main[^>]*>([\s\S]*?)<\/main>/)[1];
-    assert.doesNotMatch(main, /href="#"|<form|<input|aria-live=/);
+    assert.doesNotMatch(main, /href="#"|aria-live=/);
+    if (route !== "contact") assert.doesNotMatch(main, /<form|<input/);
+    else { assert.match(main, /class="inquiry-desk"/); assert.equal((main.match(/<form/g) ?? []).length, 1); }
     if (route === "about") assert.equal((main.match(/<button[^>]+disabled=""/g) ?? []).length, 4);
-    else assert.doesNotMatch(main, /<button/);
+    else if (route !== "contact") assert.doesNotMatch(main, /<button/);
   }
 });
 
@@ -111,10 +113,11 @@ test("Phase D2 current facts, contact boundary, localization, and discovery stay
     const now = await rendered(locale, "now");
     const home = await rendered(locale, "");
     const contact = await rendered(locale, "contact");
-    assert.match(now, /<time dateTime="2026-10-15">/);
+    assert.match(now, /<time dateTime="2026-10-16">/);
     for (const fact of locale === "zh" ? ["新加坡国立大学管理学", "这座个人数字总部", "一级方程式", "最终幻想 XIV"] : ["Management at NUS", "This Personal Digital HQ", "Formula 1", "Final Fantasy XIV"]) { assert.match(now, new RegExp(fact)); assert.match(home, new RegExp(fact)); }
     assert.match(contact, /href="https:\/\/github\.com\/TheRealFakerShy"/);
-    assert.doesNotMatch(contact, /mailto:|tel:|response within|回复时间[^。]*承诺/);
+    assert.match(contact, /mailto:ronaldoli3721@gmail\.com/);
+    assert.doesNotMatch(contact, /tel:|response within|回复时间[^。]*承诺/);
     for (const route of ["about", "now", "contact"]) {
       const html = await rendered(locale, route);
       const alternate = locale === "zh" ? `/${route}` : `/zh/${route}`;
@@ -140,8 +143,8 @@ test("Phase D2 current facts, contact boundary, localization, and discovery stay
   assert.match(await rendered("zh", "about"), />路径 \/ 04</);
   assert.match(await rendered("en", "contact"), />LinkedIn \/ GitHub</);
   assert.match(await rendered("zh", "contact"), />LinkedIn \/ GitHub</);
-  assert.match(await rendered("en", "now"), />10·15<\/span>/);
-  assert.match(await rendered("zh", "now"), />10·15<\/span>/);
+  assert.match(await rendered("en", "now"), />10·16<\/span>/);
+  assert.match(await rendered("zh", "now"), />10·16<\/span>/);
 });
 
 test("essential styles preserve visible content and reduced motion", async () => {
@@ -169,10 +172,10 @@ test("both homepages contain the complete Phase B module sequence and core copy"
   }
   assert.match(english, /Three outlets\. One Monday decision\./);
   assert.match(english, /Management at NUS/);
-  assert.match(english, /<time dateTime="2026-10-15">Reviewed 15 October 2026<\/time>/);
+  assert.match(english, /<time dateTime="2026-10-16">Reviewed 16 October 2026<\/time>/);
   assert.match(chinese, /三家门店，一个周一决策。/);
   assert.match(chinese, /新加坡国立大学管理学/);
-  assert.match(chinese, /<time dateTime="2026-10-15">复核于 2026 年 10 月 15 日<\/time>/);
+  assert.match(chinese, /<time dateTime="2026-10-16">复核于 2026 年 10 月 16 日<\/time>/);
 });
 
 test("homepage language switching is route-matched and content is server-rendered", async () => {
@@ -217,7 +220,7 @@ test("Phase C2 lower-homepage output stays semantic, localized, and ordered", as
     }
     assert.equal((html.match(/data-c2-thread=/g) ?? []).length, 3);
     assert.equal((html.match(/data-c2-milestone=/g) ?? []).length, 4);
-    assert.match(html, /<time dateTime="2026-10-15">/);
+    assert.match(html, /<time dateTime="2026-10-16">/);
     assert.doesNotMatch(html, /aria-live=/);
   }
   assert.match(await rendered("en", ""), /A wider aperture\./);

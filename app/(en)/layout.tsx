@@ -6,6 +6,7 @@ import "@/styles/experience.css";
 import "@/styles/exploration.css";
 import "@/styles/connections.css";
 import "@/styles/portrait-navigation.css";
+import "@/styles/signal-expansion.css";
 import "@/styles/cv-entry.css";
 import { themeInit } from "@/lib/theme";
 

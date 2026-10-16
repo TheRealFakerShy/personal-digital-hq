@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { InquiryDesk } from "@/components/inquiry-desk";
 import { PortraitStudio } from "@/components/portrait-studio";
 import { CvEntry } from "@/components/cv-entry";
 import type { AboutContent, ContactContent, NowContent, ProfileContent } from "@/lib/profile-content";
@@ -26,7 +27,7 @@ function Now({ content }: { content: NowContent }) {
 }
 
 function Contact({ content }: { content: ContactContent }) {
-  return <><section className="contact-cues" data-motion-scene="section" aria-labelledby="contact-cues"><h2 id="contact-cues">{content.cuesHeading}</h2><ul>{content.cues.map((cue) => <li key={cue.route}><Link href={hrefFor(content.locale, cue.route)}><strong>{cue.label}</strong><span>{cue.prompt}</span></Link></li>)}</ul></section><section className="contact-channel" aria-labelledby="contact-channel"><div aria-hidden="true" className="contact-aperture"><i /></div><div><p className="eyebrow">{content.channelOverline}</p><h2 id="contact-channel">{content.channelHeading}</h2><p>{content.channelDescription}</p><PublicProfiles locale={content.locale} /></div></section><aside className="contact-privacy" aria-labelledby="contact-privacy"><h2 id="contact-privacy">{content.privacyHeading}</h2><p>{content.privacyBody}</p></aside></>;
+  return <><InquiryDesk locale={content.locale} /><section className="contact-cues" data-motion-scene="section" aria-labelledby="contact-cues"><h2 id="contact-cues">{content.cuesHeading}</h2><ul>{content.cues.map((cue) => <li key={cue.route}><Link href={hrefFor(content.locale, cue.route)}><strong>{cue.label}</strong><span>{cue.prompt}</span></Link></li>)}</ul></section><section className="contact-channel" aria-labelledby="contact-channel"><div aria-hidden="true" className="contact-aperture"><i /></div><div><p className="eyebrow">{content.channelOverline}</p><h2 id="contact-channel">{content.channelHeading}</h2><p>{content.channelDescription}</p><PublicProfiles locale={content.locale} /></div></section><aside className="contact-privacy" aria-labelledby="contact-privacy"><h2 id="contact-privacy">{content.privacyHeading}</h2><p>{content.privacyBody}</p></aside></>;
 }
 
 export function ProfilePage({ content }: { content: ProfileContent }) {

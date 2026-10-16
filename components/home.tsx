@@ -1,3 +1,4 @@
+import { SignalDispatch } from "@/components/signal-dispatch";
 import { PortraitInvitation } from "@/components/portrait-invitation";
 import { ContactClosing } from "@/components/home/contact-closing";
 import { FieldNotes } from "@/components/home/field-notes";
@@ -22,6 +23,7 @@ export function Home({ locale }: { locale: Locale }) {
       <SignalStoryEngine content={content.signalEngine} locale={locale} />
       <SelectedThreads content={content.selectedThreads} locale={locale} />
       <PortraitInvitation locale={locale} />
+      <SignalDispatch locale={locale} />
       <FieldNotes content={content.fieldNotes} />
       <NowSnapshot content={content.now} />
       <JourneyTimeline content={content.journey} />
