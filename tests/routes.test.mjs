@@ -69,7 +69,7 @@ test("the canonical Formula 1 route replaces the f1 shorthand", async () => {
 
 test("the bilingual now pages render the authoritative dated snapshot", async () => {
   assert.match(await rendered("en", "now"), /Four current threads/);
-  assert.match(await rendered("zh", "now"), /四条当前线索/);
+  assert.match(await rendered("zh", "now"), /最近的四件事/);
 });
 
 test("profile metadata uses the canonical host without duplicating the public identity", async () => {
@@ -89,7 +89,7 @@ test("profile metadata uses the canonical host without duplicating the public id
 });
 
 test("Phase D2 exports six authored, distinct, complete profile documents", async () => {
-  const expected = { en: { about: "Names in the same system", now: "not a live dashboard", contact: "Two ways to start" }, zh: { about: "同一系统中的名字", now: "不是实时仪表盘", contact: "从两条路径开始" } };
+  const expected = { en: { about: "Names in the same system", now: "not a live dashboard", contact: "Two ways to start" }, zh: { about: "你可能见过的几个名字", now: "更新于上方日期", contact: "从两条路径开始" } };
   const variants = { about: "identity-map", now: "temporal-ledger", contact: "quiet-threshold" };
   for (const locale of ["en", "zh"]) for (const route of ["about", "now", "contact"]) {
     const html = await rendered(locale, route);
@@ -118,7 +118,7 @@ test("Phase D2 current facts, contact boundary, localization, and discovery stay
     const home = await rendered(locale, "");
     const contact = await rendered(locale, "contact");
     assert.match(now, /<time dateTime="2026-10-16">/);
-    for (const fact of locale === "zh" ? ["新加坡国立大学管理学", "这座个人数字总部", "一级方程式", "最终幻想 XIV"] : ["Management at NUS", "This Personal Digital HQ", "Formula 1", "Final Fantasy XIV"]) { assert.match(now, new RegExp(fact)); assert.match(home, new RegExp(fact)); }
+    for (const fact of locale === "zh" ? ["新加坡国立大学管理学", "这个网站", "一级方程式", "最终幻想 XIV"] : ["Management at NUS", "This Personal Digital HQ", "Formula 1", "Final Fantasy XIV"]) { assert.match(now, new RegExp(fact)); assert.match(home, new RegExp(fact)); }
     assert.match(contact, /href="https:\/\/github\.com\/TheRealFakerShy"/);
     assert.match(contact, /mailto:ronaldoli3721@gmail\.com/);
     assert.doesNotMatch(contact, /tel:|response within|回复时间[^。]*承诺/);
@@ -246,7 +246,7 @@ test("Phase C2 CSS keeps static and reduced-motion compositions complete", async
 test("Phase D1 exports eight authored pillar documents with shared semantics and distinct variants", async () => {
   const expected = {
     en: { work: "Turn complexity into choices", "formula-1": "finishing order is only the beginning", gaming: "A first clear proves completion", life: "Attention is how an ordinary moment" },
-    zh: { work: "把复杂问题转化", "formula-1": "完赛顺序", gaming: "首次通关证明", life: "因为留心" },
+    zh: { work: "把问题理清", "formula-1": "完赛顺序", gaming: "第一次通关很开心", life: "日常生活里" },
   };
   for (const locale of ["en", "zh"]) {
     for (const pillar of ["work", "formula-1", "gaming", "life"]) {
@@ -286,7 +286,7 @@ test("Phase D1 pillar metadata, language switches, and sitemap remain route-matc
 test("Phase D1 localization is explicit and supplies localized UI instrumentation", async () => {
   const labels = {
     en: { lenses: "Editorial lenses", related: "Related paths", evidence: "Evidence and disclosure note" },
-    zh: { lenses: "编辑视角", related: "相关路径", evidence: "证据与说明" },
+    zh: { lenses: "我关注的事", related: "相关路径", evidence: "项目说明" },
   };
   const instrumentation = {
     work: "INPUT / CHOICE",

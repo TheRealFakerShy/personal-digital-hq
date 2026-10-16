@@ -1,30 +1,948 @@
 {
   "checkedAt": "2026-10-16",
   "source": "https://github.com/icykoneko/ff14-fish-tracker-app",
+  "namesSource": "https://github.com/thewakingsands/ffxiv-datamining-cn",
   "dataBlob": "793f437df783e0189e6d86a1eda7bd34abb58e02",
+  "namesBlob": "f11bb63e581a7ee8fd3442b0a731f5cbe1d78367",
+  "weatherNames": {
+    "1": [
+      "Clear Skies",
+      "碧空"
+    ],
+    "2": [
+      "Fair Skies",
+      "晴朗"
+    ],
+    "3": [
+      "Clouds",
+      "阴云"
+    ],
+    "4": [
+      "Fog",
+      "薄雾"
+    ],
+    "5": [
+      "Wind",
+      "微风"
+    ],
+    "6": [
+      "Gales",
+      "强风"
+    ],
+    "7": [
+      "Rain",
+      "小雨"
+    ],
+    "8": [
+      "Showers",
+      "暴雨"
+    ],
+    "9": [
+      "Thunder",
+      "打雷"
+    ],
+    "10": [
+      "Thunderstorms",
+      "雷雨"
+    ],
+    "11": [
+      "Dust Storms",
+      "扬沙"
+    ],
+    "14": [
+      "Heat Waves",
+      "热浪"
+    ],
+    "15": [
+      "Snow",
+      "小雪"
+    ],
+    "16": [
+      "Blizzards",
+      "暴雪"
+    ],
+    "17": [
+      "Gloom",
+      "妖雾"
+    ],
+    "49": [
+      "Umbral Wind",
+      "灵风"
+    ],
+    "50": [
+      "Umbral Static",
+      "灵电"
+    ],
+    "148": [
+      "Moon Dust",
+      "月尘"
+    ],
+    "149": [
+      "Astromagnetic Storms",
+      "磁暴"
+    ]
+  },
   "fish": [
     {
-      "id": 52009,
-      "name": "Skyfrond",
-      "zh": "碧空之心",
-      "spotId": 315,
-      "spot": "Cenote Jayunja",
-      "previous": [
-        1
-      ],
+      "id": 8754,
+      "name": "Nepto Dragon",
+      "zh": "涅普特龙",
+      "spotId": 108,
+      "spot": "Rhotano Sea (Privateer Sterncastle)",
+      "spotZh": "罗塔诺海（船尾）",
+      "zone": "Eastern La Noscea",
+      "zoneZh": "东拉诺西亚",
+      "expansion": 2,
+      "patch": "2.4",
+      "kind": "legendary",
+      "previous": [],
       "weather": [
-        7
+        7,
+        8
       ],
-      "startHour": 16,
-      "endHour": 21,
+      "startHour": 0,
+      "endHour": 24,
       "rates": [
         [
+          4,
+          5
+        ],
+        [
           1,
-          15
+          50
         ],
         [
           2,
-          55
+          80
+        ],
+        [
+          3,
+          90
+        ],
+        [
+          7,
+          95
+        ],
+        [
+          8,
+          100
+        ]
+      ],
+      "catchPath": [
+        [
+          {
+            "id": 2606,
+            "name": "Northern Krill",
+            "zh": "极地磷虾"
+          }
+        ]
+      ],
+      "prerequisites": [
+        {
+          "id": 4913,
+          "name": "Little Thalaos",
+          "zh": "小撒拉奥斯",
+          "count": 3,
+          "previous": [],
+          "weather": [
+            7,
+            8
+          ],
+          "startHour": 0,
+          "endHour": 24,
+          "rates": [
+            [
+              4,
+              5
+            ],
+            [
+              1,
+              50
+            ],
+            [
+              2,
+              80
+            ],
+            [
+              3,
+              90
+            ],
+            [
+              7,
+              95
+            ],
+            [
+              8,
+              100
+            ]
+          ]
+        }
+      ],
+      "hookset": "Powerful",
+      "lure": "",
+      "tug": "heavy"
+    },
+    {
+      "id": 8756,
+      "name": "Endoceras",
+      "zh": "内角石",
+      "spotId": 63,
+      "spot": "Isles of Umbra Southshore",
+      "spotZh": "幻影群岛南岸",
+      "zone": "Western La Noscea",
+      "zoneZh": "西拉诺西亚",
+      "expansion": 2,
+      "patch": "2.4",
+      "kind": "legendary",
+      "previous": [
+        1,
+        2
+      ],
+      "weather": [
+        4,
+        3,
+        5
+      ],
+      "startHour": 20,
+      "endHour": 4,
+      "rates": [
+        [
+          4,
+          10
+        ],
+        [
+          1,
+          40
+        ],
+        [
+          2,
+          60
+        ],
+        [
+          3,
+          80
+        ],
+        [
+          5,
+          90
+        ],
+        [
+          6,
+          100
+        ]
+      ],
+      "catchPath": [
+        [
+          {
+            "id": 2596,
+            "name": "Spoon Worm",
+            "zh": "单环刺螠"
+          }
+        ],
+        [
+          {
+            "id": 4898,
+            "name": "Fullmoon Sardine",
+            "zh": "满月沙丁鱼"
+          }
+        ]
+      ],
+      "prerequisites": [],
+      "hookset": "Powerful",
+      "lure": "",
+      "tug": "heavy"
+    },
+    {
+      "id": 8763,
+      "name": "Kuno the Killer",
+      "zh": "杀手库诺",
+      "spotId": 94,
+      "spot": "The North Shards",
+      "spotZh": "歌咏裂谷北部",
+      "zone": "Mor Dhona",
+      "zoneZh": "摩杜纳",
+      "expansion": 2,
+      "patch": "2.4",
+      "kind": "legendary",
+      "previous": [],
+      "weather": [],
+      "startHour": 0,
+      "endHour": 24,
+      "rates": [
+        [
+          3,
+          15
+        ],
+        [
+          4,
+          30
+        ],
+        [
+          17,
+          60
+        ],
+        [
+          1,
+          75
+        ],
+        [
+          2,
+          100
+        ]
+      ],
+      "catchPath": [
+        [
+          {
+            "id": 2599,
+            "name": "Honey Worm",
+            "zh": "蜜虫"
+          }
+        ],
+        [
+          {
+            "id": 4978,
+            "name": "Silverfish",
+            "zh": "银鱼"
+          }
+        ],
+        [
+          {
+            "id": 5002,
+            "name": "Assassin Betta",
+            "zh": "暗斗鱼"
+          }
+        ]
+      ],
+      "prerequisites": [
+        {
+          "id": 8762,
+          "name": "Canavan",
+          "zh": "加诺",
+          "count": 1,
+          "previous": [],
+          "weather": [
+            17
+          ],
+          "startHour": 8,
+          "endHour": 18,
+          "rates": [
+            [
+              3,
+              15
+            ],
+            [
+              4,
+              30
+            ],
+            [
+              17,
+              60
+            ],
+            [
+              1,
+              75
+            ],
+            [
+              2,
+              100
+            ]
+          ]
+        }
+      ],
+      "hookset": "Powerful",
+      "lure": "",
+      "tug": "heavy"
+    },
+    {
+      "id": 8768,
+      "name": "Helicoprion",
+      "zh": "旋齿鲨",
+      "spotId": 86,
+      "spot": "Sagolii Desert",
+      "spotZh": "撒沟厉沙海",
+      "zone": "Southern Thanalan",
+      "zoneZh": "南萨纳兰",
+      "expansion": 2,
+      "patch": "2.4",
+      "kind": "legendary",
+      "previous": [
+        4,
+        3
+      ],
+      "weather": [
+        14
+      ],
+      "startHour": 8,
+      "endHour": 20,
+      "rates": [
+        [
+          14,
+          20
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          2,
+          80
+        ],
+        [
+          3,
+          90
+        ],
+        [
+          4,
+          100
+        ]
+      ],
+      "catchPath": [
+        [
+          {
+            "id": 2600,
+            "name": "Sand Leech",
+            "zh": "沙蛭"
+          }
+        ],
+        [
+          {
+            "id": 5035,
+            "name": "Storm Rider",
+            "zh": "飞沙鱼"
+          }
+        ]
+      ],
+      "prerequisites": [],
+      "hookset": "Powerful",
+      "lure": "",
+      "tug": "heavy"
+    },
+    {
+      "id": 8772,
+      "name": "Shonisaurus",
+      "zh": "秀尼鱼龙",
+      "spotId": 27,
+      "spot": "Witchdrop",
+      "spotZh": "落魔崖",
+      "zone": "Coerthas Central Highlands",
+      "zoneZh": "库尔札斯中央高地",
+      "expansion": 2,
+      "patch": "2.4",
+      "kind": "legendary",
+      "previous": [
+        1,
+        2
+      ],
+      "weather": [
+        16
+      ],
+      "startHour": 0,
+      "endHour": 24,
+      "rates": [
+        [
+          16,
+          20
+        ],
+        [
+          15,
+          60
+        ],
+        [
+          2,
+          70
+        ],
+        [
+          1,
+          75
+        ],
+        [
+          3,
+          90
+        ],
+        [
+          4,
+          100
+        ]
+      ],
+      "catchPath": [
+        [
+          {
+            "id": 2605,
+            "name": "Hoverworm",
+            "zh": "浮游虫"
+          }
+        ],
+        [
+          {
+            "id": 5040,
+            "name": "Cloud Cutter",
+            "zh": "破云飞鱼"
+          }
+        ],
+        [
+          {
+            "id": 8771,
+            "name": "Mahar",
+            "zh": "马哈尔"
+          }
+        ]
+      ],
+      "prerequisites": [],
+      "hookset": "Powerful",
+      "lure": "",
+      "tug": "heavy"
+    },
+    {
+      "id": 8775,
+      "name": "Namitaro",
+      "zh": "波太郎",
+      "spotId": 17,
+      "spot": "Urth's Gift",
+      "spotZh": "兀尔德恩惠地",
+      "zone": "South Shroud",
+      "zoneZh": "黑衣森林南部林区",
+      "expansion": 2,
+      "patch": "2.4",
+      "kind": "legendary",
+      "previous": [],
+      "weather": [],
+      "startHour": 0,
+      "endHour": 24,
+      "rates": [
+        [
+          4,
+          5
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          9,
+          25
+        ],
+        [
+          4,
+          30
+        ],
+        [
+          3,
+          40
+        ],
+        [
+          2,
+          70
+        ],
+        [
+          1,
+          100
+        ]
+      ],
+      "catchPath": [
+        [
+          {
+            "id": 2624,
+            "name": "Topwater Frog",
+            "zh": "漂浮诱饵蛙"
+          }
+        ]
+      ],
+      "prerequisites": [
+        {
+          "id": 8774,
+          "name": "Giant Takitaro",
+          "zh": "大泷太郎",
+          "count": 1,
+          "previous": [],
+          "weather": [
+            9,
+            10
+          ],
+          "startHour": 0,
+          "endHour": 24,
+          "rates": [
+            [
+              4,
+              5
+            ],
+            [
+              10,
+              10
+            ],
+            [
+              9,
+              25
+            ],
+            [
+              4,
+              30
+            ],
+            [
+              3,
+              40
+            ],
+            [
+              2,
+              70
+            ],
+            [
+              1,
+              100
+            ]
+          ]
+        }
+      ],
+      "hookset": "Powerful",
+      "lure": "",
+      "tug": "heavy"
+    },
+    {
+      "id": 17588,
+      "name": "Problematicus",
+      "zh": "莫名熔岩鱼",
+      "spotId": 124,
+      "spot": "Halo",
+      "spotZh": "光轮祭坛",
+      "zone": "The Dravanian Forelands",
+      "zoneZh": "龙堡参天高地",
+      "expansion": 3,
+      "patch": "3.5",
+      "kind": "legendary",
+      "previous": [],
+      "weather": [
+        1,
+        2
+      ],
+      "startHour": 10,
+      "endHour": 15,
+      "rates": [
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          20
+        ],
+        [
+          9,
+          30
+        ],
+        [
+          11,
+          40
+        ],
+        [
+          1,
+          70
+        ],
+        [
+          2,
+          100
+        ]
+      ],
+      "catchPath": [
+        [
+          {
+            "id": 28634,
+            "name": "Metal Spinner",
+            "zh": "金属亮片"
+          }
+        ],
+        [
+          {
+            "id": 12754,
+            "name": "Granite Crab",
+            "zh": "花岗蟹"
+          }
+        ]
+      ],
+      "prerequisites": [
+        {
+          "id": 12800,
+          "name": "Fossiltongue",
+          "zh": "化石骨舌鱼",
+          "count": 3,
+          "previous": [],
+          "weather": [],
+          "startHour": 0,
+          "endHour": 24,
+          "rates": [
+            [
+              3,
+              10
+            ],
+            [
+              4,
+              20
+            ],
+            [
+              9,
+              30
+            ],
+            [
+              11,
+              40
+            ],
+            [
+              1,
+              70
+            ],
+            [
+              2,
+              100
+            ]
+          ]
+        },
+        {
+          "id": 12754,
+          "name": "Granite Crab",
+          "zh": "花岗蟹",
+          "count": 5,
+          "previous": [],
+          "weather": [],
+          "startHour": 0,
+          "endHour": 24,
+          "rates": [
+            [
+              3,
+              10
+            ],
+            [
+              4,
+              20
+            ],
+            [
+              9,
+              30
+            ],
+            [
+              11,
+              40
+            ],
+            [
+              1,
+              70
+            ],
+            [
+              2,
+              100
+            ]
+          ]
+        }
+      ],
+      "hookset": "Powerful",
+      "lure": "",
+      "tug": "heavy"
+    },
+    {
+      "id": 17589,
+      "name": "Opabinia",
+      "zh": "欧巴宾海蝎",
+      "spotId": 146,
+      "spot": "The Flagship",
+      "spotZh": "阿济兹拉旗舰岛",
+      "zone": "Azys Lla",
+      "zoneZh": "魔大陆阿济兹拉",
+      "expansion": 3,
+      "patch": "3.5",
+      "kind": "legendary",
+      "previous": [],
+      "weather": [
+        9
+      ],
+      "startHour": 0,
+      "endHour": 24,
+      "rates": [
+        [
+          2,
+          35
+        ],
+        [
+          3,
+          70
+        ],
+        [
+          9,
+          100
+        ]
+      ],
+      "catchPath": [
+        [
+          {
+            "id": 30136,
+            "name": "Signature Skyball",
+            "zh": "天钢之球"
+          }
+        ],
+        [
+          {
+            "id": 12776,
+            "name": "Platinum Fish",
+            "zh": "白金鱼"
+          }
+        ]
+      ],
+      "prerequisites": [
+        {
+          "id": 13727,
+          "name": "Functional Proto-hropken",
+          "zh": "欧洛浦肯",
+          "count": 3,
+          "previous": [],
+          "weather": [
+            9
+          ],
+          "startHour": 0,
+          "endHour": 24,
+          "rates": [
+            [
+              2,
+              35
+            ],
+            [
+              3,
+              70
+            ],
+            [
+              9,
+              100
+            ]
+          ]
+        }
+      ],
+      "hookset": "Precision",
+      "lure": "",
+      "tug": "heavy"
+    },
+    {
+      "id": 17590,
+      "name": "Armor Fish",
+      "zh": "铠鱼",
+      "spotId": 127,
+      "spot": "Upper Thaliak River",
+      "spotZh": "沙利亚克河上流",
+      "zone": "The Dravanian Hinterlands",
+      "zoneZh": "龙堡内陆低地",
+      "expansion": 3,
+      "patch": "3.5",
+      "kind": "legendary",
+      "previous": [],
+      "weather": [
+        1
+      ],
+      "startHour": 1,
+      "endHour": 4,
+      "rates": [
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          20
+        ],
+        [
+          7,
+          30
+        ],
+        [
+          8,
+          40
+        ],
+        [
+          1,
+          70
+        ],
+        [
+          2,
+          100
+        ]
+      ],
+      "catchPath": [
+        [
+          {
+            "id": 12705,
+            "name": "Purse Web Spider",
+            "zh": "土蜘蛛"
+          }
+        ],
+        [
+          {
+            "id": 12757,
+            "name": "Hedgemole Cricket",
+            "zh": "蝼蛄"
+          }
+        ]
+      ],
+      "prerequisites": [
+        {
+          "id": 12757,
+          "name": "Hedgemole Cricket",
+          "zh": "蝼蛄",
+          "count": 6,
+          "previous": [],
+          "weather": [],
+          "startHour": 0,
+          "endHour": 24,
+          "rates": [
+            [
+              3,
+              10
+            ],
+            [
+              4,
+              20
+            ],
+            [
+              7,
+              30
+            ],
+            [
+              8,
+              40
+            ],
+            [
+              1,
+              70
+            ],
+            [
+              2,
+              100
+            ]
+          ]
+        }
+      ],
+      "hookset": "Precision",
+      "lure": "",
+      "tug": "heavy"
+    },
+    {
+      "id": 17591,
+      "name": "Sea Butterfly",
+      "zh": "云海蝴蝶螺",
+      "spotId": 139,
+      "spot": "Mok Oogl Island",
+      "spotZh": "魔窟离岛",
+      "zone": "The Sea of Clouds",
+      "zoneZh": "阿巴拉提亚云海",
+      "expansion": 3,
+      "patch": "3.5",
+      "kind": "legendary",
+      "previous": [],
+      "weather": [
+        1
+      ],
+      "startHour": 5,
+      "endHour": 7,
+      "rates": [
+        [
+          1,
+          30
+        ],
+        [
+          2,
+          60
         ],
         [
           3,
@@ -32,6 +950,1381 @@
         ],
         [
           4,
+          80
+        ],
+        [
+          5,
+          90
+        ],
+        [
+          49,
+          100
+        ]
+      ],
+      "catchPath": [
+        [
+          {
+            "id": 12712,
+            "name": "Giant Crane Fly",
+            "zh": "巨型大蚊"
+          }
+        ]
+      ],
+      "prerequisites": [
+        {
+          "id": 12810,
+          "name": "Scorpionfly",
+          "zh": "蛉蝎",
+          "count": 3,
+          "previous": [],
+          "weather": [],
+          "startHour": 0,
+          "endHour": 24,
+          "rates": [
+            [
+              1,
+              30
+            ],
+            [
+              2,
+              60
+            ],
+            [
+              3,
+              70
+            ],
+            [
+              4,
+              80
+            ],
+            [
+              5,
+              90
+            ],
+            [
+              49,
+              100
+            ]
+          ]
+        },
+        {
+          "id": 12753,
+          "name": "Sky Faerie",
+          "zh": "夕月天女",
+          "count": 3,
+          "previous": [],
+          "weather": [],
+          "startHour": 0,
+          "endHour": 24,
+          "rates": [
+            [
+              1,
+              30
+            ],
+            [
+              2,
+              60
+            ],
+            [
+              3,
+              70
+            ],
+            [
+              4,
+              80
+            ],
+            [
+              5,
+              90
+            ],
+            [
+              49,
+              100
+            ]
+          ]
+        }
+      ],
+      "hookset": "Precision",
+      "lure": "",
+      "tug": "heavy"
+    },
+    {
+      "id": 17592,
+      "name": "Charibenet",
+      "zh": "沙里贝涅",
+      "spotId": 112,
+      "spot": "Clearpool",
+      "spotZh": "清澈池",
+      "zone": "Coerthas Western Highlands",
+      "zoneZh": "库尔札斯西部高地",
+      "expansion": 3,
+      "patch": "3.5",
+      "kind": "legendary",
+      "previous": [],
+      "weather": [
+        16
+      ],
+      "startHour": 0,
+      "endHour": 3,
+      "rates": [
+        [
+          16,
+          20
+        ],
+        [
+          15,
+          60
+        ],
+        [
+          2,
+          70
+        ],
+        [
+          1,
+          75
+        ],
+        [
+          3,
+          90
+        ],
+        [
+          4,
+          100
+        ]
+      ],
+      "catchPath": [
+        [
+          {
+            "id": 12705,
+            "name": "Purse Web Spider",
+            "zh": "土蜘蛛"
+          }
+        ],
+        [
+          {
+            "id": 12715,
+            "name": "Ice Faerie",
+            "zh": "冰战神"
+          }
+        ]
+      ],
+      "prerequisites": [
+        {
+          "id": 12715,
+          "name": "Ice Faerie",
+          "zh": "冰战神",
+          "count": 5,
+          "previous": [],
+          "weather": [],
+          "startHour": 0,
+          "endHour": 24,
+          "rates": [
+            [
+              16,
+              20
+            ],
+            [
+              15,
+              60
+            ],
+            [
+              2,
+              70
+            ],
+            [
+              1,
+              75
+            ],
+            [
+              3,
+              90
+            ],
+            [
+              4,
+              100
+            ]
+          ]
+        }
+      ],
+      "hookset": "Precision",
+      "lure": "",
+      "tug": "heavy"
+    },
+    {
+      "id": 17593,
+      "name": "Raimdellopterus",
+      "zh": "兰代勒翼龙",
+      "spotId": 134,
+      "spot": "Tharl Oom Khash",
+      "spotZh": "惋惜之晶遗迹",
+      "zone": "The Churning Mists",
+      "zoneZh": "翻云雾海",
+      "expansion": 3,
+      "patch": "3.5",
+      "kind": "legendary",
+      "previous": [],
+      "weather": [
+        6
+      ],
+      "startHour": 5,
+      "endHour": 8,
+      "rates": [
+        [
+          3,
+          10
+        ],
+        [
+          6,
+          20
+        ],
+        [
+          50,
+          40
+        ],
+        [
+          1,
+          70
+        ],
+        [
+          2,
+          100
+        ]
+      ],
+      "catchPath": [
+        [
+          {
+            "id": 12712,
+            "name": "Giant Crane Fly",
+            "zh": "巨型大蚊"
+          }
+        ],
+        [
+          {
+            "id": 12805,
+            "name": "Rudderfish",
+            "zh": "高天鱼"
+          }
+        ]
+      ],
+      "prerequisites": [
+        {
+          "id": 12805,
+          "name": "Rudderfish",
+          "zh": "高天鱼",
+          "count": 5,
+          "previous": [],
+          "weather": [],
+          "startHour": 0,
+          "endHour": 24,
+          "rates": [
+            [
+              3,
+              10
+            ],
+            [
+              6,
+              20
+            ],
+            [
+              50,
+              40
+            ],
+            [
+              1,
+              70
+            ],
+            [
+              2,
+              100
+            ]
+          ]
+        }
+      ],
+      "hookset": "Powerful",
+      "lure": "",
+      "tug": "heavy"
+    },
+    {
+      "id": 24990,
+      "name": "Xenacanthus",
+      "zh": "异刺鲨",
+      "spotId": 185,
+      "spot": "Timmon Beck",
+      "spotZh": "提蒙河",
+      "zone": "The Fringes",
+      "zoneZh": "基拉巴尼亚边区",
+      "expansion": 4,
+      "patch": "4.5",
+      "kind": "legendary",
+      "previous": [],
+      "weather": [],
+      "startHour": 16,
+      "endHour": 20,
+      "rates": [
+        [
+          1,
+          15
+        ],
+        [
+          2,
+          60
+        ],
+        [
+          3,
+          80
+        ],
+        [
+          4,
+          90
+        ],
+        [
+          9,
+          100
+        ]
+      ],
+      "catchPath": [
+        [
+          {
+            "id": 20675,
+            "name": "Stonefly Larva",
+            "zh": "嗡嗡石蝇"
+          }
+        ],
+        [
+          {
+            "id": 24207,
+            "name": "Hardhead Trout",
+            "zh": "硬头鳟"
+          }
+        ]
+      ],
+      "prerequisites": [],
+      "hookset": "Powerful",
+      "lure": "",
+      "tug": "heavy"
+    },
+    {
+      "id": 24991,
+      "name": "Drepanaspis",
+      "zh": "镰甲鱼",
+      "spotId": 190,
+      "spot": "Grymm & Enid",
+      "spotZh": "夫妇池",
+      "zone": "The Peaks",
+      "zoneZh": "基拉巴尼亚山区",
+      "expansion": 4,
+      "patch": "4.5",
+      "kind": "legendary",
+      "previous": [],
+      "weather": [
+        11
+      ],
+      "startHour": 0,
+      "endHour": 24,
+      "rates": [
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          60
+        ],
+        [
+          3,
+          75
+        ],
+        [
+          4,
+          85
+        ],
+        [
+          5,
+          95
+        ],
+        [
+          11,
+          100
+        ]
+      ],
+      "catchPath": [
+        [
+          {
+            "id": 20619,
+            "name": "Suspending Minnow",
+            "zh": "悬浮诱饵鱼"
+          }
+        ]
+      ],
+      "prerequisites": [
+        {
+          "id": 23060,
+          "name": "Bondsplitter",
+          "zh": "怨妇虾",
+          "count": 2,
+          "previous": [],
+          "weather": [
+            11
+          ],
+          "startHour": 0,
+          "endHour": 24,
+          "rates": [
+            [
+              1,
+              10
+            ],
+            [
+              2,
+              60
+            ],
+            [
+              3,
+              75
+            ],
+            [
+              4,
+              85
+            ],
+            [
+              5,
+              95
+            ],
+            [
+              11,
+              100
+            ]
+          ]
+        }
+      ],
+      "hookset": "Powerful",
+      "lure": "",
+      "tug": "heavy"
+    },
+    {
+      "id": 24992,
+      "name": "Stethacanthus",
+      "zh": "胸脊鲨",
+      "spotId": 196,
+      "spot": "Loch Seld",
+      "spotZh": "盐湖",
+      "zone": "The Lochs",
+      "zoneZh": "基拉巴尼亚湖区",
+      "expansion": 4,
+      "patch": "4.5",
+      "kind": "legendary",
+      "previous": [],
+      "weather": [],
+      "startHour": 16,
+      "endHour": 18,
+      "rates": [
+        [
+          1,
+          20
+        ],
+        [
+          2,
+          60
+        ],
+        [
+          3,
+          80
+        ],
+        [
+          4,
+          90
+        ],
+        [
+          10,
+          100
+        ]
+      ],
+      "catchPath": [
+        [
+          {
+            "id": 20616,
+            "name": "Silkworm",
+            "zh": "蚕蛹"
+          }
+        ],
+        [
+          {
+            "id": 20025,
+            "name": "Rock Saltfish",
+            "zh": "岩盐咸鱼"
+          }
+        ]
+      ],
+      "prerequisites": [
+        {
+          "id": 20040,
+          "name": "Sculptor",
+          "zh": "雕塑家",
+          "count": 2,
+          "previous": [],
+          "weather": [
+            10
+          ],
+          "startHour": 12,
+          "endHour": 18,
+          "rates": [
+            [
+              1,
+              20
+            ],
+            [
+              2,
+              60
+            ],
+            [
+              3,
+              80
+            ],
+            [
+              4,
+              90
+            ],
+            [
+              10,
+              100
+            ]
+          ]
+        }
+      ],
+      "hookset": "Powerful",
+      "lure": "",
+      "tug": "heavy"
+    },
+    {
+      "id": 24993,
+      "name": "The Ruby Dragon",
+      "zh": "红龙",
+      "spotId": 158,
+      "spot": "The Ruby Price",
+      "spotZh": "红玉炮台近海",
+      "zone": "The Ruby Sea",
+      "zoneZh": "红玉海",
+      "expansion": 4,
+      "patch": "4.5",
+      "kind": "legendary",
+      "previous": [
+        9
+      ],
+      "weather": [
+        3
+      ],
+      "startHour": 4,
+      "endHour": 8,
+      "rates": [
+        [
+          9,
+          10
+        ],
+        [
+          5,
+          20
+        ],
+        [
+          3,
+          35
+        ],
+        [
+          2,
+          75
+        ],
+        [
+          1,
+          100
+        ]
+      ],
+      "catchPath": [
+        [
+          {
+            "id": 20676,
+            "name": "Blue Bobbit",
+            "zh": "蓝矶沙蚕"
+          }
+        ],
+        [
+          {
+            "id": 24214,
+            "name": "Ku'er",
+            "zh": "苦尔鳗"
+          }
+        ]
+      ],
+      "prerequisites": [],
+      "hookset": "Powerful",
+      "lure": "",
+      "tug": "heavy"
+    },
+    {
+      "id": 24994,
+      "name": "Warden of the Seven Hues",
+      "zh": "七彩天主",
+      "spotId": 168,
+      "spot": "Prism Lake",
+      "spotZh": "七彩沟",
+      "zone": "Yanxia",
+      "zoneZh": "延夏",
+      "expansion": 4,
+      "patch": "4.5",
+      "kind": "legendary",
+      "previous": [],
+      "weather": [],
+      "startHour": 0,
+      "endHour": 24,
+      "rates": [
+        [
+          8,
+          5
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          4,
+          25
+        ],
+        [
+          3,
+          40
+        ],
+        [
+          2,
+          80
+        ],
+        [
+          1,
+          100
+        ]
+      ],
+      "catchPath": [
+        [
+          {
+            "id": 20675,
+            "name": "Stonefly Larva",
+            "zh": "嗡嗡石蝇"
+          }
+        ]
+      ],
+      "prerequisites": [
+        {
+          "id": 24203,
+          "name": "Indigo Prismfish",
+          "zh": "蓝彩鱼",
+          "count": 3,
+          "previous": [],
+          "weather": [],
+          "startHour": 0,
+          "endHour": 4,
+          "rates": [
+            [
+              8,
+              5
+            ],
+            [
+              7,
+              15
+            ],
+            [
+              4,
+              25
+            ],
+            [
+              3,
+              40
+            ],
+            [
+              2,
+              80
+            ],
+            [
+              1,
+              100
+            ]
+          ]
+        },
+        {
+          "id": 23056,
+          "name": "Firelight Goldfish",
+          "zh": "橙彩鱼",
+          "count": 3,
+          "previous": [],
+          "weather": [],
+          "startHour": 4,
+          "endHour": 8,
+          "rates": [
+            [
+              8,
+              5
+            ],
+            [
+              7,
+              15
+            ],
+            [
+              4,
+              25
+            ],
+            [
+              3,
+              40
+            ],
+            [
+              2,
+              80
+            ],
+            [
+              1,
+              100
+            ]
+          ]
+        },
+        {
+          "id": 24204,
+          "name": "Green Prismfish",
+          "zh": "绿彩鱼",
+          "count": 5,
+          "previous": [
+            2
+          ],
+          "weather": [
+            2,
+            1
+          ],
+          "startHour": 0,
+          "endHour": 16,
+          "rates": [
+            [
+              8,
+              5
+            ],
+            [
+              7,
+              15
+            ],
+            [
+              4,
+              25
+            ],
+            [
+              3,
+              40
+            ],
+            [
+              2,
+              80
+            ],
+            [
+              1,
+              100
+            ]
+          ]
+        }
+      ],
+      "hookset": "Powerful",
+      "lure": "",
+      "tug": "heavy"
+    },
+    {
+      "id": 24995,
+      "name": "The Unconditional",
+      "zh": "众神之爱",
+      "spotId": 181,
+      "spot": "Dotharl Khaa",
+      "spotZh": "朵塔儿水洲",
+      "zone": "The Azim Steppe",
+      "zoneZh": "太阳神草原",
+      "expansion": 4,
+      "patch": "4.5",
+      "kind": "legendary",
+      "previous": [
+        7
+      ],
+      "weather": [
+        1
+      ],
+      "startHour": 5.5,
+      "endHour": 6.5,
+      "rates": [
+        [
+          6,
+          5
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          7,
+          17
+        ],
+        [
+          4,
+          25
+        ],
+        [
+          3,
+          35
+        ],
+        [
+          2,
+          75
+        ],
+        [
+          1,
+          100
+        ]
+      ],
+      "catchPath": [
+        [
+          {
+            "id": 20675,
+            "name": "Stonefly Larva",
+            "zh": "嗡嗡石蝇"
+          }
+        ]
+      ],
+      "prerequisites": [],
+      "hookset": "Precision",
+      "lure": "",
+      "tug": "heavy"
+    },
+    {
+      "id": 33239,
+      "name": "Listracanthus",
+      "zh": "利斯塔克鲨",
+      "spotId": 206,
+      "spot": "The Isle of Ken",
+      "spotZh": "贤岛",
+      "zone": "Lakeland",
+      "zoneZh": "雷克兰德",
+      "expansion": 5,
+      "patch": "5.55",
+      "kind": "legendary",
+      "previous": [
+        1,
+        2
+      ],
+      "weather": [
+        4
+      ],
+      "startHour": 16,
+      "endHour": 24,
+      "rates": [
+        [
+          1,
+          20
+        ],
+        [
+          2,
+          60
+        ],
+        [
+          3,
+          75
+        ],
+        [
+          4,
+          85
+        ],
+        [
+          7,
+          95
+        ],
+        [
+          10,
+          100
+        ]
+      ],
+      "catchPath": [
+        [
+          {
+            "id": 27589,
+            "name": "Baitbugs",
+            "zh": "虫箱"
+          }
+        ],
+        [
+          {
+            "id": 28925,
+            "name": "The Jaws of Undeath",
+            "zh": "不朽巨鱼"
+          }
+        ]
+      ],
+      "prerequisites": [],
+      "hookset": "Powerful",
+      "lure": "",
+      "tug": "heavy"
+    },
+    {
+      "id": 33240,
+      "name": "Aquamaton",
+      "zh": "自走鱼偶",
+      "spotId": 212,
+      "spot": "Seagazer Shoals",
+      "spotZh": "观海湾",
+      "zone": "Kholusia",
+      "zoneZh": "珂露西亚岛",
+      "expansion": 5,
+      "patch": "5.55",
+      "kind": "legendary",
+      "previous": [],
+      "weather": [],
+      "startHour": 10,
+      "endHour": 16,
+      "rates": [
+        [
+          6,
+          10
+        ],
+        [
+          7,
+          20
+        ],
+        [
+          4,
+          30
+        ],
+        [
+          3,
+          45
+        ],
+        [
+          2,
+          85
+        ],
+        [
+          1,
+          100
+        ]
+      ],
+      "catchPath": [
+        [
+          {
+            "id": 27588,
+            "name": "Short Bill Minnow",
+            "zh": "短嘴诱饵鱼"
+          }
+        ]
+      ],
+      "prerequisites": [
+        {
+          "id": 33319,
+          "name": "Shadeshifter",
+          "zh": "变影鱼",
+          "count": 1,
+          "previous": [
+            1,
+            2
+          ],
+          "weather": [
+            6
+          ],
+          "startHour": 10,
+          "endHour": 14,
+          "rates": [
+            [
+              6,
+              10
+            ],
+            [
+              7,
+              20
+            ],
+            [
+              4,
+              30
+            ],
+            [
+              3,
+              45
+            ],
+            [
+              2,
+              85
+            ],
+            [
+              1,
+              100
+            ]
+          ]
+        },
+        {
+          "id": 27452,
+          "name": "Shapeshifter",
+          "zh": "变形鱼",
+          "count": 5,
+          "previous": [],
+          "weather": [],
+          "startHour": 0,
+          "endHour": 24,
+          "rates": [
+            [
+              6,
+              10
+            ],
+            [
+              7,
+              20
+            ],
+            [
+              4,
+              30
+            ],
+            [
+              3,
+              45
+            ],
+            [
+              2,
+              85
+            ],
+            [
+              1,
+              100
+            ]
+          ]
+        }
+      ],
+      "hookset": "Powerful",
+      "lure": "",
+      "tug": "heavy"
+    },
+    {
+      "id": 33241,
+      "name": "Cinder Surprise",
+      "zh": "惊喜蛋",
+      "spotId": 215,
+      "spot": "The River of Sand",
+      "spotZh": "沙河",
+      "zone": "Amh Araeng",
+      "zoneZh": "安穆·艾兰",
+      "expansion": 5,
+      "patch": "5.55",
+      "kind": "legendary",
+      "previous": [
+        11
+      ],
+      "weather": [
+        14
+      ],
+      "startHour": 0,
+      "endHour": 2,
+      "rates": [
+        [
+          2,
+          45
+        ],
+        [
+          3,
+          60
+        ],
+        [
+          11,
+          70
+        ],
+        [
+          14,
+          80
+        ],
+        [
+          1,
+          100
+        ]
+      ],
+      "catchPath": [
+        [
+          {
+            "id": 27584,
+            "name": "Desert Dessert Frog",
+            "zh": "沙漠蛙"
+          }
+        ]
+      ],
+      "prerequisites": [
+        {
+          "id": 27462,
+          "name": "Sand Egg",
+          "zh": "沙卵",
+          "count": 10,
+          "previous": [],
+          "weather": [],
+          "startHour": 0,
+          "endHour": 24,
+          "rates": [
+            [
+              2,
+              45
+            ],
+            [
+              3,
+              60
+            ],
+            [
+              11,
+              70
+            ],
+            [
+              14,
+              80
+            ],
+            [
+              1,
+              100
+            ]
+          ]
+        }
+      ],
+      "hookset": "Precision",
+      "lure": "",
+      "tug": "heavy"
+    },
+    {
+      "id": 33242,
+      "name": "Ealad Skaan",
+      "zh": "镜中蝶",
+      "spotId": 219,
+      "spot": "Longmirror Lake",
+      "spotZh": "身镜湖",
+      "zone": "Il Mheg",
+      "zoneZh": "伊尔美格",
+      "expansion": 5,
+      "patch": "5.55",
+      "kind": "legendary",
+      "previous": [
+        10
+      ],
+      "weather": [
+        1
+      ],
+      "startHour": 23.5,
+      "endHour": 24,
+      "rates": [
+        [
+          7,
+          10
+        ],
+        [
+          4,
+          20
+        ],
+        [
+          3,
+          35
+        ],
+        [
+          10,
+          45
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          2,
+          100
+        ]
+      ],
+      "catchPath": [
+        [
+          {
+            "id": 27589,
+            "name": "Baitbugs",
+            "zh": "虫箱"
+          }
+        ]
+      ],
+      "prerequisites": [],
+      "hookset": "Precision",
+      "lure": "",
+      "tug": "heavy"
+    },
+    {
+      "id": 33243,
+      "name": "Greater Serpent of Ronka",
+      "zh": "隆卡的大水蛇？",
+      "spotId": 225,
+      "spot": "Lake Tusi Mek'ta",
+      "spotZh": "蛇水湖",
+      "zone": "The Rak'tika Greatwood",
+      "zoneZh": "拉凯提卡大森林",
+      "expansion": 5,
+      "patch": "5.55",
+      "kind": "legendary",
+      "previous": [],
+      "weather": [],
+      "startHour": 10,
+      "endHour": 12,
+      "rates": [
+        [
+          4,
+          10
+        ],
+        [
+          7,
+          20
+        ],
+        [
+          49,
+          30
+        ],
+        [
+          1,
+          45
+        ],
+        [
+          2,
+          85
+        ],
+        [
+          3,
+          100
+        ]
+      ],
+      "catchPath": [
+        [
+          {
+            "id": 27587,
+            "name": "Robber Ball",
+            "zh": "盗蟹丸"
+          }
+        ],
+        [
+          {
+            "id": 27490,
+            "name": "Clown Tetra",
+            "zh": "王冠脂鲤"
+          }
+        ],
+        [
+          {
+            "id": 27491,
+            "name": "Eryops",
+            "zh": "引螈"
+          }
+        ],
+        [
+          {
+            "id": 28071,
+            "name": "Priest of Yx'Lokwa",
+            "zh": "洛克瓦卫兵"
+          }
+        ]
+      ],
+      "prerequisites": [],
+      "hookset": "Powerful",
+      "lure": "",
+      "tug": "heavy"
+    },
+    {
+      "id": 33244,
+      "name": "Lancetfish",
+      "zh": "长吻帆蜥鱼",
+      "spotId": 232,
+      "spot": "Northwest Caliban Gorge",
+      "spotZh": "卡利班深海峡西北",
+      "zone": "The Tempest",
+      "zoneZh": "黑风海",
+      "expansion": 5,
+      "patch": "5.55",
+      "kind": "legendary",
+      "previous": [
+        2
+      ],
+      "weather": [
+        3
+      ],
+      "startHour": 0,
+      "endHour": 2,
+      "rates": [
+        [
+          3,
+          20
+        ],
+        [
+          2,
+          80
+        ],
+        [
+          1,
+          100
+        ]
+      ],
+      "catchPath": [
+        [
+          {
+            "id": 27590,
+            "name": "Squid Strip",
+            "zh": "乌贼丝"
+          }
+        ]
+      ],
+      "prerequisites": [
+        {
+          "id": 33325,
+          "name": "Mora Tecta",
+          "zh": "奸隐鱼",
+          "count": 2,
+          "previous": [],
+          "weather": [
+            2
+          ],
+          "startHour": 22,
+          "endHour": 24,
+          "rates": [
+            [
+              3,
+              20
+            ],
+            [
+              2,
+              80
+            ],
+            [
+              1,
+              100
+            ]
+          ]
+        }
+      ],
+      "hookset": "Powerful",
+      "lure": "",
+      "tug": "heavy"
+    },
+    {
+      "id": 41407,
+      "name": "Hyphalosaurus",
+      "zh": "潜龙",
+      "spotId": 259,
+      "spot": "Deepmoat",
+      "spotZh": "深壕",
+      "zone": "Labyrinthos",
+      "zoneZh": "迷津",
+      "expansion": 6,
+      "patch": "6.55",
+      "kind": "legendary",
+      "previous": [
+        1
+      ],
+      "weather": [
+        2
+      ],
+      "startHour": 9,
+      "endHour": 12,
+      "rates": [
+        [
+          1,
+          15
+        ],
+        [
+          2,
+          60
+        ],
+        [
+          3,
           85
         ],
         [
@@ -39,18 +2332,492 @@
           100
         ]
       ],
+      "catchPath": [
+        [
+          {
+            "id": 36591,
+            "name": "Mayfly",
+            "zh": "蜉蝣"
+          }
+        ],
+        [
+          {
+            "id": 36412,
+            "name": "Astacus Aetherius",
+            "zh": "以太螯虾"
+          }
+        ]
+      ],
       "prerequisites": [
         {
-          "name": "Moonmarking Saucer",
-          "count": 1
-        },
-        {
-          "name": "Flawless Saucer",
-          "count": 3
+          "id": 36412,
+          "name": "Astacus Aetherius",
+          "zh": "以太螯虾",
+          "count": 3,
+          "previous": [],
+          "weather": [],
+          "startHour": 0,
+          "endHour": 24,
+          "rates": [
+            [
+              1,
+              15
+            ],
+            [
+              2,
+              60
+            ],
+            [
+              3,
+              85
+            ],
+            [
+              7,
+              100
+            ]
+          ]
         }
       ],
-      "patch": "7.55",
-      "spotZh": "抱拥天坑"
+      "hookset": "Powerful",
+      "lure": "",
+      "tug": "heavy"
+    },
+    {
+      "id": 41408,
+      "name": "Gharlichthys",
+      "zh": "嘎儿鱼",
+      "spotId": 269,
+      "spot": "The Perfumed Tides",
+      "spotZh": "熏香海岸",
+      "zone": "Thavnair",
+      "zoneZh": "萨维奈岛",
+      "expansion": 6,
+      "patch": "6.55",
+      "kind": "legendary",
+      "previous": [
+        8
+      ],
+      "weather": [
+        2
+      ],
+      "startHour": 14,
+      "endHour": 16,
+      "rates": [
+        [
+          4,
+          10
+        ],
+        [
+          7,
+          20
+        ],
+        [
+          8,
+          25
+        ],
+        [
+          1,
+          40
+        ],
+        [
+          2,
+          80
+        ],
+        [
+          3,
+          100
+        ]
+      ],
+      "catchPath": [
+        [
+          {
+            "id": 36593,
+            "name": "Mackerel Strip",
+            "zh": "青花鱼块"
+          }
+        ]
+      ],
+      "prerequisites": [
+        {
+          "id": 36454,
+          "name": "Basilosaurus",
+          "zh": "矛齿鲸",
+          "count": 12,
+          "previous": [],
+          "weather": [
+            2
+          ],
+          "startHour": 0,
+          "endHour": 24,
+          "rates": [
+            [
+              4,
+              10
+            ],
+            [
+              7,
+              20
+            ],
+            [
+              8,
+              25
+            ],
+            [
+              1,
+              40
+            ],
+            [
+              2,
+              80
+            ],
+            [
+              3,
+              100
+            ]
+          ]
+        }
+      ],
+      "hookset": "Powerful",
+      "lure": "",
+      "tug": "heavy"
+    },
+    {
+      "id": 41409,
+      "name": "Snowy Parexus",
+      "zh": "异形雪棘",
+      "spotId": 270,
+      "spot": "The Eblan Thaw",
+      "spotZh": "艾布拉纳不冻池",
+      "zone": "Garlemald",
+      "zoneZh": "加雷马",
+      "expansion": 6,
+      "patch": "6.55",
+      "kind": "legendary",
+      "previous": [
+        2
+      ],
+      "weather": [
+        15
+      ],
+      "startHour": 16,
+      "endHour": 24,
+      "rates": [
+        [
+          15,
+          45
+        ],
+        [
+          9,
+          50
+        ],
+        [
+          7,
+          55
+        ],
+        [
+          4,
+          60
+        ],
+        [
+          3,
+          85
+        ],
+        [
+          2,
+          95
+        ],
+        [
+          1,
+          100
+        ]
+      ],
+      "catchPath": [
+        [
+          {
+            "id": 36591,
+            "name": "Mayfly",
+            "zh": "蜉蝣"
+          }
+        ]
+      ],
+      "prerequisites": [
+        {
+          "id": 36458,
+          "name": "Cerule Core",
+          "zh": "青磷核",
+          "count": 3,
+          "previous": [],
+          "weather": [],
+          "startHour": 0,
+          "endHour": 24,
+          "rates": [
+            [
+              15,
+              45
+            ],
+            [
+              9,
+              50
+            ],
+            [
+              7,
+              55
+            ],
+            [
+              4,
+              60
+            ],
+            [
+              3,
+              85
+            ],
+            [
+              2,
+              95
+            ],
+            [
+              1,
+              100
+            ]
+          ]
+        }
+      ],
+      "hookset": "Powerful",
+      "lure": "",
+      "tug": "heavy"
+    },
+    {
+      "id": 41410,
+      "name": "Furcacauda",
+      "zh": "餐叉尾",
+      "spotId": 277,
+      "spot": "Lethe",
+      "spotZh": "忘海",
+      "zone": "Elpis",
+      "zoneZh": "厄尔庇斯",
+      "expansion": 6,
+      "patch": "6.55",
+      "kind": "legendary",
+      "previous": [
+        2
+      ],
+      "weather": [
+        49
+      ],
+      "startHour": 15.5,
+      "endHour": 16.5,
+      "rates": [
+        [
+          3,
+          25
+        ],
+        [
+          49,
+          40
+        ],
+        [
+          2,
+          85
+        ],
+        [
+          1,
+          100
+        ]
+      ],
+      "catchPath": [
+        [
+          {
+            "id": 36590,
+            "name": "Sky Spoon Lure",
+            "zh": "天空勺形鱼饵"
+          }
+        ]
+      ],
+      "prerequisites": [],
+      "hookset": "Precision",
+      "lure": "",
+      "tug": "heavy"
+    },
+    {
+      "id": 41411,
+      "name": "Lopoceras Elegans",
+      "zh": "优雅兔耳",
+      "spotId": 273,
+      "spot": "The Chlorophospond",
+      "spotZh": "荧光池",
+      "zone": "Mare Lamentorum",
+      "zoneZh": "叹息海",
+      "expansion": 6,
+      "patch": "6.55",
+      "kind": "legendary",
+      "previous": [
+        148
+      ],
+      "weather": [
+        2
+      ],
+      "startHour": 8,
+      "endHour": 10,
+      "rates": [
+        [
+          49,
+          15
+        ],
+        [
+          148,
+          30
+        ],
+        [
+          2,
+          100
+        ]
+      ],
+      "catchPath": [
+        [
+          {
+            "id": 36595,
+            "name": "Chimera Worm",
+            "zh": "奇美拉蠕虫"
+          }
+        ]
+      ],
+      "prerequisites": [],
+      "hookset": "Powerful",
+      "lure": "",
+      "tug": "heavy"
+    },
+    {
+      "id": 41412,
+      "name": "Sidereal Whale",
+      "zh": "星鲸",
+      "spotId": 285,
+      "spot": "Limne 3-β",
+      "spotZh": "湖丙β",
+      "zone": "Ultima Thule",
+      "zoneZh": "天外天垓",
+      "expansion": 6,
+      "patch": "6.55",
+      "kind": "legendary",
+      "previous": [
+        49
+      ],
+      "weather": [
+        149
+      ],
+      "startHour": 0,
+      "endHour": 8,
+      "rates": [
+        [
+          149,
+          15
+        ],
+        [
+          2,
+          85
+        ],
+        [
+          49,
+          100
+        ]
+      ],
+      "catchPath": [
+        [
+          {
+            "id": 36597,
+            "name": "Stardust",
+            "zh": "星尘"
+          },
+          {
+            "id": 36596,
+            "name": "Panic Jig",
+            "zh": "震撼板钩"
+          }
+        ],
+        [
+          {
+            "id": 36518,
+            "name": "Horizon Event",
+            "zh": "事件穹界的回归者"
+          }
+        ]
+      ],
+      "prerequisites": [
+        {
+          "id": 36521,
+          "name": "Phallaina",
+          "zh": "法拉伊那",
+          "count": 1,
+          "previous": [],
+          "weather": [],
+          "startHour": 0,
+          "endHour": 4,
+          "rates": [
+            [
+              149,
+              15
+            ],
+            [
+              2,
+              85
+            ],
+            [
+              49,
+              100
+            ]
+          ]
+        },
+        {
+          "id": 36520,
+          "name": "Unbegotten",
+          "zh": "未受生魂",
+          "count": 2,
+          "previous": [],
+          "weather": [],
+          "startHour": 0,
+          "endHour": 24,
+          "rates": [
+            [
+              149,
+              15
+            ],
+            [
+              2,
+              85
+            ],
+            [
+              49,
+              100
+            ]
+          ]
+        },
+        {
+          "id": 36519,
+          "name": "E.B.E.-9318",
+          "zh": "额外维度实体-9318",
+          "count": 3,
+          "previous": [],
+          "weather": [],
+          "startHour": 0,
+          "endHour": 24,
+          "rates": [
+            [
+              149,
+              15
+            ],
+            [
+              2,
+              85
+            ],
+            [
+              49,
+              100
+            ]
+          ]
+        }
+      ],
+      "hookset": "Powerful",
+      "lure": "",
+      "tug": "heavy"
     },
     {
       "id": 49794,
@@ -58,6 +2825,12 @@
       "zh": "富裕钱包",
       "spotId": 296,
       "spot": "High Tide Harbor",
+      "spotZh": "满潮港",
+      "zone": "Tuliyollal",
+      "zoneZh": "图莱尤拉",
+      "expansion": 7,
+      "patch": "7.4",
+      "kind": "tracked",
       "previous": [
         3
       ],
@@ -88,9 +2861,86 @@
           100
         ]
       ],
+      "catchPath": [
+        [
+          {
+            "id": 43859,
+            "name": "Ghost Nipper",
+            "zh": "幽灵钳"
+          }
+        ]
+      ],
       "prerequisites": [],
-      "patch": "7.4",
-      "spotZh": "满潮港"
+      "hookset": "Powerful",
+      "lure": "",
+      "tug": "heavy"
+    },
+    {
+      "id": 52000,
+      "name": "Iron Oxydoras",
+      "zh": "黑尖陶乐鲶",
+      "spotId": 306,
+      "spot": "Miyakabek'zoma",
+      "spotZh": "活船水路上游",
+      "zone": "Kozama'uka",
+      "zoneZh": "克扎玛乌卡湿地",
+      "expansion": 7,
+      "patch": "7.5",
+      "kind": "tracked",
+      "previous": [
+        3
+      ],
+      "weather": [
+        4
+      ],
+      "startHour": 13,
+      "endHour": 15,
+      "rates": [
+        [
+          1,
+          25
+        ],
+        [
+          2,
+          60
+        ],
+        [
+          3,
+          75
+        ],
+        [
+          4,
+          85
+        ],
+        [
+          7,
+          95
+        ],
+        [
+          8,
+          100
+        ]
+      ],
+      "catchPath": [
+        [
+          {
+            "id": 43849,
+            "name": "Golden Stonefly Nymph",
+            "zh": "黄金幼虫"
+          }
+        ],
+        [
+          {
+            "id": 43709,
+            "name": "Dumplingfish",
+            "zh": "团子鱼"
+          }
+        ]
+      ],
+      "prerequisites": [],
+      "hookset": "Powerful",
+      "lure": "",
+      "tug": "heavy"
     },
     {
       "id": 52007,
@@ -98,6 +2948,12 @@
       "zh": "内拉朵",
       "spotId": 299,
       "spot": "Karvarhur the First",
+      "spotZh": "卡瓦胡湖",
+      "zone": "Urqopacha",
+      "zoneZh": "奥阔帕恰山",
+      "expansion": 7,
+      "patch": "7.55",
+      "kind": "legendary",
       "previous": [
         4
       ],
@@ -132,9 +2988,19 @@
           100
         ]
       ],
+      "catchPath": [
+        [
+          {
+            "id": 43858,
+            "name": "Red Maggots",
+            "zh": "红蛆"
+          }
+        ]
+      ],
       "prerequisites": [],
-      "patch": "7.55",
-      "spotZh": "卡瓦胡湖"
+      "hookset": "Precision",
+      "lure": "Modest",
+      "tug": "heavy"
     },
     {
       "id": 52008,
@@ -142,6 +3008,12 @@
       "zh": "水没翠玉",
       "spotId": 302,
       "spot": "Miyakabek'zu",
+      "spotZh": "活船水路下游",
+      "zone": "Kozama'uka",
+      "zoneZh": "克扎玛乌卡湿地",
+      "expansion": 7,
+      "patch": "7.55",
+      "kind": "legendary",
       "previous": [
         3
       ],
@@ -176,14 +3048,478 @@
           100
         ]
       ],
+      "catchPath": [
+        [
+          {
+            "id": 43849,
+            "name": "Golden Stonefly Nymph",
+            "zh": "黄金幼虫"
+          }
+        ],
+        [
+          {
+            "id": 43697,
+            "name": "Driftwood Catfish",
+            "zh": "浮木鲶鱼"
+          }
+        ]
+      ],
       "prerequisites": [
         {
+          "id": 43697,
           "name": "Driftwood Catfish",
-          "count": 6
+          "zh": "浮木鲶鱼",
+          "count": 6,
+          "previous": [],
+          "weather": [],
+          "startHour": 0,
+          "endHour": 24,
+          "rates": [
+            [
+              1,
+              25
+            ],
+            [
+              2,
+              60
+            ],
+            [
+              3,
+              75
+            ],
+            [
+              4,
+              85
+            ],
+            [
+              7,
+              95
+            ],
+            [
+              8,
+              100
+            ]
+          ]
         }
       ],
+      "hookset": "Powerful",
+      "lure": "",
+      "tug": "heavy"
+    },
+    {
+      "id": 52009,
+      "name": "Skyfrond",
+      "zh": "碧空之心",
+      "spotId": 315,
+      "spot": "Cenote Jayunja",
+      "spotZh": "抱拥天坑",
+      "zone": "Yak T'el",
+      "zoneZh": "亚克特尔树海",
+      "expansion": 7,
       "patch": "7.55",
-      "spotZh": "钓场 302"
+      "kind": "legendary",
+      "previous": [
+        1
+      ],
+      "weather": [
+        7
+      ],
+      "startHour": 16,
+      "endHour": 21,
+      "rates": [
+        [
+          1,
+          15
+        ],
+        [
+          2,
+          55
+        ],
+        [
+          3,
+          70
+        ],
+        [
+          4,
+          85
+        ],
+        [
+          7,
+          100
+        ]
+      ],
+      "catchPath": [
+        [
+          {
+            "id": 43858,
+            "name": "Red Maggots",
+            "zh": "红蛆"
+          }
+        ],
+        [
+          {
+            "id": 43740,
+            "name": "Flawless Saucer",
+            "zh": "完美的碟子"
+          }
+        ]
+      ],
+      "prerequisites": [
+        {
+          "id": 52002,
+          "name": "Moonmarking Saucer",
+          "zh": "不完美的碟子",
+          "count": 1,
+          "previous": [
+            1
+          ],
+          "weather": [
+            7
+          ],
+          "startHour": 16,
+          "endHour": 21,
+          "rates": [
+            [
+              1,
+              15
+            ],
+            [
+              2,
+              55
+            ],
+            [
+              3,
+              70
+            ],
+            [
+              4,
+              85
+            ],
+            [
+              7,
+              100
+            ]
+          ]
+        },
+        {
+          "id": 43740,
+          "name": "Flawless Saucer",
+          "zh": "完美的碟子",
+          "count": 3,
+          "previous": [],
+          "weather": [],
+          "startHour": 0,
+          "endHour": 24,
+          "rates": [
+            [
+              1,
+              15
+            ],
+            [
+              2,
+              55
+            ],
+            [
+              3,
+              70
+            ],
+            [
+              4,
+              85
+            ],
+            [
+              7,
+              100
+            ]
+          ]
+        }
+      ],
+      "hookset": "Powerful",
+      "lure": "",
+      "tug": "heavy"
+    },
+    {
+      "id": 52010,
+      "name": "Rroneek Bichir",
+      "zh": "犎牛多鳍鱼",
+      "spotId": 320,
+      "spot": "Lake Toari",
+      "spotZh": "特利湖",
+      "zone": "Shaaloani",
+      "zoneZh": "夏劳尼荒野",
+      "expansion": 7,
+      "patch": "7.55",
+      "kind": "legendary",
+      "previous": [
+        2
+      ],
+      "weather": [
+        11
+      ],
+      "startHour": 22,
+      "endHour": 24,
+      "rates": [
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          50
+        ],
+        [
+          3,
+          70
+        ],
+        [
+          11,
+          85
+        ],
+        [
+          6,
+          100
+        ]
+      ],
+      "catchPath": [
+        [
+          {
+            "id": 43855,
+            "name": "Popper Lure",
+            "zh": "嘭嘭拟饵"
+          }
+        ],
+        [
+          {
+            "id": 43751,
+            "name": "Niikwerepi Trout",
+            "zh": "尼葵瑞皮鳟"
+          }
+        ],
+        [
+          {
+            "id": 47993,
+            "name": "Ttokatoa",
+            "zh": "得卡特"
+          }
+        ]
+      ],
+      "prerequisites": [],
+      "hookset": "Powerful",
+      "lure": "",
+      "tug": "heavy"
+    },
+    {
+      "id": 52011,
+      "name": "Triple Threat",
+      "zh": "三刃海虎",
+      "spotId": 332,
+      "spot": "Canal Town North",
+      "spotZh": "运河镇北侧",
+      "zone": "Living Memory",
+      "zoneZh": "活着的记忆",
+      "expansion": 7,
+      "patch": "7.55",
+      "kind": "legendary",
+      "previous": [
+        3
+      ],
+      "weather": [
+        4
+      ],
+      "startHour": 8,
+      "endHour": 13,
+      "rates": [
+        [
+          7,
+          10
+        ],
+        [
+          4,
+          20
+        ],
+        [
+          3,
+          40
+        ],
+        [
+          2,
+          100
+        ]
+      ],
+      "catchPath": [
+        [
+          {
+            "id": 43859,
+            "name": "Ghost Nipper",
+            "zh": "幽灵钳"
+          }
+        ]
+      ],
+      "prerequisites": [
+        {
+          "id": 52006,
+          "name": "Shined Copper Shark",
+          "zh": "明亮红铜鲨",
+          "count": 1,
+          "previous": [
+            3
+          ],
+          "weather": [
+            4
+          ],
+          "startHour": 8,
+          "endHour": 13,
+          "rates": [
+            [
+              7,
+              10
+            ],
+            [
+              4,
+              20
+            ],
+            [
+              3,
+              40
+            ],
+            [
+              2,
+              100
+            ]
+          ]
+        },
+        {
+          "id": 43795,
+          "name": "Copper Shark",
+          "zh": "红铜鲨",
+          "count": 2,
+          "previous": [],
+          "weather": [
+            3,
+            4
+          ],
+          "startHour": 0,
+          "endHour": 24,
+          "rates": [
+            [
+              7,
+              10
+            ],
+            [
+              4,
+              20
+            ],
+            [
+              3,
+              40
+            ],
+            [
+              2,
+              100
+            ]
+          ]
+        }
+      ],
+      "hookset": "Powerful",
+      "lure": "",
+      "tug": "heavy"
+    },
+    {
+      "id": 52297,
+      "name": "Great Ball of Lightning",
+      "zh": "闪电球",
+      "spotId": 326,
+      "spot": "Alexandrian Ruins",
+      "spotZh": "亚历山德里亚废墟",
+      "zone": "Heritage Found",
+      "zoneZh": "遗产之地",
+      "expansion": 7,
+      "patch": "7.55",
+      "kind": "legendary",
+      "previous": [
+        10
+      ],
+      "weather": [
+        50
+      ],
+      "startHour": 2,
+      "endHour": 4,
+      "rates": [
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          25
+        ],
+        [
+          4,
+          40
+        ],
+        [
+          7,
+          45
+        ],
+        [
+          10,
+          50
+        ],
+        [
+          50,
+          100
+        ]
+      ],
+      "catchPath": [
+        [
+          {
+            "id": 43858,
+            "name": "Red Maggots",
+            "zh": "红蛆"
+          }
+        ]
+      ],
+      "prerequisites": [
+        {
+          "id": 43775,
+          "name": "Goldgrouper",
+          "zh": "黄金石斑鱼",
+          "count": 1,
+          "previous": [],
+          "weather": [],
+          "startHour": 0,
+          "endHour": 24,
+          "rates": [
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              25
+            ],
+            [
+              4,
+              40
+            ],
+            [
+              7,
+              45
+            ],
+            [
+              10,
+              50
+            ],
+            [
+              50,
+              100
+            ]
+          ]
+        }
+      ],
+      "hookset": "Powerful",
+      "lure": "",
+      "tug": "heavy"
     }
   ]
 }

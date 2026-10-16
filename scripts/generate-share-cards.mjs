@@ -6,6 +6,8 @@ const cards = JSON.parse(await readFile(new URL("../design/article-cards.json", 
 const logo = await readFile(new URL("../public/brand/ljl-favicon.svg", import.meta.url), "base64");
 const output = new URL("../public/social/", import.meta.url);
 await mkdir(output, { recursive: true });
+const locales = process.env.SHARE_CARD_LOCALE ? [process.env.SHARE_CARD_LOCALE] : ["en", "zh"];
+if (locales.some(locale => !["en", "zh"].includes(locale))) throw new Error("SHARE_CARD_LOCALE must be en or zh");
 const escape = value => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
 
 const art = {
@@ -17,7 +19,7 @@ const art = {
 const browser = await chromium.launch({ executablePath: process.env.SHARE_CARD_CHROMIUM || undefined, args: ["--no-sandbox", "--disable-dev-shm-usage", "--no-zygote"] });
 try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
-  for (const [kind, card] of Object.entries(cards)) for (const locale of ["en", "zh"]) {
+  for (const [kind, card] of Object.entries(cards)) for (const locale of locales) {
     const t = card[locale];
     await page.setContent(`<!doctype html><html lang="${locale === "zh" ? "zh-CN" : "en"}"><head><meta charset="utf-8"><style>
       *{box-sizing:border-box}body{margin:0;width:1200px;height:630px;background:#0c1011;color:#f4f3ee;font-family:Arial,"Noto Sans SC",sans-serif;overflow:hidden}

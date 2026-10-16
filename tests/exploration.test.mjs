@@ -34,6 +34,6 @@ test('The sensitivity map is a static readable 6 × 7 table with no fabricated t
     const map=html.match(/<section class="sensitivity-map"[\s\S]*?<\/section>/)?.[0];
     assert.ok(map);assert.equal([...map.matchAll(/<button/g)].length,42);
     assert.match(map,/0\.58/);
-    assert.match(map,/not an overtake|不预测超车/);
+    assert.match(map,/not an overtake|终点时间差/);
   }
 });

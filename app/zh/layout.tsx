@@ -9,13 +9,15 @@ import "@/styles/portrait-navigation.css";
 import "@/styles/signal-expansion.css";
 import "@/styles/cv-entry.css";
 import "@/styles/personal-expansion.css";
+import "@/styles/fish-watch.css";
+import "@/styles/race-data.css";
 import { themeInit } from "@/lib/theme";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   icons: { icon: "/brand/ljl-favicon.svg" },
   title: { default: "Ronaldo Li — 个人数字总部", template: "%s — Ronaldo Li" },
-  description: "一颗心智，四种信号：工作与学习、一级方程式、游戏、生活与随笔。",
+  description: "四种热爱，同一个我：工作与学习、一级方程式、游戏、生活与随笔。",
 };
 
 export default function ChineseLayout({ children }: Readonly<{ children: ReactNode }>) {

@@ -13,7 +13,7 @@ const firstWindows: Record<number, [string, string]> = {
 test('Weather and ET calculations agree with upstream vectors and enforce both sides of each boundary', () => {
   expect([0, 1400000, 1792108800000, 1793548800000].map(forecastTarget)).toEqual([56, 12, 44, 42]);
   expect(eorzeaClock(0)).toBe('00:00'); expect(eorzeaClock(175000)).toBe('01:00'); expect(eorzeaClock(4200000)).toBe('00:00');
-  for (const fish of windowFish) {
+  for (const fish of windowFish.filter(fish => firstWindows[fish.id])) {
     const windows = fishingWindows(fish, Date.parse('2026-10-16T00:00:00Z'));
     expect(windows).toHaveLength(3);
     expect([new Date(windows[0].start).toISOString(), new Date(windows[0].end).toISOString()]).toEqual(firstWindows[fish.id]);
@@ -57,16 +57,23 @@ test('Each personal tour selects its three stops and every route and anchor reso
   }
 });
 
-test('The fishing desk computes locally, changes fish and zone, and advances past a completed window', async ({ page }) => {
+test('The fish watch computes locally, changes zones, searches, saves and expires a window', async ({ page }) => {
   await page.clock.install({ time: new Date('2026-10-20T03:16:41Z') });
   let external = 0; page.on('request', request => { if (/ffmomola|fflogs|carbuncleplushy/.test(request.url())) external++; });
-  await page.goto('/gaming#fishing-windows');
-  await expect(page.locator('.eorzea-dial strong')).not.toHaveText('--:--'); await expect(page.locator('.fish-window-list li').first()).toHaveAttribute('data-active', 'true');
-  await page.locator('.fish-window-list select').selectOption('UTC'); await expect(page.locator('.fish-window-list li > time').first()).toContainText('03:16:40');
-  await page.locator('.fish-window-list select').selectOption('Asia/Shanghai'); await expect(page.locator('.fish-window-list li > time').first()).toContainText('11:16:40');
-  await page.clock.fastForward(15 * 60000); await expect(page.locator('.fish-window-list li').first()).not.toHaveAttribute('data-active');
-  await page.locator('.fish-instrument select').selectOption('49794'); await expect(page.locator('.fish-instrument h3')).toHaveText('Purse of Riches');
-  await expect(page.locator('.fish-instrument > a')).toHaveAttribute('href', /spot\/296\/fish\/49794$/); expect(external).toBe(0);
+  await page.goto('/gaming/fish-watch');
+  await expect(page.locator('.fish-clock strong')).not.toHaveText('--:--');
+  await page.getByLabel('Find a fish or spot').fill('Skyfrond');
+  const row = page.locator('[data-fish-id="52009"]'); await expect(row).toHaveAttribute('data-open', 'true');
+  await page.getByLabel('Time zone', { exact: true }).selectOption('UTC'); await expect(row.locator('.fish-row-countdown time')).toContainText('03:16:40');
+  await page.getByLabel('Time zone', { exact: true }).selectOption('Asia/Shanghai'); await expect(row.locator('.fish-row-countdown time')).toContainText('11:16:40');
+  await row.locator('.fish-star').click(); await expect(row.locator('.fish-star')).toHaveAttribute('aria-pressed', 'true');
+  await page.clock.fastForward(15 * 60000); await expect(row).not.toHaveAttribute('data-open');
+  await page.getByRole('button', { name: 'Your watchlist · 1', exact: true }).click(); await expect(page.locator('.fish-watch-row')).toHaveCount(1);
+  await page.reload(); await page.getByRole('button', { name: 'Your watchlist · 1', exact: true }).click(); await expect(page.locator('.fish-watch-row h3')).toHaveText('Skyfrond');
+  await page.getByRole('button', { name: "Ronaldo's targets · 4", exact: true }).click(); await expect(page.locator('.fish-watch-row')).toHaveCount(4);
+  await page.getByLabel('Find a fish or spot').fill('水没翠玉'); const xehab = page.locator('[data-fish-id="52008"]');
+  await xehab.locator('summary').click(); await expect(xehab.locator('.fish-row-expanded')).toContainText('Driftwood Catfish ×6');
+  await expect(xehab.getByRole('link', { name: 'Yugao guide' })).toHaveAttribute('href', /spot\/302\/fish\/52008$/); expect(external).toBe(0);
 });
 
 test('A personal tour continues through client navigation, same-page stops, history, refresh and language changes', async ({ page }) => {
@@ -76,7 +83,7 @@ test('A personal tour continues through client navigation, same-page stops, hist
   await page.locator('.tour-next').click(); await expect(page.locator('.tour-continuity span')).toContainText('03/03');
   await page.reload(); await expect(page.locator('.tour-continuity span')).toContainText('03/03');
   await page.locator('.tour-continuity a[lang="zh-CN"]').click(); await expect(page.locator('.tour-continuity span')).toContainText('03/03'); await expect(page.locator('.tour-continuity strong')).toHaveText('我如何持续精进');
-  await page.goto('/gaming?tour=mastery&stop=1#raid-journal'); await page.goto('/gaming?tour=mastery&stop=3#fishing-windows'); await page.goBack(); await expect(page.locator('.tour-continuity span')).toContainText('01/03');
+  await page.goto('/gaming?tour=mastery&stop=1#raid-journal'); await page.goto('/gaming/fish-watch?tour=mastery&stop=3'); await page.goBack(); await expect(page.locator('.tour-continuity span')).toContainText('01/03');
   for (const query of ['tour=unknown&stop=1','tour=mastery&stop=-1','tour=mastery&stop=1.5','tour=mastery&stop=4']) expect(activeTour(query,'/gaming','en')).toBeNull();
   expect(activeTour('tour=mastery&stop=1','/work','en')).toBeNull();
   await page.goto('/gaming'); await expect(page.locator('.tour-continuity')).toHaveCount(0);
@@ -85,7 +92,7 @@ test('A personal tour continues through client navigation, same-page stops, hist
 test('Tours, case study, logs link and fish guide remain available without JavaScript', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false }); const page = await context.newPage();
   await page.goto('http://127.0.0.1:4173/zh/about#personal-tours'); await expect(page.locator('.tour-panel:visible')).toHaveCount(3);
-  await page.goto('http://127.0.0.1:4173/zh/gaming'); await expect(page.locator('.raid-journal a[href="https://cn.fflogs.com/character/id/20934022"]')).toBeVisible(); await expect(page.locator('.fish-instrument > a')).toHaveAttribute('href', /52009$/); await expect(page.locator('.fish-window-list')).toContainText('启用 JavaScript');
+  await page.goto('http://127.0.0.1:4173/zh/gaming'); await expect(page.locator('.raid-journal a[href="https://cn.fflogs.com/character/id/21150331"]')).toBeVisible(); await expect(page.locator('.fish-timeline')).toContainText('启用 JavaScript'); await page.locator('noscript summary').click(); await expect(page.locator('noscript li')).toHaveCount(36);
   await page.goto('http://127.0.0.1:4173/zh/work/requirements-to-rules'); await expect(page.locator('.requirements-chain li')).toHaveCount(4); await expect(page.locator('.requirements-demo a')).toHaveAttribute('href', '/zh/work#workflow-notebook'); await context.close();
 });
 

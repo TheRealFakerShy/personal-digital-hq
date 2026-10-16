@@ -37,7 +37,7 @@ export const externalResources: Record<Locale, Record<"gaming" | "formula-1", Co
   },
   zh: {
     gaming: {
-      label: "现场指南 / 沿着故事往外走", title: "认识这条鱼，再追一条线索。",
+      label: "延伸阅读 / 捕鱼资料", title: "想了解这条鱼，可以从这里继续。",
       intro: "碧空之心的英文名是 Skyfrond。想看看它是什么、理解前置机制，或寻找下一次机会？从你感兴趣的入口开始。",
       note: "外链在新标签页打开。社区工具会持续更新，规划钓获时请核对游戏版本与所在区服。",
       resources: [
@@ -51,7 +51,7 @@ export const externalResources: Record<Locale, Record<"gaming" | "formula-1", Co
       ],
     },
     "formula-1": {
-      label: "策略席资料室 / 补充一点语境", title: "从计时线，走进比赛。",
+      label: "延伸阅读 / 赛报与策略", title: "再多了解一点比赛背后的故事。",
       intro: "一份回答“发生了什么”的原始报道，一条理解进站策略的入门路径。读完后，可以回到这里检验自己的假设。",
       note: "外链在新标签页打开。赛报对应历史比赛，本页实验仍是独立的示例模型。",
       resources: [
