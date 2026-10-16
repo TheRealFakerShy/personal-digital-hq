@@ -4,6 +4,7 @@ import { siteUrl } from "@/lib/site";
 import "@/styles/globals.css";
 import "@/styles/experience.css";
 import "@/styles/exploration.css";
+import "@/styles/cv-entry.css";
 import { themeInit } from "@/lib/theme";
 
 export const metadata: Metadata = {

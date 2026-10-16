@@ -226,7 +226,7 @@ export const homeContent: Record<Locale, HomeContent> = {
           kicker: "系统 / 决策",
           thesis: "把复杂问题转化为真正可用的决定。",
           proof:
-            "Cornell 工程硕士与 NUS 管理学硕士塑造了这套视角。Kopi & Co 将它用于一张 42 家门店的运营网络，让周一决策透明可解释。",
+            "康奈尔大学工程硕士与新加坡国立大学（NUS）管理学硕士塑造了这套视角。Kopi & Co 将它用于一张 42 家门店的运营网络，让周一决策透明可解释。",
           link: "进入工作与学习",
         },
         {
@@ -305,9 +305,9 @@ export const homeContent: Record<Locale, HomeContent> = {
       body: "每一处都拓宽了视野：新的学科、新的问题，也带来重新理解全局的方法。",
       items: [
         { place: "Moreau Catholic", location: "加利福尼亚" },
-        { place: "Indiana University", location: "布卢明顿" },
-        { place: "Cornell", location: "伊萨卡" },
-        { place: "NUS", location: "新加坡" },
+        { place: "印第安纳大学伯明顿分校", location: "布卢明顿" },
+        { place: "康奈尔大学", location: "伊萨卡" },
+        { place: "新加坡国立大学", location: "新加坡" },
       ],
     },
     contact: {

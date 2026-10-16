@@ -276,3 +276,16 @@ PR #14 is merged. This batch delivers:
 - [ ] EdgeOne preview review, owner squash-and-merge, and production verification.
 
 Next useful steps: add a small native glossary for unfamiliar terms, compare meaningful sensitivity slices or export the map, and improve the atlas as more real stories exist. Keep new external links attached to a concrete visitor question and verify their exact item/race identity. New Life media still needs a specific approved original; a further Work case still needs final evidence and contribution attribution. These source needs do not block continued refinement of existing content.
+
+
+### CV reading, localization and decisions — 16 October 2026
+
+PR #15 is merged. This batch adds:
+
+- [x] Public-safe English/Chinese CV reading editions, four locale/edition routes and About discovery.
+- [x] Original-layout previews, full text, keyword highlights, page navigation, zoom and fullscreen with progressive fallback.
+- [x] Established Chinese F1 names, contextual acronym explanations and a reusable localization convention.
+- [x] Choice-led strategy stress testing with exact handoff to the desk, native glossary and opt-in official podcast companion.
+- [ ] Review EdgeOne preview, verify external playback on the owner's network, squash-merge and confirm production.
+
+Next efficient batch: improve content discovery with concise concept explanations and visual links between real evidence, enrich the atlas only as the published inventory grows, and measure mobile loading before adding more media. No new material is needed for those refinements. A further Work case needs final deliverables, personal/team contribution and publication scope; Life needs a specific approved original image/story. Do not request the existing CVs or Kopi materials again. No new paid APIs or hosting migration is planned.

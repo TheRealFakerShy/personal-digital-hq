@@ -53,7 +53,7 @@ export const externalResources: Record<Locale, Record<"gaming" | "formula-1", Co
       note: "外链在新标签页打开。赛报对应历史比赛，本页实验仍是独立的示例模型。",
       resources: [
         { href: "https://www.fia.com/news/f1-hamilton-defeats-verstappen-tight-strategic-battle-hungary", tag: "EN / FIA / 2019", title: "回到这场比赛", body: "阅读本案例所依据的 FIA 匈牙利大奖赛原始赛报。", action: "阅读原始赛报" },
-        { href: "https://www.formula1.com/en/latest/article/f1-explains-what-goes-on-inside-an-f1-pit-lane-with-strategy-guru-bernie.6w7WwASefNkk5nZ2IIDqLG", tag: "EN / FORMULA 1 / EXPLAINS", title: "进站通道里发生了什么？", body: "官方 F1 Explains 节目，由 Bernie Collins 介绍进站通道与策略。", action: "走进进站通道" },
+        { href: "https://www.formula1.com/en/latest/article/f1-explains-what-goes-on-inside-an-f1-pit-lane-with-strategy-guru-bernie.6w7WwASefNkk5nZ2IIDqLG", tag: "EN / FORMULA 1 / EXPLAINS", title: "进站通道里发生了什么？", body: "F1 官方解说节目，邀请前阿斯顿·马丁车队策略主管 Bernie Collins 介绍进站通道与策略。", action: "走进进站通道" },
       ],
     },
   },
