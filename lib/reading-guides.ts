@@ -13,6 +13,7 @@ export const readingGuides = {
   work: [
     ["kopi-brief-heading", "The decision", "决策"],
     ["kopi-system-heading", "The prototype", "原型"],
+    ["kopi-process-title", "The process", "过程档案"],
     ["kopi-live-heading", "Try it", "亲手操作"],
     ["kopi-lessons-heading", "Lessons", "反思"],
     ["kopi-boundaries-heading", "Boundaries", "边界"],

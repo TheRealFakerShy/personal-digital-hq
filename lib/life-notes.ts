@@ -67,6 +67,8 @@ const notes: readonly LifeNote[] = [
       "The links matter too. Someone reading about a fish in Final Fantasy XIV may never have played the game; someone opening an F1 study may be learning the strategy vocabulary for the first time. A well-placed source gives them somewhere to follow a question without making the page carry every explanation.",
       "I also want the two languages to feel equally at home here. That means checking the Chinese name of a driver or a game item, then reading the whole sentence again. A correct term is a beginning; the paragraph still needs to sound like something a person would naturally say.",
       "The city observatory adds another test of that approach. An interactive chart needs a readable table, a date and a source. An ambitious effect needs to respect reduced-motion settings. A useful external feed needs a plan for the day it does not respond. Those choices are part of the design I want visitors to experience.",
+      "The city picker is a small example of how this keeps evolving. I wanted to choose a familiar city from a list, but also type a Chinese or English name and look farther afield. The country beside a result matters: choosing London should not mean guessing which London the system found.",
+      "Sharing adds a similar question. What should a link carry? For the observatory, I want it to reopen the two cities and the comparison I chose, while keeping the date and source of any new readings visible. It is another small part of making an interactive page useful beyond the first visit.",
     ], takeaway: "A beautiful page should still feel considered on the tenth visit.", nextLabel: "See the decisions behind the interface" },
     zh: { category: "科技 / 使用体验", title: "越用，越在意这些小地方。", deck: "自动配色、容易读的小字，还有自然顺畅的中文。做网站的过程，让我更在意这些使用细节。", facts: ["浅色 / 深色 / 自动", "中英文阅读", "细节经得起反复使用"], paragraphs: [
       "做这个网站，让我有了一个很具体的地方去讨论设计。我喜欢大胆的动效、有辨识度的视觉，也会不断碰到一些真正用起来才容易注意到的小问题。",
@@ -76,6 +78,8 @@ const notes: readonly LifeNote[] = [
       "链接怎么放，也值得想一想。读 FF14 捕鱼故事的人，可能从没玩过这个游戏；打开 F1 案例的人，也未必熟悉进站策略。把合适的资料放在问题旁边，他们就能顺着好奇心继续了解，页面也不用一次塞下所有解释。",
       "我也希望中英文读者都能自在地看这个网站。查到车手或游戏物品的中文名称之后，还要把整句话重新读一遍。名词用对了只是第一步，前后连起来，也应该像一个人平常会说的话。",
       "新加的城市观察台，又给了这些想法一个可以实践的地方。曲线旁边要有能读的表格、日期和来源；动效要照顾减少动态效果的设置；外部数据暂时读不到时，页面也得有东西可看。这些看起来不显眼的安排，同样是我想做好的设计。",
+      "城市选择框也是这样慢慢长出来的。我既想从列表里选熟悉的地方，也想输入中文或英文，看看世界另一端。搜到「伦敦」之后，旁边的国家就很重要：同一个名字，可能对应好几个地方，应该让人看清了再选。",
+      "分享又带来一个小问题：链接到底该保留什么？我希望别人打开后，能看到我选的两座城和比较方式；至于后来更新的数据，则继续带上各自的时间和来源。能顺手把一个发现传给别人，也是交互值得做好的地方。",
     ], takeaway: "好看的页面，也要经得起反复使用。", nextLabel: "看看这些细节背后的判断" },
   },
 

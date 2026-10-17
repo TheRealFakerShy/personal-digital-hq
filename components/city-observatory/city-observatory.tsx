@@ -2,6 +2,8 @@
 import Link from "next/link";
 import {SaveReading} from "@/components/reading-list";
 import { CityPicker } from "./city-picker";
+import { ComparisonShare } from "./comparison-share";
+import { emptyCityForecast, readCityComparison } from "@/lib/city-comparison-link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { cities, cityTime, commonTimes, displayValue, forecastCsv, metrics, valueAt, type City, type MetricId } from "@/lib/city-observatory";
 import { citySnapshot, readCityForecast } from "@/lib/city-observatory-feed";
@@ -18,13 +20,23 @@ export function CityObservatory({locale}:{locale:Locale}){
   const [pair,setPair]=useState<[City,City]>([cities[0],cities[1]]),[metricId,setMetric]=useState<MetricId>("temperature_2m"),[hour,setHour]=useState(0),[data,setData]=useState(citySnapshot),[loading,setLoading]=useState(false),[message,setMessage]=useState("");
   const request=useRef<AbortController|null>(null);
   useEffect(()=>()=>request.current?.abort(),[]);
+  useEffect(()=>{
+    let frame=0;
+    const apply=()=>{if(!location.hash.startsWith("#compare="))return;const shared=readCityComparison(location.hash);cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{
+      if(!shared){setMessage(zh?"这个比较链接无法读取，已保留当前对照。":"This comparison link could not be read; your current comparison is preserved.");return;}
+      request.current?.abort();request.current=null;setLoading(false);
+      setData({...citySnapshot,...Object.fromEntries(shared.pair.filter(c=>!cities.some(f=>f.id===c.id)).map(c=>[c.id,emptyCityForecast(c,Date.now())]))});
+      setPair(shared.pair);setMetric(shared.metric);setHour(shared.hour);setMessage(zh?"已打开分享的城市与比较设置。可按需更新预报。":"Opened the shared cities and comparison settings. Update forecasts when you wish.");
+    });};
+    apply();window.addEventListener("hashchange",apply);window.addEventListener("popstate",apply);return()=>{cancelAnimationFrame(frame);window.removeEventListener("hashchange",apply);window.removeEventListener("popstate",apply);};
+  },[zh]);
   const [a,b]=pair;
   const metric=metrics.find(m=>m.id===metricId)!,left=data[a.id][metric.provider],right=data[b.id][metric.provider],times=left.source==="unloaded"?right.source==="unloaded"?left.time:right.time:right.source==="unloaded"?left.time:commonTimes(left,right),index=Math.min(hour,Math.max(0,times.length-1)),selected=times[index];
   const allValues=times.flatMap(t=>[valueAt(left,metricId,t),valueAt(right,metricId,t)]).filter((v):v is number=>v!==null);
   const low=allValues.length?Math.min(...allValues):0,high=allValues.length?Math.max(...allValues):1,pad=Math.max((high-low)*.12,1),min=metricId==="precipitation_probability"?0:metricId==="temperature_2m"?low-pad:Math.max(0,low-pad),max=metricId==="precipitation_probability"?100:high+pad;
   const x=(i:number)=>56+i/Math.max(1,times.length-1)*700,y=(v:number)=>260-(v-min)/(max-min)*210;
   function path(city:City){const forecast=data[city.id][metric.provider];let connected=false;return times.map((t,i)=>{const v=valueAt(forecast,metricId,t);if(v===null){connected=false;return"";}const command=connected?"L":"M";connected=true;return`${command}${x(i).toFixed(2)} ${y(v).toFixed(2)}`;}).join(" ");}
-  function selectCity(slot:0|1,city:City){request.current?.abort();request.current=null;setLoading(false);setMessage("");setHour(0);setPair(old=>{const next:[City,City]=[...old];if(city.id===old[slot===0?1:0].id)next[slot===0?1:0]=old[slot];next[slot]=city;return next;});setData(old=>{if(old[city.id])return old;const start=Math.floor(Date.now()/3600000)*3600,time=Array.from({length:24},(_,i)=>start+i*3600);const empty={time,values:{},fetchedAt:"",latitude:city.latitude,longitude:city.longitude,source:"unloaded" as const};const keep=Object.fromEntries(Object.entries(old).filter(([id],i,all)=>cities.some(c=>c.id===id)||pair.some(c=>c.id===id)||i>=all.length-16));return{...keep,[city.id]:{weather:empty,air:empty}};});}
+  function selectCity(slot:0|1,city:City){request.current?.abort();request.current=null;setLoading(false);setMessage("");setHour(0);setPair(old=>{const next:[City,City]=[...old];if(city.id===old[slot===0?1:0].id)next[slot===0?1:0]=old[slot];next[slot]=city;return next;});setData(old=>{if(old[city.id])return old;const keep=Object.fromEntries(Object.entries(old).filter(([id],i,all)=>cities.some(c=>c.id===id)||pair.some(c=>c.id===id)||i>=all.length-16));return{...keep,[city.id]:emptyCityForecast(city,Date.now())};});}
   async function refresh(){
     if(request.current)return;
     const controller=new AbortController();request.current=controller;setLoading(true);setMessage(zh?"正在读取两座城市的天气与空气质量预报……":"Reading weather and air-quality forecasts for both cities…");
@@ -36,13 +48,14 @@ export function CityObservatory({locale}:{locale:Locale}){
     setMessage(zh?`已读取 ${success.length}/4 组数据，其中 ${cached} 组使用本次访问中的缓存。${failed?`未更新：${failures||"部分接口"}；保留原有数据。`:""}`:`Read ${success.length}/4 datasets; ${cached} from this visit’s cache.${failed?` Not updated: ${failures||"some providers"}. Previous data retained.`:""}`);
     setHour(0);setLoading(false);request.current=null;
   }
-  function restore(){request.current?.abort();request.current=null;setLoading(false);setPair([cities[0],cities[1]]);setData(citySnapshot);setHour(0);setMessage(zh?"已恢复默认的新加坡 / 北京对照及保存的预报。":"Restored the default Singapore / Beijing pair and saved forecasts.");}
+  function restore(){if(location.hash.startsWith("#compare="))history.replaceState(history.state,"",location.pathname+location.search);request.current?.abort();request.current=null;setLoading(false);setPair([cities[0],cities[1]]);setData(citySnapshot);setHour(0);setMessage(zh?"已恢复默认的新加坡 / 北京对照及保存的预报。":"Restored the default Singapore / Beijing pair and saved forecasts.");}
   const difference=selected?(offsetMinutes(new Date(selected*1000),b.timeZone)-offsetMinutes(new Date(selected*1000),a.timeZone))/60:0;
   return <article className="city-observatory">
     <header className="city-hero" data-motion-scene="hero"><Link href={`${prefix}/life`}>← {zh?"生活与随笔":"Life & Notes"}</Link><p className="eyebrow">WORLDWIDE / ONE MOMENT</p><h1>{zh?<>此刻，<br/>另一座城呢？</>:<>Meanwhile,<br/>in another city.</>}</h1><p>{zh?"从熟悉的六座城出发，也可以搜到世界另一端。输入中文或英文城市名，选两座，看看同一时刻的气温、空气、日光和时差。":"Start with six familiar cities, or search for somewhere else in the world. Choose two and explore temperature, air, daylight and the hours between them."}</p><div className="city-orbit" aria-hidden="true"><i/><i/><i/><span>01° N</span><b>↗</b><span>42° N</span></div></header>
     <SaveReading locale={locale} kind="city-observatory"/><section className="city-console" aria-labelledby="city-console-title" data-motion-scene="section"><header><p className="eyebrow">CITY OBSERVATORY</p><h2 id="city-console-title">{zh?"两座城，一条时间线。":"Two cities. A shared timeline."}</h2><p>{zh?"先浏览随网页保存的预报，也可以按需更新。每个点都对应同一个 UTC 时刻，两地日期和时间分别显示。":"Begin with the forecasts saved with this page, or update on demand. Every point shares the same UTC instant, with each city’s local date and time shown separately."}</p></header>
       <div className="city-controls">{([0,1] as const).map(slot=><CityPicker key={slot} city={pair[slot]} locale={locale} label={zh?`城市 ${slot===0?"A":"B"}`:`City ${slot===0?"A":"B"}`} recent={pair.filter(c=>!cities.some(f=>f.id===c.id))} onSelect={city=>selectCity(slot,city)}/>)}<label>{zh?"比较指标":"Compare"}<select disabled={!ready} value={metricId} onChange={e=>{setMetric(e.target.value as MetricId);setHour(0);}}>{metrics.map(m=><option value={m.id} key={m.id}>{m[locale]} · {m.unit}</option>)}</select></label></div>
       <div className="city-actions"><button disabled={!ready||loading} onClick={refresh}>{loading?(zh?"更新中……":"Updating…"):(zh?"更新所选城市":"Update selected cities")}</button><button disabled={!ready||loading} onClick={restore}>{zh?"恢复保存的预报":"Restore saved forecasts"}</button><button disabled={!ready||!times.length||left.source==="unloaded"||right.source==="unloaded"} onClick={()=>saveBrowserFile(forecastCsv(a,b,data,metric),`cities-${a.id}-${b.id}-${metricId}.csv`,"text/csv;charset=utf-8")}>{zh?"导出对照表 CSV":"Export comparison CSV"}</button></div>
+      <ComparisonShare locale={locale} state={{pair,metric:metricId,hour:index}}/>
       <p className="city-request-note">{zh?"此处的预报仅在点击更新时向第三方请求；30 分钟内优先复用本次访问中的缓存，不自动轮询。":"This tool requests forecast data only when you choose to update. Cached results from this visit are reused for 30 minutes; there is no automatic polling."}</p><p className="city-feedback" role="status">{message}</p>
       <noscript><p>{zh?"以下为保存的预报、日光计算和完整对照表。开启 JavaScript 后可切换城市和指标。":"Saved forecasts, daylight calculations and the complete table are available below. Enable JavaScript to change cities and metrics."}</p></noscript>
       {selected?<><div className="city-moment"><span>{zh?"所选时刻":"Selected instant"}</span><strong>{new Date(selected*1000).toISOString().slice(0,16).replace("T"," · ")} UTC</strong><p>{difference===0?(zh?"两地此刻没有时差。":"Both cities have the same local time at this instant."):(zh?`${b.zh}比${a.zh}${difference>0?"快":"慢"} ${Math.abs(difference)} 小时。`:`${b.en} is ${Math.abs(difference)} hours ${difference>0?"ahead of":"behind"} ${a.en} at this instant.`)}</p></div>
