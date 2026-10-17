@@ -8,6 +8,7 @@ export type NavigationEntry = { id: string; href: string; title: string; detail:
 export function navigationEntries(locale: Locale): NavigationEntry[] {
   const zh = locale === "zh", other = zh ? "en" : "zh", prefix = zh ? "/zh" : "";
   const entries: NavigationEntry[] = [
+    {id:"lap-replay",href:`${prefix}/formula-1/telemetry#lap-replay-title`,title:zh?"历史单圈遥测回放":"Historical lap replay",detail:zh?"播放、倍速与分段跳转；速度、油门、制动和挡位":"Play, change speed and inspect sectors, speed, throttle, brake and gear",category:"F1",keywords:"historical playback replay lap 回放 倍速 单圈 历史 遥测"},
     {id:"sustainable-education",href:`${prefix}/work/sustainable-education`,title:zh?"康奈尔大学可持续教育案例":"Cornell sustainable education case",detail:zh?"社区需求与跨团队协调；系统关系图和变更练习":"Community, building and sustainability; a system map and change rehearsal",category:zh?"案例":"Case",keywords:"CUSD Nepal school systems 康奈尔 尼泊尔 学校 可持续教育 系统工程",featured:true},
     {id:"project-fieldbook",href:`${prefix}/work#project-fieldbook`,title:zh?"跨项目短档案":"The project fieldbook",detail:zh?"七项工程、运营、产品与区域品牌经历":"Seven engineering, operations, product and place-branding notes",category:zh?"项目":"Projects",keywords:"Cornell greenway delivery Citi Bike Cherry Street Honeywell Siemens Zhonghuan 绿道 交付 服务 区域品牌 霍尼韦尔 西门子 中寰"},
     ...projectFieldbook.map(project=>({id:`project-${project.id}`,href:`${prefix}/work#project-${project.id}`,title:project[locale].title,detail:project[locale].context,category:zh?"项目档案":"Project entry",keywords:`${project.en.title} ${project.zh.title} ${project.en.context} ${project.zh.context}`})),
