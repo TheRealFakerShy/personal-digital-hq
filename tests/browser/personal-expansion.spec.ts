@@ -97,6 +97,8 @@ test('Tours, case study, logs link and fish guide remain available without JavaS
 });
 
 for (const locale of ['', '/zh']) for (const theme of ['light', 'dark']) test(`Personal expansion fits ${locale || 'en'} ${theme}, desktop text is readable and zoom reflows`, async ({ page }) => {
+  // This sweep measures layout; motion behaviour has dedicated interaction coverage.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   const errors: string[] = []; page.on('pageerror', error => errors.push(error.message)); await page.addInitScript(t => localStorage.setItem('ronaldo-theme', t), theme);
   for (const width of [360, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
