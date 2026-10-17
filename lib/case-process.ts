@@ -54,11 +54,11 @@ export const systemsProcess: { id: string; marker: string; en: ProcessPageCopy; 
   } },
   { id: "review", marker: "VERIFICATION & VALIDATION", en: {
     tab: "Review the concept", title: "Check the design—and the need behind it.", lead: "Two questions that belong together.",
-    paragraphs: ["Verification asks whether a deliverable conforms to its design requirements. Validation asks whether the concept fits the needs it is intended to serve. Both were part of the planning scope recorded in my CV.", "In this retrospective, I use the hypothetical change rehearsal to keep both questions visible. If a cost assumption or a user need changes, revisit the relevant design, budget and review criteria together."],
+    paragraphs: ["Verification asks whether a deliverable conforms to its design requirements. Validation asks whether the concept fits the needs it is intended to serve. My SYSEN 5190 plan addresses future subsystem checks and the people and resources needed to carry them out.", "In this retrospective, I use the hypothetical change rehearsal to keep both questions visible. If a cost assumption or a user need changes, revisit the relevant design, budget and review criteria together."],
     handoff: "Review findings should lead to an updated assumption, design or task with a clear owner.", check: "Does it meet the requirement, and does that requirement still address the need?"
   }, zh: {
     tab: "验证与确认", title: "既查设计要求，也回到实际需求。", lead: "两种检查，需要一起考虑。",
-    paragraphs: ["验证关注成果是否符合设计要求；确认关注方案能否满足实际需求。这两方面都在我简历所述的项目管理计划范围内。", "这次复盘中，我用下方的假设变更练习，把两个问题放在一起考虑：如果成本估算或使用者需求发生变化，相关设计、预算和评审标准是否也需要调整？"],
+    paragraphs: ["验证关注成果是否符合设计要求；确认关注方案能否满足实际需求。我的 SYSEN 5190 计划把后续子系统检查，与负责人员和所需资源联系起来。", "这次复盘中，我用下方的假设变更练习，把两个问题放在一起考虑：如果成本估算或使用者需求发生变化，相关设计、预算和评审标准是否也需要调整？"],
     handoff: "评审发现问题后，要落实到需要更新的假设、方案或任务，并明确由谁继续处理。", check: "它符合要求吗？这些要求仍能回应实际需求吗？"
   } },
 ];

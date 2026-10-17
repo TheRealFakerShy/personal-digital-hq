@@ -20,6 +20,7 @@ import "@/styles/shared-replay.css";
 import "@/styles/systems-fieldbook.css";
 import "@/styles/case-desks.css";
 import "@/styles/urban-notebook.css";
+import "@/styles/cusd-sourcebook.css";
 import { languageInit } from "@/lib/language-preference";
 import { themeInit } from "@/lib/theme";
 

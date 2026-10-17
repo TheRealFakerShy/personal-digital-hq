@@ -20,6 +20,7 @@ export const readingGuides = {
     ["systems-context-title", "The project", "项目背景"],
     ["systems-contributions-title", "My role", "我的参与"],
     ["systems-deliverables-title", "Plans & deliverables", "计划与成果"],
+    ["cusd-sourcebook-title", "Original-work reader", "原作对读"],
     ["systems-process-title", "Process reader", "过程阅览"],
     ["systems-map-title", "System map", "关系图"],
     ["change-rehearsal-title", "Change rehearsal", "变更练习"],
