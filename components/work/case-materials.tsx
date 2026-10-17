@@ -16,7 +16,7 @@ const materials: Record<WorkCaseId, Material[]> = {
   ],
   sustainability: [
     { href: "/cv/english", en: ["Experience record", "The CV account", "Read the team role and the separate SYSEN 5190 individual project management plan."], zh: ["经历记录", "简历中的项目与个人计划", "查看团队角色，以及另行完成的 SYSEN 5190 个人项目管理计划。"] },
-    { href: "/work/sustainable-education#systems-process-title", en: ["Retrospective", "The process reader", "Read community needs, team coordination, individual planning and review as connected work."], zh: ["过程复盘", "CUSD 过程阅览", "从社区需求、团队协调、个人计划与评审四方面，了解工作之间的关系。"] },
+    { href: "/work/sustainable-education#cusd-sourcebook-title", en: ["Original-work reader", "Three moments, four design questions", "Read the individual management plan alongside the Spring and Fall 2023 team reports."], zh: ["原作对读", "三个时期，四组设计问题", "对照个人管理计划与 2023 年春秋两学期团队报告，展开方案与未解决项。"] },
     { href: "/work/sustainable-education#systems-map-title", en: ["Method demonstration", "The map and change rehearsal", "Inspect relationships, then open hypothetical situations about costs, upkeep and user needs."], zh: ["方法演示", "关系图与变更练习", "点选系统关系，再展开成本、维护和使用者需求变化的假设情境。"] },
   ],
 };
