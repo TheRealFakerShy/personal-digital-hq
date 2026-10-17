@@ -1,9 +1,28 @@
 import type { Locale } from "@/lib/site";
 
 type NoteCopy = { category: string; title: string; deck: string; facts: readonly [string, string, string]; paragraphs: readonly string[]; takeaway: string; nextLabel: string };
-export type LifeNote = { slug: string; date: string; motif: "walk" | "kitchen" | "tower" | "interface" | "air"; href: string; en: NoteCopy; zh: NoteCopy };
+export type LifeNote = { slug: string; date: string; keywords?: string; motif: "walk" | "kitchen" | "tower" | "interface" | "air" | "tools"; href: string; en: NoteCopy; zh: NoteCopy };
 
 const notes: readonly LifeNote[] = [
+  {
+    slug: "small-tools-from-familiar-interests", keywords: "AI API App F1 FF14 FFXIV Vibe Coding 卫月 插件 小工具 开发 成本", date: "2026-10-18", motif: "tools", href: "/life/notes/small-tools-from-familiar-interests",
+    en: { category: "Learning / Ideas to try", title: "A small tool, starting with an interest.", deck: "FFXIV, Formula 1 and a question about making something useful. Notes from exploring what to build and what it might take.", facts: ["October 2026", "Exploring an idea", "Use, cost and a first version"], paragraphs: [
+      "In October I started asking whether I could turn some familiar interests into a small tool. Could AI-assisted development help me make something for Final Fantasy XIV or Formula 1? What could Chat, Work and Codex each help with? I wanted to understand what was possible before choosing a direction.",
+      "My first ideas came from things I already spend time on: an FFXIV plugin, or an app around F1 and FFXIV. I asked about starting on Apple’s platforms, but also about whether an app was the best form in the first place. The useful question was what I wanted to do more conveniently.",
+      "Cost was part of that conversation from the start. Which ideas could stay inexpensive? Which would need paid interfaces or continuing subscriptions? Could existing information sources be brought together without turning a personal experiment into a large ongoing commitment?",
+      "Wanting more features brings another set of questions. Where does the information come from, how current is it, and what happens when a source is unavailable? I wanted to understand how tools, APIs and information sites might fit together, as well as the work needed to keep the result useful.",
+      "This website gives that curiosity a concrete place to try things. The fish watch follows windows, the F1 explorer compares laps, and the city observatory puts different places on one timeline. Each begins with a specific question and gives a visitor something they can inspect or change.",
+      "The app and plugin ideas are still questions I am exploring. I like starting with an interest I know well, then asking which small part would be worth making easier. The name of the platform can wait until I understand the job I want the tool to do.",
+    ], takeaway: "Start with something you want to do more easily, then choose the form.", nextLabel: "Back to Life & Notes" },
+    zh: { category: "学习 / 想试试的东西", title: "从熟悉的兴趣出发，想做个小工具。", deck: "FF14、一级方程式，还有把一个想法做出来的好奇。先问能做什么，也问它要怎样才好用。", facts: ["2026 年 10 月", "还在探索的想法", "用途、成本与第一步"], paragraphs: [
+      "十月，我开始认真问：能不能从自己的兴趣出发，做一个小工具？借助 AI 辅助开发，能不能做和最终幻想 XIV、一级方程式有关的东西？Chat、Work 和 Codex 又分别能帮上什么忙？在选方向之前，我想先把可能性弄明白。",
+      "最先想到的，也是自己平时会接触的东西：FF14 的卫月插件，或者围绕 F1、FF14 做一个 App。我问过能否先从苹果平台开始，也问过 App 是不是最合适的形式。真正想弄清楚的，还是希望哪件事能做得更方便。",
+      "成本从一开始就在考虑范围里。哪些想法可以用很低的投入试一试？哪些会不断产生接口费用或订阅支出？能不能把已有的信息来源整合起来，又不让一个个人尝试变成长期的大负担？",
+      "功能想做得全面一些，又会遇到新的问题：数据从哪里来，更新到什么时候，某个来源暂时不可用时怎么办？我想了解工具、API 和资料站怎样接在一起，也想知道，要让它一直好用，还需要做哪些事。",
+      "这个网站，给了这些好奇一个可以动手尝试的地方。鱼皇时钟跟踪窗口，F1 研究台对比单圈，城市观察台把不同地方放在同一条时间线上。每一项都有一个具体的问题，也留了让访客自己查看或改变的地方。",
+      "至于 App 和插件，仍是我想继续探索的方向。我喜欢先从自己熟悉的兴趣出发，看看哪一小部分值得做得更方便。想清楚工具要帮什么忙，再决定把它做成什么样。",
+    ], takeaway: "先想清楚哪件事值得做得更方便，再选工具的形式。", nextLabel: "回到生活与随笔" },
+  },
   {
     slug: "singapore-on-foot", date: "2026-02-06", motif: "walk", href: "/life/notes/singapore-on-foot",
     en: { category: "Singapore / Everyday life", title: "A city, one walk at a time.", deck: "Long walks, Sentosa days and a discussion about coconut shakes. A small piece of my Singapore routine.", facts: ["Singapore", "February 2026", "On foot"], paragraphs: [
@@ -112,5 +131,5 @@ export const lifeNotes = [...notes].sort((a,b)=>b.date.localeCompare(a.date));
 export const noteFor = (slug: string) => lifeNotes.find(note => note.slug === slug);
 export function noteDate(date: string, locale: Locale) { return new Intl.DateTimeFormat(locale === "zh" ? "zh-CN" : "en-GB", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(`${date}T12:00:00Z`)); }
 export function noteNext(note: LifeNote) {
-  return ({walk:"/life/notes/a-small-kitchen-plan",kitchen:"/life/notes/one-centimetre-short",tower:"/life/play",interface:"/work#decision-notebook",air:"/life"} as const)[note.motif];
+  return ({walk:"/life/notes/a-small-kitchen-plan",kitchen:"/life/notes/one-centimetre-short",tower:"/life/play",interface:"/work#decision-notebook",air:"/life",tools:"/life"} as const)[note.motif];
 }

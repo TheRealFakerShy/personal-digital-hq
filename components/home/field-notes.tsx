@@ -28,7 +28,7 @@ export function FieldNotes({
         <p>{content.body}</p>
       </div>
       <div className="field-grid">
-        {lifeNotes.slice(0,3).map((note, index) => (
+        {lifeNotes.slice(0,4).map((note, index) => (
           <article key={note.slug} data-c2-note={index + 1}>
             <span>0{index + 1}</span>
             <h3><Link href={`${locale === "zh" ? "/zh" : ""}${note.href}`}>{note[locale].title}</Link></h3>

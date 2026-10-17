@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-const slugs=['singapore-on-foot','a-small-kitchen-plan','one-centimetre-short','interfaces-worth-using','a-grey-sky-and-a-longer-question'];
+const slugs=['singapore-on-foot','a-small-kitchen-plan','one-centimetre-short','interfaces-worth-using','a-grey-sky-and-a-longer-question','small-tools-from-familiar-interests'];
 test('Life notes and original game have complete static bilingual editions and discovery',async()=>{
   const sitemap=await readFile('out/sitemap.xml','utf8');
   for(const prefix of ['', '/zh']){

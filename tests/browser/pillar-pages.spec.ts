@@ -1,3 +1,4 @@
+import { lifeNotes } from "../../lib/life-notes";
 import { expect, test, type Page } from "./fixtures";
 
 const pillars = ["work", "formula-1", "gaming", "life"];
@@ -16,22 +17,19 @@ function runtimeErrors(page: Page) {
   return errors;
 }
 
-test("all pillar rooms retain semantic content without overflow at every required viewport", async ({ page }) => {
+for (const locale of ["", "/zh"]) for (const viewport of viewports) test(`Pillar rooms preserve content and fit ${viewport.width}px ${locale || 'en'}`, async ({ page }) => {
   const errors = runtimeErrors(page);
-  for (const locale of ["", "/zh"]) {
-    for (const pillar of pillars) {
-      for (const viewport of viewports) {
-        await page.setViewportSize(viewport);
-        await page.goto(`${locale}/${pillar}`);
-        await expect(page.locator("h1")).toHaveCount(1);
-        await expect(page.locator(".pillar-introduction")).toBeVisible();
-        if(pillar === "life") await expect(page.locator(".journal-card")).toHaveCount(5); else await expect(page.locator(".pillar-lenses li")).toHaveCount(3);
-        if(pillar !== "life") await expect(page.locator(".pillar-thread")).toBeVisible();
-        await expect(page.locator(".pillar-related li")).toHaveCount(4);
-        expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-        expect(await page.locator(".pillar").getAttribute("data-pillar-variant")).toBe(pillar);
-      }
-    }
+  await page.setViewportSize(viewport);
+  for (const pillar of pillars) {
+    await page.goto(`${locale}/${pillar}`);
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator(".pillar-introduction")).toBeVisible();
+    if (pillar === "life") await expect(page.locator(".journal-card")).toHaveCount(lifeNotes.length);
+    else await expect(page.locator(".pillar-lenses li")).toHaveCount(3);
+    if (pillar !== "life") await expect(page.locator(".pillar-thread")).toBeVisible();
+    await expect(page.locator(".pillar-related li")).toHaveCount(4);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    expect(await page.locator(".pillar").getAttribute("data-pillar-variant")).toBe(pillar);
   }
   expect(errors).toEqual([]);
 });
@@ -42,7 +40,7 @@ test("pillar content is complete without JavaScript and under reduced motion", a
   for (const locale of ["", "/zh"]) for (const pillar of pillars) {
     await staticPage.goto(`http://127.0.0.1:4173${locale}/${pillar}`);
     await expect(staticPage.locator("h1")).toBeVisible();
-    if(pillar === "life") await expect(staticPage.locator(".journal-card")).toHaveCount(5); else {await expect(staticPage.locator(".pillar-lenses li")).toHaveCount(3);await expect(staticPage.locator(".pillar-thread aside")).toBeVisible();}
+    if(pillar === "life") await expect(staticPage.locator(".journal-card")).toHaveCount(lifeNotes.length); else {await expect(staticPage.locator(".pillar-lenses li")).toHaveCount(3);await expect(staticPage.locator(".pillar-thread aside")).toBeVisible();}
   }
   await noJs.close();
   await page.emulateMedia({ reducedMotion: "reduce" });

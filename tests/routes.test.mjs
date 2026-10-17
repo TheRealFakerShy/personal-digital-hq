@@ -244,6 +244,9 @@ test("Phase C2 CSS keeps static and reduced-motion compositions complete", async
 });
 
 test("Phase D1 exports eight authored pillar documents with shared semantics and distinct variants", async () => {
+  const sitemap = await readFile(new URL("../out/sitemap.xml", import.meta.url), "utf8");
+  const noteCount = (sitemap.match(/<loc>https:\/\/www\.ronaldoli\.com\/life\/notes\/[^<]+<\/loc>/g) ?? []).length;
+  assert.ok(noteCount > 0);
   const expected = {
     en: { work: "Turn complexity into choices", "formula-1": "finishing order is only the beginning", gaming: "A first clear proves completion", life: "Attention is how an ordinary moment" },
     zh: { work: "把问题理清", "formula-1": "完赛顺序", gaming: "第一次通关很开心", life: "日常生活里" },
@@ -255,7 +258,7 @@ test("Phase D1 exports eight authored pillar documents with shared semantics and
       assert.match(html, new RegExp(expected[locale][pillar], "i"));
       assert.equal((html.match(/<h1/g) ?? []).length, 1);
       assert.ok(html.indexOf("<h1") < html.indexOf("<h2"));
-      if(pillar === "life") { assert.match(html,/id="field-notes-title"/); assert.equal((html.match(/class="journal-card"/g)??[]).length,5); }
+      if(pillar === "life") { assert.match(html,/id="field-notes-title"/); assert.equal((html.match(/class="journal-card"/g)??[]).length,noteCount); }
       else { assert.equal((html.match(/class="pillar-lenses"/g) ?? []).length, 1); assert.equal((html.match(/class="pillar-thread"/g) ?? []).length, 1); }
       assert.equal((html.match(/class="pillar-related"/g) ?? []).length, 1);
       assert.doesNotMatch(html, /href="#"|href=""|Coming soon|即将推出/);
