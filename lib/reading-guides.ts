@@ -1,6 +1,14 @@
 import type { Locale } from "@/lib/site";
 
 export const readingGuides = {
+  service: [
+    ["service-concept-title", "The proposal", "服务构想"],
+    ["service-contribution-title", "My chapter", "个人章节"],
+    ["service-reading-title", "Three values", "分清三个数"],
+    ["progress-lab-title", "Progress desk", "进展对照台"],
+    ["service-handoff-title", "The next question", "接下来问什么"],
+    ["service-sources-title", "Sources", "原作与方法"],
+  ],
   urban: [
     ["urban-greenway-title", "Greenways", "绿道研究"],
     ["urban-bike-title", "Bike coursework", "单车模型"],
