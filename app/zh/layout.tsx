@@ -18,6 +18,7 @@ import "@/styles/city-observatory.css";
 import "@/styles/worldwide-reading.css";
 import "@/styles/shared-replay.css";
 import "@/styles/systems-fieldbook.css";
+import "@/styles/case-desks.css";
 import { languageInit } from "@/lib/language-preference";
 import { themeInit } from "@/lib/theme";
 

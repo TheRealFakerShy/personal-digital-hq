@@ -101,9 +101,10 @@ test('A chapter followed before hydration becomes active when the reading guide 
   const release=async()=>{released=true;await Promise.allSettled(held.splice(0).map(route=>route.continue()));};
   try {
     await page.goto('/work/kopi-and-co',{waitUntil:'domcontentloaded'});
-    const link=page.locator('.reading-guide nav a').last();
+    const link=page.locator('.reading-guide nav a').last();const target=await link.getAttribute('href');
+    // Follow the actual last chapter, even when the reading guide gains a new section.
     // A real click can wait for page load. Release held scripts as soon as the native hash changes.
-    await Promise.all([link.click(),(async()=>{await expect(page).toHaveURL(/#kopi-disclosure-heading$/);await release();})()]);
+    await Promise.all([link.click(),(async()=>{await expect.poll(()=>new URL(page.url()).hash).toBe(target);await release();})()]);
     await expect(page.locator('.reading-guide')).toHaveAttribute('data-enhanced','true');
     await expect(link).toHaveAttribute('aria-current','location');
   } finally { await release(); }
