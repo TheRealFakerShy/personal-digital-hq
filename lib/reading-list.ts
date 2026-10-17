@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { publishedContent, type PublishedKind } from "@/lib/published-content";
+import {canonicalReadingId,readingItem} from "@/lib/reading-catalogue";
 
 export const readingListKey = "ronaldo-reading-list-v1";
 const eventName = "ronaldo-reading-list-change";
@@ -11,7 +11,7 @@ export function decodeReadingList(raw: string) {
   try {
     const value: unknown = JSON.parse(raw);
     if (!Array.isArray(value)) return [];
-    return [...new Set(value.filter((id): id is PublishedKind => publishedContent.some(item => item.id === id)))];
+    return [...new Set(value.filter((id): id is string => typeof id === "string" && !!readingItem(id)).map(canonicalReadingId))];
   } catch { return []; }
 }
 function snapshot() {
@@ -28,7 +28,9 @@ export function useReadingList() {
   const raw = useSyncExternalStore(subscribe, snapshot, () => "");
   return { ids: decodeReadingList(raw), ready: raw !== "" };
 }
-export function toggleReadingList(id: PublishedKind) {
+export function toggleReadingList(id: string) {
+  id=canonicalReadingId(id);
+  if(!readingItem(id))return {saved:false,persisted:false};
   const current = decodeReadingList(snapshot());
   const saved = !current.includes(id);
   const next = JSON.stringify(saved ? [...current, id] : current.filter(item => item !== id));
@@ -37,3 +39,5 @@ export function toggleReadingList(id: PublishedKind) {
   window.dispatchEvent(new Event(eventName));
   return { saved, persisted };
 }
+
+export function saveReadingItems(ids:readonly string[]){const current=decodeReadingList(snapshot()),valid=ids.map(canonicalReadingId).filter(id=>!!readingItem(id)),next=[...new Set([...current,...valid])];let persisted=true;try{localStorage.setItem(readingListKey,JSON.stringify(next));volatile=null;}catch{volatile=JSON.stringify(next);persisted=false;}window.dispatchEvent(new Event(eventName));return{added:next.length-current.length,persisted};}

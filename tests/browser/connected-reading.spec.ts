@@ -70,7 +70,7 @@ test('Reading list codec and concept locations reject unknown, malformed and ove
 for(const prefix of ['', '/zh']) for(const theme of ['light','dark']) test(`Connected reading fits ${prefix||'en'} ${theme}, including expanded explanations`,async({page})=>{
   const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
   for(const route of ['/explore','/work/kopi-and-co',race,'/gaming/windows-and-chance']) {
-    await page.goto(prefix+route);await page.locator('.theme-menu summary').click();await page.locator(`[data-theme-option="${theme}"]`).click();await page.keyboard.press('Escape');
+    await page.goto(prefix+route);await expect(page.locator('[data-theme-option="auto"]')).toBeEnabled();await page.locator('.theme-menu summary').click();await page.locator(`[data-theme-option="${theme}"]`).click();await page.keyboard.press('Escape');
     if(route==='/explore') await page.locator('.concept-controls button').nth(5).click();else await page.locator('.article-concept-grid summary').first().click();
     for(const width of [360,390,768,1024,1440]) {await page.setViewportSize({width,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);}
   }
