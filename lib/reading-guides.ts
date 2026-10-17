@@ -1,6 +1,13 @@
 import type { Locale } from "@/lib/site";
 
 export const readingGuides = {
+  urban: [
+    ["urban-greenway-title", "Greenways", "绿道研究"],
+    ["urban-bike-title", "Bike coursework", "单车模型"],
+    ["bike-lab-title", "Rebalancing lab", "调度实验"],
+    ["urban-branding-title", "District branding", "街区品牌"],
+    ["urban-sources-title", "Original material", "原作说明"],
+  ],
   requirements: [
     ["requirements-context-title", "The experience", "经历背景"],
     ["requirements-chain-title", "Four stages", "四个环节"],
