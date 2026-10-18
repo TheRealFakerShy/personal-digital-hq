@@ -24,3 +24,16 @@
 .prototype-canvas { position:relative; flex-shrink:0; }.prototype-scroll iframe,.prototype-viewport:fullscreen iframe { position:absolute; top:0; left:0; width:1440px; height:900px; min-height:0; transform-origin:top left; }.prototype-viewport:fullscreen .prototype-scroll { overflow:auto; }
 .telemetry-letter { display:inline-flex; align-items:center; justify-content:center; width:1.8rem; height:1.8rem; margin-right:.4rem; border:1px solid var(--trace); border-radius:50%; color:var(--trace); font:.875rem var(--font-mono); }.telemetry-sector-table { margin:2rem 0; }.telemetry-sector-table table { width:100%; border-collapse:collapse; font:.875rem/1.7 var(--font-mono); font-variant-numeric:tabular-nums; }.telemetry-sector-table caption { padding-bottom:1rem; text-align:left; color:var(--muted); font:.875rem/1.8 var(--font-sans); }.telemetry-sector-table th,.telemetry-sector-table td { text-align:right; padding:.7rem .5rem; border-bottom:1px solid var(--line); font-weight:400; }.telemetry-sector-table th:first-child { text-align:left; }.telemetry-sector-table thead th { color:var(--muted); }.telemetry-sector-table [data-quicker="a"] { color:var(--formula-1); }.telemetry-sector-table [data-quicker="b"] { color:var(--life); }.telemetry-sector-table tr:last-child th,.telemetry-sector-table tr:last-child td { border-bottom-color:var(--line-strong); font-weight:600; }
 .race-explorer:lang(zh-CN) .race-explorer-hero h1 { font-size:clamp(2.6rem,8.5vw,8rem); }.race-explorer-hero h1 > span { display:block; }
+
+.notebook-stats{grid-template-columns:repeat(5,minmax(0,1fr))}
+.notebook-stats>button{display:grid;gap:.7rem;text-align:left;min-width:0;padding:1.3rem;border:1px solid var(--line-strong);border-radius:.3rem;background:var(--canvas);color:var(--text);font:inherit;cursor:pointer}
+.notebook-stats>button[aria-pressed=true]{border-color:var(--gaming);box-shadow:inset 0 -3px var(--gaming);background:color-mix(in srgb,var(--gaming) 8%,var(--canvas))}
+.notebook-scope,.notebook-results{font-size:1rem!important;line-height:1.8;color:var(--muted)}
+.notebook-review-controls{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:end;gap:1rem}
+.notebook-review-controls label{display:grid;gap:.6rem;font-size:1rem;line-height:1.8;min-width:0}
+.notebook-review-controls :is(input,select,button){font:1rem/1.6 var(--font-sans);padding:.7rem .9rem;min-height:3rem;border:1px solid var(--line-strong);border-radius:.3rem;background:var(--canvas);color:var(--text);min-width:0;max-width:100%;box-sizing:border-box}
+.notebook-review-controls button{cursor:pointer}.fishing-notebook :is(button,input,select,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+.notebook-review-heading label,.notebook-stats span,.notebook-entries p,.notebook-empty{font-size:1rem}
+.fishing-notebook{scroll-margin-top:7rem}
+@media(max-width:1000px){.notebook-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.notebook-review-controls{grid-template-columns:1fr 1fr}.notebook-review-controls>label:first-child{grid-column:1/-1}}
+@media(max-width:640px){.notebook-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.notebook-stats>button{padding:1rem}.notebook-review-controls{grid-template-columns:1fr}.notebook-review-controls>label:first-child{grid-column:auto}}
