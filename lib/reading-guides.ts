@@ -21,6 +21,8 @@ export const readingGuides = {
     ["requirements-chain-title", "Four stages", "四个环节"],
     ["requirements-artifacts-title", "Deliverables", "交付关系"],
     ["requirements-trace-title", "Trace desk", "需求追踪台"],
+    ["rule-change-title", "Rule comparison", "规则变更对照"],
+    ["requirements-handoff-title", "Handoff review", "交接前的检查"],
     ["requirements-demo-title", "Try it", "自己试一试"],
     ["case-materials-title", "Materials", "材料导览"],
   ],
