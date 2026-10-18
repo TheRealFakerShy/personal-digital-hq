@@ -1,9 +1,28 @@
 import type { Locale } from "@/lib/site";
 
 type NoteCopy = { category: string; title: string; deck: string; facts: readonly [string, string, string]; paragraphs: readonly string[]; takeaway: string; nextLabel: string };
-export type LifeNote = { slug: string; date: string; keywords?: string; motif: "walk" | "kitchen" | "tower" | "interface" | "air" | "tools"; href: string; en: NoteCopy; zh: NoteCopy };
+export type LifeNote = { slug: string; date: string; keywords?: string; motif: "walk" | "kitchen" | "tower" | "interface" | "air" | "tools" | "race"; href: string; en: NoteCopy; zh: NoteCopy };
 
 const notes: readonly LifeNote[] = [
+  {
+    slug: "after-the-chequered-flag", date: "2026-10-19", motif: "race", href: "/life/notes/after-the-chequered-flag", keywords: "F1 Formula One Formula 1 一级方程式 赛车 复盘 轮胎 安全车 天气 策略",
+    en: { category: "Life / Following Formula 1", title: "Missing the live race, keeping the questions.", deck: "Sometimes class or a busy day gets in the way of the broadcast. I still want to understand how the race unfolded, not just where everyone finished.", facts: ["A note from October 2026", "Following the whole race", "Weather, tyres and timing"], paragraphs: [
+      "Sometimes I get through class or a busy day and realise I have missed the race. My next question is usually a big one: what happened, from the start all the way to the finish? The classification is useful, but I want the story that produced it.",
+      "I like following the choices as they become available. What was happening to the tyres? How large was the gap before the stop? Did a safety car change the cost of pitting, or did someone have to make the call before knowing whether it would arrive? The timing matters as much as the choice itself.",
+      "A small detail in the broadcast can send me down a different path. During a rain delay, I asked why the medical car was on track, what its spray could tell us and how visibility affected the next decision. Waiting for the start became a reason to understand more of what I was watching.",
+      "The championship adds another scale. I have asked about the points still available, the combinations of results a contender would need and how a new weekend changes the outlook. When a probability is very small, I also want a comparison that makes its size easier to understand. A number is more interesting when I can follow the reasoning behind it.",
+      "That is part of why I enjoy a proper review. It can move between a single lap, a race-long strategy and the season around it. I want room for the excitement of a surprising result, then time to look again at pace, decisions and the opportunities that appeared along the way.",
+      "The F1 pages here give me a few ways to keep asking those questions. The strategy study lets a reader vary assumptions; the lap explorer puts selected data side by side. Neither replaces the race. They let me slow down one part of it and see what is worth looking at more closely.",
+    ], takeaway: "The finishing order is the beginning of the conversation.", nextLabel: "Open the F1 notebook" },
+    zh: { category: "生活 / 跟着 F1 过周末", title: "没看直播，也想把比赛看明白。", deck: "有时上课或忙别的事，错过了正赛。我还是想知道，从发车到冲线，这场比赛究竟是怎样跑出来的。", facts: ["写于 2026 年 10 月", "想看懂整场比赛", "天气、轮胎与时机"], paragraphs: [
+      "有时下了课，或者忙完一天，才发现又没赶上正赛。我接下来通常会问一个很大的问题：这场到底发生了什么？从发车到冲线，都想补上。完赛顺序当然要看，但我更想知道，比赛是怎样一步步跑成这个结果的。",
+      "我喜欢跟着当时的选择往下看。轮胎怎么样了？进站前后差多少秒？安全车改变了进站的代价，还是车队必须在不知道它会不会出现时，先做决定？同一个选择，早一圈、晚一圈，处境就可能很不一样。",
+      "直播里的小细节，也常常会让我接着追问。一次雨天延迟发车，我问起为什么医疗车要上赛道、车后的水雾能说明什么，以及能见度会怎样影响接下来的安排。本来是在等比赛开始，聊着聊着，又想弄懂多一点。",
+      "争冠则把问题拉得更远：还有多少积分可以拿，需要哪些结果同时发生，这个周末又改变了多少可能性？碰到很小的概率，我也会想找一个生活里的参照，理解它究竟有多难。比起只得到一个数字，我更想知道它是怎样算出来的。",
+      "这也是我喜欢详细复盘的原因。可以从一圈的变化，看到整场的策略，再放回一个赛季里看。惊喜和遗憾都留着，之后再慢慢分辨：哪些来自速度，哪些来自决定，哪些机会又是比赛中途才出现的。",
+      "网站里的 F1 专题，让这些问题多了几种可以动手看的方式。策略案例可以调整假设，单圈研究台可以并排读数据。它们给了我一个把局部放慢、重新看清楚的地方，也欢迎你带着自己的问题来试试。",
+    ], takeaway: "完赛顺序，是话题的开始。", nextLabel: "打开一级方程式专题" },
+  },
   {
     slug: "small-tools-from-familiar-interests", keywords: "AI API App F1 FF14 FFXIV Vibe Coding 卫月 插件 小工具 开发 成本", date: "2026-10-18", motif: "tools", href: "/life/notes/small-tools-from-familiar-interests",
     en: { category: "Learning / Ideas to try", title: "A small tool, starting with an interest.", deck: "FFXIV, Formula 1 and a question about making something useful. Notes from exploring what to build and what it might take.", facts: ["October 2026", "Exploring an idea", "Use, cost and a first version"], paragraphs: [
@@ -131,5 +150,5 @@ export const lifeNotes = [...notes].sort((a,b)=>b.date.localeCompare(a.date));
 export const noteFor = (slug: string) => lifeNotes.find(note => note.slug === slug);
 export function noteDate(date: string, locale: Locale) { return new Intl.DateTimeFormat(locale === "zh" ? "zh-CN" : "en-GB", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(`${date}T12:00:00Z`)); }
 export function noteNext(note: LifeNote) {
-  return ({walk:"/life/notes/a-small-kitchen-plan",kitchen:"/life/notes/one-centimetre-short",tower:"/life/play",interface:"/work#decision-notebook",air:"/life",tools:"/life"} as const)[note.motif];
+  return ({walk:"/life/notes/a-small-kitchen-plan",kitchen:"/life/notes/one-centimetre-short",tower:"/life/play",interface:"/work#decision-notebook",air:"/life",tools:"/life",race:"/formula-1"} as const)[note.motif];
 }

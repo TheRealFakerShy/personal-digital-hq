@@ -13,3 +13,13 @@ export function readFishingNotebook(value:string|null):FishingEntry[]{if(value==
 export function mergeFishingEntries(current:FishingEntry[],incoming:FishingEntry[]){const values=new Map(current.map(entry=>[entry.id,entry]));for(const entry of incoming)if(!values.has(entry.id))values.set(entry.id,entry);if(values.size>notebookLimit)throw new Error("limit");return [...values.values()].sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));}
 export function notebookJson(entries:FishingEntry[]){return JSON.stringify({version:1,entries},null,2)+"\n";}
 export function notebookCsv(entries:FishingEntry[]){const cell=(value:unknown)=>{let text=String(value);if(/^\s*[=+\-@]/.test(text))text="'"+text;return '"'+text.replaceAll('"','""')+'"';};return "\ufefffish_id,fish_zh,fish_en,time_utc,outcome,note\r\n"+entries.map(entry=>{const fish=windowFish.find(item=>item.id===entry.fish)!;return [entry.fish,fish.zh,fish.name,entry.at,entry.outcome,entry.note].map(cell).join(",");}).join("\r\n")+"\r\n";}
+
+export function filterFishingEntries(entries:readonly FishingEntry[],outcome:FishingOutcome|"all",query:string,order:"newest"|"oldest"){
+  const tokens=query.normalize("NFKC").toLocaleLowerCase().trim().slice(0,160).split(/\s+/).filter(Boolean);
+  return entries.filter(entry=>{
+    if(outcome!=="all"&&entry.outcome!==outcome)return false;
+    const fish=windowFish.find(item=>item.id===entry.fish);
+    const text=[fish?.zh,fish?.name,entry.note,outcomeLabels[entry.outcome].zh,outcomeLabels[entry.outcome].en].join(" ").normalize("NFKC").toLocaleLowerCase();
+    return tokens.every(token=>text.includes(token));
+  }).sort((a,b)=>(order==="oldest"?1:-1)*(Date.parse(a.at)-Date.parse(b.at))||a.id.localeCompare(b.id));
+}
