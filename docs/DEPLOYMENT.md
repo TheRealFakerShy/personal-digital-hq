@@ -150,3 +150,7 @@ Before commercializing the site or materially increasing weather traffic, re-eva
 D-018 adds default browser requests to https://ipwho.is/ and https://api.open-meteo.com/. No backend or EdgeOne billing feature is introduced. A future CSP must allow these connect-src destinations; preserve the head appearance initializer and same-origin device geolocation where intended. Device location is optional, while default city estimates are sourced from the requesting browser's network IP rather than an IP guessed by site JavaScript.
 
 Coarse IP estimates/weather are cached in the current browser session for 30 minutes. Failures back off instead of repeated automatic retries. Confirm both providers from the production network; quotas or regional connectivity failures should leave clocks, theme fallbacks, reading, and downloads working. Free quotas are not a commitment to unlimited service and no paid fallback is configured.
+
+## Account and comment service foundation — 19 October 2026
+
+The client now bundles `@waline/client@3.16.1` and requires Node 22+. `edgeone.json` pins supported build runtime 24.18.0. Public comments remain closed unless `NEXT_PUBLIC_WALINE_SERVER_URL` is configured at build time. That value contains only the public HTTPS service URL; all database, JWT and SMTP credentials belong exclusively to the independent service. See [COMMUNITY_AND_RAID_DESK.md](COMMUNITY_AND_RAID_DESK.md) for the activation and validation sequence. No live backend has been provisioned.

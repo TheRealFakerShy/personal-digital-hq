@@ -1,0 +1,43 @@
+import { lifeNotes } from "@/lib/life-notes";
+import { publishedContent } from "@/lib/published-content";
+
+export const discussionPaths = [...new Set([
+  ...lifeNotes.map(note => note.href), ...publishedContent.map(item => item.path),
+  "/work/requirements-to-rules", "/work/sustainable-education", "/work/service-planning", "/work/urban-systems", "/work/decision-theatre",
+  "/gaming/art-notebook", "/gaming/raid-desk", "/gaming/fish-watch", "/formula-1/telemetry", "/life/city-observatory", "/life/play",
+])];
+export function discussionPath(input: string): string | null {
+  const path = input.split(/[?#]/, 1)[0].replace(/^\/zh(?=\/)/, "").replace(/\/+$/, "");
+  return discussionPaths.includes(path) ? path : null;
+}
+export function communityServer(input: string): string | null {
+  try {
+    const url = new URL(input.trim());
+    if (url.protocol !== "https:" || url.username || url.password || /[?#]/.test(url.href) || !url.hostname.includes(".") || /(?:^|\.)(?:localhost|invalid|example|local)$/.test(url.hostname)) return null;
+    return url.href.replace(/\/+$/, "");
+  } catch { return null; }
+}
+export function communityLoginURL(server: string | null, locale: string) {
+  return server ? `${server}/ui/login?lng=${locale === "zh" ? "zh-CN" : "en"}` : null;
+}
+export const commentLimit = 1600;
+export type CommentDraft = { path: string; text: string; savedAt: string };
+export function decodeCommentDrafts(raw: string): CommentDraft[] {
+  if (raw.length > 120000) return [];
+  try {
+    const value: unknown = JSON.parse(raw);
+    if (!Array.isArray(value)) return [];
+    const drafts = new Map<string, CommentDraft>();
+    for (const item of value.slice(0, discussionPaths.length)) {
+      if (!item || typeof item !== "object") continue;
+      const { path, text, savedAt } = item;
+      if (typeof path !== "string" || discussionPath(path) !== path || typeof text !== "string" || !text.trim() || text.length > commentLimit || typeof savedAt !== "string" || !/^\d{4}-\d{2}-\d{2}T/.test(savedAt) || !Number.isFinite(Date.parse(savedAt))) continue;
+      drafts.set(path, { path, text, savedAt });
+    }
+    return [...drafts.values()];
+  } catch { return []; }
+}
+export function commentDraftUpdate(drafts: CommentDraft[], path: string, text: string, savedAt: string): CommentDraft[] | null {
+  if (discussionPath(path) !== path || !text.trim() || text.length > commentLimit || !/^\d{4}-\d{2}-\d{2}T/.test(savedAt) || !Number.isFinite(Date.parse(savedAt))) return null;
+  return [...drafts.filter(item => item.path !== path), { path, text, savedAt }];
+}
