@@ -24,6 +24,7 @@ import "@/styles/cusd-sourcebook.css";
 import "@/styles/service-planning.css";
 import "@/styles/reading-journal.css";
 import "@/styles/rule-change.css";
+import "@/styles/decision-theatre.css";
 import { languageInit } from "@/lib/language-preference";
 import { themeInit } from "@/lib/theme";
 

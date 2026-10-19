@@ -1,0 +1,225 @@
+{
+  "version": 1,
+  "sourcePath": "public/work/kopi-and-co/prototype.html",
+  "sourceSha256": "56bba26559ef451452654d27ad1c64714f7d55651657e028bb408c64161390fc",
+  "sourceRecords": 3024,
+  "sourceFields": 22,
+  "sourceOutlets": 42,
+  "sourceWeeks": 12,
+  "latestWeek": "2026-08-30",
+  "outlets": [
+    {
+      "id": "KL04",
+      "name": "Bukit Bintang",
+      "city": "Kuala Lumpur",
+      "weeks": [
+        {
+          "week": "2026-08-09",
+          "sales": 11115.98,
+          "transactions": 1278,
+          "complaints": 8,
+          "hours": 154.3,
+          "wasteCost": 124.68
+        },
+        {
+          "week": "2026-08-16",
+          "sales": 11805.49,
+          "transactions": 1350,
+          "complaints": 9,
+          "hours": 165.1,
+          "wasteCost": 128.81
+        },
+        {
+          "week": "2026-08-23",
+          "sales": 11827.69,
+          "transactions": 1330,
+          "complaints": 11,
+          "hours": 164.3,
+          "wasteCost": 117.24
+        },
+        {
+          "week": "2026-08-30",
+          "sales": 11672.83,
+          "transactions": 1317,
+          "complaints": 11,
+          "hours": 163,
+          "wasteCost": 131.67
+        }
+      ],
+      "products": [
+        {
+          "line": "Coffee",
+          "sales": 4036.72,
+          "outletSales": 11672.83
+        },
+        {
+          "line": "Tea",
+          "sales": 1655.13,
+          "outletSales": 11672.83
+        },
+        {
+          "line": "Cold Drinks",
+          "sales": 1995.51,
+          "outletSales": 11672.83
+        },
+        {
+          "line": "Pastries",
+          "sales": 1652.82,
+          "outletSales": 11672.83
+        },
+        {
+          "line": "Sandwiches",
+          "sales": 1423.61,
+          "outletSales": 11672.83
+        },
+        {
+          "line": "Desserts",
+          "sales": 909.04,
+          "outletSales": 11672.83
+        }
+      ]
+    },
+    {
+      "id": "SG14",
+      "name": "River Valley",
+      "city": "Singapore",
+      "weeks": [
+        {
+          "week": "2026-08-09",
+          "sales": 20803.99,
+          "transactions": 1989,
+          "complaints": 3,
+          "hours": 262.9,
+          "wasteCost": 559.82
+        },
+        {
+          "week": "2026-08-16",
+          "sales": 20564.91,
+          "transactions": 1959,
+          "complaints": 1,
+          "hours": 257.9,
+          "wasteCost": 552.01
+        },
+        {
+          "week": "2026-08-23",
+          "sales": 20373.79,
+          "transactions": 1949,
+          "complaints": 2,
+          "hours": 244.4,
+          "wasteCost": 593.53
+        },
+        {
+          "week": "2026-08-30",
+          "sales": 20613.18,
+          "transactions": 1935,
+          "complaints": 1,
+          "hours": 258.2,
+          "wasteCost": 604.01
+        }
+      ],
+      "products": [
+        {
+          "line": "Coffee",
+          "sales": 6972.3,
+          "outletSales": 20613.18
+        },
+        {
+          "line": "Tea",
+          "sales": 3025.53,
+          "outletSales": 20613.18
+        },
+        {
+          "line": "Cold Drinks",
+          "sales": 3218.08,
+          "outletSales": 20613.18
+        },
+        {
+          "line": "Pastries",
+          "sales": 3313.32,
+          "outletSales": 20613.18
+        },
+        {
+          "line": "Sandwiches",
+          "sales": 2387.32,
+          "outletSales": 20613.18
+        },
+        {
+          "line": "Desserts",
+          "sales": 1696.63,
+          "outletSales": 20613.18
+        }
+      ]
+    },
+    {
+      "id": "SG24",
+      "name": "Mapletree Business City",
+      "city": "Singapore",
+      "weeks": [
+        {
+          "week": "2026-08-09",
+          "sales": 17750.94,
+          "transactions": 1816,
+          "complaints": 1,
+          "hours": 311.3,
+          "wasteCost": 199.09
+        },
+        {
+          "week": "2026-08-16",
+          "sales": 17873.78,
+          "transactions": 1830,
+          "complaints": 4,
+          "hours": 324.4,
+          "wasteCost": 210.94
+        },
+        {
+          "week": "2026-08-23",
+          "sales": 17204.1,
+          "transactions": 1755,
+          "complaints": 0,
+          "hours": 322.7,
+          "wasteCost": 200.44
+        },
+        {
+          "week": "2026-08-30",
+          "sales": 19489.68,
+          "transactions": 1983,
+          "complaints": 4,
+          "hours": 377.4,
+          "wasteCost": 240.15
+        }
+      ],
+      "products": [
+        {
+          "line": "Coffee",
+          "sales": 7871.64,
+          "outletSales": 19489.68
+        },
+        {
+          "line": "Tea",
+          "sales": 2227.03,
+          "outletSales": 19489.68
+        },
+        {
+          "line": "Cold Drinks",
+          "sales": 1924.04,
+          "outletSales": 19489.68
+        },
+        {
+          "line": "Pastries",
+          "sales": 3231.45,
+          "outletSales": 19489.68
+        },
+        {
+          "line": "Sandwiches",
+          "sales": 3333.74,
+          "outletSales": 19489.68
+        },
+        {
+          "line": "Desserts",
+          "sales": 901.78,
+          "outletSales": 19489.68
+        }
+      ]
+    }
+  ]
+}

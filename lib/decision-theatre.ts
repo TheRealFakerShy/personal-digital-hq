@@ -1,0 +1,30 @@
+import snapshot from "@/lib/kopi-theatre-data.json";
+import type { Locale } from "@/lib/site";
+export const theatreData=snapshot;
+export type TheatreOutlet=typeof snapshot.outlets[number];
+export const theatreGoals=["service","waste","labour"] as const;
+export type TheatreGoal=typeof theatreGoals[number];
+export const theatreActions=["investigate","hours","product","request"] as const;
+export type TheatreAction=typeof theatreActions[number];
+export const theatreEvidence=["trend","rows","limits"] as const;
+export type TheatreEvidence=typeof theatreEvidence[number];
+export type TheatreRun={goal:TheatreGoal;outletId:string|null;opened:TheatreEvidence[];action:TheatreAction|null;note:string};
+export const newTheatreRun=():TheatreRun=>({goal:"service",outletId:null,opened:[],action:null,note:""});
+export const goalLabels={service:{en:"Service experience",zh:"服务体验"},waste:{en:"Food waste",zh:"食材浪费"},labour:{en:"Labour productivity",zh:"人效"}};
+export const evidenceLabels={trend:{en:"Four weeks together",zh:"把四周放在一起"},rows:{en:"Inspect the product rows",zh:"看清每一行代表什么"},limits:{en:"What is still missing?",zh:"还有什么需要核查？"}};
+export const actionLabels={investigate:{en:"Investigate before changing operations",zh:"先核查，再定具体措施"},hours:{en:"Reduce next week's labour hours now",zh:"直接减少下周工时"},product:{en:"Withdraw a product line now",zh:"立即撤掉一条产品线"},request:{en:"Request specific missing information first",zh:"先补齐关键材料"}};
+export function selectTheatreOutlet(run:TheatreRun,id:string):TheatreRun { return !snapshot.outlets.some(outlet=>outlet.id===id)||run.outletId===id?run:{...run,outletId:id,opened:[],action:null,note:""}; }
+export function selectTheatreGoal(run:TheatreRun,goal:TheatreGoal):TheatreRun { return run.goal===goal?run:{...run,goal,action:null,note:""}; }
+export function theatreMetric(outlet:TheatreOutlet,goal:TheatreGoal){const row=outlet.weeks.at(-1);if(!row)return null;const denominator=goal==="service"?row.transactions:goal==="waste"?row.sales:row.hours,numerator=goal==="service"?row.complaints:goal==="waste"?row.wasteCost:row.sales;return Number.isFinite(denominator)&&Number.isFinite(numerator)&&denominator>0?numerator/denominator*(goal==="service"?1000:goal==="waste"?100:1):null;}
+
+export function theatreRanking(goal:TheatreGoal){return [...snapshot.outlets].sort((a,b)=>{const x=theatreMetric(a,goal),y=theatreMetric(b,goal);if(x===null)return y===null?a.id.localeCompare(b.id):1;if(y===null)return -1;return (goal==="labour"?x-y:y-x)||a.id.localeCompare(b.id);});}
+export function metricLabel(value:number|null,goal:TheatreGoal,locale:Locale){if(value===null)return locale==="zh"?"暂无有效分母":"No valid denominator";const number=new Intl.NumberFormat(locale==="zh"?"zh-CN":"en-GB",{maximumFractionDigits:2,minimumFractionDigits:2}).format(value);return goal==="service"?`${number} / 1,000`:goal==="waste"?`${number}%`:`SGD ${number}/h`;}
+export function theatreReview(run:TheatreRun,locale:Locale){
+  const outlet=snapshot.outlets.find(item=>item.id===run.outletId);if(!outlet||!run.action||!theatreGoals.includes(run.goal)||!theatreActions.includes(run.action))return null;
+  const zh=locale==="zh",rank=theatreRanking(run.goal).findIndex(item=>item.id===outlet.id)+1;
+  const followUp=run.goal==="service"?(zh?"核对投诉内容、发生时段与处理记录，再看问题集中在哪些环节。":"Check complaint details, timing and handling records to locate the problem."):run.goal==="waste"?(zh?"补看产品连续表现、备货与报损原因，再考虑调整哪些产品或流程。":"Inspect sustained product performance, preparation quantities and waste causes before choosing an operational change."):(zh?"核对岗位、班次、可用人员与服务约束，再判断工时能否调整。":"Check roles, shifts, staff availability and service constraints before changing hours.");
+  const actionText=run.action==="hours"?(zh?"人效能提示哪里值得调查，却没有给出可直接执行的排班方案。减工时之前，还要检查人员和服务约束。":"The productivity ratio flags a question; it does not supply an executable roster. Staffing and service constraints still need checking."):run.action==="product"?(zh?"本轮材料有单周产品记录和门店四周趋势，还不足以直接撤掉某条产品线。应继续核对产品持续表现、同类对照和原型中的产品规则。":"This episode shows one week of product rows and four weeks of outlet history. A withdrawal decision also needs sustained product evidence, comparable products and the prototype's product rules."):run.action==="request"?(zh?"补材料可以把问题说得更具体。把需要什么、找谁确认、准备怎样检验，一起带到会议上。":"A request for evidence is more useful when it names the missing item, who can confirm it and how it will be checked."):(zh?"你选择先核查再行动。下一步是把观察变成一个具体问题，并约定怎样确认原因。":"You chose to investigate before intervening. Turn the observation into a specific question and agree how to check the cause.");
+  return {outlet,rank,followUp,actionText,opened:[...new Set(run.opened.filter(item=>theatreEvidence.includes(item)))]};
+}
+export function theatreReport(run:TheatreRun,locale:Locale){const review=theatreReview(run,locale);if(!review)return null;return {version:1,episode:"kopi-first-review",locale,source:{kind:"Synthetic group-submission data; later independent exercise",path:snapshot.sourcePath,sha256:snapshot.sourceSha256,week:snapshot.latestWeek},goal:run.goal,outlet:{id:review.outlet.id,name:review.outlet.name},opened:review.opened,action:run.action,note:run.note.slice(0,280),metric:theatreMetric(review.outlet,run.goal),sampleRank:review.rank,sampleSize:3,actionReview:review.actionText,nextCheck:review.followUp};}
+export function theatreSummary(run:TheatreRun,locale:Locale){const report=theatreReport(run,locale);if(!report)return null;const zh=locale==="zh";return [zh?"LJL 决策剧场 / Kopi & Co":"LJL Decision Theatre / Kopi & Co",zh?"合成教学数据；独立设计的复盘练习。":"Synthetic teaching data; an independently designed retrospective exercise.",`${zh?"数据周":"Data week"}: ${report.source.week}`,`${goalLabels[run.goal][locale]} → ${report.outlet.name}`,`${zh?"展开材料":"Materials opened"}: ${report.opened.map(id=>evidenceLabels[id][locale]).join(" / ")||"—"}`,`${zh?"选择":"Choice"}: ${actionLabels[run.action!][locale]}`,report.actionReview,report.nextCheck,report.note?`${zh?"我的理由":"My reasoning"}: ${report.note}`:"",`https://www.ronaldoli.com${zh?"/zh":""}/work/kopi-and-co`].filter(Boolean).join("\n\n");}
