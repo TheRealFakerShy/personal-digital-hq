@@ -39,3 +39,7 @@ Read this guide before adding or editing user-facing content. The owner's direct
 3. Check wrapping, contrast and navigation in both themes and at small widths with enlarged text. Maintain keyboard access, reduced-motion behaviour and no-script reading.
 4. Run checks appropriate to the affected functionality. Do not add brittle exact-text tests merely to freeze editable prose.
 5. In the final delivery, list affected areas, separate new functionality from editorial changes, give useful before/after examples and state the validation outcome. Record fuller change details in the PR description.
+
+## Article continuity
+
+New Life notes inherit comments and manual reading markers through `lifeNotes`. Register any other new long-form article/tool path in `lib/community.ts` so both language editions share the same discussion and saved-position identity. Check the content directory, source links, language route, no-script reading and backup schema together. Never imply that local records are account-synchronised or publicly published.

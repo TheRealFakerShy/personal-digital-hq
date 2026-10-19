@@ -154,3 +154,7 @@ Coarse IP estimates/weather are cached in the current browser session for 30 min
 ## Account and comment service foundation — 19 October 2026
 
 The client now bundles `@waline/client@3.16.1` and requires Node 22+. `edgeone.json` pins supported build runtime 24.18.0. Public comments remain closed unless `NEXT_PUBLIC_WALINE_SERVER_URL` is configured at build time. That value contains only the public HTTPS service URL; all database, JWT and SMTP credentials belong exclusively to the independent service. See [COMMUNITY_AND_RAID_DESK.md](COMMUNITY_AND_RAID_DESK.md) for the activation and validation sequence. No live backend has been provisioned.
+
+## Prepared independent service package
+
+`deploy/waline/` is a separate optional Node service with its own pinned package and lockfile. The EdgeOne static build does not install or run it. Its source preparation does not activate accounts or public comments. Select a host and complete its documented runtime, mail, persistence, moderation and connectivity checks before setting the static site public service URL.

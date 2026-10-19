@@ -1,9 +1,107 @@
 import type { Locale } from "@/lib/site";
 
 type NoteCopy = { category: string; title: string; deck: string; facts: readonly [string, string, string]; paragraphs: readonly string[]; takeaway: string; nextLabel: string };
-export type LifeNote = { slug: string; date: string; keywords?: string; motif: "walk" | "kitchen" | "tower" | "interface" | "air" | "tools" | "race"; href: string; en: NoteCopy; zh: NoteCopy };
+export type LifeNote = { slug: string; date: string; keywords?: string; motif: "walk" | "kitchen" | "tower" | "interface" | "air" | "tools" | "race" | "practice" | "handoff"; href: string; en: NoteCopy; zh: NoteCopy };
 
 const notes: readonly LifeNote[] = [
+{
+  "slug": "the-next-pull",
+  "date": "2026-10-19",
+  "motif": "practice",
+  "href": "/life/notes/the-next-pull",
+  "keywords": "FF14 FFXIV D3 Bard Machinist Dancer 三远敏 吟游诗人 机工士 舞者 高难 零式 练习 复盘 野队",
+  "en": {
+    "category": "Life / Returning to a fight",
+    "title": "A better question for the next pull.",
+    "deck": "Three ranged jobs, a familiar fight and the small decisions worth taking back into practice.",
+    "facts": [
+      "Bard / Machinist / Dancer",
+      "The physical-ranged seat",
+      "One question at a time"
+    ],
+    "paragraphs": [
+      "Bard, Machinist and Dancer are the three jobs I return to most often in Final Fantasy XIV. I like having that familiar place in a party while still finding a different rhythm in each job. Knowing where I usually stand does not mean every fight feels the same.",
+      "There is a satisfying moment when a mechanic starts to make sense as part of the whole encounter. A movement is no longer just a direction to remember: it connects to what came before it, the next cue and the action I want to use afterwards. I enjoy working on those connections.",
+      "A good clear can make me want to look again. I have spent plenty of time with Logs, including a memorable Machinist result in M6S. The number is enjoyable; the details behind it give me something to practise. I want to know which choices I can repeat and which worked because that particular run was kind to me.",
+      "Returning to a tier brings a different sort of satisfaction. In an early-October update, I had cleared M9S on the first pull and practised M10S beyond the second surfing sequence. The useful next step was to make the next stretch familiar too, rather than treating the whole fight as one undifferentiated task.",
+      "Party finder adds a conversation before that practice starts. A short strategy name can hide a difference in grouping or movement. I would rather ask what the party means, compare the relevant guide and begin with the same plan. It makes a later mistake easier to understand as well.",
+      "That is what I want the raid desk here to help with. Pick the encounter, write down the actual agreement and leave a question for the next pull. The record can be brief: the cue I missed, the movement I want to check or the point where I stopped knowing what came next.",
+      "There is room for chasing a great run and room for an ordinary evening of getting back into it. I enjoy both. Sometimes the most useful thing to keep is simply one clear question, ready for when the countdown starts again."
+    ],
+    "takeaway": "One specific question can give the next pull a purpose.",
+    "nextLabel": "Open the Heavyweight raid desk"
+  },
+  "zh": {
+    "category": "生活 / 回到熟悉的副本",
+    "title": "下一把，带着一个具体问题。",
+    "deck": "三远敏、熟悉的副本，以及那些值得带回下一轮练习的小决定。",
+    "facts": [
+      "诗人 / 机工士 / 舞者",
+      "常驻远敏位置",
+      "一次弄清一个问题"
+    ],
+    "paragraphs": [
+      "在最终幻想 XIV 里，我最常回到的三个职业，还是诗人、机工士和舞者。喜欢在队伍里有一个熟悉的位置，也喜欢同样是远敏，换个职业就能换一种节奏。位置熟悉，不代表每一场战斗都一样。",
+      "有一种瞬间很让人开心：一个机制开始和整场战斗接上了。某次走位不再只是“记住往哪边跑”，而是能想到前一个提示、接下来要看什么，以及跑完之后怎样把自己的节奏接回来。我喜欢反复琢磨这些衔接。",
+      "打出一把满意的成绩，也会想再回头看。我花过不少时间翻 Logs，M6S 机工士拿到锁榜金 100，是很难忘的一次。数字当然开心，之后仍会想知道：哪些处理下一把还能做好，哪些又恰好赶上了这一把的好条件？",
+      "回到一个版本的副本，又是另一种乐趣。10 月上旬分享进度时，M9S 一把过，M10S 已经练到第二次冲浪之后。接下来想做的，就是把后面的路也跑熟一点，把整场战斗拆成一段段可以继续接上的练习。",
+      "野队则多了一段开打前的沟通。一句简短的打法名，有时会藏着分组或走位上的差别。我更愿意先问清楚，对照一下攻略，再带着同一套约定开打。之后真出了问题，也更容易说清楚是在哪一步没接上。",
+      "我希望网站里的高难准备台能帮上这一点：选好副本，把实际约定写下来，再留一个下一把要确认的问题。记录不用长，可能就是漏看的一个提示、想再试一次的走位，或者从哪里开始不确定接下来该做什么。",
+      "追求一把漂亮的发挥很好，普通晚上慢慢找回手感也很好，我都喜欢。有时最值得留下来的，就是一个已经想清楚的问题，等下一次倒数开始，再带进去试试。"
+    ],
+    "takeaway": "一个具体的问题，就能让下一把更有方向。",
+    "nextLabel": "进入重量级高难准备台"
+  }
+},
+{
+  "slug": "what-a-handoff-needs",
+  "date": "2026-10-19",
+  "motif": "handoff",
+  "href": "/life/notes/what-a-handoff-needs",
+  "keywords": "requirements acceptance handoff CUSD Huizhi 系统工程 需求 验收 交接 字段 版本 维护 协作",
+  "en": {
+    "category": "Life / Making work usable",
+    "title": "What does the next person need?",
+    "deck": "A request, a project report and the information that needs to travel with a piece of work.",
+    "facts": [
+      "Requirements and acceptance",
+      "Versions and decisions",
+      "Use after handoff"
+    ],
+    "paragraphs": [
+      "When I look back at a piece of work, I often find myself asking a fairly ordinary question: could someone else pick this up and keep going? It changes what I notice in a document. A neat result is useful; so are the definitions and decisions that make it understandable.",
+      "Requirements work at Huizhi gave that question a practical setting. A business request could involve a field definition, a payment event, a permission or an exception. The connections mattered. If two people understood the same field differently, an apparently small ambiguity could travel into the next step.",
+      "I like being able to trace one request through those steps. What does the user enter? Which condition changes the result? What happens when information is missing? How would we recognise an acceptable outcome? Writing a small example can make a discussion much more concrete.",
+      "The CUSD material gives me another view of the same question. My individual plan and the later team reports belong to different stages and responsibilities. Reading them together means paying attention to which version a decision belongs to and who needs to understand it next.",
+      "A school concept also brings use and maintenance into the picture. It is natural to spend time on the design. I find it helpful to ask who would use it, who would look after it and what they would need to know when something changes. Those questions keep the project open beyond the presentation.",
+      "Building this website has made me return to handoff in a smaller, everyday way. A link should lead somewhere useful. A saved note should be recoverable. An old version should still be distinguishable from a later exercise. Each improvement gives the next visit a little less work to do.",
+      "I do not think every handoff needs a long manual. Sometimes a clear field definition, an example at the boundary or a short record of the current decision is enough to help someone continue. I like finding that useful level of detail."
+    ],
+    "takeaway": "Leave the definitions and decisions that help the next person continue.",
+    "nextLabel": "Read the requirements and acceptance case"
+  },
+  "zh": {
+    "category": "生活 / 把工作交到下一步",
+    "title": "接手的人，还需要知道什么？",
+    "deck": "从一条需求、一份项目报告，想到应该随工作一起留下来的信息。",
+    "facts": [
+      "需求与验收",
+      "版本与决定",
+      "交接之后的使用"
+    ],
+    "paragraphs": [
+      "回看一项工作时，我常会想到一个很普通的问题：换个人接手，能不能接着往下做？带着这个问题看文档，留意的东西也会变。结果整理得清楚很好，定义和决定的来由，也值得一起留下。",
+      "在慧智做需求相关工作时，这个问题很具体。一条业务要求，可能牵涉字段怎样填写、款项在哪个节点发生、谁能操作，以及遇到例外怎样处理。它们之间要接得上。同一个字段如果各自理解不同，一点小歧义就可能被带到后面的流程里。",
+      "我喜欢顺着一条要求往下看：使用者先填什么，哪项条件会改变结果，缺了信息怎么办，最后又怎样判断做对了？有时写出一个小例子，讨论就会具体很多，也更容易发现还没说明白的地方。",
+      "CUSD 的材料，让我可以换个角度再看这件事。个人计划和后来两学期的团队报告，记录的是不同阶段、不同职责的工作。放在一起读，就要留意一个决定属于哪个版本，接下来又有哪些人需要理解它。",
+      "学校方案还会把使用和维护带进来。设计本身当然值得花时间，我也愿意继续问：以后由谁使用、谁来照看，情况变了以后又需要知道什么？多想这一层，项目就会延伸到展示之后。",
+      "做这个网站，也让我在更日常的地方反复碰到“交接”。一个链接点开后，应该能继续找到有用的内容；存下来的笔记，换个时候还找得回来；以前的原作和后来的练习，也能分别看清楚。每次把这些细节做好一点，下次回来就能更顺一点。",
+      "交接不一定都需要很长的说明书。有时是一句清楚的字段定义，一个刚好落在边界上的例子，或者一小段当前决定的记录，就能帮别人接着做。我喜欢找到这种恰到好处、真正用得上的细节。"
+    ],
+    "takeaway": "把关键的定义和决定留下来，让下一步接得上。",
+    "nextLabel": "阅读从需求到验收的案例"
+  }
+},
   {
     slug: "after-the-chequered-flag", date: "2026-10-19", motif: "race", href: "/life/notes/after-the-chequered-flag", keywords: "F1 Formula One Formula 1 一级方程式 赛车 复盘 轮胎 安全车 天气 策略",
     en: { category: "Life / Following Formula 1", title: "Missing the live race, keeping the questions.", deck: "Sometimes class or a busy day gets in the way of the broadcast. I still want to understand how the race unfolded, not just where everyone finished.", facts: ["A note from October 2026", "Following the whole race", "Weather, tyres and timing"], paragraphs: [
@@ -150,5 +248,5 @@ export const lifeNotes = [...notes].sort((a,b)=>b.date.localeCompare(a.date));
 export const noteFor = (slug: string) => lifeNotes.find(note => note.slug === slug);
 export function noteDate(date: string, locale: Locale) { return new Intl.DateTimeFormat(locale === "zh" ? "zh-CN" : "en-GB", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(`${date}T12:00:00Z`)); }
 export function noteNext(note: LifeNote) {
-  return ({walk:"/life/notes/a-small-kitchen-plan",kitchen:"/life/notes/one-centimetre-short",tower:"/life/play",interface:"/work#decision-notebook",air:"/life",tools:"/life",race:"/formula-1"} as const)[note.motif];
+  return ({walk:"/life/notes/a-small-kitchen-plan",kitchen:"/life/notes/one-centimetre-short",tower:"/life/play",interface:"/work#decision-notebook",air:"/life",tools:"/life",race:"/formula-1",practice:"/gaming/raid-desk",handoff:"/work/requirements-to-rules"} as const)[note.motif];
 }

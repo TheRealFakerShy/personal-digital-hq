@@ -1,0 +1,29 @@
+# Independent comment service — prepared, not deployed
+
+This directory is a separate optional Node service. The static EdgeOne build does not install or run it. No host, DNS record, certificate, database, administrator or SMTP account has been created. Direct dependencies are pinned to Waline server 1.43.4 and admin 0.36.0, checked against npm metadata on 19 October 2026. Preserve their upstream licences.
+
+## Prepare on the chosen server
+
+1. Use Node 22+ and copy this directory to the installation directory (the Nginx example uses `/opt/ronaldo-community`). Run `npm ci` after reviewing the included lockfile.
+2. Copy `.env.example` to a private `.env`. Set the actual service hostname, secure domains and a randomly generated JWT secret of at least 32 characters. Keep `LOGIN=force`, moderation and the posting interval enabled.
+3. Run `npm run check`. It checks configuration shape and field relationships, never prints the secret values, and does not claim network or database verification.
+4. Run `npm run init` once. It downloads the upstream initial SQLite file from an exact pinned commit, checks its Git blob SHA and SQLite header, and creates a new database exclusively. An existing database is never replaced. The pinned schema commit is a source snapshot, not a claim of a server release tag; compatibility still needs the runtime checks below.
+5. Run `npm start` under the chosen process manager. The upstream default listens on port 8360. Keep that port private and publish only through the HTTPS proxy. Adapt certificate and installation paths in `nginx.example.conf`.
+6. The proxy serves the locally installed admin bundle under `/admin/`; the configured URL points to that file instead of upstream unpkg. Check its CSS/assets and the complete login UI in the selected environment.
+
+Before public registration, create the owner's administrator at `/ui/register` while access is restricted. The upstream first registered user becomes administrator. Decide and configure SMTP privately before relying on address verification, reset messages or notifications. Unconfigured SMTP is not a working mail integration.
+
+## Activate the website after runtime verification
+
+- Check `/api/comment` read access, denial of unauthenticated posting, registration/login/logout, moderation, approval, reply and deletion. Restart the service and verify an approved comment survives.
+- Back up the persistent SQLite file using SQLite's supported backup facility or a consistent stopped-service copy; test restoration on a separate instance. Never run `init` over an existing database or rely on copying a live file without its state.
+- Test mainland and overseas reachability of the service, login/admin assets and required mail flow. Self-hosting removes a required admin CDN, not the need to test actual connectivity.
+- Then set the static site's public `NEXT_PUBLIC_WALINE_SERVER_URL` to the real HTTPS address and rebuild. Database, JWT and SMTP secrets stay exclusively here.
+
+Leave the public URL empty until these checks pass. The current PR verifies configuration logic and source preparation only, not a running service. Hosting cost depends on the selected host; no paid resource or automatic paid upgrade is provisioned.
+
+Official references:
+
+- https://waline.js.org/en/guide/deploy/vps.html
+- https://waline.js.org/reference/server/env.html
+- https://waline.js.org/en/guide/get-started/

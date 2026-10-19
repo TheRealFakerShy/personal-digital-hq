@@ -2,7 +2,7 @@ import type { LifeNote } from "@/lib/life-notes";
 
 export type JournalTopic = "all" | "everyday" | "learning" | "design";
 export function journalTopic(note: LifeNote): Exclude<JournalTopic, "all"> {
-  return note.motif === "interface" ? "design" : note.motif === "tower" || note.motif === "tools" ? "learning" : "everyday";
+  return (note.motif === "interface" || note.motif === "handoff") ? "design" : note.motif === "tower" || note.motif === "tools" || note.motif === "practice" ? "learning" : "everyday";
 }
 export function filterJournal(notes: readonly LifeNote[], topic: JournalTopic, query: string) {
   const tokens = query.normalize("NFKC").toLocaleLowerCase().trim().slice(0, 160).split(/\s+/).filter(Boolean);

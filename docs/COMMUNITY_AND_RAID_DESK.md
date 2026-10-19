@@ -76,3 +76,7 @@ Technical references:
 Run lint, TypeScript, formatting, production export, static routes/thread coverage and browser-free logic regressions. Browser scenarios should cover draft isolation/restoration/blocked storage, import preview and cancellation, independent raid records, role selection, copy fallback, video consent/removal and both themes at small widths. The required managed browser is unavailable in this environment; do not count those UI checks as executed. No live authentication, moderation, database durability or global connectivity has been verified because a service is not configured.
 
 The unrelated legacy test requiring the local private brand ZIP remains excluded after earlier checkout recovery. Keep its remote entries unchanged and separately check the public brand boundary.
+
+## Subsequent deepening — portable workspace
+
+The next batch adds manual reading positions, scoped encrypted backups and previewed merges, raid preparation JSON import, and a separately prepared service package under `deploy/waline/`. See `PORTABLE_WORKSPACE.md` for delivered behaviour and the remaining runtime/service verification boundary.

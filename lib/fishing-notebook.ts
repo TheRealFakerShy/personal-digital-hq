@@ -1,5 +1,6 @@
+import { localDataKeys } from "@/lib/local-data";
 import { windowFish } from "@/lib/fishing-windows";
-export const notebookKey="ronaldo-fishing-notebook-v1",notebookLimit=200;
+export const notebookKey=localDataKeys.fishing,notebookLimit=200;
 export const fishingOutcomes=["missed","setup","slipped","caught","note"] as const;
 export type FishingOutcome=typeof fishingOutcomes[number];
 export type FishingEntry={id:string;fish:number;at:string;outcome:FishingOutcome;note:string};
