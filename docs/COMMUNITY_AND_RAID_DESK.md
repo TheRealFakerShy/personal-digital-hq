@@ -80,3 +80,5 @@ The unrelated legacy test requiring the local private brand ZIP remains excluded
 ## Subsequent deepening — portable workspace
 
 The next batch adds manual reading positions, scoped encrypted backups and previewed merges, raid preparation JSON import, and a separately prepared service package under `deploy/waline/`. See `PORTABLE_WORKSPACE.md` for delivered behaviour and the remaining runtime/service verification boundary.
+
+The next batch fixes reading markers on nested fish pages and normal shutdown reporting in the prepared service wrapper. See `ADVANCED_DESKS.md`; real service activation remains separate.

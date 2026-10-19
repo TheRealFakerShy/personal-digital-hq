@@ -1,16 +1,18 @@
 # Roadmap
 
 
-## Current programme — 19 October 2026
+## Current programme — 20 October 2026
 
-PR #38 is merged at `4ccccbc7ffd1`. The account/comment foundation and CN Heavyweight raid desk are present. The current batch deepens local reading continuity, encrypted workspace transfer, preparation imports and personal writing. Independent live service activation remains separate. Work continues on two tracks together:
+PR #39 is merged at `39c1730b1370`. The local workspace now includes manual reading markers and encrypted portable records. This batch adds the second Decision Theatre episode (delivery sequence and critical-path analysis), a separate F1 multi-scenario pit wall, filtered fishing-record review and new cross-pillar writing. See `ADVANCED_DESKS.md` for the new scope and verification boundary.
 
-1. **Continuous improvement:** improve existing bilingual writing, provenance, project/material/tool links, discovery, reading, accessibility and validation. A flagship does not replace this work.
-2. **Flagship experiences:** extend the delivered Kopi Decision Theatre and LJL exhibit entrance with complete, useful episodes. Further episodes, a richer personal atlas, F1 race control and fishing planning follow useful, source-backed milestones.
+Two tracks continue together:
 
-Account, discussion and raid scope are recorded in `COMMUNITY_AND_RAID_DESK.md`. The portable workspace scope and checks are recorded in `PORTABLE_WORKSPACE.md`. Next priorities are choosing a host and validating the prepared independent comment service, browser/device QA, source-backed raid expansions and a second decision episode. Reading, language and material-to-tool improvements continue alongside them.
+1. **Continuous improvement:** native bilingual writing, original material and attribution, source-to-tool reading paths, discovery, local records, accessibility and targeted regression repair.
+2. **Flagship experiences:** deepen the Kopi and delivery episodes, extend meaningful F1/fishing investigation, and gradually connect them into a richer personal atlas. Visual quality requires actual device checks; a 3D room remains future work.
 
-The current episode’s source, attribution, continuation links and verification boundary are recorded in `DECISION_THEATRE.md`. A full 3D room is later work; actual browser/device verification is required before claiming its visual quality or broad compatibility. Existing sections below retain the history and earlier plans.
+Next priorities: choose the independent comment service's host and verify real login, schema/runtime compatibility, SMTP, moderation and backup/restore before activation; execute browser/device QA when the supported capability is available; expand source-backed projects and personal writing; continue the tool and original-material reading paths. No cloud account or public comment deployment is implied by local backups or server fixtures.
+
+Account/raid scope: `COMMUNITY_AND_RAID_DESK.md`. Portable data: `PORTABLE_WORKSPACE.md`. Kopi provenance: `DECISION_THEATRE.md`. Existing historical sections below are retained as history, not a current completion checklist.
 
 
 The roadmap is outcome-based. Dates are intentionally omitted until scope and available time are clear.

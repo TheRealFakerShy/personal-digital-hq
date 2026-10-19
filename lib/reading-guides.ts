@@ -6,6 +6,7 @@ export const readingGuides = {
     ["service-contribution-title", "My chapter", "个人章节"],
     ["service-reading-title", "Three values", "分清三个数"],
     ["progress-lab-title", "Progress desk", "进展对照台"],
+    ["delivery-sequence-title", "Delivery sequence", "交付顺序实验"],
     ["service-handoff-title", "The next question", "接下来问什么"],
     ["service-sources-title", "Sources", "原作与方法"],
   ],

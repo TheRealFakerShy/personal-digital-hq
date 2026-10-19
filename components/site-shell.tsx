@@ -11,7 +11,7 @@ export function SiteShell({ children, locale, route, alternateHref }: { children
   return <>
     <a className="skip-link" href="#main-content">{locale === "en" ? "Skip to content" : "跳至主要内容"}</a>
     <SiteHeader locale={locale} route={route} alternateHref={alternateHref} />
-    <main id="main-content" tabIndex={-1}><SceneMotion />{children}<ReadingPositionControl locale={locale} /><PageDiscussion locale={locale} /><Suspense fallback={null}><TourContinuity locale={locale} /></Suspense></main>
+    <main id="main-content" tabIndex={-1}><SceneMotion /><div data-reading-root="">{children}</div><ReadingPositionControl locale={locale} /><PageDiscussion locale={locale} /><Suspense fallback={null}><TourContinuity locale={locale} /></Suspense></main>
     <SiteFooter locale={locale} />
   </>;
 }
