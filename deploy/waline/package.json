@@ -1,0 +1,16 @@
+{
+  "name": "ronaldo-community-service",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "check": "node --env-file=.env check-config.mjs",
+    "init": "node --env-file=.env init-sqlite.mjs",
+    "start": "node --env-file=.env start.mjs"
+  },
+  "dependencies": {
+    "@waline/admin": "0.36.0",
+    "@waline/vercel": "1.43.4"
+  }
+}

@@ -69,7 +69,7 @@ test('blocked persistent storage reports session-only drafts honestly', async ({
 test('reading-list import previews before a non-destructive merge', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('ronaldo-reading-list-v1', '["work"]'));
   await page.goto('/zh/account');
-  await page.locator('input[type=file]').setInputFiles({ name: 'list.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ kind: 'ljl-reading-list', version: 1, ids: ['raid-desk'] })) });
+  await page.locator('.account-library input[type=file]').setInputFiles({ name: 'list.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ kind: 'ljl-reading-list', version: 1, ids: ['raid-desk'] })) });
   expect(await page.evaluate(() => localStorage.getItem('ronaldo-reading-list-v1'))).toBe('["work"]');
   await page.getByRole('button', { name: '确认并入收藏' }).click(); expect(JSON.parse((await page.evaluate(() => localStorage.getItem('ronaldo-reading-list-v1')))!)).toEqual(['work', 'raid-desk']);
 });

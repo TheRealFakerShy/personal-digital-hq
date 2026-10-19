@@ -17,7 +17,7 @@ test('Account and raid pages export complete localized metadata, sources and hon
   const sitemap = await readFile('out/sitemap.xml', 'utf8');
   for (const prefix of ['', '/zh']) for (const route of ['/account', '/gaming/raid-desk']) {
     const html = await readFile('out' + prefix + route + '.html', 'utf8'); assert.equal((html.match(/<h1\b/g) || []).length, 1); assert.ok(sitemap.includes('https://www.ronaldoli.com' + prefix + route)); assert.ok(html.includes('rel="canonical" href="https://www.ronaldoli.com' + prefix + route + '"')); assert.match(html, /<noscript>/);
-    if (route === '/account') { assert.match(html, /id="account-login-title"/); assert.doesNotMatch(html, /type="password"/); assert.doesNotMatch(html, /id="comments"/); }
+    if (route === '/account') { assert.match(html, /id="account-login-title"/); assert.doesNotMatch(html.match(/<section class="account-login"[^]*?<\/section>/)?.[0] || "", /type="password"/); assert.doesNotMatch(html, /id="comments"/); }
     else { assert.match(html, /id="raid-prep-title"/); assert.match(html, /id="raid-sources-title"/); assert.ok(html.includes('data-discussion-path="/gaming/raid-desk"')); assert.equal((html.match(/https:\/\/docs\.qq\.com\/doc\//g) || []).length >= 5, true); assert.doesNotMatch(html, /<iframe\b/); assert.match(html, /21150331/); assert.match(html, /BV14PkKBAEUx/); }
   }
 });

@@ -27,6 +27,7 @@ import "@/styles/rule-change.css";
 import "@/styles/decision-theatre.css";
 import "@waline/client/style";
 import "@/styles/community-raid.css";
+import "@/styles/portable-workspace.css";
 import { languageInit } from "@/lib/language-preference";
 import { themeInit } from "@/lib/theme";
 

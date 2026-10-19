@@ -3,12 +3,12 @@
 
 ## Current programme — 19 October 2026
 
-PR #37 is merged at `69d922b599a9`. The next batch adds the account/comment foundation and the CN Heavyweight raid desk; live comment service activation remains separate. Work continues on two tracks together:
+PR #38 is merged at `4ccccbc7ffd1`. The account/comment foundation and CN Heavyweight raid desk are present. The current batch deepens local reading continuity, encrypted workspace transfer, preparation imports and personal writing. Independent live service activation remains separate. Work continues on two tracks together:
 
 1. **Continuous improvement:** improve existing bilingual writing, provenance, project/material/tool links, discovery, reading, accessibility and validation. A flagship does not replace this work.
 2. **Flagship experiences:** extend the delivered Kopi Decision Theatre and LJL exhibit entrance with complete, useful episodes. Further episodes, a richer personal atlas, F1 race control and fishing planning follow useful, source-backed milestones.
 
-Account, discussion and raid scope are recorded in `COMMUNITY_AND_RAID_DESK.md`. Next priorities are activating and validating the independent comment service, browser/device QA, source-backed raid expansions and a second decision episode. Reading, language and material-to-tool improvements continue alongside them.
+Account, discussion and raid scope are recorded in `COMMUNITY_AND_RAID_DESK.md`. The portable workspace scope and checks are recorded in `PORTABLE_WORKSPACE.md`. Next priorities are choosing a host and validating the prepared independent comment service, browser/device QA, source-backed raid expansions and a second decision episode. Reading, language and material-to-tool improvements continue alongside them.
 
 The current episode’s source, attribution, continuation links and verification boundary are recorded in `DECISION_THEATRE.md`. A full 3D room is later work; actual browser/device verification is required before claiming its visual quality or broad compatibility. Existing sections below retain the history and earlier plans.
 

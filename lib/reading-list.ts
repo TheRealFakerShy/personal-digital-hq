@@ -1,13 +1,14 @@
 "use client";
 
+import { localDataKeys, restoredKeys, workspaceRestoredEvent } from "@/lib/local-data";
 import { useSyncExternalStore } from "react";
 import {canonicalReadingId,readingItem} from "@/lib/reading-catalogue";
 
-export const readingListKey = "ronaldo-reading-list-v1";
+export const readingListKey = localDataKeys.reading;
 const eventName = "ronaldo-reading-list-change";
 let volatile: string | null = null;
 export function decodeReadingList(raw: string) {
-  if (raw.length > 2048) return [];
+  if (raw.length > 12000) return [];
   try {
     const value: unknown = JSON.parse(raw);
     if (!Array.isArray(value)) return [];
@@ -20,9 +21,10 @@ function snapshot() {
 }
 function subscribe(notify: () => void) {
   const changed = (event: StorageEvent) => { if (event.key === readingListKey || event.key === null) { volatile = null; notify(); } };
-  window.addEventListener("storage", changed);
+  const restore = (event: Event) => { if (restoredKeys(event).includes(readingListKey)) { volatile = null; notify(); } };
+  window.addEventListener(workspaceRestoredEvent, restore); window.addEventListener("storage", changed);
   window.addEventListener(eventName, notify);
-  return () => { window.removeEventListener("storage", changed); window.removeEventListener(eventName, notify); };
+  return () => { window.removeEventListener(workspaceRestoredEvent, restore);  window.removeEventListener("storage", changed); window.removeEventListener(eventName, notify); };
 }
 export function useReadingList() {
   const raw = useSyncExternalStore(subscribe, snapshot, () => "");
