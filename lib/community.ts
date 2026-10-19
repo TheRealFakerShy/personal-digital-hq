@@ -4,7 +4,7 @@ import { publishedContent } from "@/lib/published-content";
 export const discussionPaths = [...new Set([
   ...lifeNotes.map(note => note.href), ...publishedContent.map(item => item.path),
   "/work/requirements-to-rules", "/work/sustainable-education", "/work/service-planning", "/work/urban-systems", "/work/decision-theatre",
-  "/gaming/art-notebook", "/gaming/raid-desk", "/gaming/fish-watch", "/formula-1/telemetry", "/life/city-observatory", "/life/play",
+  "/formula-1/pit-wall", "/gaming/art-notebook", "/gaming/raid-desk", "/gaming/fish-watch", "/formula-1/telemetry", "/life/city-observatory", "/life/play",
 ])];
 export function discussionPath(input: string): string | null {
   const path = input.split(/[?#]/, 1)[0].replace(/^\/zh(?=\/)/, "").replace(/\/+$/, "");

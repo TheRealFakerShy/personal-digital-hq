@@ -11,7 +11,7 @@ import type { Locale } from "@/lib/site";
 function PositionControl({ path, locale }: { path: string; locale: Locale }) {
   const zh = locale === "zh", { positions, ready } = useReadingPositions(), saved = positions.find(item => item.path === path), [message, setMessage] = useState("");
   function save() {
-    const article = document.querySelector("main article"); if (!article) return;
+    const article = document.querySelector("main [data-reading-root]") || document.querySelector("main"); if (!article) return;
     const top = document.querySelector(".site-header")?.getBoundingClientRect().bottom || 0;
     const headings = [...article.querySelectorAll<HTMLElement>("h1[id],h2[id],h3[id],p.note-paragraph[id],[data-reading-section][id]")].filter(element => element.getClientRects().length && /^[a-zA-Z][a-zA-Z0-9_:.-]{0,99}$/.test(element.id));
     const target = headings.filter(element => element.getBoundingClientRect().top <= top + 90).at(-1);

@@ -60,3 +60,7 @@ Technical sources:
 - https://www.w3.org/TR/WebCryptoAPI/
 - https://waline.js.org/en/guide/deploy/vps.html
 - https://waline.js.org/reference/server/env.html
+
+## Subsequent maintenance — 20 October 2026
+
+Reading controls now use the route-wide content root, and fish headings support restoration across filters and languages. New registered content enters existing portable reading/marker records without adding a storage category. See `ADVANCED_DESKS.md`.

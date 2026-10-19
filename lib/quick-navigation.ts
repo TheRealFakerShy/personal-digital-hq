@@ -8,6 +8,8 @@ export type NavigationEntry = { id: string; href: string; title: string; detail:
 export function navigationEntries(locale: Locale): NavigationEntry[] {
   const zh = locale === "zh", other = zh ? "en" : "zh", prefix = zh ? "/zh" : "";
   const entries: NavigationEntry[] = [
+    {id:"pit-wall",href:`${prefix}/formula-1/pit-wall`,title:zh?"F1 多情境决策台":"F1 multi-scenario pit wall",detail:zh?"逐圈比较与最大遗憾值":"Lap curves and maximum regret",category:"F1",keywords:"pit wall minimax regret strategy 情境 决策 进站 遗憾值",featured:true},
+    {id:"delivery-sequence",href:`${prefix}/work/service-planning#delivery-sequence-title`,title:zh?"交付顺序实验":"Delivery sequence",detail:zh?"关键路径、依赖与总时差":"Critical paths, dependencies and float",category:zh?"工作":"Work",keywords:"CPM critical path gantt schedule 关键路径 甘特图 工期 时差"},
     {id:"workspace-backup",href:`${prefix}/account#workspace-backup`,title:zh?"加密工作台备份":"Encrypted workspace backup",detail:zh?"收藏、阅读位置、出钓手记与高难准备的手动迁移":"Manual transfer for reading, fishing and raid preparation",category:zh?"本机工具":"Local tool",keywords:"encrypted backup export import AES workspace 加密 备份 迁移 恢复 工作台",featured:true},
     {id:"continue-reading",href:`${prefix}/account#continue-reading`,title:zh?"继续阅读":"Continue reading",detail:zh?"回到主动保存的章节或段落":"Return to a section or paragraph you saved",category:zh?"阅读":"Reading",keywords:"resume continue bookmark marker progress 继续 阅读 位置 标记"},
     {id:"raid-desk",href:`${prefix}/gaming/raid-desk`,title:zh?"重量级高难准备台":"Heavyweight raid desk",detail:zh?"国服攻略、野队约定与准备记录":"CN guides, party agreements and preparation notes",category:zh?"高难工具":"Raid tool",keywords:"FF14 FFXIV M9S M10S M11S M12S MMW D3 Savage 重量级 零式 高难 野队 复盘",featured:true},

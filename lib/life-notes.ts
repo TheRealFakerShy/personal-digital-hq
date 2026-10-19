@@ -1,9 +1,58 @@
 import type { Locale } from "@/lib/site";
 
 type NoteCopy = { category: string; title: string; deck: string; facts: readonly [string, string, string]; paragraphs: readonly string[]; takeaway: string; nextLabel: string };
-export type LifeNote = { slug: string; date: string; keywords?: string; motif: "walk" | "kitchen" | "tower" | "interface" | "air" | "tools" | "race" | "practice" | "handoff"; href: string; en: NoteCopy; zh: NoteCopy };
+export type LifeNote = { slug: string; date: string; keywords?: string; motif: "walk" | "kitchen" | "tower" | "interface" | "air" | "tools" | "race" | "practice" | "handoff" | "cities"; href: string; en: NoteCopy; zh: NoteCopy };
 
 const notes: readonly LifeNote[] = [
+{
+  "slug": "one-moment-different-cities",
+  "date": "2026-10-20",
+  "motif": "cities",
+  "href": "/life/notes/one-moment-different-cities",
+  "keywords": "Singapore Beijing Ithaca Bloomington time zone daylight weather walking 新加坡 北京 伊萨卡 布卢明顿 时区 日光 天气 步行 城市",
+  "en": {
+    "category": "Life / Cities and time",
+    "title": "One moment, different ordinary days.",
+    "deck": "Singapore, Beijing and the cities where I studied. Comparing the sky brings a few familiar places into the same frame.",
+    "facts": [
+      "Singapore / Beijing",
+      "Ithaca / Bloomington",
+      "Weather, daylight and time zones"
+    ],
+    "paragraphs": [
+      "Living in Singapore, I can put Beijing beside it on a clock without changing the hour. The same time still belongs to two different ordinary days. The weather, the light outside and the questions I bring to each place can be quite different.",
+      "Ithaca and Bloomington add another rhythm. They are part of my education, as well as names in a time-zone selector. When I put them beside Singapore, the comparison brings a small part of that longer journey into view: informatics, systems engineering, management, and the places around those studies.",
+      "Walking is one way I make a city familiar. I have talked about ten to fifteen thousand steps on an ordinary free day in Singapore, and longer days in Sentosa. A weather chart becomes more interesting when the next question is something I might actually do: how much daylight is left, and what does the forecast look like around that time?",
+      "A grey sky brought a different set of questions. Our discussion moved from Singapore’s haze to Beijing’s history of air-quality improvement. I wanted to understand both the number on a screen and the longer changes behind it. A single view from a window can begin a much larger conversation.",
+      "The city observatory on this site grew out of that curiosity. It puts two cities on the same timeline and lets a reader inspect weather, air forecasts and daylight. I like being able to start with a familiar place, type another city in either language and see what becomes worth asking next.",
+      "It also rewards a little care. A forecast has a collection time and a model behind it; a local clock has a time zone and sometimes a seasonal change. Putting two values beside each other is only the start. Looking at when they refer to makes the comparison much easier to use.",
+      "A personal site can hold those connections without needing a major occasion for each one. Beijing, the American university towns and Singapore already belong to different chapters of my life. Here, I can bring them into one small view, then leave the screen and continue with the day."
+    ],
+    "takeaway": "Put the places on the same timeline, then return to what makes each day particular.",
+    "nextLabel": "Compare two cities in the observatory"
+  },
+  "zh": {
+    "category": "生活 / 城市与时间",
+    "title": "同一时刻，各有各的日常。",
+    "deck": "把新加坡、北京和曾经读书的城市放在一起。看天气，也顺着这些地方，回看自己的几段生活。",
+    "facts": [
+      "新加坡 / 北京",
+      "伊萨卡 / 布卢明顿",
+      "天气、日光与时差"
+    ],
+    "paragraphs": [
+      "在新加坡生活，把北京的时钟放在旁边，小时和分钟可以完全一样。但同一个时刻，窗外的天色、天气，以及各自正在忙的事情，都可能很不一样。两座熟悉的城市，就这样在一个很小的界面里碰到了一起。",
+      "伊萨卡和布卢明顿，又带来另一种节奏。对我来说，它们既是时区列表里的名字，也是读书时生活过的地方。和新加坡放在一起看，信息学、系统工程、管理学这几段学习经历，也多了一点具体的地理轮廓。",
+      "走路，是我熟悉一座城的一种方式。以前聊过，在新加坡没课的日子，一万到一万五千步很常见，去圣淘沙还会走得更久。天气图也因此变得具体起来：现在离天黑还有多久，自己想出门的那个时段，预报又是什么样？",
+      "灰蒙蒙的天空，则带来了另一类问题。我们从新加坡的雾霾，聊到了北京这些年的空气治理。我想知道屏幕上的数字是什么意思，也想知道这些数字背后，长时间里究竟发生了什么。抬头看一眼窗外，有时就能聊出很远。",
+      "网站里的城市观察台，也是在这样的好奇心里慢慢长出来的。把两座城放在同一条时间轴上，看看天气、空气预报和日光。从熟悉的城市开始，再用中文或英文找另一个地方，接下来想问的问题，往往就会自己出现。",
+      "把数字并排放好以后，也值得多看一眼它们对应的时间。预报有采集时刻和模型，本地时间有时区，有些地方还会随季节调整。知道各自说的是哪个时点，这份比较才更方便真正拿来用。",
+      "个人网站可以留下这些联系，不需要每一段都对应一件大事。北京、美国的大学城和新加坡，本来就属于我生活中的不同章节。现在可以把它们放进同一幅小小的画面里，看一会儿，再继续过眼前的日子。"
+    ],
+    "takeaway": "先把时间对齐，再看看每座城各自的日常。",
+    "nextLabel": "去城市观察台，换两座城看看"
+  }
+},
 {
   "slug": "the-next-pull",
   "date": "2026-10-19",
@@ -248,5 +297,5 @@ export const lifeNotes = [...notes].sort((a,b)=>b.date.localeCompare(a.date));
 export const noteFor = (slug: string) => lifeNotes.find(note => note.slug === slug);
 export function noteDate(date: string, locale: Locale) { return new Intl.DateTimeFormat(locale === "zh" ? "zh-CN" : "en-GB", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(`${date}T12:00:00Z`)); }
 export function noteNext(note: LifeNote) {
-  return ({walk:"/life/notes/a-small-kitchen-plan",kitchen:"/life/notes/one-centimetre-short",tower:"/life/play",interface:"/work#decision-notebook",air:"/life",tools:"/life",race:"/formula-1",practice:"/gaming/raid-desk",handoff:"/work/requirements-to-rules"} as const)[note.motif];
+  return ({walk:"/life/notes/a-small-kitchen-plan",kitchen:"/life/notes/one-centimetre-short",tower:"/life/play",interface:"/work#decision-notebook",air:"/life",tools:"/life",race:"/formula-1",practice:"/gaming/raid-desk",handoff:"/work/requirements-to-rules",cities:"/life/city-observatory"} as const)[note.motif];
 }

@@ -1,3 +1,4 @@
+import { PitWallEntry } from "@/components/formula-1/pit-wall-entry";
 import { ArticleConnections } from "@/components/article-connections";
 import { DecisionRoom } from "@/components/formula-1/decision-room";
 import { PodcastRoom } from "@/components/formula-1/podcast-room";
@@ -21,7 +22,7 @@ export function StrategyArticle({ locale }: { locale: Locale }) {
     <ReadingGuide locale={locale} kind="formula-1" /><ArticleConnections locale={locale} kind="formula-1" />
     <section className="strategy-history" data-motion-scene="section" aria-labelledby="history-title"><p className="eyebrow">{t.history}</p><h2 tabIndex={-1} data-reading-section="" id="history-title">{t.historyTitle}</h2><ol>{t.timeline.map(item => <li key={item.lap}><span className="strategy-lap"><small>{locale === "zh" ? "圈" : "LAP"}</small>{item.lap}</span><div><h3>{item.title}</h3><p>{item.body}</p></div></li>)}</ol><p className="strategy-observation">{t.observation} <a href="#strategy-sources">{locale === "zh" ? "查看来源 ↓" : "See sources ↓"}</a></p></section>
     <section className="strategy-reading" aria-labelledby="reading-title"><div><p className="eyebrow">{t.interpretation}</p><h2 tabIndex={-1} data-reading-section="" id="reading-title">{t.interpretationTitle}</h2></div><div>{t.analysis.map(text => <p key={text}>{text}</p>)}<p className="strategy-bridge">{t.bridge}</p></div></section>
-    <StrategyLab locale={locale} /><DecisionRoom locale={locale} />
+    <StrategyLab locale={locale} /><DecisionRoom locale={locale} /><PitWallEntry locale={locale}/>
     <section className="strategy-lessons" data-motion-scene="section" aria-labelledby="lessons-title"><p className="eyebrow">{t.learningLabel}</p><h2 tabIndex={-1} data-reading-section="" id="lessons-title">{t.learningTitle}</h2><ol>{t.lessons.map(([title, body], i) => <li key={title}><span aria-hidden="true">0{i + 1}</span><h3>{title}</h3><p>{body}</p></li>)}</ol></section>
     <section className="strategy-sources" id="strategy-sources" tabIndex={-1} data-reading-section="" aria-labelledby="sources-title"><h2 tabIndex={-1} data-reading-section="" id="sources-title">{t.sources}</h2><p>{t.sourceNote}</p><ol>{Object.values(strategySources).map((href, i) => <li key={href}><a href={href} target="_blank" rel="noreferrer">{t.sourceNames[i]} ↗</a></li>)}</ol></section>
     <PodcastRoom locale={locale} /><ExploreFurther locale={locale} kind="formula-1" />
