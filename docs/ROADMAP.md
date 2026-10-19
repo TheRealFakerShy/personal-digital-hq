@@ -1,5 +1,16 @@
 # Roadmap
 
+
+## Current programme — 19 October 2026
+
+PR #36 is merged and its production build identity has been verified. Work continues on two tracks together:
+
+1. **Continuous improvement:** improve existing bilingual writing, provenance, project/material/tool links, discovery, reading, accessibility and validation. A flagship does not replace this work.
+2. **Flagship experiences:** deliver the Kopi Decision Theatre as one complete choice-to-review episode, with an LJL exhibit entrance. Further episodes, a richer personal atlas, F1 race control and fishing planning follow useful, source-backed milestones.
+
+The current episode’s source, attribution, continuation links and verification boundary are recorded in `DECISION_THEATRE.md`. A full 3D room is later work; actual browser/device verification is required before claiming its visual quality or broad compatibility. Existing sections below retain the history and earlier plans.
+
+
 The roadmap is outcome-based. Dates are intentionally omitted until scope and available time are clear.
 
 ## Phase 0 — Foundation

@@ -39,9 +39,9 @@ for (const prefix of ['', '/zh']) test(`Case comparison switches all three colum
     await expect(desk.locator('.comparison-perspective:visible')).toHaveCount(1);
     await expect(desk.locator('.comparison-perspective:visible article')).toHaveCount(3);
   }
-  const links = desk.locator('.comparison-perspective:visible a');
-  await expect(links.nth(1)).toHaveAttribute('href', prefix + '/work/requirements-to-rules#case-materials-title');
-  await links.nth(1).click(); await expect(page.locator('.case-materials .material-cards > a')).toHaveCount(3);
+  const link = desk.locator(`.comparison-perspective:visible a[href="${prefix}/work/requirements-to-rules#case-materials-title"]`);
+  await expect(link).toHaveCount(1);
+  await link.click(); await expect(page.locator('.case-materials .material-cards > a')).toHaveCount(3);
   await expect(page.locator('.case-materials .material-cards > a').first()).toHaveAttribute('href', prefix + '/cv/' + (prefix ? 'chinese' : 'english'));
   await page.locator('.comparison-return').click(); await expect(page).toHaveURL(new RegExp(prefix + '/work#case-comparison-title$'));
 });
