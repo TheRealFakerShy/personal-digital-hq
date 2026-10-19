@@ -1,3 +1,4 @@
+import { PageDiscussion } from "@/components/community/page-discussion";
 import { SceneMotion } from "@/components/scene-motion";
 import { TourContinuity } from "@/components/tour-continuity";
 import { Suspense, type ReactNode } from "react";
@@ -9,7 +10,7 @@ export function SiteShell({ children, locale, route, alternateHref }: { children
   return <>
     <a className="skip-link" href="#main-content">{locale === "en" ? "Skip to content" : "跳至主要内容"}</a>
     <SiteHeader locale={locale} route={route} alternateHref={alternateHref} />
-    <main id="main-content" tabIndex={-1}><SceneMotion />{children}<Suspense fallback={null}><TourContinuity locale={locale} /></Suspense></main>
+    <main id="main-content" tabIndex={-1}><SceneMotion />{children}<PageDiscussion locale={locale} /><Suspense fallback={null}><TourContinuity locale={locale} /></Suspense></main>
     <SiteFooter locale={locale} />
   </>;
 }

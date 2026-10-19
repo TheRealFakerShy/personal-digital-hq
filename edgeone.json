@@ -1,9 +1,10 @@
 {
-    "redirects": [
-      {
-        "source": "ronaldoli.com",
-        "destination": "https://www.ronaldoli.com",
-        "statusCode": 301
-      }
-    ]
+  "redirects": [
+    {
+      "source": "ronaldoli.com",
+      "destination": "https://www.ronaldoli.com",
+      "statusCode": 301
+    }
+  ],
+  "nodeVersion": "24.18.0"
 }
