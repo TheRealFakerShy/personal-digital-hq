@@ -3,11 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "check": "node --env-file=.env check-config.mjs",
     "init": "node --env-file=.env init-sqlite.mjs",
-    "start": "node --env-file=.env start.mjs"
+    "start": "node --env-file=.env start.mjs",
+    "test:runtime": "node runtime-check.mjs"
   },
   "dependencies": {
     "@waline/admin": "0.36.0",

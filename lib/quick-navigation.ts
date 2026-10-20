@@ -8,6 +8,7 @@ export type NavigationEntry = { id: string; href: string; title: string; detail:
 export function navigationEntries(locale: Locale): NavigationEntry[] {
   const zh = locale === "zh", other = zh ? "en" : "zh", prefix = zh ? "/zh" : "";
   const entries: NavigationEntry[] = [
+    {id:"decision-journal",href:`${prefix}/account#decision-journal`,title:zh?"本机决策日志":"Local decision journal",detail:zh?"恢复、对照与导出保存的实验":"Restore, compare and export saved experiments",category:zh?"个人空间":"Reading space",keywords:"journal decision saved snapshots 决策 日志 实验 保存 对照"},
     {id:"pit-wall",href:`${prefix}/formula-1/pit-wall`,title:zh?"F1 多情境决策台":"F1 multi-scenario pit wall",detail:zh?"逐圈比较与最大遗憾值":"Lap curves and maximum regret",category:"F1",keywords:"pit wall minimax regret strategy 情境 决策 进站 遗憾值",featured:true},
     {id:"delivery-sequence",href:`${prefix}/work/service-planning#delivery-sequence-title`,title:zh?"交付顺序实验":"Delivery sequence",detail:zh?"关键路径、依赖与总时差":"Critical paths, dependencies and float",category:zh?"工作":"Work",keywords:"CPM critical path gantt schedule 关键路径 甘特图 工期 时差"},
     {id:"workspace-backup",href:`${prefix}/account#workspace-backup`,title:zh?"加密工作台备份":"Encrypted workspace backup",detail:zh?"收藏、阅读位置、出钓手记与高难准备的手动迁移":"Manual transfer for reading, fishing and raid preparation",category:zh?"本机工具":"Local tool",keywords:"encrypted backup export import AES workspace 加密 备份 迁移 恢复 工作台",featured:true},

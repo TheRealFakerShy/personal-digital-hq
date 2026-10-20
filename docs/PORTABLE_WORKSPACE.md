@@ -12,7 +12,7 @@ The percentage is an approximate location within the article, not a measured rea
 
 ### Encrypted workspace transfer
 
-Five explicit scopes are supported: reading IDs, reading positions, raid preparation, fishing notebook and comment drafts. Drafts are unchecked by default on export and restore. Only the known local storage keys are read; account tokens, credentials, preferences and unrelated storage are excluded. Unsaved/session-only tool edits must first be saved or exported from their original tool.
+Six explicit scopes are supported: reading IDs, reading positions, raid preparation, fishing notebook, decision journal and comment drafts. Decision reasons and drafts are unchecked by default on export and restore. The decision scope was added on 20 October; existing five-scope files remain valid. See [the journal and feed update](DECISION_JOURNAL_AND_FEEDS.md). Only the known local storage keys are read; account tokens, credentials, preferences and unrelated storage are excluded. Unsaved/session-only tool edits must first be saved or exported from their original tool.
 
 The backup uses the browser's native Web Crypto implementation: AES-256-GCM with a 128-bit tag, a new 12-byte IV and 16-byte salt per file, and PBKDF2-SHA-256 at 250,000 iterations. Additional authenticated data binds the version and algorithm choices. Keys are non-extractable; passwords are never written by this feature to local storage or the file. Password input is bounded to 12–256 UTF-16 units. This is an implemented encrypted file format, not an external security audit or an assurance against a weak password or a compromised device.
 
@@ -43,7 +43,7 @@ The next decision episode and larger exhibit programme remain in the roadmap. Th
 
 `deploy/waline/` is an optional separate Node service package with pinned direct dependencies and a lockfile, private environment template, configuration checks, a no-clobber SQLite initialiser, startup script and HTTPS reverse-proxy example. Its admin bundle is prepared for serving on the same service hostname. See its README for configuration and activation.
 
-The initial database source is an exact upstream Git commit and Git blob, recorded in the script. It is not represented as the server release tag. Configuration and initialiser safety checks are tested offline; a running server, schema compatibility, real login, SMTP, moderation, database restart/restore and mainland/overseas connectivity are not tested. No DNS, host, certificate, administrator, database or paid resource is provisioned by this batch. The website's public service URL remains empty.
+The initial database source is an exact upstream Git commit and Git blob, recorded in the script. It is not represented as the server release tag. Configuration and initialiser safety checks are tested offline; at that stage the service had not been run. The 20 October update now verifies schema compatibility, isolated API registration/login, moderation and database restart/restore; browser UI, SMTP and mainland/overseas connectivity remain untested. No DNS, host, certificate, administrator, database or paid resource is provisioned by this batch. The website's public service URL remains empty.
 
 ## Verification
 
