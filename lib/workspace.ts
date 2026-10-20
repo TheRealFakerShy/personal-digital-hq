@@ -1,3 +1,4 @@
+import { decisionLimit, readDecisionJournal, type DecisionRecord } from "@/lib/decision-journal";
 import { canonicalReadingId, readingItem } from "@/lib/reading-catalogue";
 import { decodeCommentDrafts, type CommentDraft } from "@/lib/community";
 import { cleanReadingPosition, validReadingPosition, type ReadingPosition } from "@/lib/reading-positions";
@@ -5,10 +6,10 @@ import { raidChecks, validRaidPlan, type RaidPlan } from "@/lib/raid-desk";
 import { mergeFishingEntries, notebookJson, readFishingNotebook, type FishingEntry } from "@/lib/fishing-notebook";
 import { localDataKeys } from "@/lib/local-data";
 
-export const workspaceAreas = ["reading", "positions", "raids", "fishing", "drafts"] as const;
+export const workspaceAreas = ["reading", "positions", "raids", "fishing", "decisions", "drafts"] as const;
 export type WorkspaceArea = typeof workspaceAreas[number];
-export const workspaceLabels = { reading: { en: "Reading list", zh: "阅读清单" }, positions: { en: "Reading positions", zh: "阅读位置" }, raids: { en: "Raid preparation", zh: "高难准备" }, fishing: { en: "Fishing notebook", zh: "出钓手记" }, drafts: { en: "Comment drafts", zh: "评论草稿" } };
-export type WorkspaceData = { reading?: string[]; positions?: ReadingPosition[]; raids?: RaidPlan[]; fishing?: FishingEntry[]; drafts?: CommentDraft[] };
+export const workspaceLabels = { decisions: { en: "Decision journal", zh: "决策日志" }, reading: { en: "Reading list", zh: "阅读清单" }, positions: { en: "Reading positions", zh: "阅读位置" }, raids: { en: "Raid preparation", zh: "高难准备" }, fishing: { en: "Fishing notebook", zh: "出钓手记" }, drafts: { en: "Comment drafts", zh: "评论草稿" } };
+export type WorkspaceData = { decisions?: DecisionRecord[]; reading?: string[]; positions?: ReadingPosition[]; raids?: RaidPlan[]; fishing?: FishingEntry[]; drafts?: CommentDraft[] };
 export type Workspace = { kind: "ljl-workspace"; version: 1; createdAt: string; data: WorkspaceData };
 export interface WorkspaceStorage { getItem(key: string): string | null; setItem(key: string, value: string): void; removeItem(key: string): void }
 const iso = (value: unknown): value is string => typeof value === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString() === value;
@@ -33,6 +34,8 @@ export function validateWorkspace(value: unknown): Workspace {
       data.raids = (values as RaidPlan[]).map(cleanRaidPlan);
     } else if (area === "fishing") {
       data.fishing = readFishingNotebook(JSON.stringify({ version: 1, entries: values }));
+    } else if (area === "decisions") {
+      data.decisions = readDecisionJournal(JSON.stringify(values));
     } else {
       const drafts = decodeCommentDrafts(JSON.stringify(values));
       if (drafts.length !== values.length || !uniqueBy(drafts, item => item.path)) throw new Error("drafts");
@@ -53,10 +56,11 @@ export function prepareWorkspaceMerge(storage: WorkspaceStorage, incoming: Works
   const snapshots = new Map(areas.map(area => [localDataKeys[area], storage.getItem(localDataKeys[area])]));
   const current = captureWorkspace({ getItem: key => snapshots.get(key as typeof localDataKeys[WorkspaceArea]) ?? null }, areas), writes: WorkspaceMerge["writes"] = [], expected: WorkspaceMerge["expected"] = [], rows: WorkspaceMerge["rows"] = [];
   for (const area of areas) {
-    const a = current.data[area]!, b = source.data[area]!, identity = (item: unknown) => area === "reading" ? String(item) : area === "positions" || area === "drafts" ? (item as ReadingPosition).path : area === "raids" ? (item as RaidPlan).encounter : (item as FishingEntry).id;
+    const a = current.data[area]!, b = source.data[area]!, identity = (item: unknown) => area === "reading" ? String(item) : area === "positions" || area === "drafts" ? (item as ReadingPosition).path : area === "raids" ? (item as RaidPlan).encounter : (item as { id: string }).id;
     const map = new Map((a as unknown[]).map(item => [identity(item), item]));
     let retained = 0; for (const item of b) { const id = identity(item); if (map.has(id)) retained++; else map.set(id, item); }
     const merged = area === "fishing" ? mergeFishingEntries(a as FishingEntry[], b as FishingEntry[]) : [...map.values()];
+    if (area === "decisions" && merged.length > decisionLimit) throw new Error("decisions-limit");
     const key = localDataKeys[area], before = snapshots.get(key) ?? null, added = merged.length - a.length;
     expected.push({ key, raw: before }); rows.push({ area, current: a.length, incoming: b.length, added, retained });
     if (added) writes.push({ key, before, after: area === "fishing" ? notebookJson(merged as FishingEntry[]) : JSON.stringify(merged) });

@@ -3,6 +3,7 @@ export const localDataKeys = {
   positions: "ljl-reading-positions-v1",
   raids: "ljl-raid-plans-v1",
   fishing: "ronaldo-fishing-notebook-v1",
+  decisions: "ljl-decision-journal-v1",
   drafts: "ljl-comment-drafts-v1",
 } as const;
 export const workspaceRestoredEvent = "ljl-workspace-restored";

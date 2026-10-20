@@ -304,3 +304,15 @@ PR #15 is merged. This batch adds:
 - [ ] Review EdgeOne preview, verify external playback on the owner's network, squash-merge and confirm production.
 
 Next efficient batch: improve content discovery with concise concept explanations and visual links between real evidence, enrich the atlas only as the published inventory grows, and measure mobile loading before adding more media. No new material is needed for those refinements. A further Work case needs final deliverables, personal/team contribution and publication scope; Life needs a specific approved original image/story. Do not request the existing CVs or Kopi materials again. No new paid APIs or hosting migration is planned.
+
+
+### Saved decisions, note subscriptions and service runtime — 20 October 2026
+
+- [x] Explicit local versions and optional reasons for Work delivery and F1 pit-wall decisions; restore, same-tool comparison, text export and undo removal.
+- [x] Optional sixth encrypted workspace scope, unchecked by default; old five-scope backup compatibility and merge/capacity safeguards.
+- [x] Full-text bilingual RSS and JSON Feed for all ten published Life notes, with stable identities, layout discovery and reader instructions.
+- [x] Actual pinned Waline installation and 12 isolated API/persistence checks; corrected lock metadata and local email-login OAuth manifest.
+- [ ] Owner preview/review, squash-merge and production feed/header verification.
+- [ ] Choose a community host, verify browser admin/login, SMTP and real mainland/overseas paths, then activate public comments/accounts.
+
+See [implementation and validation details](DECISION_JOURNAL_AND_FEEDS.md). The larger evidence-led exhibit and continued source-to-tool reading paths remain active; saved decisions now make those experiments useful across visits.

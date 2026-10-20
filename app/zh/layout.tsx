@@ -29,6 +29,7 @@ import "@waline/client/style";
 import "@/styles/community-raid.css";
 import "@/styles/portable-workspace.css";
 import "@/styles/advanced-desks.css";
+import "@/styles/decision-journal.css";
 import { languageInit } from "@/lib/language-preference";
 import { themeInit } from "@/lib/theme";
 
@@ -40,6 +41,6 @@ export const metadata: Metadata = {
 };
 
 export default function ChineseLayout({ children }: Readonly<{ children: ReactNode }>) {
-  return <html lang="zh-CN" data-scroll-behavior="smooth" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: languageInit }} /><script dangerouslySetInnerHTML={{ __html: themeInit }} /></head><body>{children}</body></html>;
+  return <html lang="zh-CN" data-scroll-behavior="smooth" suppressHydrationWarning><head><link rel="alternate" type="application/rss+xml" title="Ronaldo Li · 生活与随笔" href={`${siteUrl}/zh/feed.xml`}/><link rel="alternate" type="application/feed+json" title="Ronaldo Li · JSON Feed" href={`${siteUrl}/zh/feed.json`}/><script dangerouslySetInnerHTML={{ __html: languageInit }} /><script dangerouslySetInnerHTML={{ __html: themeInit }} /></head><body>{children}</body></html>;
 }
 
