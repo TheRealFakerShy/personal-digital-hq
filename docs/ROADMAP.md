@@ -1,18 +1,18 @@
 # Roadmap
 
 
-## Current programme — 20 October 2026
+## Current programme — 21 October 2026
 
-PR #39 is merged at `39c1730b1370`. The local workspace now includes manual reading markers and encrypted portable records. This batch adds the second Decision Theatre episode (delivery sequence and critical-path analysis), a separate F1 multi-scenario pit wall, filtered fishing-record review and new cross-pillar writing. See `ADVANCED_DESKS.md` for the new scope and verification boundary.
+PR #41 is merged at `d0c5ed922d16`, and that revision is verified through production build-info. Saved decision versions, encrypted workspace transfer and bilingual public-note feeds are part of the baseline. This batch deepens Work's delivery episode with finite-crew resource scheduling and adds a 36-horizon F1 scan. See `RESOURCE_SCHEDULING_AND_HORIZONS.md` for the model, source context and validation limits.
 
 Two tracks continue together:
 
-1. **Continuous improvement:** native bilingual writing, original material and attribution, source-to-tool reading paths, discovery, local records, accessibility and targeted regression repair.
+1. **Continuous improvement:** natural bilingual writing, original material and attribution, source-to-tool reading paths, discovery, local records, accessibility and targeted regression repair.
 2. **Flagship experiences:** deepen the Kopi and delivery episodes, extend meaningful F1/fishing investigation, and gradually connect them into a richer personal atlas. Visual quality requires actual device checks; a 3D room remains future work.
 
-Next priorities: choose the independent comment service's host and verify real login, schema/runtime compatibility, SMTP, moderation and backup/restore before activation; execute browser/device QA when the supported capability is available; expand source-backed projects and personal writing; continue the tool and original-material reading paths. No cloud account or public comment deployment is implied by local backups or server fixtures.
+Next priorities: review these new interactions in the supported browser environment; enrich additional Work cases from approved original material; strengthen the evidence and reflection behind the existing tools; choose the independent comment host and verify browser login/admin, SMTP, proxy and real network paths before activating public accounts. Twelve isolated API/persistence checks already passed in PR #41; they need not be repeated as an uncompleted source-preparation task.
 
-Account/raid scope: `COMMUNITY_AND_RAID_DESK.md`. Portable data: `PORTABLE_WORKSPACE.md`. Kopi provenance: `DECISION_THEATRE.md`. Existing historical sections below are retained as history, not a current completion checklist.
+Account/raid scope: `COMMUNITY_AND_RAID_DESK.md`. Portable data: `PORTABLE_WORKSPACE.md`. Saved decisions/feeds: `DECISION_JOURNAL_AND_FEEDS.md`. Resource model: `RESOURCE_SCHEDULING_AND_HORIZONS.md`. Kopi provenance: `DECISION_THEATRE.md`. Historical sections below are retained as history, not a current completion checklist.
 
 
 The roadmap is outcome-based. Dates are intentionally omitted until scope and available time are clear.
@@ -316,3 +316,14 @@ Next efficient batch: improve content discovery with concise concept explanation
 - [ ] Choose a community host, verify browser admin/login, SMTP and real mainland/overseas paths, then activate public comments/accounts.
 
 See [implementation and validation details](DECISION_JOURNAL_AND_FEEDS.md). The larger evidence-led exhibit and continued source-to-tool reading paths remain active; saved decisions now make those experiments useful across visits.
+
+
+### Finite crews and horizon sensitivity — 21 October 2026
+
+- [x] Work resource lab: one–three interchangeable crews, precedence-valid priority editing, full occupancy/waiting output, exhaustive shortest-finish reference and CSV.
+- [x] A third saved-decision kind, complete resource-sharing/restoration and compatibility with existing duration/F1 records and encrypted backups.
+- [x] F1 5–40 lap horizon scan, all minimax ties, interval summary, complete numeric table and CSV.
+- [x] RSS copying with manual fallback, simpler bilingual subscription instructions, new discovery and source-to-tool continuations.
+- [ ] Owner preview/review, squash-merge and production verification of the new batch.
+
+Continue the larger exhibit and evidence programme; this batch supplies reusable model results and saved decisions rather than activating a public account service.
