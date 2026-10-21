@@ -30,6 +30,7 @@ import "@/styles/community-raid.css";
 import "@/styles/portable-workspace.css";
 import "@/styles/advanced-desks.css";
 import "@/styles/decision-journal.css";
+import "@/styles/resource-horizon.css";
 import { languageInit } from "@/lib/language-preference";
 import { themeInit } from "@/lib/theme";
 
