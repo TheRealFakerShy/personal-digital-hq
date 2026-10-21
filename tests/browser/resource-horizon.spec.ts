@@ -31,7 +31,7 @@ test('@logic finite crews reproduce baseline and expose the nine-day instruction
 });
 test('@logic exhaustive priority schedules match an independent event-state optimum',()=>{
   for(let sample=0;sample<18;sample++){
-    const durations=Object.fromEntries(deliveryTasks.map((task,i)=>[task.id,1+(sample*7+i*3+(sample+i)**2)%7])) as DeliveryDurations;
+    const durations=Object.fromEntries(deliveryTasks.map((task,i)=>[task.id,1+(sample*97+i*i*31+i*sample*7)%19])) as DeliveryDurations;
     for(const crews of [1,2,3]){
       const best=bestCrewSchedule(durations,crews);expect(best.schedule.duration).toBe(eventOptimum(durations,crews));expect(best.schedule.duration).toBeGreaterThanOrEqual(deliverySchedule(durations).duration);
       expect(best.schedule.usage.every(n=>n<=crews&&n>=0)).toBe(true);
