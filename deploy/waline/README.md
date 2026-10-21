@@ -39,3 +39,15 @@ Official references:
 - https://waline.js.org/en/guide/deploy/vps.html
 - https://waline.js.org/reference/server/env.html
 - https://waline.js.org/en/guide/get-started/
+
+## Mail-path regression and eventual public probes — 22 October
+
+`npm run test:mail -- --schema /absolute/path/to/the/pinned/waline.sqlite` checks registration email verification and the password-reset/change sequence using the actual pinned service and a disposable loopback SMTP receiver. Seven checks pass. It sends no external mail and uses no operator credentials. This does not verify a real mailbox provider, browser flow, global token revocation or public deliverability.
+
+After the real host/proxy is prepared, run:
+
+```sh
+npm run check:public -- --server https://comments.your-domain.tld --site https://www.your-domain.tld
+```
+
+This reads the API, CORS preflight, native account page and pinned local JavaScript asset. It neither creates an account nor sends a message. Failed rows identify a layer to inspect; passing rows do not replace browser sign-in, mail, moderation, backup and mainland/overseas checks. The command has fixture-transport coverage but has not been run against an owner public service. Keep the site's public URL empty until the complete activation sequence above is satisfied.

@@ -1,3 +1,4 @@
+import { companionTerms } from "@/lib/reading-companion";
 import {projectFieldbook} from "@/lib/project-fieldbook";
 import { lifeNotes } from "@/lib/life-notes";
 import { publishedContent } from "@/lib/published-content";
@@ -8,6 +9,7 @@ export type NavigationEntry = { id: string; href: string; title: string; detail:
 export function navigationEntries(locale: Locale): NavigationEntry[] {
   const zh = locale === "zh", other = zh ? "en" : "zh", prefix = zh ? "/zh" : "";
   const entries: NavigationEntry[] = [
+    ...companionTerms.map(term=>({id:`term-${term.id}`,href:`${prefix}/${term.topic}#term-${term.id}`,title:term[locale].title,detail:term.original,category:zh?"阅读小词典":"Reading companion",keywords:term.keywords})),
     {id:"signal-circuit",href:`${prefix}/life/play#signal-game`,title:zh?"信号回路":"Signal Circuit",detail:zh?"每日题目、撤销与最短解提示":"Daily puzzles, undo and shortest-solution hints",category:zh?"互动":"Play",keywords:"game lights circuit puzzle 信号 回路 解谜 小游戏"},
     ...(["work","formula-1","gaming","life"] as const).map(topic=>({id:`media-${topic}`,href:`${prefix}/${topic}#${topic}-media`,title:(zh?"影像与延伸阅读 / ":"Watch & read / ")+navigation[locale][topic],detail:zh?"原作者资料、观看提示与配套实验":"Original sources, viewing questions and companion experiments",category:zh?"资料":"Sources",keywords:"video media source 视频 媒体 资料 攻略"})),
     {id:"decision-journal",href:`${prefix}/account#decision-journal`,title:zh?"本机决策日志":"Local decision journal",detail:zh?"恢复、对照与导出保存的实验":"Restore, compare and export saved experiments",category:zh?"个人空间":"Reading space",keywords:"journal decision saved snapshots 决策 日志 实验 保存 对照"},

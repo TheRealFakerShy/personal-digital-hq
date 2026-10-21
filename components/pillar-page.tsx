@@ -1,3 +1,4 @@
+import { ReadingCompanion } from "@/components/reading-companion";
 import { MediaShelf } from "@/components/media-shelf";
 import { PitWallEntry } from "@/components/formula-1/pit-wall-entry";
 import {DecisionTheatreEntry} from "@/components/decision-theatre-entry";
@@ -44,7 +45,7 @@ export function PillarPage({ content }: { content: PillarContent }) {
     </section>
     </>}
     {content.id === "work" ? <><DecisionTheatreEntry locale={locale}/><CaseConnections locale={locale}/><CaseComparison locale={locale}/><RequirementsCaseEntry locale={locale} /><SustainableEducationEntry locale={locale} /><UrbanSystemsEntry locale={locale}/><ServicePlanningEntry locale={locale}/><ProjectFieldbook locale={locale} /><WorkflowNotebook locale={locale} /><DecisionNotebook locale={locale} /><LearningNetwork locale={locale} /></> : content.id === "formula-1" ? <><PitWallEntry locale={locale}/><RaceWeekend locale={locale} /><RaceDataStudio locale={locale} /></> : content.id === "gaming" ? <><RaidJournal locale={locale} /><GameCabinet locale={locale} /><ArtInvitation locale={locale} /><FishingWindowDesk locale={locale} /></> : null}
-    <MediaShelf topic={content.id} locale={locale}/>
+    <ReadingCompanion topic={content.id} locale={locale}/><MediaShelf topic={content.id} locale={locale}/>
     <nav data-motion-scene="context" className="pillar-related" aria-labelledby={`${content.id}-related`}>
       <p className="eyebrow">{content.ui.relatedOverline}</p><h2 id={`${content.id}-related`}>{content.relatedHeading}</h2>
       <ul>{content.related.map((item) => <li key={item.route}><Link href={hrefFor(locale, item.route)}><span>{navigation[locale][item.route]}</span><small>{item.description}</small><b aria-hidden="true">↗</b></Link></li>)}</ul>

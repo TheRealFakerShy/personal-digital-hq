@@ -10,7 +10,9 @@
     "check": "node --env-file=.env check-config.mjs",
     "init": "node --env-file=.env init-sqlite.mjs",
     "start": "node --env-file=.env start.mjs",
-    "test:runtime": "node runtime-check.mjs"
+    "test:runtime": "node runtime-check.mjs",
+    "test:mail": "node mail-runtime-check.mjs",
+    "check:public": "node check-public.mjs"
   },
   "dependencies": {
     "@waline/admin": "0.36.0",
