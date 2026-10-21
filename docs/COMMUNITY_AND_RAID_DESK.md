@@ -12,7 +12,7 @@ Comments have three distinct states:
 2. **Configured, not connected:** the page names the service boundary and waits for an explicit connection click. No comment-service request is made merely by visiting an article.
 3. **Connected:** the locally bundled, pinned `@waline/client@3.16.1` mounts the real service UI. Login is required in the client; the server must enforce the same policy. Loading failures retain the draft and give a retry. Component teardown destroys the instance and guards late imports.
 
-No passwords, fictitious users, demo comments or fake “published” events are stored by this site. The account entrance opens the service's own account interface; the article comment-box login connects a comment account to that site origin. Full profile sessions, cloud reading lists and cloud draft sync are later server work.
+No passwords, fictitious users, demo comments or fake “published” events are stored by this site. The 22 October account update adds native email registration/login/reset forms and a pinned browser-session bridge; see `ACCOUNT_MEDIA_AND_PLAY.md`. The native service account UI remains an alternative for CAPTCHA/profile flows. Public activation, cloud reading lists and cloud draft sync still require the separate service work described below.
 
 Draft text is plain text, at most 1,600 UTF-16 code units, saved only after an explicit action. Drafts are separated by canonical article path. Writes report whether they persisted; storage failure uses page-session memory. Shared-device copy and deletion limitations are stated where they matter. A clipboard failure exposes a manual-copy field. Editing invalidates stale clipboard feedback.
 

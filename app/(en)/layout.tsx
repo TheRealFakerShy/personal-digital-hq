@@ -32,6 +32,7 @@ import "@/styles/advanced-desks.css";
 import "@/styles/decision-journal.css";
 import "@/styles/resource-horizon.css";
 import "@/styles/session-anthology.css";
+import "@/styles/account-media-play.css";
 import { languageInit } from "@/lib/language-preference";
 import { themeInit } from "@/lib/theme";
 
