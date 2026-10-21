@@ -3,18 +3,18 @@
 
 ## Current programme — 22 October 2026
 
-PR #43 is merged at `27fa2c5480cb`, verified through production build-info. Its fishing sessions and offline reading editions remain in place. This batch reorganises Account around real email authentication forms, adds twelve source companions across all four pillars, and introduces Signal Circuit. See `ACCOUNT_MEDIA_AND_PLAY.md` for source, request, layout and verification details.
+PR #44 is merged at `fc070ff258d3`. The account panels, twelve source companions and Signal Circuit remain in place. This batch adds twelve searchable reading terms, seven present-day project reviews, repeated/folded account-anchor repair, a real loopback SMTP regression and a read-only public-service probe. See `READING_COMPANION_AND_MAIL.md` for source and test boundaries.
 
 Two tracks continue together:
 
 1. **Continuous improvement:** natural bilingual writing, original material and attribution, source-to-tool paths, usable layouts, local records, accessibility and targeted regressions.
 2. **Flagship experiences:** deepen Work evidence and F1/fishing investigation while making the expanding site easier to navigate. The new player shelves, account tabs and original games support that work; visual quality still needs supported device checks.
 
-**Next critical step: public accounts.** Real registration/login/session/reset integration is implemented and checked against the pinned independent service in isolation. The public service URL is still empty. Obtain the owner's available server/region or select hosting and cost, privately bootstrap the first administrator, configure mail/proxy/persistence, test real browser and mainland/overseas access, then configure EdgeOne and rebuild. Merging this PR alone does not open public accounts or sync local records.
+**Next critical step: public accounts.** Real registration/login/session/reset integration is implemented and checked against the pinned independent service in isolation. The public service URL is still empty. The actual pinned service now also passes seven loopback SMTP verification/reset checks; a read-only API/CORS/login-asset probe is prepared. Obtain the owner's available server/region or select hosting and cost, privately bootstrap the first administrator, configure mail/proxy/persistence, test real browser and mainland/overseas access, then configure EdgeOne and rebuild. Merging this PR alone does not open public accounts or sync local records.
 
 Additional priorities: inspect both new games and media shelves on devices; verify calendar import and offline printing from PR #43; enrich approved Work source material and preserve clear dates/statuses in F1 data views. No paid or public infrastructure is provisioned in this batch.
 
-Account/media/play: `ACCOUNT_MEDIA_AND_PLAY.md`. Account/raid: `COMMUNITY_AND_RAID_DESK.md`. Portable data: `PORTABLE_WORKSPACE.md`. Decisions/feeds: `DECISION_JOURNAL_AND_FEEDS.md`. Resource/horizon models: `RESOURCE_SCHEDULING_AND_HORIZONS.md`. Sessions/offline notes: `FISHING_SESSIONS_AND_OFFLINE_NOTES.md`. Kopi provenance: `DECISION_THEATRE.md`. Historical sections below are retained as history, not a current completion checklist.
+Reading/project/mail update: `READING_COMPANION_AND_MAIL.md`. Account/media/play: `ACCOUNT_MEDIA_AND_PLAY.md`. Account/raid: `COMMUNITY_AND_RAID_DESK.md`. Portable data: `PORTABLE_WORKSPACE.md`. Decisions/feeds: `DECISION_JOURNAL_AND_FEEDS.md`. Resource/horizon models: `RESOURCE_SCHEDULING_AND_HORIZONS.md`. Sessions/offline notes: `FISHING_SESSIONS_AND_OFFLINE_NOTES.md`. Kopi provenance: `DECISION_THEATRE.md`. Historical sections below are retained as history, not a current completion checklist.
 
 
 The roadmap is outcome-based. Dates are intentionally omitted until scope and available time are clear.

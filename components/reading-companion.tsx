@@ -1,0 +1,18 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { companionTerms, companionTitles, findCompanionTerms, type CompanionTopic } from "@/lib/reading-companion";
+import type { Locale } from "@/lib/site";
+export function ReadingCompanion({ topic, locale }: { topic: CompanionTopic; locale: Locale }) {
+ const zh=locale==="zh", [query,setQuery]=useState(""), shell=useRef<HTMLDetailsElement>(null), [title,deck]=companionTitles[locale], terms=findCompanionTerms(topic,query);
+ const [destination,setDestination]=useState<string|null>(null);
+ useEffect(()=>{
+  const allowed=new Set(companionTerms.filter(t=>t.topic===topic).map(t=>`term-${t.id}`));
+  function inspect(hash:string){let id="";try{id=decodeURIComponent(hash.slice(1));}catch{setDestination(null);return;}if(allowed.has(id)){setQuery("");if(shell.current)shell.current.open=true;setDestination(id);}else setDestination(null);}
+  const reveal=()=>inspect(location.hash), click=(event:MouseEvent)=>{if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;const link=(event.target as Element)?.closest?.("a[href]");if(!(link instanceof HTMLAnchorElement))return;const url=new URL(link.href);if(url.origin===location.origin&&url.pathname===location.pathname)inspect(url.hash);};
+  reveal();window.addEventListener("hashchange",reveal);document.addEventListener("click",click,true);return()=>{window.removeEventListener("hashchange",reveal);document.removeEventListener("click",click,true);};
+ },[topic]);
+ useEffect(()=>{if(!destination)return;const frame=requestAnimationFrame(()=>{const element=document.getElementById(destination);if(element instanceof HTMLDetailsElement){element.open=true;element.scrollIntoView({block:"start"});element.querySelector<HTMLElement>("summary")?.focus({preventScroll:true});}setDestination(null);});return()=>cancelAnimationFrame(frame);},[destination,query]);
+ function local(href:string){return href.startsWith("https://www.ronaldoli.com/")?`${zh?"/zh":""}${href.slice("https://www.ronaldoli.com".length)}`:href;}
+ return <section className="reading-companion" id={`${topic}-companion`} aria-labelledby={`${topic}-companion-title`}><header><p className="eyebrow">LJL / READING COMPANION</p><h2 id={`${topic}-companion-title`}>{title}</h2><p>{deck}</p></header><details ref={shell} className="companion-folder"><summary>{zh?"展开术语与例子":"Browse terms and examples"}<span>{zh?"本栏目 3 条":"3 terms in this pillar"}</span></summary><div className="companion-search"><label htmlFor={`${topic}-term-query`}>{zh?"搜索中文、英文或关键词":"Search Chinese, English or a keyword"}</label><input id={`${topic}-term-query`} type="search" maxLength={120} value={query} onChange={event=>{setDestination(null);setQuery(event.target.value);}}/><p role="status">{zh?`${terms.length} 条匹配`:`${terms.length} matches`}</p></div><div className="companion-terms">{terms.map(term=><details key={term.id} id={`term-${term.id}`}><summary><span>{term[locale].title}</span><small>{term.original}</small></summary><div><p>{term[locale].meaning}</p><h3>{zh?"放回本站的例子":"In a site example"}</h3><p>{term[locale].example}</p><p className="companion-question">{term[locale].question}</p><nav aria-label={zh?"例子与资料":"Example and source"}><Link href={`${zh?"/zh":""}${term.path}`}>{zh?"打开配套内容":"Open the companion example"} →</Link><a href={local(term.source.href)} target="_blank" rel="noopener noreferrer">{term.source.label} ↗<span className="sr-only">{zh?"（新标签页）":" (new tab)"}</span></a></nav></div></details>)}</div><noscript><p>{zh?"三条说明均可直接展开阅读；关键词筛选需要 JavaScript。":"All three entries can be opened directly. Keyword filtering needs JavaScript."}</p></noscript></details></section>;
+}
