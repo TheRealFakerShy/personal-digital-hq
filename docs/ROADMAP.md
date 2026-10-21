@@ -3,16 +3,16 @@
 
 ## Current programme — 21 October 2026
 
-PR #41 is merged at `d0c5ed922d16`, and that revision is verified through production build-info. Saved decision versions, encrypted workspace transfer and bilingual public-note feeds are part of the baseline. This batch deepens Work's delivery episode with finite-crew resource scheduling and adds a 36-horizon F1 scan. See `RESOURCE_SCHEDULING_AND_HORIZONS.md` for the model, source context and validation limits.
+PR #42 is merged at `3d41ebf1f195`, also verified through production build-info. The baseline includes finite-crew delivery scheduling, F1 horizon scans, saved decisions, portable encrypted records and bilingual note feeds. This batch adds a local fishing-session planner and selected offline note editions. See `FISHING_SESSIONS_AND_OFFLINE_NOTES.md` for scope and validation limits.
 
 Two tracks continue together:
 
 1. **Continuous improvement:** natural bilingual writing, original material and attribution, source-to-tool reading paths, discovery, local records, accessibility and targeted regression repair.
-2. **Flagship experiences:** deepen the Kopi and delivery episodes, extend meaningful F1/fishing investigation, and gradually connect them into a richer personal atlas. Visual quality requires actual device checks; a 3D room remains future work.
+2. **Flagship experiences:** deepen the Kopi and delivery episodes, extend meaningful F1/fishing investigation, and connect them into a richer personal atlas. Visual quality requires actual device checks; a 3D room remains future work.
 
-Next priorities: review these new interactions in the supported browser environment; enrich additional Work cases from approved original material; strengthen the evidence and reflection behind the existing tools; choose the independent comment host and verify browser login/admin, SMTP, proxy and real network paths before activating public accounts. Twelve isolated API/persistence checks already passed in PR #41; they need not be repeated as an uncompleted source-preparation task.
+Next priorities: review the new session and reading-file experiences in a supported browser, verify native calendar import and printing, enrich additional Work cases from approved source material and improve the existing experiments. Public comments still require a selected host, browser admin/login, SMTP, proxy and real network verification; twelve isolated API/persistence checks already passed in PR #41.
 
-Account/raid scope: `COMMUNITY_AND_RAID_DESK.md`. Portable data: `PORTABLE_WORKSPACE.md`. Saved decisions/feeds: `DECISION_JOURNAL_AND_FEEDS.md`. Resource model: `RESOURCE_SCHEDULING_AND_HORIZONS.md`. Kopi provenance: `DECISION_THEATRE.md`. Historical sections below are retained as history, not a current completion checklist.
+Account/raid scope: `COMMUNITY_AND_RAID_DESK.md`. Portable data: `PORTABLE_WORKSPACE.md`. Decisions/feeds: `DECISION_JOURNAL_AND_FEEDS.md`. Resource/horizon models: `RESOURCE_SCHEDULING_AND_HORIZONS.md`. Sessions/offline notes: `FISHING_SESSIONS_AND_OFFLINE_NOTES.md`. Kopi provenance: `DECISION_THEATRE.md`. Historical sections below are retained as history, not a current completion checklist.
 
 
 The roadmap is outcome-based. Dates are intentionally omitted until scope and available time are clear.
@@ -327,3 +327,13 @@ See [implementation and validation details](DECISION_JOURNAL_AND_FEEDS.md). The 
 - [ ] Owner preview/review, squash-merge and production verification of the new batch.
 
 Continue the larger exhibit and evidence programme; this batch supplies reusable model results and saved decisions rather than activating a public account service.
+
+
+### Fishing sessions and offline notes — 21 October 2026
+
+- [x] A bounded multi-target body-window planner with preparation buffers, a required target, complete timings, CSV, versioned sharing and unstarted-slot calendar export.
+- [x] Ordered Chinese/English/parallel Life-note editions in one self-contained HTML file, plus collection and share-link discovery.
+- [x] Native bilingual explanations, fixed first-render examples, calendar/HTML output checks, an exhaustive scheduling oracle and relevant existing fish-window regressions.
+- [ ] Owner preview, native calendar/file/print checks, squash-merge and new production revision verification.
+
+Continue original-source enrichment and the existing exhibit programme. These new browser-local features do not activate cloud accounts or paid infrastructure.

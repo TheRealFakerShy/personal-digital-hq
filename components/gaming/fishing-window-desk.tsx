@@ -4,12 +4,12 @@ import { FishingNotebook } from "@/components/gaming/fishing-notebook";
 import { fishCalendar } from "@/lib/fish-calendar";
 import { saveBrowserFile } from "@/lib/browser-download";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { decodeWatchlist, durationLabel, eorzeaClock, etHourLabel, fishWatchKey, fishingWindows, isTimed, ownerFishing, royalFish, weatherNames, windowBasis, windowFish, type WindowFish } from "@/lib/fishing-windows";
+import { inspectFishEvent, decodeWatchlist, durationLabel, eorzeaClock, etHourLabel, fishWatchKey, fishingWindows, isTimed, ownerFishing, royalFish, weatherNames, windowBasis, windowFish, type WindowFish } from "@/lib/fishing-windows";
 import type { Locale } from "@/lib/site";
 function FishMark() { return <svg viewBox="0 0 64 48" aria-hidden="true"><path d="M10 24C24 2 47 4 58 24C47 44 24 46 10 24L2 11V37Z"/><circle cx="46" cy="20" r="2"/><path d="M26 9L31 17M26 39L31 31"/></svg>; }
 export function FishingWindowDesk({ locale, full = false }: { locale: Locale; full?: boolean }) {
   const zh = locale === "zh", [now, setNow] = useState<number | null>(null), [view, setView] = useState("royal"), [expansion, setExpansion] = useState("all"), [query, setQuery] = useState(""), [zone, setZone] = useState("local"), [saved, setSaved] = useState<number[]>([]), [storageNote, setStorageNote] = useState(""), [journalFish,setJournalFish] = useState(52008), [limit, setLimit] = useState(full ? 12 : 4);
-  const pendingAnchor = useRef<string | null>(null), [anchorRequest, setAnchorRequest] = useState(0);
+  const pendingGuideOpen = useRef(false), pendingAnchor = useRef<string | null>(null), [anchorRequest, setAnchorRequest] = useState(0);
   useEffect(() => {
     const update = () => { if (!document.hidden) setNow(Date.now()); };
     update(); const timer = setInterval(update, 1000);
@@ -20,16 +20,21 @@ export function FishingWindowDesk({ locale, full = false }: { locale: Locale; fu
   useEffect(() => {
     if (!full) return;
     let frame = 0;
-    function restoreFish() {
-      const match = /^#fish-heading-(\d+)$/.exec(location.hash), fish = match ? windowFish.find(item => item.id === Number(match[1])) : null;
-      if (!fish) return;
+    function revealFish(fish: WindowFish, open: boolean) {
       cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => { pendingAnchor.current = `fish-heading-${fish.id}`; setView(fish.kind === "legendary" ? "royal" : "owner"); setExpansion("all"); setQuery(fish.name); setLimit(12); setAnchorRequest(value => value + 1); });
+      frame = requestAnimationFrame(() => { pendingGuideOpen.current = open; pendingAnchor.current = `fish-heading-${fish.id}`; setView(fish.kind === "legendary" ? "royal" : "owner"); setExpansion("all"); setQuery(fish.name); setLimit(12); setAnchorRequest(value => value + 1); });
     }
-    restoreFish(); window.addEventListener("hashchange", restoreFish); window.addEventListener("popstate", restoreFish);
-    return () => { cancelAnimationFrame(frame); window.removeEventListener("hashchange", restoreFish); window.removeEventListener("popstate", restoreFish); };
+    function restoreFish() {
+      cancelAnimationFrame(frame);
+      const match = /^#fish-heading-(\d+)$/.exec(location.hash), fish = match ? windowFish.find(item => item.id === Number(match[1])) : null;
+      if (!fish) { pendingAnchor.current = null; pendingGuideOpen.current = false; return; }
+      revealFish(fish, false);
+    }
+    function inspectFish(event: Event) { const id = (event as CustomEvent<{id?:unknown}>).detail?.id; const fish = typeof id === "number" ? windowFish.find(item=>item.id===id) : null; if (fish) revealFish(fish,true); }
+    restoreFish(); window.addEventListener("hashchange", restoreFish); window.addEventListener("popstate", restoreFish); window.addEventListener(inspectFishEvent, inspectFish);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("hashchange", restoreFish); window.removeEventListener("popstate", restoreFish); window.removeEventListener(inspectFishEvent, inspectFish); };
   }, [full]);
-  useEffect(() => { if (!pendingAnchor.current) return; const target = document.getElementById(pendingAnchor.current); if (target) { pendingAnchor.current = null; target.scrollIntoView({ behavior: "instant", block: "start" }); target.focus({ preventScroll: true }); } }, [view, query, expansion, limit, anchorRequest]);
+  useEffect(() => { if (!pendingAnchor.current) return; const target = document.getElementById(pendingAnchor.current); if (target) { pendingAnchor.current = null; if (pendingGuideOpen.current) target.closest("article")?.querySelector("details")?.setAttribute("open", ""); pendingGuideOpen.current = false; target.scrollIntoView({ behavior: "instant", block: "start" }); target.focus({ preventScroll: true }); } }, [view, query, expansion, limit, anchorRequest]);
   const bucket = now === null ? null : Math.floor(now / 30000) * 30000;
   const forecasts = useMemo(() => new Map(windowFish.map(fish => { const basis = windowBasis(fish); return [fish.id, { ...basis, windows: bucket === null || !isTimed(basis.rule) ? [] : fishingWindows(basis.rule, bucket) }]; })), [bucket]);
   const displayZone = zone === "local" && now !== null ? Intl.DateTimeFormat().resolvedOptions().timeZone : zone === "local" ? "UTC" : zone;
