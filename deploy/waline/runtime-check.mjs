@@ -11,7 +11,7 @@ import { verifyInitialDatabase } from './init-sqlite.mjs';
 import { localOAuthServicesURL } from './local-oauth.mjs';
 
 const serviceRoot = dirname(fileURLToPath(import.meta.url));
-export async function checkRuntime(schemaPath) {
+export async function checkRuntime(schemaPath, exerciseClient) {
   const bytes = verifyInitialDatabase(await readFile(schemaPath)), root = await mkdtemp(join(tmpdir(), 'ljl-waline-runtime-'));
   let child, exited, port, base, database = join(root, 'original');
   const passed = [], password = randomBytes(24).toString('hex'), secret = randomBytes(40).toString('hex');
@@ -52,6 +52,7 @@ export async function checkRuntime(schemaPath) {
     const admin = success(await request('/api/token', { method: 'POST', data: { email: 'owner@example.invalid', password } }), 'owner login'), reader = success(await request('/api/token', { method: 'POST', data: { email: 'reader@example.invalid', password } }), 'reader login');
     assert.equal(admin.type, 'administrator'); assert.equal(reader.type, 'guest'); assert.equal(typeof admin.token, 'string'); assert.equal(typeof reader.token, 'string'); passed.push('Isolated first-admin and reader registration/login');
     const deniedLogin = await request('/api/token', { method: 'POST', data: { email: 'reader@example.invalid', password: 'incorrect-fixture-password' } }); assert.ok(!deniedLogin.response.ok || deniedLogin.body?.errno !== 0); passed.push('Incorrect password rejected');
+    if (exerciseClient) { await exerciseClient({ base, password }); passed.push('Production account adapter registration/login/session/error flow'); }
     const pending = success(await request('/api/comment', { method: 'POST', token: reader.token, data: { url: '/runtime-fixture', comment: 'A pending fixture comment', nick: 'Fixture reader', mail: 'reader@example.invalid' } }), 'pending comment'); assert.equal(pending.status, 'waiting'); assert.ok(pending.objectId); assert.ok(!await publicHas(pending.objectId)); passed.push('Reader comment waits for moderation and is hidden publicly');
     const privilege = await request('/api/user/' + admin.objectId, { method: 'PUT', token: reader.token, data: { display_name: 'must not change' } }); assert.ok([401, 403].includes(privilege.response.status)); passed.push('Reader cannot edit another account');
     success(await request('/api/comment/' + pending.objectId, { method: 'PUT', token: admin.token, data: { status: 'approved' } }), 'moderation approval'); assert.ok(await publicHas(pending.objectId)); passed.push('Administrator approval makes the comment visible');

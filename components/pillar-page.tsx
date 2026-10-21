@@ -1,3 +1,4 @@
+import { MediaShelf } from "@/components/media-shelf";
 import { PitWallEntry } from "@/components/formula-1/pit-wall-entry";
 import {DecisionTheatreEntry} from "@/components/decision-theatre-entry";
 import { ServicePlanningEntry } from "@/components/work/service-planning-case";
@@ -33,6 +34,7 @@ export function PillarPage({ content }: { content: PillarContent }) {
       <SignalField label={content.ui.instrumentation} variant={content.variant} />
       <div className="pillar-introduction">{content.introduction.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
     </header>
+    <nav className="pillar-reading-index" aria-label={locale === "zh" ? "本页导览" : "On this page"}>{content.id !== "life" ? <a href={`#${content.id}-lenses`}>{locale === "zh" ? "从这里读起" : "Start here"}</a> : <a href="#field-notes">{locale === "zh" ? "生活札记" : "Field notes"}</a>}<a href={`#${content.id}-media`}>{locale === "zh" ? "影像与延伸阅读" : "Watch & read further"}</a><a href={`#${content.id}-related`}>{locale === "zh" ? "继续探索" : "Explore another thread"}</a></nav>
     {content.id === "life" ? <LifeJournal locale={locale} /> : <><section className="pillar-lenses" data-motion-scene="section" aria-labelledby={`${content.id}-lenses`}>
       <div className="pillar-section-heading"><p className="eyebrow">{content.ui.lensesOverline}</p><h2 id={`${content.id}-lenses`}>{content.lensesHeading}</h2></div>
       <ol>{content.lenses.map((lens, index) => <li key={lens.title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{lens.title}</h3><p>{lens.body}</p></li>)}</ol>
@@ -42,6 +44,7 @@ export function PillarPage({ content }: { content: PillarContent }) {
     </section>
     </>}
     {content.id === "work" ? <><DecisionTheatreEntry locale={locale}/><CaseConnections locale={locale}/><CaseComparison locale={locale}/><RequirementsCaseEntry locale={locale} /><SustainableEducationEntry locale={locale} /><UrbanSystemsEntry locale={locale}/><ServicePlanningEntry locale={locale}/><ProjectFieldbook locale={locale} /><WorkflowNotebook locale={locale} /><DecisionNotebook locale={locale} /><LearningNetwork locale={locale} /></> : content.id === "formula-1" ? <><PitWallEntry locale={locale}/><RaceWeekend locale={locale} /><RaceDataStudio locale={locale} /></> : content.id === "gaming" ? <><RaidJournal locale={locale} /><GameCabinet locale={locale} /><ArtInvitation locale={locale} /><FishingWindowDesk locale={locale} /></> : null}
+    <MediaShelf topic={content.id} locale={locale}/>
     <nav data-motion-scene="context" className="pillar-related" aria-labelledby={`${content.id}-related`}>
       <p className="eyebrow">{content.ui.relatedOverline}</p><h2 id={`${content.id}-related`}>{content.relatedHeading}</h2>
       <ul>{content.related.map((item) => <li key={item.route}><Link href={hrefFor(locale, item.route)}><span>{navigation[locale][item.route]}</span><small>{item.description}</small><b aria-hidden="true">↗</b></Link></li>)}</ul>

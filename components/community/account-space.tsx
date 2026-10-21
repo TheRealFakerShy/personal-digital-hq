@@ -1,25 +1,39 @@
 "use client";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { BrandMark } from "@/components/brand-mark";
+import { AccountAccess } from "@/components/community/account-access";
+import { AccountLibrary } from "@/components/community/account-library";
+import { ContinueReading } from "@/components/community/reading-position";
 import { DecisionJournal } from "@/components/community/decision-journal";
 import { WorkspaceVault } from "@/components/community/workspace-vault";
-import { ContinueReading } from "@/components/community/reading-position";
-import Link from "next/link";
-import { useRef, useState } from "react";
-import { BrandMark } from "@/components/brand-mark";
-import { communityLoginURL } from "@/lib/community";
-import { commentServer } from "@/lib/community-config";
-import { useCommentDrafts } from "@/lib/comment-drafts";
-import { saveBrowserFile } from "@/lib/browser-download";
-import { readingCatalogue, readingItem } from "@/lib/reading-catalogue";
-import { parseReadingBackup, readingBackup } from "@/lib/reading-backup";
-import { saveReadingItems, useReadingList } from "@/lib/reading-list";
 import type { Locale } from "@/lib/site";
-
+const areas = ["access", "reading", "decisions", "backup"] as const;
+type Area = typeof areas[number];
 export function AccountSpace({ locale }: { locale: Locale }) {
-  const zh = locale === "zh", prefix = zh ? "/zh" : "", login = communityLoginURL(commentServer, locale), { ids, ready } = useReadingList(), { drafts } = useCommentDrafts();
-  const [preview, setPreview] = useState<ReturnType<typeof parseReadingBackup>>(null), [notice, setNotice] = useState(""), loading = useRef(0);
-  return <article className="account-space"><header className="account-hero"><div><p className="eyebrow">LJL / {zh ? "账户与阅读空间" : "ACCOUNT & READING SPACE"}</p><h1>{zh ? "回来，接着读。\n有想法，也留下来。" : "Return to a question.\nStay for the conversation."}</h1><p>{zh ? "把读到一半的故事留好，把想说的话慢慢写完。这里汇集本机收藏、决策日志、加密备份与评论入口。" : "Keep the stories you want to revisit and finish the thoughts you want to share. Find your local collection, saved decisions, encrypted backups and comment access here."}</p></div><div className="account-seal" aria-hidden="true"><BrandMark /><span>READ / THINK / REPLY</span></div></header>
-    <ContinueReading locale={locale} /><DecisionJournal locale={locale}/><WorkspaceVault locale={locale} /><div className="account-columns"><section className="account-login" aria-labelledby="account-login-title"><p className="eyebrow">01 / {zh ? "登录" : "SIGN IN"}</p><h2 id="account-login-title">{zh ? "加入讨论" : "Join the discussion"}</h2><p>{login ? zh ? "前往评论服务管理账户；在文章评论框中点击登录，可将账户连接到本站。" : "Manage your account with the comment service. Use the sign-in button in an article’s comment box to connect that account to this site." : zh ? "账户服务尚未开放。入口准备好了；开放后，你可以登录并参与文章讨论。" : "The account service is not open yet. This entrance is ready for signing in and joining article discussions once it opens."}</p>{login ? <a className="community-connect" href={login} target="_blank" rel="noopener noreferrer">{zh ? "前往评论账户登录（新标签页）" : "Continue to comment sign-in (new tab)"} ↗</a> : <button type="button" disabled>{zh ? "登录与注册 · 尚未开放" : "Sign in & register · not open yet"}</button>}<p className="account-fine">{zh ? "当前收藏和草稿保存在本机，尚未与账户同步。" : "Your current reading list and drafts are local to this device; they are not synced to an account."}</p><Link href={`${prefix}/life`}>{zh ? "从一篇札记开始" : "Start with a field note"} ↗</Link></section>
-    <section className="account-library" aria-labelledby="account-library-title"><p className="eyebrow">02 / {zh ? "本机收藏" : "LOCAL COLLECTION"}</p><h2 id="account-library-title">{zh ? "下一次想读的内容" : "Something for the next visit"}</h2><p>{ready ? zh ? `已收藏 ${ids.length} 项内容。导出清单后，可在另一浏览器导入。` : `${ids.length} items saved. Export the list to bring it into another browser.` : zh ? "启用脚本后可读取本机收藏。" : "Enable JavaScript to read your local collection."}</p><ul>{ids.map(id => { const item = readingItem(id); return item ? <li key={id}><Link href={`${prefix}${item.path}`}>{item.title[locale]} ↗</Link></li> : null; })}</ul>{ready && !ids.length ? <Link href={`${prefix}/explore#reading-list`}>{zh ? "去目录挑几篇" : "Pick a few stories"} ↗</Link> : null}<Link href={`${prefix}/life#note-anthology`}>{zh ? "把已收藏的札记做成离线阅读集" : "Make an offline edition from saved notes"} ↗</Link><div className="community-actions"><button type="button" disabled={!ready} onClick={() => saveBrowserFile(JSON.stringify(readingBackup(ids), null, 2) + "\n", "ljl-reading-list.json", "application/json;charset=utf-8")}>{zh ? "导出阅读清单" : "Export reading list"} ↓</button><label className="community-file">{zh ? "选择清单文件" : "Choose a reading-list file"}<input type="file" accept=".json,application/json" disabled={!ready} onChange={async event => { const file = event.target.files?.[0], request = ++loading.current; event.target.value = ""; setPreview(null); setNotice(""); if (!file) return; if (file.size > 65536) { setNotice(zh ? "请选择小于 64 KB 的清单文件。" : "Choose a list smaller than 64 KB."); return; } try { const result = parseReadingBackup(await file.text()); if (request !== loading.current) return; setPreview(result); if (!result) setNotice(zh ? "文件格式不符合本站阅读清单，收藏未改动。" : "This is not a supported reading list. Your collection is unchanged."); } catch { if (request === loading.current) setNotice(zh ? "文件未能读取，收藏未改动。" : "The file could not be read. Your collection is unchanged."); } }} /></label></div>{preview ? <div className="account-import"><p>{zh ? `文件中有 ${preview.ids.length} 项可识别内容，另有 ${preview.ignored} 项已失效或无法识别。确认后并入当前清单。` : `${preview.ids.length} recognised items; ${preview.ignored} unavailable or unknown. Confirm to merge with your existing list.`}</p><button type="button" onClick={() => { const result = saveReadingItems(preview.ids); setPreview(null); setNotice(result.persisted ? zh ? `已并入，新增 ${result.added} 项。` : `Merged; ${result.added} items added.` : zh ? "已并入当前会话；浏览器不允许持久保存。" : "Merged for this page session; persistent storage is unavailable."); }}>{zh ? "确认并入收藏" : "Confirm merge"}</button><button type="button" onClick={() => { loading.current++; setPreview(null); }}>{zh ? "取消" : "Cancel"}</button></div> : null}<p role="status">{notice}</p></section></div>
-    <section className="account-drafts" aria-labelledby="account-drafts-title"><p className="eyebrow">03 / {zh ? "还没说完的话" : "THOUGHTS IN PROGRESS"}</p><h2 id="account-drafts-title">{zh ? "本机评论草稿" : "Local comment drafts"}</h2><p>{zh ? "回到原文，在评论区恢复草稿。公开评论开放后，仍由你确认提交。" : "Return to the article and restore its draft. When public comments open, you still choose what to submit."}</p><ul>{drafts.map(draft => <li key={draft.path}><Link href={`${prefix}${draft.path}#comments`}>{readingCatalogue.find(item => item.path === draft.path)?.title[locale] || (zh ? "回到这篇内容" : "Return to this article")} ↗</Link><span>{draft.text.slice(0, 120)}{draft.text.length > 120 ? "…" : ""}</span><time dateTime={draft.savedAt}>{new Intl.DateTimeFormat(zh ? "zh-CN" : "en-GB", { dateStyle: "medium", timeZone: "Asia/Singapore" }).format(new Date(draft.savedAt))}</time></li>)}</ul>{ready && !drafts.length ? <p>{zh ? "还没有暂存的草稿。" : "No saved drafts yet."}</p> : null}</section><noscript><p>{zh ? "本机收藏、备份与草稿需要 JavaScript；所有文章仍可直接阅读。" : "Local collections, backups and drafts need JavaScript. All articles remain directly readable."}</p></noscript>
-  </article>;
+ const zh = locale === "zh", [area, setArea] = useState<Area>("access"), tabs = useRef<(HTMLButtonElement | null)[]>([]);
+ const [destination, setDestination] = useState<HTMLElement | null>(null);
+ useEffect(() => {
+  function reveal() {
+   let id: string; try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+   const target = document.getElementById(id), panel = target?.closest<HTMLElement>('[role="tabpanel"]');
+   const next = areas.find(item => panel?.id === `account-panel-${item}`);
+   if (next && target) { setArea(next); setDestination(target); }
+  }
+  reveal(); window.addEventListener("hashchange", reveal); return () => window.removeEventListener("hashchange", reveal);
+ }, []);
+ useEffect(() => { if (!destination) return; const frame = requestAnimationFrame(() => { destination.scrollIntoView({ block: "start" }); destination.setAttribute("tabindex", "-1"); destination.focus({ preventScroll: true }); setDestination(null); }); return () => cancelAnimationFrame(frame); }, [area, destination]);
+ const labels = zh ? ["账户", "阅读与草稿", "决策日志", "备份与迁移"] : ["Account", "Reading & drafts", "Decision journal", "Backup & transfer"];
+ const descriptions = zh ? ["邮箱注册、登录与账户管理", "接着读、收藏清单和未写完的话", "回看设置、理由与不同版本", "按需导出，确认后再导入"] : ["Email registration, sign-in and profile", "Resume reading, collections and drafts", "Revisit settings, reasoning and versions", "Export selected records and review imports"];
+ function key(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+  const next = event.key === "ArrowRight" ? (index + 1) % 4 : event.key === "ArrowLeft" ? (index + 3) % 4 : event.key === "Home" ? 0 : event.key === "End" ? 3 : -1;
+  if (next >= 0) { event.preventDefault(); setArea(areas[next]); tabs.current[next]?.focus(); }
+ }
+ return <article className="account-space account-dashboard"><header className="account-hero"><div><p className="eyebrow">LJL / {zh ? "账户与阅读空间" : "ACCOUNT & READING SPACE"}</p><h1>{zh ? "你的阅读空间。" : "Your space to return."}</h1><p>{zh ? "登录交流，接着阅读。收藏、日志与备份，各归其位。" : "Sign in, pick up a story, or revisit a decision. A clear home for your collection and records."}</p></div><div className="account-signature" aria-hidden="true"><BrandMark/><span>READ · THINK · RETURN</span></div></header>
+ <div className="account-tabs" role="tablist" aria-label={zh ? "阅读空间分区" : "Reading space sections"}>{areas.map((id, i) => <button type="button" ref={node => { tabs.current[i] = node; }} key={id} id={`account-tab-${id}`} role="tab" aria-selected={area === id} aria-controls={`account-panel-${id}`} tabIndex={area === id ? 0 : -1} onClick={() => setArea(id)} onKeyDown={event => key(event, i)}><span>0{i + 1}</span><strong>{labels[i]}</strong><small>{descriptions[i]}</small></button>)}</div>
+ <div id="account-panel-access" role="tabpanel" aria-labelledby="account-tab-access" hidden={area !== "access"} tabIndex={0}><AccountAccess locale={locale}/></div>
+ <div id="account-panel-reading" role="tabpanel" aria-labelledby="account-tab-reading" hidden={area !== "reading"} tabIndex={0}><ContinueReading locale={locale}/><AccountLibrary locale={locale}/></div>
+ <div id="account-panel-decisions" role="tabpanel" aria-labelledby="account-tab-decisions" hidden={area !== "decisions"} tabIndex={0}><DecisionJournal locale={locale}/></div>
+ <div id="account-panel-backup" role="tabpanel" aria-labelledby="account-tab-backup" hidden={area !== "backup"} tabIndex={0}><WorkspaceVault locale={locale}/></div>
+ <noscript><p>{zh ? "切换分区和账户表单需要 JavaScript。所有文章仍可从网站目录直接阅读。" : "Section switching and account forms need JavaScript. All articles remain available from the site directory."}</p></noscript>
+ </article>;
 }

@@ -1,18 +1,20 @@
 # Roadmap
 
 
-## Current programme — 21 October 2026
+## Current programme — 22 October 2026
 
-PR #42 is merged at `3d41ebf1f195`, also verified through production build-info. The baseline includes finite-crew delivery scheduling, F1 horizon scans, saved decisions, portable encrypted records and bilingual note feeds. This batch adds a local fishing-session planner and selected offline note editions. See `FISHING_SESSIONS_AND_OFFLINE_NOTES.md` for scope and validation limits.
+PR #43 is merged at `27fa2c5480cb`, verified through production build-info. Its fishing sessions and offline reading editions remain in place. This batch reorganises Account around real email authentication forms, adds twelve source companions across all four pillars, and introduces Signal Circuit. See `ACCOUNT_MEDIA_AND_PLAY.md` for source, request, layout and verification details.
 
 Two tracks continue together:
 
-1. **Continuous improvement:** natural bilingual writing, original material and attribution, source-to-tool reading paths, discovery, local records, accessibility and targeted regression repair.
-2. **Flagship experiences:** deepen the Kopi and delivery episodes, extend meaningful F1/fishing investigation, and connect them into a richer personal atlas. Visual quality requires actual device checks; a 3D room remains future work.
+1. **Continuous improvement:** natural bilingual writing, original material and attribution, source-to-tool paths, usable layouts, local records, accessibility and targeted regressions.
+2. **Flagship experiences:** deepen Work evidence and F1/fishing investigation while making the expanding site easier to navigate. The new player shelves, account tabs and original games support that work; visual quality still needs supported device checks.
 
-Next priorities: review the new session and reading-file experiences in a supported browser, verify native calendar import and printing, enrich additional Work cases from approved source material and improve the existing experiments. Public comments still require a selected host, browser admin/login, SMTP, proxy and real network verification; twelve isolated API/persistence checks already passed in PR #41.
+**Next critical step: public accounts.** Real registration/login/session/reset integration is implemented and checked against the pinned independent service in isolation. The public service URL is still empty. Obtain the owner's available server/region or select hosting and cost, privately bootstrap the first administrator, configure mail/proxy/persistence, test real browser and mainland/overseas access, then configure EdgeOne and rebuild. Merging this PR alone does not open public accounts or sync local records.
 
-Account/raid scope: `COMMUNITY_AND_RAID_DESK.md`. Portable data: `PORTABLE_WORKSPACE.md`. Decisions/feeds: `DECISION_JOURNAL_AND_FEEDS.md`. Resource/horizon models: `RESOURCE_SCHEDULING_AND_HORIZONS.md`. Sessions/offline notes: `FISHING_SESSIONS_AND_OFFLINE_NOTES.md`. Kopi provenance: `DECISION_THEATRE.md`. Historical sections below are retained as history, not a current completion checklist.
+Additional priorities: inspect both new games and media shelves on devices; verify calendar import and offline printing from PR #43; enrich approved Work source material and preserve clear dates/statuses in F1 data views. No paid or public infrastructure is provisioned in this batch.
+
+Account/media/play: `ACCOUNT_MEDIA_AND_PLAY.md`. Account/raid: `COMMUNITY_AND_RAID_DESK.md`. Portable data: `PORTABLE_WORKSPACE.md`. Decisions/feeds: `DECISION_JOURNAL_AND_FEEDS.md`. Resource/horizon models: `RESOURCE_SCHEDULING_AND_HORIZONS.md`. Sessions/offline notes: `FISHING_SESSIONS_AND_OFFLINE_NOTES.md`. Kopi provenance: `DECISION_THEATRE.md`. Historical sections below are retained as history, not a current completion checklist.
 
 
 The roadmap is outcome-based. Dates are intentionally omitted until scope and available time are clear.
