@@ -73,3 +73,5 @@ export function decodeWatchlist(value: string | null) {
   if (!value || value.length > 2000) return [];
   try { const parsed: unknown = JSON.parse(value); return Array.isArray(parsed) ? [...new Set(parsed.filter((id): id is number => typeof id === "number" && windowFish.some(fish => fish.id === id)))].slice(0, 38) : []; } catch { return []; }
 }
+
+export const inspectFishEvent = "ljl-inspect-fish-guide";

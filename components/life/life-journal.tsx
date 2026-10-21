@@ -1,3 +1,4 @@
+import { NoteAnthology } from "@/components/life/note-anthology";
 import { NoteSubscription } from "@/components/life/note-subscription";
 import { JournalBrowser } from "./journal-browser";
 import { CityInvitation } from "@/components/city-observatory/invitation";
@@ -15,7 +16,7 @@ export function LifeJournal({ locale }: { locale: Locale }) {
       <header className="journal-heading"><p className="eyebrow">SINGAPORE / FIELD NOTES</p><h2 id="field-notes-title">{zh ? <>把生活的<br />具体模样留下来。</> : <>Keep the texture<br />of an ordinary day.</>}</h2><p>{zh ? "抬头看天、走路、吃饭、课堂上 21 厘米的塔，还有设计细节与想做的小工具。这些小事，慢慢拼出我在新加坡的生活。" : "A grey sky, walks, dinner plans, a classroom tower, interface details and small tools I want to explore. A few small stories from life in Singapore."}</p></header>
       <JournalBrowser locale={locale}/>
     </section>
-    <NoteSubscription locale={locale}/><CityInvitation locale={locale} />
+    <NoteAnthology locale={locale}/><NoteSubscription locale={locale}/><CityInvitation locale={locale} />
     <ArtInvitation locale={locale} />
     <section className="play-invitation" data-motion-scene="section" aria-labelledby="play-invitation-title"><div><p className="eyebrow">PLAY / ONE MORE LAYER</p><h2 id="play-invitation-title">{zh ? "读到这里，动手搭一座。" : "Now build something."}</h2><p>{zh ? "八层，逐层对齐。每次偏差都会削掉一点宽度；下一步有多少余地，由这一层决定。可以挑战时机，也可以慢慢调整。" : "Eight layers. Line them up. Every overhang trims your room for the next move. Play for timing, or take your time in planning mode."}</p><Link className="journal-cta" href={`${prefix}/life/play`}>{zh ? "开始「再搭一层」" : "Play One More Layer"}<span aria-hidden="true">↗</span></Link></div><div className="invitation-tower" aria-hidden="true">{[0,1,2,3,4,5].map(i => <i key={i} style={{ "--layer":i } as CSSProperties} />)}</div></section>
   </div>;
