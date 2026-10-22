@@ -35,6 +35,7 @@ import "@/styles/session-anthology.css";
 import "@/styles/account-media-play.css";
 import "@/styles/reading-companion.css";
 import "@/styles/guided-reading.css";
+import "@/styles/editorial-layout.css";
 import { languageInit } from "@/lib/language-preference";
 import { themeInit } from "@/lib/theme";
 
