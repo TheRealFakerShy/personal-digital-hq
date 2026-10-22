@@ -21,7 +21,7 @@ test('All four pillars export complete localized chapter indexes with real nativ
  for(const prefix of ['', '/zh'])for(const [pillar,count]of Object.entries(expected)){
   const html=await readFile(`out${prefix}/${pillar}.html`,'utf8'),rail=html.match(/<nav\b[^>]*class="pillar-reading-index pillar-chapter-index"[\s\S]*?<\/nav>/)?.[0];
   assert.ok(rail,`${prefix}/${pillar}`);
-  const list=rail.match(/<ol>[\s\S]*?<\/ol>/)?.[0];assert.ok(list);
+  const lists=[...rail.matchAll(/<ol\b[^>]*>[\s\S]*?<\/ol>/g)];assert.equal(lists.length,pillar==='work'?4:3);const list=lists.map(m=>m[0]).join('');
   const ids=[...list.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,count);assert.equal(new Set(ids).size,count);
   for(const id of ids)assert.ok(html.includes(`id="${id}"`),`${prefix}/${pillar}#${id}`);
  }

@@ -1,6 +1,7 @@
 import {test,expect} from './fixtures';
 import {annualReduction,beijingAnnual} from '../../lib/city-reading';
 import {directoryItems,filterDirectory} from '../../lib/content-directory';
+import {directoryPageSize} from '../../lib/directory-layout';
 import {readingScale} from '../../components/reading-surface';
 
 test('Directory search supports both languages, categories and bounded input; reading sizes are constrained',()=>{
@@ -10,7 +11,7 @@ test('Directory search supports both languages, categories and bounded input; re
 });
 
 test('The collection filters, searches across languages and recovers from an empty result',async({page})=>{
-  await page.goto('/zh/explore#content-library');const section=page.locator('#content-library');await expect(section.locator('.directory-grid > article')).toHaveCount(directoryItems.length);await section.getByRole('button',{name:/^创作/}).click();await expect(section.locator('.directory-grid > article')).toHaveCount(1);await section.getByRole('searchbox').fill('Manaward');await expect(section.getByRole('link',{name:/从一个角色想法/})).toBeVisible();await section.getByRole('button',{name:/^生活与随笔/}).click();await expect(section.locator('.directory-empty')).toBeVisible();await section.getByRole('button',{name:'显示全部内容'}).click();await expect(section.locator('.directory-grid > article')).toHaveCount(directoryItems.length);await expect(section.getByRole('searchbox')).toHaveValue('');
+  await page.goto('/zh/explore#content-library');const section=page.locator('#content-library');await expect(section.locator('.directory-grid > article')).toHaveCount(Math.min(directoryPageSize,directoryItems.length));await section.getByRole('button',{name:/^创作/}).click();await expect(section.locator('.directory-grid > article')).toHaveCount(1);await section.getByRole('searchbox').fill('Manaward');await expect(section.getByRole('link',{name:/从一个角色想法/})).toBeVisible();await section.getByRole('button',{name:/^生活与随笔/}).click();await expect(section.locator('.directory-empty')).toBeVisible();await section.getByRole('button',{name:'显示全部内容'}).click();await expect(section.locator('.directory-grid > article')).toHaveCount(Math.min(directoryPageSize,directoryItems.length));await expect(section.getByRole('searchbox')).toHaveValue('');
 });
 
 test('A creative image opens the right title, changes by keyboard, resets zoom and restores focus',async({page})=>{
