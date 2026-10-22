@@ -20,6 +20,7 @@ import "@/styles/shared-replay.css";
 import "@/styles/systems-fieldbook.css";
 import "@/styles/case-desks.css";
 import "@/styles/urban-notebook.css";
+import "@/styles/bike-objective.css";
 import "@/styles/cusd-sourcebook.css";
 import "@/styles/service-planning.css";
 import "@/styles/reading-journal.css";

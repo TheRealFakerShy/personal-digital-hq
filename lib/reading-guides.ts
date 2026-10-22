@@ -14,6 +14,7 @@ export const readingGuides = {
     ["urban-greenway-title", "Greenways", "绿道研究"],
     ["urban-bike-title", "Bike coursework", "单车模型"],
     ["bike-lab-title", "Rebalancing lab", "调度实验"],
+    ["bike-objective-title", "Costs & thresholds", "成本与分界"],
     ["urban-branding-title", "District branding", "街区品牌"],
     ["urban-sources-title", "Original material", "原作说明"],
   ],

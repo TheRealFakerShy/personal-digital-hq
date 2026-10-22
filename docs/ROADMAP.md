@@ -1,9 +1,9 @@
 # Roadmap
 
 
-## Current programme — 22 October 2026
+## Current programme — 23 October 2026
 
-PR #46 is merged at `0dd8ba71a346`. This batch repairs the owner-reported full-viewport chapter index and aligns the newer pillar modules to the hero's inner edges. It adds grouped chapter navigation, responsive term/discussion columns, balanced compact/paginated collection browsing and a reproducible supported static-preview workflow. See `EDITORIAL_LAYOUT_AND_STATIC_PREVIEW.md`. A fresh production build, 94 applicable static checks and 82 browser-free logic checks passed. Actual Chrome checks cover four pillars in both languages at 390/768/2048 CSS pixels, plus directory and comment interactions. Enlarged-text/device/provider verification remains a separate priority.
+PR #47 is merged at `f6e15e9e89243`. This batch deepens the existing city-systems case with an exhaustive weighted-cost bike allocation desk, grouped Pareto points, exact relocation-price thresholds, endpoint ties, load-back into the existing stations and a complete CSV. It adds present-day reading questions to the greenway, Citi Bike and Cherry Street source discussions. See `BIKE_OBJECTIVE_AND_SOURCE_REVIEW.md`. A fresh production build, 95 applicable static checks and 86 browser-free logic checks pass. Actual supported Chrome QA covers editing, presets, allocation load-back, download and six bilingual/theme/width samples with the native 125% reading setting.
 
 Two tracks continue together:
 
@@ -12,9 +12,9 @@ Two tracks continue together:
 
 **Next critical step: public accounts.** Real registration/login/session/reset integration is implemented and checked against the pinned independent service in isolation. The public service URL is still empty. The actual pinned service now also passes seven loopback SMTP verification/reset checks; a read-only API/CORS/login-asset probe is prepared. Obtain the owner's available server/region or select hosting and cost, privately bootstrap the first administrator, configure mail/proxy/persistence, test real browser and mainland/overseas access, then configure EdgeOne and rebuild. Merging this PR alone does not open public accounts or sync local records.
 
-Additional priorities: broaden the new static-preview checks to enlarged text, real devices, route workbooks, both original games and media playback; verify calendar import and offline printing from PR #43; enrich approved Work source material and preserve clear dates/statuses in F1 data views. No paid or public infrastructure is provisioned in this batch.
+Additional priorities: broaden static-preview checks to real devices, the full enlarged-text/theme matrix, route workbooks, both original games and media playback; verify calendar import and offline printing from PR #43; enrich approved Work source material and preserve clear dates/statuses in F1 data views. No paid or public infrastructure is provisioned in this batch.
 
-Layout/static preview: `EDITORIAL_LAYOUT_AND_STATIC_PREVIEW.md`. Guided routes/chapters: `GUIDED_ROUTES_AND_CHAPTERS.md`. Reading/project/mail update: `READING_COMPANION_AND_MAIL.md`. Account/media/play: `ACCOUNT_MEDIA_AND_PLAY.md`. Account/raid: `COMMUNITY_AND_RAID_DESK.md`. Portable data: `PORTABLE_WORKSPACE.md`. Decisions/feeds: `DECISION_JOURNAL_AND_FEEDS.md`. Resource/horizon models: `RESOURCE_SCHEDULING_AND_HORIZONS.md`. Sessions/offline notes: `FISHING_SESSIONS_AND_OFFLINE_NOTES.md`. Kopi provenance: `DECISION_THEATRE.md`. Historical sections below are retained as history, not a current completion checklist.
+Bike objectives/source review: `BIKE_OBJECTIVE_AND_SOURCE_REVIEW.md`. Layout/static preview: `EDITORIAL_LAYOUT_AND_STATIC_PREVIEW.md`. Guided routes/chapters: `GUIDED_ROUTES_AND_CHAPTERS.md`. Reading/project/mail update: `READING_COMPANION_AND_MAIL.md`. Account/media/play: `ACCOUNT_MEDIA_AND_PLAY.md`. Account/raid: `COMMUNITY_AND_RAID_DESK.md`. Portable data: `PORTABLE_WORKSPACE.md`. Decisions/feeds: `DECISION_JOURNAL_AND_FEEDS.md`. Resource/horizon models: `RESOURCE_SCHEDULING_AND_HORIZONS.md`. Sessions/offline notes: `FISHING_SESSIONS_AND_OFFLINE_NOTES.md`. Kopi provenance: `DECISION_THEATRE.md`. Historical sections below are retained as history, not a current completion checklist.
 
 
 The roadmap is outcome-based. Dates are intentionally omitted until scope and available time are clear.

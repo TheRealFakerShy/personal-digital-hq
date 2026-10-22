@@ -1,0 +1,57 @@
+.bike-objective { margin-top: 3rem; padding: clamp(1rem,3vw,2rem); border: 1px solid var(--line-strong); border-top: 3px solid var(--work); border-radius: .6rem; background: linear-gradient(135deg,color-mix(in srgb,var(--work) 5%,transparent),transparent 55%),var(--surface); min-width: 0; }
+.bike-objective > header { max-width: 76ch; }
+.bike-objective h3 { font-size: clamp(1.65rem,3vw,2.6rem); line-height: 1.4; letter-spacing: -.025em; margin: .8rem 0 1.25rem; text-wrap: balance; }
+.bike-objective p,.bike-objective li,.bike-objective figcaption { font-size: calc(1rem * var(--reading-scale,1)); line-height: 1.9; color: var(--muted); }
+.bike-cost-form { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--line-strong); }
+.bike-cost-form > div:first-child { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+.bike-cost-form label { display: flex; flex-direction: column; justify-content: space-between; gap: .65rem; min-width: 0; font-size: 1.0625rem; line-height: 1.8; }
+.bike-cost-form input { width: 100%; min-width: 0; min-height: 3rem; padding: .65rem .85rem; font: 1.25rem/1.5 var(--font-mono); color: var(--text); background: var(--canvas); border: 1px solid var(--line-strong); border-radius: .35rem; }
+.bike-cost-form input[aria-invalid=true] { border-color: var(--work); border-width: 2px; }
+.bike-objective :is(input,button,summary,[tabindex]):focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+.bike-objective-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+.bike-objective-actions > button:first-child { border-color: var(--work); font-weight: 650; }
+.bike-objective .bike-objective-status { min-height: 1.9em; color: var(--work); }
+.bike-objective-cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+.bike-objective-cards article { min-width: 0; padding: 1.25rem; border: 1px solid var(--line-strong); border-radius: .4rem; background: var(--canvas); }
+.bike-objective-cards article[data-recommended] { border-top: 3px solid var(--work); }
+.bike-objective-cards h4 { font-size: 1.25rem; line-height: 1.7; margin: .85rem 0; }
+.bike-objective-cards strong { display: block; font: 2.75rem/1.4 var(--font-mono); color: var(--work); font-variant-numeric: tabular-nums; }
+.bike-objective .bike-objective-note { margin-block: 1.5rem; }
+.bike-objective-folder { margin-top: 1rem; border: 1px solid var(--line-strong); border-radius: .4rem; padding: 1rem; background: var(--canvas); min-width: 0; }
+.bike-objective-folder > summary { cursor: pointer; font-size: 1.0625rem; font-weight: 600; line-height: 1.8; padding-block: .25rem; }
+.bike-frontier { margin: 1.5rem 0; }
+.bike-frontier svg { display: block; width: 100%; max-width: 48rem; height: auto; margin: auto; overflow: visible; }
+.bike-frontier path { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+.bike-frontier polyline { fill: none; stroke: var(--work); stroke-width: 2; stroke-dasharray: 5 4; }
+.bike-frontier circle { fill: var(--canvas); stroke: var(--work); stroke-width: 2; }
+.bike-frontier circle[data-optimal] { stroke-width: 5; }
+.bike-frontier text { font: 18px var(--font-sans); fill: var(--text); }
+.bike-frontier figcaption { margin-top: 1rem; }
+.bike-objective-table { overflow: auto; max-width: 100%; margin-block: 1.25rem; border: 1px solid var(--line-strong); border-radius: .35rem; }
+.bike-objective-table table { border-collapse: collapse; min-width: 35rem; width: 100%; text-align: left; font-size: 1rem; line-height: 1.8; font-variant-numeric: tabular-nums; }
+.bike-objective-table caption { text-align: left; padding: 1rem; color: var(--muted); }
+.bike-objective-table :is(th,td) { padding: .8rem; border-top: 1px solid var(--line-strong); vertical-align: top; }
+.bike-objective-table thead th { background: var(--surface); }
+.bike-objective-table tr[data-optimal] { background: color-mix(in srgb,var(--work) 9%,var(--canvas)); }
+.bike-all-plans { max-height: 30rem; }
+.bike-all-plans thead { position: sticky; top: 0; }
+.bike-cost-boundaries { padding-left: 1.5rem; }
+.bike-cost-boundaries strong { color: var(--text); }
+.bike-objective > footer { margin-top: 2rem; padding-top: .75rem; border-top: 1px solid var(--line-strong); }
+.urban-copy .urban-review-question { border-left: 3px solid var(--work); padding: .25rem 0 .25rem 1.25rem; color: var(--text); }
+@media(max-width:1100px) { .bike-objective-cards { grid-template-columns: 1fr 1fr; } .bike-objective-cards > article:last-child { grid-column: 1 / -1; } }
+@media(max-width:680px) { .bike-cost-form > div:first-child,.bike-objective-cards { grid-template-columns: minmax(0,1fr); } .bike-objective-cards > article:last-child { grid-column: auto; } .bike-objective-folder { padding: .85rem; } .bike-frontier { overflow-x: auto; } .bike-frontier svg { min-width: 32rem; } .bike-objective-actions > button { flex: 1 1 100%; } }
+@media print {
+  .bike-cost-form,.bike-objective-status,.bike-objective button,.bike-objective-folder > summary { display: none !important; }
+  .bike-objective,.bike-objective-cards article,.bike-objective-folder { background: white !important; border-color: #777 !important; }
+  .bike-objective-cards { display: block; }
+  .bike-objective-cards article { break-inside: avoid; margin-bottom: 1rem; }
+  .bike-objective-folder::details-content { content-visibility: visible !important; display: block !important; }
+  .bike-objective-table,.bike-frontier { overflow: visible; max-height: none; }
+  .bike-objective-table table { min-width: 0; font-size: 9pt; }
+  .bike-objective-table :is(th,td) { padding: .3rem; }
+  .bike-all-plans thead { position: static; }
+  .bike-frontier svg { min-width: 0; }
+  .bike-frontier text { fill: black; }
+  .bike-frontier :is(polyline,circle) { stroke: black; }
+}
