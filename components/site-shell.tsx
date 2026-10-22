@@ -2,6 +2,7 @@ import { ReadingPositionControl } from "@/components/community/reading-position"
 import { PageDiscussion } from "@/components/community/page-discussion";
 import { SceneMotion } from "@/components/scene-motion";
 import { TourContinuity } from "@/components/tour-continuity";
+import { FieldTrailContinuity } from "@/components/field-trail-continuity";
 import { Suspense, type ReactNode } from "react";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -11,7 +12,7 @@ export function SiteShell({ children, locale, route, alternateHref }: { children
   return <>
     <a className="skip-link" href="#main-content">{locale === "en" ? "Skip to content" : "跳至主要内容"}</a>
     <SiteHeader locale={locale} route={route} alternateHref={alternateHref} />
-    <main id="main-content" tabIndex={-1}><SceneMotion /><div data-reading-root="">{children}</div><ReadingPositionControl locale={locale} /><PageDiscussion locale={locale} /><Suspense fallback={null}><TourContinuity locale={locale} /></Suspense></main>
+    <main id="main-content" tabIndex={-1}><SceneMotion /><Suspense fallback={null}><FieldTrailContinuity locale={locale} /></Suspense><div data-reading-root="">{children}</div><ReadingPositionControl locale={locale} /><PageDiscussion locale={locale} /><Suspense fallback={null}><TourContinuity locale={locale} /></Suspense></main>
     <SiteFooter locale={locale} />
   </>;
 }

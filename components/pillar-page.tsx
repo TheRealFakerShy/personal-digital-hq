@@ -1,3 +1,4 @@
+import { PillarReadingIndex } from "@/components/pillar-reading-index";
 import { ReadingCompanion } from "@/components/reading-companion";
 import { MediaShelf } from "@/components/media-shelf";
 import { PitWallEntry } from "@/components/formula-1/pit-wall-entry";
@@ -35,7 +36,7 @@ export function PillarPage({ content }: { content: PillarContent }) {
       <SignalField label={content.ui.instrumentation} variant={content.variant} />
       <div className="pillar-introduction">{content.introduction.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
     </header>
-    <nav className="pillar-reading-index" aria-label={locale === "zh" ? "本页导览" : "On this page"}>{content.id !== "life" ? <a href={`#${content.id}-lenses`}>{locale === "zh" ? "从这里读起" : "Start here"}</a> : <a href="#field-notes">{locale === "zh" ? "生活札记" : "Field notes"}</a>}<a href={`#${content.id}-media`}>{locale === "zh" ? "影像与延伸阅读" : "Watch & read further"}</a><a href={`#${content.id}-related`}>{locale === "zh" ? "继续探索" : "Explore another thread"}</a></nav>
+    <PillarReadingIndex topic={content.id} locale={locale}/>
     {content.id === "life" ? <LifeJournal locale={locale} /> : <><section className="pillar-lenses" data-motion-scene="section" aria-labelledby={`${content.id}-lenses`}>
       <div className="pillar-section-heading"><p className="eyebrow">{content.ui.lensesOverline}</p><h2 id={`${content.id}-lenses`}>{content.lensesHeading}</h2></div>
       <ol>{content.lenses.map((lens, index) => <li key={lens.title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{lens.title}</h3><p>{lens.body}</p></li>)}</ol>

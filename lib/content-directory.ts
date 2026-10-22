@@ -1,3 +1,4 @@
+import {fieldReadingTrails} from "@/lib/field-reading-trails";
 import {lifeNotes} from "@/lib/life-notes";
 import type {Locale} from "@/lib/site";
 export type DirectoryCategory="all"|"work"|"race"|"gaming"|"life"|"creative"|"tools";
@@ -24,6 +25,7 @@ export const directoryItems:DirectoryItem[]=[
   {id:"art",category:"creative",href:"/gaming/art-notebook",kind:kind("Creative direction + image gallery","创作过程与作品展览"),en:["From a character idea to a scene.","Three FFXIV-inspired images and the brief and revisions behind them."],zh:["从一个角色想法，到一幅场景。","三张 FF14 题材作品，以及角色设定和修改过程。"],keywords:"Hrothgar Namazu Manaward lecturer catfish artwork AI 硌狮族 鲶鱼精 讲师 魔罩 同人"},
   ...lifeNotes.map(note=>({id:`note-${note.slug}`,category:"life" as const,href:note.href,kind:kind("Personal field note","生活札记"),en:[note.en.title,note.en.deck] as const,zh:[note.zh.title,note.zh.deck] as const,keywords:`Singapore life ${note.motif} ${note.keywords ?? ""} 新加坡 生活 随笔`})),
   {id:"city-observatory",category:"tools",href:"/life/city-observatory",kind:kind("Weather, air & daylight comparison","天气、空气与日光对照"),en:["City observatory","Worldwide city search, a shared timeline and on-demand forecasts."],zh:["城市观察台","中文或英文检索全球城市，对照同一时刻的天气、空气预报和日光。"],keywords:"Singapore Beijing Ithaca Bloomington Hangzhou Chengdu weather air PM2.5 新加坡 北京 伊萨卡 布卢明顿 杭州 成都 气温 空气 日出 日落 时区"},
+  ...fieldReadingTrails.map(trail=>({id:`field-trail-${trail.id}`,category:"tools" as const,href:`/explore#field-trail-${trail.id}`,kind:kind("Guided route + workbook","三站导读与路线手记"),en:trail.en,zh:trail.zh,keywords:`reading route workbook guide ${trail.en.join(" ")} ${trail.zh.join(" ")} 跨栏目 专题 路线 手记 复盘`})),
   {id:"play",category:"tools",href:"/life/play",kind:kind("Two original mini-games","两款原创小游戏"),en:["One More Layer & Signal Circuit","Build a tower or solve a daily circuit puzzle, with keyboard and touch controls."],zh:["再搭一层与信号回路","搭一座小塔，或解开每日信号回路；支持键盘与触屏。"],keywords:"play stack 游戏 搭塔"},
   {id:"cv-en",category:"tools",href:"/cv/english",kind:kind("CV reader","简历阅读版"),en:["English CV","Read the English edition in the browser."],zh:["英文简历","在网页中阅读英文版简历。"],keywords:"resume education 简历 教育"},
   {id:"cv-zh",category:"tools",href:"/cv/chinese",kind:kind("CV reader","简历阅读版"),en:["Chinese CV","Read the Chinese edition in the browser."],zh:["中文简历","在网页中阅读中文版简历。"],keywords:"resume education 简历 教育"},

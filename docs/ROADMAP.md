@@ -3,7 +3,7 @@
 
 ## Current programme — 22 October 2026
 
-PR #44 is merged at `fc070ff258d3`. The account panels, twelve source companions and Signal Circuit remain in place. This batch adds twelve searchable reading terms, seven present-day project reviews, repeated/folded account-anchor repair, a real loopback SMTP regression and a read-only public-service probe. See `READING_COMPANION_AND_MAIL.md` for source and test boundaries.
+PR #45 is merged at `a49ef88a4437`; its source tree is the baseline for this batch. The eight cross-pillar guided routes now connect twenty-four stops, with bilingual observation prompts, cross-page route continuity and temporary tab-session workbooks that export to standalone HTML. Four pillar indexes cover forty-two chapter destinations per language. See `GUIDED_ROUTES_AND_CHAPTERS.md` for source, storage and verification boundaries. Production retrieval was unavailable in this session, so the deployed production revision is not independently confirmed. Formatting, lint, types, a fresh 82-target build and 89 applicable static checks passed; 79 browser-free logic checks also passed. Actual browser/device verification remains pending.
 
 Two tracks continue together:
 
@@ -12,9 +12,9 @@ Two tracks continue together:
 
 **Next critical step: public accounts.** Real registration/login/session/reset integration is implemented and checked against the pinned independent service in isolation. The public service URL is still empty. The actual pinned service now also passes seven loopback SMTP verification/reset checks; a read-only API/CORS/login-asset probe is prepared. Obtain the owner's available server/region or select hosting and cost, privately bootstrap the first administrator, configure mail/proxy/persistence, test real browser and mainland/overseas access, then configure EdgeOne and rebuild. Merging this PR alone does not open public accounts or sync local records.
 
-Additional priorities: inspect both new games and media shelves on devices; verify calendar import and offline printing from PR #43; enrich approved Work source material and preserve clear dates/statuses in F1 data views. No paid or public infrastructure is provisioned in this batch.
+Additional priorities: verify the route workbooks, full pillar indexes, both new games and media shelves on devices; verify calendar import and offline printing from PR #43; enrich approved Work source material and preserve clear dates/statuses in F1 data views. No paid or public infrastructure is provisioned in this batch.
 
-Reading/project/mail update: `READING_COMPANION_AND_MAIL.md`. Account/media/play: `ACCOUNT_MEDIA_AND_PLAY.md`. Account/raid: `COMMUNITY_AND_RAID_DESK.md`. Portable data: `PORTABLE_WORKSPACE.md`. Decisions/feeds: `DECISION_JOURNAL_AND_FEEDS.md`. Resource/horizon models: `RESOURCE_SCHEDULING_AND_HORIZONS.md`. Sessions/offline notes: `FISHING_SESSIONS_AND_OFFLINE_NOTES.md`. Kopi provenance: `DECISION_THEATRE.md`. Historical sections below are retained as history, not a current completion checklist.
+Guided routes/chapters: `GUIDED_ROUTES_AND_CHAPTERS.md`. Reading/project/mail update: `READING_COMPANION_AND_MAIL.md`. Account/media/play: `ACCOUNT_MEDIA_AND_PLAY.md`. Account/raid: `COMMUNITY_AND_RAID_DESK.md`. Portable data: `PORTABLE_WORKSPACE.md`. Decisions/feeds: `DECISION_JOURNAL_AND_FEEDS.md`. Resource/horizon models: `RESOURCE_SCHEDULING_AND_HORIZONS.md`. Sessions/offline notes: `FISHING_SESSIONS_AND_OFFLINE_NOTES.md`. Kopi provenance: `DECISION_THEATRE.md`. Historical sections below are retained as history, not a current completion checklist.
 
 
 The roadmap is outcome-based. Dates are intentionally omitted until scope and available time are clear.
