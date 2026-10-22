@@ -1,3 +1,4 @@
+import { fieldReadingTrails } from "@/lib/field-reading-trails";
 import { companionTerms } from "@/lib/reading-companion";
 import {projectFieldbook} from "@/lib/project-fieldbook";
 import { lifeNotes } from "@/lib/life-notes";
@@ -59,6 +60,7 @@ export function navigationEntries(locale: Locale): NavigationEntry[] {
     {id:"decision-notebook",href:`${prefix}/work#decision-notebook`,title:zh?"跨领域判断笔记":"Decisions across disciplines",detail:zh?"六则工作、课堂、生活与游戏复盘":"Six reflections across work, learning, life and play",category:zh?"学习":"Learning",keywords:"judgment decisions notebook 跨课程 判断 复盘 笔记"},
     {id:"game-cabinet",href:`${prefix}/gaming#game-cabinet`,title:zh?"其他游戏档案":"The game shelf",detail:"Plague Inc. / CatLife",category:zh?"游戏":"Gaming",keywords:"Plague CatLife 瘟疫公司 模拟游戏 成就 BrainRent"},
     {id:"art-notebook",href:`${prefix}/gaming/art-notebook`,title:zh?"创作札记：从角色到场景":"Creative notebook: character to scene",detail:zh?"讲师、鲶鱼精和魔罩的作品展览":"The lecturer, catfish mage and Manaward gallery",category:zh?"创作":"Creative",keywords:"Hrothgar Namazu art 硌狮族 鲶鱼精 讲师 魔罩 同人",featured:true},
+    ...fieldReadingTrails.map(trail=>({id:`field-trail-${trail.id}`,href:`${prefix}/explore#field-trail-${trail.id}`,title:trail[locale][0],detail:zh?"三站导读、跨页续读与可导出的路线手记":"Three guided stops, page-to-page continuity and an exportable workbook",category:zh?"专题路线":"Reading route",keywords:`${trail[other].join(" ")} route workbook guide 跨栏目 专题 路线 手记 复盘`})),
     {id:"content-directory",href:`${prefix}/explore#content-library`,title:zh?"全部内容目录":"The complete content directory",detail:zh?"按兴趣筛选、查找全部作品和札记":"Filter and search the full collection",category:zh?"探索":"Explore",keywords:"collection directory all 目录 全部 内容"},
     { id: "fishing-notebook", href: `${prefix}/gaming/fish-watch#fishing-notebook`, title: zh ? "出钓手记" : "Fishing notebook", detail: zh ? "记录、复盘与备份" : "Notes, review and backups", category: zh ? "游戏" : "Gaming", keywords: "fishing journal notebook 捕鱼 手记 记录 复盘" },
     { id: "race-data", href: `${prefix}/formula-1#race-data-studio`, title: zh ? "F1 积分与单圈遥测" : "F1 standings & lap telemetry", detail: zh ? "新加坡 2026 · 赛后数据研究室" : "Singapore 2026 · post-race data studio", category: "F1", keywords: "leaderboard standings telemetry speed throttle brake 积分榜 遥测 圈速 数据", featured: true },
