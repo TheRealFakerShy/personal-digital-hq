@@ -8,6 +8,11 @@ test('Mega navigation exports all four native disclosures, valid local routes an
   for(const id of ['work','formula-1','gaming','life']){
    assert.equal((header.match(new RegExp(`data-mega="${id}"`,'g'))||[]).length,1);
    assert.ok(header.includes(`data-section="${id}"`));
+   const disclosure=header.match(new RegExp(`<details[^>]*data-mega="${id}"[\\s\\S]*?</details>`))?.[0];
+   assert.ok(disclosure); assert.match(disclosure,/name="site-sections"/);
+   const summary=disclosure.match(/<summary[\s\S]*?<\/summary>/)?.[0];
+   assert.ok(summary); assert.match(summary,/class="mega-toggle"/); assert.ok(!summary.includes('<a '));
+   assert.ok(!summary.includes('⌄')); assert.match(disclosure,/class="mega-overview"/);
   }
   assert.equal((header.match(/class="mega-feature"/g)||[]).length,4);
   assert.equal((header.match(/class="mega-groups"/g)||[]).length,4);
@@ -27,7 +32,7 @@ test('Singapore hub and negotiation case join both editions, unique headings, di
   const explore=await readFile(`out${prefix}/explore.html`,'utf8');assert.ok(explore.includes(`href="${prefix}${path}"`));
  }
  for(const prefix of ['', '/zh']){
-  const hub=await readFile(`out${prefix}/life/singapore.html`,'utf8');assert.equal((hub.match(/class="singapore-scene"/g)||[]).length,6);assert.equal((hub.match(/aria-pressed="(?:true|false)"/g)||[]).length>=4,true);
+  const hub=await readFile(`out${prefix}/life/singapore.html`,'utf8');assert.equal((hub.match(/class="singapore-scene"/g)||[]).length,7);assert.equal((hub.match(/aria-pressed="(?:true|false)"/g)||[]).length>=4,true);
   const note=await readFile(`out${prefix}/life/notes/bugis-beyond-the-price.html`,'utf8');assert.match(note,/2026/);assert.match(note,/20/);
   const work=await readFile(`out${prefix}/work/negotiation.html`,'utf8');assert.match(work,/BMS5413/);assert.match(work,/虚构|fictional/);assert.match(work,/三人|three-person/);
  }
