@@ -9,7 +9,7 @@ test('Fishing sessions export a clearly labelled non-live example with complete 
 });
 test('Offline editions export complete native selection controls and reciprocal local discovery',async()=>{
   for(const prefix of ['', '/zh']){
-    const life=await readFile('out'+prefix+'/life.html','utf8'),account=await readFile('out'+prefix+'/account.html','utf8');assert.ok(life.includes('id="note-anthology"'));assert.ok(life.includes('id="note-anthology-title"'));assert.ok(life.includes('class="anthology-order"'));assert.equal((life.match(/class="anthology-check"/g)||[]).length,11);assert.match(life,/中英对照|Chinese \/ English/);assert.ok(account.includes('href="'+prefix+'/life#note-anthology"'));assert.ok(life.includes('id="note-subscription"'));assert.ok(life.includes('type="application/rss+xml"'));
+    const life=await readFile('out'+prefix+'/life.html','utf8'),account=await readFile('out'+prefix+'/account.html','utf8');assert.ok(life.includes('id="note-anthology"'));assert.ok(life.includes('id="note-anthology-title"'));assert.ok(life.includes('class="anthology-order"'));assert.equal((life.match(/class="anthology-check"/g)||[]).length,12);assert.match(life,/中英对照|Chinese \/ English/);assert.ok(account.includes('href="'+prefix+'/life#note-anthology"'));assert.ok(life.includes('id="note-subscription"'));assert.ok(life.includes('type="application/rss+xml"'));
     const work=await readFile('out'+prefix+'/work/service-planning.html','utf8');assert.ok(work.includes('href="'+prefix+'/gaming/fish-watch#fishing-session-title"'));
   }
 });

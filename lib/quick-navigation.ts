@@ -10,6 +10,8 @@ export type NavigationEntry = { id: string; href: string; title: string; detail:
 export function navigationEntries(locale: Locale): NavigationEntry[] {
   const zh = locale === "zh", other = zh ? "en" : "zh", prefix = zh ? "/zh" : "";
   const entries: NavigationEntry[] = [
+    {id:"singapore-chapter",href:`${prefix}/life/singapore`,title:zh?"在新加坡，慢慢写下这一年。":"Singapore, in several chapters.",detail:zh?"2026 年的课堂、项目、Bugis 与日常":"NUS, projects, Bugis and everyday life in 2026",category:zh?"年度专题":"2026 chapter",keywords:"Singapore NUS 2026 Bugis 新加坡 国大 生活 课堂",featured:true},
+    {id:"negotiation",href:`${prefix}/work/negotiation`,title:zh?"El-Tek 课堂谈判复盘":"The El-Tek negotiation reflection",detail:zh?"卖方小组、备选方案与条件组合":"A seller team, its fallback and complete offers",category:zh?"案例":"Case",keywords:"NUS BMS5413 BATNA negotiation 谈判 复盘 备选方案"},
     ...companionTerms.map(term=>({id:`term-${term.id}`,href:`${prefix}/${term.topic}#term-${term.id}`,title:term[locale].title,detail:term.original,category:zh?"阅读小词典":"Reading companion",keywords:term.keywords})),
     {id:"signal-circuit",href:`${prefix}/life/play#signal-game`,title:zh?"信号回路":"Signal Circuit",detail:zh?"每日题目、撤销与最短解提示":"Daily puzzles, undo and shortest-solution hints",category:zh?"互动":"Play",keywords:"game lights circuit puzzle 信号 回路 解谜 小游戏"},
     ...(["work","formula-1","gaming","life"] as const).map(topic=>({id:`media-${topic}`,href:`${prefix}/${topic}#${topic}-media`,title:(zh?"影像与延伸阅读 / ":"Watch & read / ")+navigation[locale][topic],detail:zh?"原作者资料、观看提示与配套实验":"Original sources, viewing questions and companion experiments",category:zh?"资料":"Sources",keywords:"video media source 视频 媒体 资料 攻略"})),

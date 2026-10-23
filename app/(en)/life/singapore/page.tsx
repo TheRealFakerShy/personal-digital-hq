@@ -1,0 +1,5 @@
+import type {Metadata} from "next";
+import {SiteShell} from "@/components/site-shell";
+import {SingaporeChapter} from "@/components/life/singapore-chapter";
+export const metadata:Metadata={title:'Singapore, in several chapters.',description:'Singapore and NUS in 2026: negotiation, projects, everyday observations and creative work.',alternates:{canonical:"/life/singapore",languages:{en:"/life/singapore","zh-CN":"/zh/life/singapore"}}};
+export default function Page(){return <SiteShell locale="en" route="life" alternateHref="/zh/life/singapore"><SingaporeChapter locale="en"/></SiteShell>;}
