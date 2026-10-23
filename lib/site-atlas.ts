@@ -3,9 +3,9 @@ import { routes, type RouteKey } from "@/lib/site";
 type Copy=readonly [string,string];
 type AtlasEntry={path:string;en:Copy;zh:Copy};
 type AtlasGroup={en:string;zh:string;links:readonly AtlasEntry[]};
-export type AtlasChapter={en:Copy;zh:Copy;groups:readonly AtlasGroup[];feature:AtlasEntry;art:"blocks"|"race"|"catfish"|"cities"|"identity"|"clock"|"contact"};
+export type AtlasChapter={en:Copy;zh:Copy;groups:readonly AtlasGroup[];feature:AtlasEntry;art:"offers"|"blocks"|"race"|"catfish"|"cities"|"identity"|"clock"|"contact"};
 export const atlasChapters:Record<RouteKey,AtlasChapter>={
- work:{...megaPanels.work,en:["A question becomes something you can use.","Original projects, decisions and experiments across engineering, operations and management."],zh:["从一个问题，做到可以亲手试。","从工程、运营到管理，把项目原作、个人判断与互动实验放在一起读。"],art:"blocks",feature:{path:"/work/from-grid-to-bricks",en:["From grid to bricks","A personal F1 × LEGO study on a brand’s first encounter"],zh:["从发车格，到积木桌","从 F1 × 乐高，看品牌怎样邀请人们参与"]}},
+ work:{...megaPanels.work,en:["A question becomes something you can use.","Original projects, decisions and experiments across engineering, operations and management."],zh:["从一个问题，做到可以亲手试。","从工程、运营到管理，把项目原作、个人判断与互动实验放在一起读。"],art:"offers",feature:{path:"/work/offer-studio",en:["More than a price","45 packages and two perspectives at the offer table"],zh:["把条件，一起放上桌","45 种条件组合，换到双方的位置各看一次"]}},
  "formula-1":{...megaPanels["formula-1"],en:["There is a race inside every decision.","Explore the stories, constraints and signals behind a result, then try a choice yourself."],zh:["一场比赛，可以从很多地方看起。","读策略背后的取舍，细看单圈数据，也可以亲自试一次起步。"],art:"race"},
  gaming:{...megaPanels.gaming,en:["Another world, several ways to belong.","Raid practice, legendary fish, character art and the pleasure of returning with one more question."],zh:["另一个世界，也有很多种认真。","练高难、等鱼皇、做角色创作，也给下一次探索留一个新问题。"],art:"catfish"},
  life:{...megaPanels.life,en:["Keep the days between the milestones.","Singapore in 2026: classroom questions, streets, meals and the things I want to keep making."],zh:["把大事之间的小日子，也留下来。","2026 年的新加坡：课堂上的问题、街头、晚饭，以及一直想做出来的东西。"],art:"cities"},

@@ -2,11 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 
-test('Both exploration exports expose nine native guides and twenty-seven guided source links without JavaScript',async()=>{
+test('Both exploration exports expose ten native guides and thirty guided source links without JavaScript',async()=>{
  for(const prefix of ['', '/zh']){
   const html=await readFile(`out${prefix}/explore.html`,'utf8');
   const guides=[...html.matchAll(/<details id="field-trail-([a-z-]+)"[\s\S]*?<\/details>/g)];
-  assert.equal(guides.length,9);assert.equal(new Set(guides.map(g=>g[1])).size,9);
+  assert.equal(guides.length,10);assert.equal(new Set(guides.map(g=>g[1])).size,10);
   for(const [guide,id]of guides){
    const links=[...guide.matchAll(/<a\b[^>]*href="([^"]+)"/g)];assert.equal(links.length,3);
    for(const [i,[,href]]of links.entries()){const url=new URL(href.replaceAll('&amp;','&'),'https://www.ronaldoli.com');assert.equal(url.searchParams.get('fieldtrail'),id);assert.equal(url.searchParams.get('step'),String(i+1));assert.equal(url.pathname.startsWith('/zh/'),prefix==='/zh');}
@@ -17,7 +17,7 @@ test('Both exploration exports expose nine native guides and twenty-seven guided
  }
 });
 test('All four pillars export complete localized chapter indexes with real native destinations',async()=>{
- const expected={work:17,'formula-1':9,gaming:9,life:9};
+ const expected={work:18,'formula-1':9,gaming:9,life:9};
  for(const prefix of ['', '/zh'])for(const [pillar,count]of Object.entries(expected)){
   const html=await readFile(`out${prefix}/${pillar}.html`,'utf8'),rail=html.match(/<nav\b[^>]*class="pillar-reading-index pillar-chapter-index"[\s\S]*?<\/nav>/)?.[0];
   assert.ok(rail,`${prefix}/${pillar}`);
