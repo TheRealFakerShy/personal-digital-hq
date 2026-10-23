@@ -1,5 +1,9 @@
 import {execFileSync} from 'node:child_process';
 import {readFile,writeFile} from 'node:fs/promises';
+import {checkExportPages} from './check-export-pages.mjs';
+
+const pageCount=await checkExportPages({manifest:new URL('../.next/prerender-manifest.json',import.meta.url),output:new URL('../out/',import.meta.url).pathname});
+console.log(`Verified ${pageCount} nonempty public page exports.`);
 
 const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));
 let revision=null;

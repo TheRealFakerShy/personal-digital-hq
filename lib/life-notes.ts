@@ -1,9 +1,43 @@
 import type { Locale } from "@/lib/site";
 
 type NoteCopy = { category: string; title: string; deck: string; facts: readonly [string, string, string]; paragraphs: readonly string[]; takeaway: string; nextLabel: string };
-export type LifeNote = { slug: string; date: string; keywords?: string; motif: "walk" | "kitchen" | "tower" | "interface" | "air" | "tools" | "race" | "practice" | "handoff" | "cities"; href: string; en: NoteCopy; zh: NoteCopy };
+export type LifeNote = { slug: string; date: string; keywords?: string; motif: "walk" | "kitchen" | "tower" | "interface" | "air" | "tools" | "race" | "practice" | "handoff" | "cities" | "brief"; href: string; en: NoteCopy; zh: NoteCopy };
 
 const notes: readonly LifeNote[] = [
+  {
+    slug: "giving-an-idea-a-shape", date: "2026-10-23", motif: "brief", href: "/life/notes/giving-an-idea-a-shape",
+    keywords: "creative brief art revision Hrothgar Manaward Kopi tower requirements 创作 要求 硌狮族 魔罩 咖啡 纸塔 需求",
+    en: {
+      category: "Life / Making and revisiting", title: "Give an idea enough shape to work with.",
+      deck: "A lecturer, a shield and a classroom tower. Looking back at the small conditions that make an idea easier to develop.",
+      facts: ["Character and setting", "A detail worth revising", "A present-day reflection"],
+      paragraphs: [
+        "When I asked for a Hrothgar black mage imagined as a lecturer, the role gave the image a place to begin. There could be a robe and a staff, but also a room, a gesture and something being demonstrated. A character becomes easier to imagine when there is a reason for the objects around them.",
+        "The catfish mage kept some of that scholarly setting and changed the mood. The point of the two images is partly the pleasure of trying another direction. I can enjoy the elaborate costume and the little luminous companions, then come back and ask which details make this particular character feel coherent.",
+        "The battle image brought a more specific request: adjust the area-tankbuster marker and make the black mage's Manaward visible. Those were small parts of a busy composition, yet they mattered to the scene I wanted. Bringing a reference back into the discussion made the next revision more concrete.",
+        "Looking at these images now, I see a useful connection with project work. The Kopi & Co prototype starts from questions a Monday meeting needs to answer. A useful brief gives the next person something to work with: a question, a constraint, an example, or a detail they can actually check. The images and the prototype make that idea visible in very different ways.",
+        "The classroom tower supplies another kind of check. Our recorded result was 21 cm; the chosen option had a 30 cm target and three eggs. A measurement gives a conversation something definite to return to. I can remember enjoying the group challenge while still keeping the target and result clear.",
+        "I want this website to leave room for that kind of looking back. A full image is enjoyable on its own. Beside it, a short note can explain what I asked for and what a particular detail contributes. A project can show its original material, then offer a tool that lets someone try a related question. Both invite a closer look.",
+        "That is also how I want to keep improving the site: notice the part that feels vague, give it a more definite form, then see how it works in the whole page. Some revisions will be about language, others about an image or an interaction. The worthwhile ones make it easier to understand what caught my attention in the first place."
+      ],
+      takeaway: "A role, a reference or a measurable condition can give the next revision somewhere to start.", nextLabel: "Read the three images more closely",
+    },
+    zh: {
+      category: "生活 / 创作与回看", title: "让一个想法，变得足够具体。",
+      deck: "一位讲师、一层魔罩，还有课堂上的纸塔。回头看，许多想法都是从一个具体要求开始，才慢慢有了形状。",
+      facts: ["角色与场景", "值得再改的细节", "此刻的回看与联想"],
+      paragraphs: [
+        "当时想让硌狮族黑魔法师成为一位讲师，这个身份给画面找到了起点。除了长袍和法杖，还可以继续想：他在哪里，正在做什么，手里的魔法又是在演示什么？周围的道具有了用途，角色也就更容易想象了。",
+        "换成鲶鱼法师，学者气息还在，氛围却轻快了很多。尝试另一个方向本身就很有趣。我会先看繁复的服装、发光的小伙伴，再回来琢磨：哪些细节让它们像是属于同一个角色？",
+        "战斗场景的要求更具体一些：调整范围死刑标记，把黑魔法师的魔罩表现出来。在一幅很热闹的画里，它们只占一部分，却关系到我想表达的那个瞬间。后来再拿参考图继续讨论，下一次要改哪里，就更清楚了。",
+        "现在回看这些图，我会想到做项目时的一些问题。Kopi & Co 的原型要从周一会议需要回答的问题出发；创作要求也需要让接下来动手的人有据可依。可以是一个问题、一项限制、一张参考图，或者一个能够核对的细节。题材差得很远，但想法怎样变得具体，倒是可以放在一起琢磨。",
+        "课堂上的纸塔，又提供了另一种检验方式。我们记录的结果是 21 厘米，所选方案的目标是 30 厘米、三枚鸡蛋。有了测量，回看时就有明确的东西可以对照。我可以很喜欢大家一起动手的过程，也把目标和结果记清楚。",
+        "我希望这个网站也能容下这样的回看。先看一幅完整的画，再读旁边的几句说明，知道我当时提出过什么要求、某个细节又给画面添了什么。先翻一份项目原作，再用一个小工具试试相关的问题。多留一点过程，读的人就能多走进去一步。",
+        "接下来继续改网站，我也想沿着这个方向走：发现一处还不够清楚的地方，把它做得更具体，再放回整页看看。可能改的是一句中文，也可能是一张图或一个交互。改过之后，能让人更容易明白我最初为什么在意它，这次修改就有了价值。"
+      ],
+      takeaway: "一个身份、一张参考图，或一个能核对的条件，都能让下一次修改更有方向。", nextLabel: "走进展览，细看这三幅画",
+    },
+  },
 {
   "slug": "one-moment-different-cities",
   "date": "2026-10-20",
@@ -297,5 +331,5 @@ export const lifeNotes = [...notes].sort((a,b)=>b.date.localeCompare(a.date));
 export const noteFor = (slug: string) => lifeNotes.find(note => note.slug === slug);
 export function noteDate(date: string, locale: Locale) { return new Intl.DateTimeFormat(locale === "zh" ? "zh-CN" : "en-GB", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(`${date}T12:00:00Z`)); }
 export function noteNext(note: LifeNote) {
-  return ({walk:"/life/notes/a-small-kitchen-plan",kitchen:"/life/notes/one-centimetre-short",tower:"/life/play",interface:"/work#decision-notebook",air:"/life",tools:"/life",race:"/formula-1",practice:"/gaming/raid-desk",handoff:"/work/requirements-to-rules",cities:"/life/city-observatory"} as const)[note.motif];
+  return ({walk:"/life/notes/a-small-kitchen-plan",kitchen:"/life/notes/one-centimetre-short",tower:"/life/play",interface:"/work#decision-notebook",air:"/life",tools:"/life",race:"/formula-1",practice:"/gaming/raid-desk",handoff:"/work/requirements-to-rules",cities:"/life/city-observatory",brief:"/gaming/art-notebook"} as const)[note.motif];
 }
