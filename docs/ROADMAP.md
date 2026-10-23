@@ -1,11 +1,17 @@
 # Roadmap
 
 
+## Current batch — original-work exhibition / 24 October 2026
+
+PR #56 is confirmed in production at `6efd0a0d5b70`. This batch adds a bilingual original-work exhibition: nine already-approved images across Kopi interfaces, Cornell Greenway model figures and AI-assisted character studies. Single-piece commentary, cross-room two-image comparisons, original-image inspection and shareable views connect original material with personal judgement. Work gains its nineteenth destination; About, Explore and the source cases gain visual reading paths. See `ORIGINAL_EXHIBITION.md` for sources and verification.
+
+The latest workflow instruction leaves branch deletion to the owner; the agent continues implementation, checks and authorized squash merges. Continue the original-source exhibition programme and verified Singapore material, with native bilingual editing throughout. A Google individual-assignment final source is still needed before adapting the located review draft; unfinished group work remains private. Public-safe NUS/city photos would enrich a future visual Singapore sequence. Backend/service-scope decisions and real-device timing/print/media checks remain priorities below.
+
 ## Current batch — 24 October 2026
 
 PR #55 is merged and confirmed in production at `0aac6dc49526`. This batch adds the bilingual Offer Studio, an original 45-package negotiation exercise connected to the reviewed El-Tek classroom reflection and Bugis experience. A/B comparison, changed preferences, independent acceptance floors, score-space inspection, shareable settings and text records deepen an existing personal thread. Work now has eighteen chapter destinations; the directory has ten guided trails. See `OFFER_STUDIO.md` for model assumptions, source scope and checks.
 
-The owner now authorizes passing PRs to be squash-merged and their branches deleted by the agent unless specifically instructed otherwise. Verify the production revision after merge; a merged PR alone does not establish deployment success. Preserve the original-source exhibition programme, native bilingual editorial review and unresolved backend/real-device validation priorities below. Next content expansion should use a verified final source or an original public-safe Singapore photo sequence; the located Google review draft and unfinished group work remain pending.
+The owner authorized verified squash merges in this batch; the latest branch-cleanup instruction is recorded above. Verify the production revision after merge; a merged PR alone does not establish deployment success. Preserve the original-source exhibition programme, native bilingual editorial review and unresolved backend/real-device validation priorities below. Next content expansion should use a verified final source or an original public-safe Singapore photo sequence; the located Google review draft and unfinished group work remain pending.
 
 ## Current programme — 23 October 2026
 

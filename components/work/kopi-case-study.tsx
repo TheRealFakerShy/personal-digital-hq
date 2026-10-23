@@ -68,7 +68,7 @@ export function KopiCaseStudy({ content }: { content: KopiCaseContent }) {
       <footer className="kopi-close"><p className="eyebrow">{content.closeLabel}</p><h2>{content.closeHeading}</h2><p>{content.closeBody}</p><Link href={workHref}>← {content.back}</Link></footer>
     <CaseMaterials locale={content.locale} current="kopi"/>
     <RelatedReading locale={content.locale} current="work" />
-    <CaseConnections locale={content.locale} current="kopi"/></article>
+    <p className="original-exhibition-link"><Link href={`${content.locale==="zh"?"/zh":""}/exhibition#piece=kopi-monday`}>{content.locale==="zh"?"到原作展厅，把界面与模型原图并排细看":"Enter the exhibition and compare the interface with an original model figure"} ↗</Link></p><CaseConnections locale={content.locale} current="kopi"/></article>
   );
 }
 

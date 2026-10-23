@@ -19,6 +19,8 @@ test('All exported page links resolve to a file and all native section links res
       const id=decodeURIComponent(url.hash.slice(1));if(custom.test(id))continue;
       if(pathname.endsWith("/formula-1/the-cost-of-a-stop")&&/^lab=v[12]&/.test(id))continue;
       const ids=new Set([...documents.get(target).matchAll(/\bid="([^"]+)"/g)].map(item=>item[1]));
+      const exhibit=/^piece=([a-z-]+)(?:&with=([a-z-]+)&view=(single|compare))?$/.exec(id);
+      if((pathname==="/exhibition"||pathname==="/zh/exhibition")&&exhibit&&ids.has("piece-"+exhibit[1])&&(!exhibit[2]||(exhibit[1]!==exhibit[2]&&ids.has("piece-"+exhibit[2]))))continue;
       if(!ids.has(id))errors.push(`${file}: ${href} → missing #${id}`);
     }
   }

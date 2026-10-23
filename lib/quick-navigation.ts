@@ -10,6 +10,7 @@ export type NavigationEntry = { id: string; href: string; title: string; detail:
 export function navigationEntries(locale: Locale): NavigationEntry[] {
   const zh = locale === "zh", other = zh ? "en" : "zh", prefix = zh ? "/zh" : "";
   const entries: NavigationEntry[] = [
+    {id:"exhibition",href:`${prefix}/exhibition`,title:zh?"原作展厅":"The original-work exhibition",detail:zh?"九件作品、三个展区，单件细看与双图对照":"Nine works, three rooms and a side-by-side viewer",category:zh?"图文展陈":"Visual exhibition",keywords:"exhibition gallery compare art Kopi Greenway Cornell NUS 原作 展厅 图文 对照 作品",featured:true},
     {id:"offer-studio",href:`${prefix}/work/offer-studio`,title:zh?"条件组合实验室":"Offer Studio",detail:zh?"45 种组合、两版提案与偏好对照":"45 packages, pinned offers and preference comparisons",category:zh?"互动实验":"Interactive study",keywords:"negotiation offer NUS Bugis MESO 谈判 提案 条件 偏好 组合",featured:true},
     {id:"brand-play",href:`${prefix}/work/from-grid-to-bricks`,title:zh?"从发车格，到积木桌":"From grid to bricks",detail:zh?"F1 × 乐高的品牌分析与参与路径设计台":"An F1 × LEGO brand study and a participation studio",category:zh?"个人项目":"Individual study",keywords:"LEGO F1 NUS BMS5513 brand play 乐高 品牌 联名 参与",featured:true},
     {id:"start-sequence",href:`${prefix}/life/start-sequence`,title:zh?"起步时刻":"Start Sequence",detail:zh?"随机等待、抢跑判定与五回合记录":"Random waits, false starts and five-round records",category:zh?"原创小游戏":"Original game",keywords:"start reaction lights racing game 起步 熄灯 抢跑 反应 赛车 小游戏",featured:true},
