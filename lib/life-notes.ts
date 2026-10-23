@@ -1,9 +1,58 @@
 import type { Locale } from "@/lib/site";
 
 type NoteCopy = { category: string; title: string; deck: string; facts: readonly [string, string, string]; paragraphs: readonly string[]; takeaway: string; nextLabel: string };
-export type LifeNote = { slug: string; date: string; keywords?: string; motif: "walk" | "kitchen" | "tower" | "interface" | "air" | "tools" | "race" | "practice" | "handoff" | "cities" | "brief"; href: string; en: NoteCopy; zh: NoteCopy };
+export type LifeNote = { slug: string; date: string; keywords?: string; motif: "market" | "walk" | "kitchen" | "tower" | "interface" | "air" | "tools" | "race" | "practice" | "handoff" | "cities" | "brief"; href: string; en: NoteCopy; zh: NoteCopy };
 
 const notes: readonly LifeNote[] = [
+{
+  "slug": "bugis-beyond-the-price",
+  "date": "2026-10-23",
+  "motif": "market",
+  "href": "/life/notes/bugis-beyond-the-price",
+  "keywords": "Bugis NUS negotiation bag quantity Singapore 谈判 武吉士 买包 数量 条件 新加坡",
+  "en": {
+    "category": "Life / A conversation in Bugis",
+    "title": "S$25 to S$20. What changed besides the price?",
+    "deck": "A bag, two buyers and a conversation after class. Looking back at a small negotiation in Bugis on 5 March 2026.",
+    "facts": [
+      "5 March 2026 / Bugis",
+      "S$25 marked price → S$20 paid",
+      "Two bags at S$20 each"
+    ],
+    "paragraphs": [
+      "After class on 5 March, a classmate and I went to Bugis Market. A bag was marked at S$25. I took an active part in the bargaining, and the conversation became a small, satisfying part of the afternoon.",
+      "The offers moved from S$25 to S$23, then S$22. We left and later returned. Eventually, we proposed buying two bags at S$20 each, and the seller accepted. The quantity was part of the offer, not a detail added afterwards.",
+      "Before paying, I checked that the point-of-sale system showed S$20. That final check mattered to me: I wanted the amount we had agreed to be the amount I actually paid. The receipt and the bag made the result quite concrete.",
+      "I was pleased with the reduction of S$5, or 20% of the marked price. It felt like a realistic result for this purchase. I did not need an extraordinary discount to enjoy having asked, tried another offer and reached an agreement.",
+      "Looking back now, I notice how easily I could tell the story using only its first and last numbers. Yet buying two changed the offer too. The price is easy to remember; keeping the other condition in the account makes it a more useful experience to revisit.",
+      "That gives me something to put beside the El-Tek classroom reflection. In that exercise, our team found itself concentrating heavily on price and restrictions. Bugis was a different setting, with a much smaller purchase, but it gives me another occasion to ask what the whole offer contains.",
+      "I like keeping a story of this scale on the site. Studying in Singapore includes the coursework, and also afternoons after class when a familiar concept turns up in an ordinary conversation. A bag I bought can carry a small memory of both."
+    ],
+    "takeaway": "Remember the complete offer: the quantity belonged beside the price.",
+    "nextLabel": "Read the El-Tek classroom reflection"
+  },
+  "zh": {
+    "category": "生活 / Bugis 的一次小谈判",
+    "title": "从 25 到 20 新币，改变的不只是价格。",
+    "deck": "一个包、两位买家，还有课后的一段讨价还价。回看 2026 年 3 月 5 日在 Bugis 的小经历。",
+    "facts": [
+      "2026 年 3 月 5 日 / Bugis",
+      "标价 25 新币 → 实付 20 新币",
+      "买两个，每个 20 新币"
+    ],
+    "paragraphs": [
+      "3 月 5 日下课后，我和同学去了 Bugis Market。看中一个标价 25 新币的包，我也积极参与了讨价还价。原本只是课后逛逛，后来倒多了一段很开心的小经历。",
+      "价格从 25 新币谈到 23，再到 22。我们离开后又回来，最后提出买两个、每个 20 新币，卖方接受了。回想起来，买两个也是提议的一部分，和单独问一个包能不能卖 20 新币，条件并不一样。",
+      "付款前，我特意确认收银系统里录入的是 20 新币。谈好的价格，最后也要落到实际支付上。看着小票，再拿到包，才觉得这件小事算是完整地办好了。",
+      "省下 5 新币，相当于标价的 20%，我已经很满意。对这次购买来说，这是一个实际、也让人开心的结果。愿意开口，再试一次提议，最后谈成，不需要一个夸张的折扣才值得高兴。",
+      "现在再讲，很容易只记住开头的 25 和最后的 20。但把数量也写下来，这次经历就完整了些。价格最容易记，其他条件也一起留下，日后回看才更有意思。",
+      "它也让我想起 El-Tek 的课堂复盘。那一次，小组反思的是为什么讨论越来越围着价格和限制条件打转。Bugis 是另一种场景，金额小得多，却同样可以问一句：我们摆到桌面上的，到底是一套怎样的条件？",
+      "我很愿意在网站里留下这样的小事。来新加坡读书，当然有课程和项目，也有下课之后的普通下午。课堂上聊过的概念，偶尔就出现在一次日常对话里；买回来的包，也顺便装下了一点那天的记忆。"
+    ],
+    "takeaway": "记住最后的价格，也把当时谈妥的数量条件一起留下。",
+    "nextLabel": "再读 El-Tek 的课堂谈判复盘"
+  }
+},
   {
     slug: "giving-an-idea-a-shape", date: "2026-10-23", motif: "brief", href: "/life/notes/giving-an-idea-a-shape",
     keywords: "creative brief art revision Hrothgar Manaward Kopi tower requirements 创作 要求 硌狮族 魔罩 咖啡 纸塔 需求",
@@ -331,5 +380,5 @@ export const lifeNotes = [...notes].sort((a,b)=>b.date.localeCompare(a.date));
 export const noteFor = (slug: string) => lifeNotes.find(note => note.slug === slug);
 export function noteDate(date: string, locale: Locale) { return new Intl.DateTimeFormat(locale === "zh" ? "zh-CN" : "en-GB", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(`${date}T12:00:00Z`)); }
 export function noteNext(note: LifeNote) {
-  return ({walk:"/life/notes/a-small-kitchen-plan",kitchen:"/life/notes/one-centimetre-short",tower:"/life/play",interface:"/work#decision-notebook",air:"/life",tools:"/life",race:"/formula-1",practice:"/gaming/raid-desk",handoff:"/work/requirements-to-rules",cities:"/life/city-observatory",brief:"/gaming/art-notebook"} as const)[note.motif];
+  return ({market:"/work/negotiation",walk:"/life/notes/a-small-kitchen-plan",kitchen:"/life/notes/one-centimetre-short",tower:"/life/play",interface:"/work#decision-notebook",air:"/life",tools:"/life",race:"/formula-1",practice:"/gaming/raid-desk",handoff:"/work/requirements-to-rules",cities:"/life/city-observatory",brief:"/gaming/art-notebook"} as const)[note.motif];
 }

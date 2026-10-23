@@ -39,6 +39,8 @@ import "@/styles/reading-companion.css";
 import "@/styles/guided-reading.css";
 import "@/styles/editorial-layout.css";
 import "@/styles/exhibition-editorial.css";
+import "@/styles/mega-navigation.css";
+import "@/styles/singapore-chapter.css";
 import { languageInit } from "@/lib/language-preference";
 import { themeInit } from "@/lib/theme";
 

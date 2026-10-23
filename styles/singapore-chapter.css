@@ -1,0 +1,51 @@
+.singapore-chapter,.negotiation-case { --chapter-accent: var(--life); max-width: 100rem; margin: auto; padding: clamp(2rem,6vw,6rem) var(--gutter,clamp(1.25rem,5vw,5rem)); }
+.negotiation-case { --chapter-accent: var(--work); }
+.singapore-hero,.negotiation-hero { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: clamp(2rem,5vw,6rem); align-items: center; padding-bottom: clamp(3rem,6vw,6rem); }
+:is(.singapore-hero,.negotiation-hero) h1 { font-size: clamp(2.6rem,5.5vw,6rem); line-height: 1.2; letter-spacing: -.055em; margin: 1.5rem 0; text-wrap: balance; }
+:is(.singapore-hero,.negotiation-hero) p:not(.eyebrow) { max-width: 48ch; font-size: clamp(1.125rem,1.5vw,1.35rem); line-height: 1.9; color: var(--muted); }
+:is(.singapore-chapter,.negotiation-case) .eyebrow { font-size: 1rem; line-height: 1.8; color: var(--chapter-accent); }
+:is(.singapore-hero,.negotiation-hero) > div > a:first-child { font-size: 1rem; line-height: 1.8; }
+.singapore-cover,.negotiation-cover { position: relative; display: grid; align-content: center; gap: 1.25rem; min-height: 25rem; padding: 2rem; border: 1px solid var(--line-strong); border-radius: .4rem 4rem .4rem .4rem; overflow: hidden; background: radial-gradient(ellipse at 55% 40%,color-mix(in srgb,var(--chapter-accent) 18%,transparent),transparent 75%),var(--surface); }
+:is(.singapore-cover,.negotiation-cover) .note-art { width: 100%; max-height: 21rem; stroke: var(--chapter-accent); stroke-width: 1.5; }
+:is(.singapore-cover,.negotiation-cover) span { color: var(--muted); font-size: 1rem; letter-spacing: .1em; }
+.singapore-cover strong { font-size: clamp(1.3rem,2vw,2rem); line-height: 1.5; font-weight: 500; }
+.singapore-index-heading { border-top: 1px solid var(--line-strong); padding-top: 2rem; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: end; gap: 2rem; }
+.singapore-index-heading h2 { font-size: clamp(1.8rem,3vw,3.2rem); line-height: 1.3; margin: .5rem 0; text-wrap: balance; }
+.singapore-filters { display: flex; flex-wrap: wrap; gap: .6rem; }
+.singapore-filters button { min-height: 2.75rem; padding: .6rem 1rem; border: 1px solid var(--line-strong); border-radius: 2rem; font: 1rem/1.6 var(--font-sans); color: var(--text); background: var(--canvas); cursor: pointer; }
+.singapore-filters button[aria-pressed="true"] { color: var(--canvas); background: var(--chapter-accent); border-color: var(--chapter-accent); }
+.singapore-filters button:disabled { cursor: default; }
+.singapore-count { margin-block: 1.5rem 0; color: var(--muted); font-size: 1rem; }
+.singapore-scene { display: grid; grid-template-columns: minmax(0,.7fr) minmax(0,1.3fr); gap: clamp(2rem,5vw,6rem); align-items: start; border-bottom: 1px solid var(--line); padding-block: clamp(2.5rem,5vw,5rem); }
+.singapore-scene[hidden] { display: none; }
+.singapore-scene-art { position: relative; padding: 2.5rem .5rem .5rem; border: 1px solid var(--line); background: var(--surface); }
+.singapore-scene-art > span { position: absolute; top: .8rem; left: 1rem; font-size: 1.25rem; color: var(--chapter-accent); }
+.singapore-scene-art .note-art { display: block; width: 100%; stroke: var(--chapter-accent); stroke-width: 1.5; }
+.singapore-scene h3 { font-size: clamp(1.6rem,2.5vw,2.7rem); line-height: 1.4; letter-spacing: -.03em; margin: .5rem 0 1.25rem; text-wrap: balance; }
+.singapore-scene p:not(.eyebrow) { font-size: 1.125rem; line-height: 1.95; max-width: 62ch; }
+.singapore-scene a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--chapter-accent); font-size: 1.05rem; line-height: 1.8; text-underline-offset: .25em; }
+.singapore-onward { display: grid; gap: 1rem; padding: clamp(1.5rem,4vw,3rem); margin-block: 3rem 0; border-left: 3px solid var(--chapter-accent,var(--life)); background: var(--surface); }
+.singapore-onward h2 { font-size: 1.8rem; line-height: 1.4; margin: 0; }
+.singapore-onward a { font-size: 1.125rem; line-height: 1.8; min-height: 2.75rem; color: var(--chapter-accent,var(--life)); }
+.singapore-onward p { max-width: 70ch; margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.9; }
+.negotiation-facts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2rem; padding-block: 2rem; border-block: 1px solid var(--line-strong); margin: 0 0 3rem; }
+.negotiation-facts dt { font-size: 1rem; line-height: 1.8; color: var(--muted); margin-bottom: .5rem; }
+.negotiation-facts dd { font-size: 1.2rem; line-height: 1.7; margin: 0; }
+.negotiation-prose { max-width: 52rem; margin-inline: auto; }
+.negotiation-prose section { padding-block: 1.5rem; }
+.negotiation-prose h2 { font-size: clamp(1.7rem,2.5vw,2.5rem); line-height: 1.5; margin-block: .5rem 1rem; }
+.negotiation-prose section > p:not(.eyebrow) { font-size: calc(1.125rem * var(--reading-scale,1)); line-height: 2; }
+.negotiation-source { border-top: 1px solid var(--line-strong); margin-top: 2rem; padding-block: 2rem; }
+.negotiation-source h2 { font-size: 1.3rem; }
+.negotiation-source p { font-size: 1rem; line-height: 1.9; color: var(--muted); }
+.chapter-entry { --chapter-accent: var(--life); display: grid; grid-template-columns: minmax(0,.75fr) minmax(0,1.5fr) auto; align-items: center; gap: clamp(1.25rem,3vw,3rem); margin: 3rem var(--gutter,clamp(1.25rem,5vw,5rem)); padding: clamp(1.5rem,3vw,3rem); border: 1px solid var(--line-strong); border-top: 3px solid var(--chapter-accent); background: radial-gradient(ellipse at 0 0,color-mix(in srgb,var(--chapter-accent) 12%,transparent),transparent 65%),var(--surface); color: var(--text); text-decoration: none; }
+.chapter-entry--work { --chapter-accent: var(--work); }
+.chapter-entry .note-art { width: 100%; max-height: 12rem; stroke: var(--chapter-accent); stroke-width: 1.5; }
+.chapter-entry h2 { margin: .5rem 0; font-size: clamp(1.5rem,2.8vw,2.8rem); line-height: 1.4; letter-spacing: -.035em; }
+.chapter-entry p { color: var(--muted); font-size: 1.05rem; line-height: 1.9; margin-block: .75rem 0; max-width: 65ch; }
+.chapter-entry > span { font-size: 2.5rem; color: var(--chapter-accent); }
+.chapter-entry:hover { border-color: var(--chapter-accent); }
+:is(.singapore-chapter,.negotiation-case,.chapter-entry) :is(a,button):focus-visible,.chapter-entry:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+@media(max-width:900px) { .singapore-hero,.negotiation-hero { grid-template-columns: minmax(0,1fr); }.singapore-cover,.negotiation-cover { min-height: 0; }.singapore-cover .note-art,.negotiation-cover .note-art { max-height: 16rem; }.singapore-index-heading { grid-template-columns: minmax(0,1fr); }.chapter-entry { grid-template-columns: minmax(0,.5fr) minmax(0,1.5fr); }.chapter-entry > span { display: none; } }
+@media(max-width:600px) { .singapore-scene { grid-template-columns: minmax(0,1fr); gap: 1.5rem; }.singapore-scene-art .note-art { max-height: 12rem; }.negotiation-facts { grid-template-columns: minmax(0,1fr); gap: 1.25rem; }.chapter-entry { grid-template-columns: minmax(0,1fr); }.chapter-entry .note-art { max-height: 9rem; }.singapore-cover,.negotiation-cover { padding: 1.25rem; border-radius: .3rem 2.5rem .3rem .3rem; } }
+@media print { .singapore-filters { display: none; }.singapore-scene[hidden] { display: grid; }.singapore-scene { break-inside: avoid; } }

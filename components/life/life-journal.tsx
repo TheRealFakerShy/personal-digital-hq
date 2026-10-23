@@ -1,3 +1,4 @@
+import { ChapterEntry } from "@/components/chapter-entry";
 import { NoteAnthology } from "@/components/life/note-anthology";
 import { NoteSubscription } from "@/components/life/note-subscription";
 import { JournalBrowser } from "./journal-browser";
@@ -12,6 +13,7 @@ export function LifeJournal({ locale }: { locale: Locale }) {
   const zh = locale === "zh", prefix = zh ? "/zh" : "";
   return <div className="life-journal">
     <nav className="journal-index" aria-label={zh ? "生活栏目" : "Life sections"}><a href="#field-notes">{zh ? "生活札记" : "Field notes"}<span>01—{String(lifeNotes.length).padStart(2, "0")}</span></a><Link href={`${prefix}/life/city-observatory`}>{zh ? "城市观察台" : "City observatory"}<span>{zh ? "全球城市，同一时刻 ↗" : "Worldwide cities, one instant ↗"}</span></Link><Link href={`${prefix}/life/play`}>{zh ? "原创小游戏" : "Original mini-games"}<span>{zh ? "两款原创小游戏 ↗" : "Two original mini-games ↗"}</span></Link><Link href={`${prefix}/work#decision-notebook`}>{zh ? "判断与复盘" : "Decisions revisited"}<span>{zh ? "跨领域笔记 ↗" : "Across disciplines ↗"}</span></Link></nav>
+    <ChapterEntry locale={locale} section="life"/>
     <section id="field-notes" aria-labelledby="field-notes-title" data-motion-scene="section">
       <header className="journal-heading"><p className="eyebrow">SINGAPORE / FIELD NOTES</p><h2 id="field-notes-title">{zh ? <>把生活的<br />具体模样留下来。</> : <>Keep the texture<br />of an ordinary day.</>}</h2><p>{zh ? "抬头看天、走路、吃饭、课堂上 21 厘米的塔，还有创作、设计细节与想做的小工具。这些小事，慢慢拼出我在新加坡的生活。" : "A grey sky, walks, dinner plans, a classroom tower, creative briefs, interface details and small tools I want to explore. A few small stories from life in Singapore."}</p></header>
       <JournalBrowser locale={locale}/>
