@@ -1,6 +1,7 @@
 import type { Locale } from "@/lib/site";
 
 export const readingGuides = {
+  offers: [["offer-context-title","Where it began","从经历出发"],["offer-lab-title","Build an offer","组合提案"],["offer-comparison-title","Compare A and B","对照两版"],["offer-model-title","Scoring rules","计分规则"],["offer-reading-title","The next question","接下来问什么"],["offer-sources-title","Sources","经历与资料"]],
   "brand-play": [
     ["brand-section-1","First encounter","第一次接触"],
     ["brand-section-2","Product portfolio","产品组合"],

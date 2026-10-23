@@ -1,6 +1,12 @@
 # Roadmap
 
 
+## Current batch — 24 October 2026
+
+PR #55 is merged and confirmed in production at `0aac6dc49526`. This batch adds the bilingual Offer Studio, an original 45-package negotiation exercise connected to the reviewed El-Tek classroom reflection and Bugis experience. A/B comparison, changed preferences, independent acceptance floors, score-space inspection, shareable settings and text records deepen an existing personal thread. Work now has eighteen chapter destinations; the directory has ten guided trails. See `OFFER_STUDIO.md` for model assumptions, source scope and checks.
+
+The owner now authorizes passing PRs to be squash-merged and their branches deleted by the agent unless specifically instructed otherwise. Verify the production revision after merge; a merged PR alone does not establish deployment success. Preserve the original-source exhibition programme, native bilingual editorial review and unresolved backend/real-device validation priorities below. Next content expansion should use a verified final source or an original public-safe Singapore photo sequence; the located Google review draft and unfinished group work remain pending.
+
 ## Current programme — 23 October 2026
 
 PR #52 is squash-merged at `0d3a73793729`, confirmed in production `build-info.json` (`builtAt` 2026-10-23T10:33:51.963Z). Its Evidence Studio, October Kopi reflection and sixth Singapore scene remain the base; Life has thirteen notes. This review batch adds three original Greenway figures to the urban-systems case and a separate bilingual Start Sequence game, connected through Formula 1, Gaming, the game room, directory and search. Shared image viewing gains theme fallbacks and a sticky toolbar. See `ORIGINAL_FIGURES_AND_START_SEQUENCE.md` for source scope, game rules and verification limits. The preceding source/journal work is documented in `EVIDENCE_STUDIO_AND_QUESTION_FRAMING.md`.

@@ -6,6 +6,11 @@ type Prompt = Record<Locale, readonly [string, string, string]>;
 type Guide = { stops: readonly [Prompt, Prompt, Prompt]; reflection: Record<Locale, string> };
 // Editorial reading prompts, added on 22 October 2026. They do not describe additional personal achievements.
 export const fieldTrailGuides: Record<string, Guide> = {
+ terms:{stops:[
+  {en:["Read the El-Tek team reflection, keeping price and restrictions in view together.","When did the conversation become narrower, and which question might have helped?","Separate having a strong fallback from knowing the other side’s priorities."],zh:["阅读 El-Tek 小组复盘，把价格与限制条件放在一起看。","讨论从哪里开始变窄？当时还可以多问哪一个问题？","有备选方案带来的底气，也继续核实对方的优先级。"]},
+  {en:["Inspect A and B in the offer studio, then change one term or the client’s priorities.","Which complete offer meets both floors, and what assumption changes the comparison?","Keep a settings link or text summary beside your next question."],zh:["在条件组合实验室对照 A、B，再改一项条件或委托方的偏好。","哪份完整提案达到双方下限？哪项假设会改变比较？","留一份设置链接或文本摘要，也记下接下来想问什么。"]},
+  {en:["Read the Bugis account and follow the change from one bag to two.","What entered the proposal besides a different price?","Compare the concrete exchange with the fictional exercise, keeping their different settings clear."],zh:["阅读 Bugis 记录，留意从买一个包到买两个，提案发生了什么变化。","除了价格，哪项条件进入了报价？","把真实交流和示例练习对照着看，也留意各自的具体背景。"]},
+ ],reflection:{en:"Which priority would you verify before presenting two complete offers?",zh:"提出两份完整提案之前，你最想先核实哪项偏好？"}},
  participation:{stops:[
   {en:["Read the F1 × LEGO argument and switch between play, building and collecting in the participation studio.","What is the first thing a newcomer can do before learning all the rules?","Keep the immediate activity separate from the later behaviour you would want to observe."],zh:["阅读 F1 × 乐高分析，再在参与路径设计台里切换玩、搭建与收藏。","第一次来的人，还没学懂全部规则之前，可以先做什么？","先分清当下的活动，以及之后想观察的行为。"]},
   {en:["Read the rules, then try a round of Start Sequence. Notice what makes the first action understandable.","Which instruction do you need before starting, and which detail becomes useful after a result?","Compare the invitation to act with the explanation that follows."],zh:["先读规则，再试一回合起步时刻。留意第一次操作之前，哪些说明让人知道该怎么做。","哪些信息要在开始前说清，哪些细节在看到结果后才更有用？","把邀请动手的第一步，与操作之后的解释放在一起看。"]},
