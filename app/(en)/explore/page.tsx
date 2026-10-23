@@ -1,7 +1,8 @@
+import { ExhibitionEntry } from "@/components/exhibition/exhibition-page";
 import { ContentDirectory } from "@/components/content-directory";
 import type { Metadata } from "next";
 import { ArticleAtlas } from "@/components/article-atlas";
 import { SiteShell } from "@/components/site-shell";
 
-export const metadata: Metadata = { title: "Explore · The Signal Atlas", description: "Explore Ronaldo Li’s cases through connected concepts, eight guided cross-pillar routes, exportable workbooks and a local reading list.", alternates: { canonical: "/explore", languages: { en: "/explore", "zh-CN": "/zh/explore" } } };
-export default function Page() { return <SiteShell locale="en" alternateHref="/zh/explore"><ArticleAtlas locale="en" /><ContentDirectory locale="en" /></SiteShell>; }
+export const metadata: Metadata = { title: "Explore · The Signal Atlas", description: "Explore Ronaldo Li’s cases through connected concepts, an original-work exhibition, guided cross-pillar routes, exportable workbooks and a local reading list.", alternates: { canonical: "/explore", languages: { en: "/explore", "zh-CN": "/zh/explore" } } };
+export default function Page() { return <SiteShell locale="en" alternateHref="/zh/explore"><ArticleAtlas locale="en" /><div className="exhibition-directory-entry"><ExhibitionEntry locale="en"/></div><ContentDirectory locale="en" /></SiteShell>; }
