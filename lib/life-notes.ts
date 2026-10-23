@@ -1,9 +1,36 @@
 import type { Locale } from "@/lib/site";
 
 type NoteCopy = { category: string; title: string; deck: string; facts: readonly [string, string, string]; paragraphs: readonly string[]; takeaway: string; nextLabel: string };
-export type LifeNote = { slug: string; date: string; keywords?: string; motif: "questions" | "market" | "walk" | "kitchen" | "tower" | "interface" | "air" | "tools" | "race" | "practice" | "handoff" | "cities" | "brief"; href: string; en: NoteCopy; zh: NoteCopy };
+export type LifeNote = { slug: string; date: string; keywords?: string; motif: "conversation" | "questions" | "market" | "walk" | "kitchen" | "tower" | "interface" | "air" | "tools" | "race" | "practice" | "handoff" | "cities" | "brief"; href: string; en: NoteCopy; zh: NoteCopy };
 
 const notes: readonly LifeNote[] = [
+{
+  slug: "leave-room-for-the-reply", date: "2026-10-23", motif: "conversation",
+  href: "/life/notes/leave-room-for-the-reply", keywords: "NUS leadership listening conversation October 新加坡 领导力 倾听 提问 交流",
+  en: { category: "Singapore / Learning to listen", title: "Leave room for the reply.",
+    deck: "Two moments in October: a question in a NUS classroom, and a small change I began to notice in group conversations.",
+    facts: ["14 & 18 October 2026", "NUS / Class and group work", "A reflection written on 23 October"],
+    paragraphs: [
+      "In a NUS guest-speaker session on 14 October, I asked about Leadership DNA, career and life trade-offs, and whether passion and values change as we move through different stages. I had several connected questions in mind. I wanted to understand how someone makes those choices over time.",
+      "Looking back, there are two parts to that kind of exchange. I can prepare what I want to ask, but I also need to leave space for an answer that takes the conversation somewhere I had not planned. The question gets us started; listening gives me something new to work with.",
+      "Four days later, after a group call, I noticed a smaller change. I was still eager to contribute, but I was listening more and waiting for other people to finish before responding. It was a change in the rhythm of a conversation, and I was pleased to be noticing it in myself.",
+      "I am interested in that combination: keeping the energy to speak while becoming more patient about when to do it. A thought can wait for a moment. Hearing the end of someone else's point may change what I want to say, or give me a more useful question.",
+      "The negotiation experiences I have kept on this site give me another way to revisit this. In a classroom exercise, our team reflected on how much attention we had given to price. In Bugis, buying two bags became part of the offer. Looking for another person's priorities takes room in the conversation as well as preparation beforehand.",
+      "This is one of the quieter things I want to remember from studying in Singapore. Alongside the presentations and finished assignments, there are habits I can pay attention to in the next discussion. For now, one is simple: let the other person finish, then see what I actually want to ask.",
+    ], takeaway: "Make the question clear. Give the reply some room.", nextLabel: "Return to the negotiation reflection" },
+  zh: { category: "新加坡 / 学着听完", title: "先听完，再接着说。",
+    deck: "十月的两段小经历：一次 NUS 课堂提问，以及小组交流中，我开始留意到的一点变化。",
+    facts: ["2026 年 10 月 14 日、18 日", "NUS / 课堂与小组交流", "10 月 23 日回看"],
+    paragraphs: [
+      "10 月 14 日，NUS 的一次嘉宾分享里，我问到了 Leadership DNA，也就是一个人领导方式中比较稳定的特质；还问了职业与生活之间怎样取舍，热情和价值观会不会随着人生阶段而变化。几个问题连在一起，我想知道的是：人在不同阶段，究竟怎样做这些选择？",
+      "现在回看，这样一次交流，其实有两件事值得用心。我要把想问的事情讲清楚，也要给回答留出空间。对方可能会从一个我没想到的角度说起，听下去，原先的问题才有机会继续往前走。",
+      "四天后的一次小组通话结束，我留意到了自己一个更小的变化。我还是很想参与讨论、表达意见，但也开始更多地听，等别人把话说完，再接着回应。这只是交流习惯上的一点变化，能在自己身上感受到它，我挺高兴的。",
+      "我想继续保留这种愿意发言的劲头，同时对开口的时机多一点耐心。有个想法，可以先放一会儿。把别人的意思听完整之后，我想说的话也许会变，甚至会多出一个更值得问的问题。",
+      "网站里留下的几段谈判经历，也让我有了可以对照的地方。课堂练习里，小组复盘过为什么谈着谈着，注意力越来越集中在价格上；Bugis 那次买包，买两个又成了报价的一部分。想知道别人真正看重什么，除了事先准备，也得在交流中给它一点空间。",
+      "这也是我想记下来的新加坡学习生活。除了演示和交出去的作业，还有一些习惯，可以带到下一次讨论里慢慢练。眼下这个就很具体：先听对方说完，再想想，自己真正想接着问什么。",
+    ], takeaway: "把问题问清楚，也把回答听完整。", nextLabel: "接着读课堂谈判复盘" },
+},
+
 {
   "slug": "ask-what-the-data-can-answer",
   "date": "2026-10-23",
@@ -429,5 +456,21 @@ export const lifeNotes = [...notes].sort((a,b)=>b.date.localeCompare(a.date));
 export const noteFor = (slug: string) => lifeNotes.find(note => note.slug === slug);
 export function noteDate(date: string, locale: Locale) { return new Intl.DateTimeFormat(locale === "zh" ? "zh-CN" : "en-GB", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(`${date}T12:00:00Z`)); }
 export function noteNext(note: LifeNote) {
-  return ({questions:"/work/evidence-studio",market:"/work/negotiation",walk:"/life/notes/a-small-kitchen-plan",kitchen:"/life/notes/one-centimetre-short",tower:"/life/play",interface:"/work#decision-notebook",air:"/life",tools:"/life",race:"/formula-1",practice:"/gaming/raid-desk",handoff:"/work/requirements-to-rules",cities:"/life/city-observatory",brief:"/gaming/art-notebook"} as const)[note.motif];
+  return ({conversation:"/work/negotiation",questions:"/work/evidence-studio",market:"/work/negotiation",walk:"/life/notes/a-small-kitchen-plan",kitchen:"/life/notes/one-centimetre-short",tower:"/life/play",interface:"/work#decision-notebook",air:"/life",tools:"/life",race:"/formula-1",practice:"/gaming/raid-desk",handoff:"/work/requirements-to-rules",cities:"/life/city-observatory",brief:"/gaming/art-notebook"} as const)[note.motif];
+}
+
+/** Editorial continuations by subject; the full journal remains one link away. */
+export function relatedNotes(note: LifeNote, inventory: readonly LifeNote[] = lifeNotes) {
+  const trails: Record<LifeNote["motif"], readonly LifeNote["motif"][]> = {
+    conversation: ["market", "questions", "tower"], questions: ["interface", "handoff", "market"],
+    market: ["conversation", "questions", "tower"], brief: ["tools", "interface", "practice"],
+    cities: ["walk", "air", "kitchen"], practice: ["race", "tools", "brief"],
+    handoff: ["interface", "questions", "conversation"], race: ["practice", "cities", "tools"],
+    tools: ["brief", "interface", "tower"], walk: ["cities", "kitchen", "air"],
+    kitchen: ["walk", "tower", "cities"], tower: ["conversation", "tools", "market"],
+    air: ["cities", "walk", "kitchen"], interface: ["handoff", "questions", "tools"],
+  };
+  const others = inventory.filter(item => item.slug !== note.slug);
+  const preferred = trails[note.motif].flatMap(motif => others.filter(item => item.motif === motif).slice(0, 1));
+  return [...new Map([...preferred, ...others].map(item => [item.slug, item])).values()].slice(0, 3);
 }

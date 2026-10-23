@@ -1,14 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-const slugs=['ask-what-the-data-can-answer','bugis-beyond-the-price','giving-an-idea-a-shape','singapore-on-foot','a-small-kitchen-plan','one-centimetre-short','interfaces-worth-using','a-grey-sky-and-a-longer-question','small-tools-from-familiar-interests','after-the-chequered-flag','the-next-pull','what-a-handoff-needs','one-moment-different-cities'];
+const slugs=['leave-room-for-the-reply','ask-what-the-data-can-answer','bugis-beyond-the-price','giving-an-idea-a-shape','singapore-on-foot','a-small-kitchen-plan','one-centimetre-short','interfaces-worth-using','a-grey-sky-and-a-longer-question','small-tools-from-familiar-interests','after-the-chequered-flag','the-next-pull','what-a-handoff-needs','one-moment-different-cities'];
 // Every card actually featured at Home must resolve and remain in the complete index.
 const featuredCount=4;
 test('Life notes and original game have complete static bilingual editions and discovery',async()=>{
   const sitemap=await readFile('out/sitemap.xml','utf8');
   for(const prefix of ['', '/zh']){
     const life=await readFile(`out${prefix}/life.html`,'utf8'),home=await readFile(prefix?'out/zh.html':'out/index.html','utf8');
-    for(const slug of slugs){const path=`${prefix}/life/notes/${slug}`,html=await readFile(`out${path}.html`,'utf8');assert.match(html,/<article class="life-note/);assert.equal((html.match(/<h1/g)||[]).length,1);assert.ok(html.includes(`rel="canonical" href="https://www.ronaldoli.com${path}"`));assert.ok(sitemap.includes(`https://www.ronaldoli.com${path}`));assert.ok(life.includes(`href="${path}"`));}
+    for(const slug of slugs){const path=`${prefix}/life/notes/${slug}`,html=await readFile(`out${path}.html`,'utf8');assert.match(html,/<article class="life-note/);assert.equal((html.match(/<h1/g)||[]).length,1);assert.ok(html.includes(`rel="canonical" href="https://www.ronaldoli.com${path}"`));assert.ok(sitemap.includes(`https://www.ronaldoli.com${path}`));assert.ok(life.includes(`href="${path}"`));const onward=html.match(/<nav class="note-other"[\s\S]*?<\/nav>/)?.[0];assert.ok(onward);assert.equal((onward.match(/<a /g)||[]).length,4);assert.ok(onward.includes(`href="${prefix}/life#field-notes"`));}
     const featureSection=home.match(/class="field-notes section-pad"[\s\S]*?class="field-notes-more"/)?.[0];
     assert.ok(featureSection);
     const featured=[...featureSection.matchAll(/href="((?:\/zh)?\/life\/notes\/[^"#]+)"/g)].map(match=>match[1]);

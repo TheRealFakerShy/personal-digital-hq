@@ -343,3 +343,12 @@ Continue the larger exhibit and evidence programme; this batch supplies reusable
 - [ ] Owner preview, native calendar/file/print checks, squash-merge and new production revision verification.
 
 Continue original-source enrichment and the existing exhibit programme. These new browser-local features do not activate cloud accounts or paid infrastructure.
+
+### Integrated navigation and October conversation — 23 October 2026
+
+- [x] Replace the four split title/arrow entries with integrated native section controls, drawn plus/minus indicators and visible expanded/current states.
+- [x] Recompose mega panels into introduction, chapter-home entry, grouped directory and original visual feature; retain keyboard, pointer and no-script reading paths.
+- [x] Add a bilingual October reflection on asking and listening at NUS, an original conversation illustration and a seventh Singapore scene, with shared inventory discovery.
+- [ ] Owner preview, squash-merge and production revision verification.
+
+Next: continue exhibiting suitable original case material beside its interactive tools; add a selected original Singapore photo sequence when the owner supplies public-safe photographs, captions and approximate dates. Keep auditing existing bilingual layouts and small-screen reading. Complete Start Sequence's real-device timed-round verification separately; the cloud timing guard limitation remains documented. The account/provider/Beijing filing decision continues on its existing track.
