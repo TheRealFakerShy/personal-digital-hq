@@ -1,0 +1,54 @@
+.telemetry-window { margin-top: 2rem; border: 1px solid var(--line-strong); border-top: 3px solid var(--formula-1); border-radius: .5rem; min-width: 0; background: var(--surface); }
+.telemetry-window > summary { padding: 1.25rem; cursor: pointer; font-size: 1.0625rem; font-weight: 600; line-height: 1.8; }
+.telemetry-window-body { padding: clamp(1rem,2.5vw,2rem); border-top: 1px solid var(--line-strong); min-width: 0; }
+.telemetry-window-body > header { max-width: 75ch; }
+.telemetry-window-body h3 { font-size: clamp(1.6rem,2.8vw,2.5rem); line-height: 1.4; margin: .75rem 0 1rem; text-wrap: balance; }
+.telemetry-window :is(p,li) { font-size: calc(1rem * var(--reading-scale,1)); line-height: 1.9; color: var(--muted); }
+.telemetry-window :is(button,input,select) { min-height: 3rem; max-width: 100%; font: inherit; font-size: 1rem; line-height: 1.7; padding: .65rem .85rem; border: 1px solid var(--line-strong); border-radius: .35rem; color: var(--text); background: var(--canvas); }
+.telemetry-window button { cursor: pointer; }
+.telemetry-window :is(button,input,select):disabled { opacity: .55; cursor: default; }
+.telemetry-window :is(button,input,select,summary):focus-visible,#lap-replay-title:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+#lap-replay-title { scroll-margin-top: 12rem; }
+.telemetry-window-form { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)) auto; align-items: end; gap: 1rem; margin-top: 1.75rem; }
+.telemetry-window-form label { display: grid; gap: .6rem; min-width: 0; font-size: 1rem; line-height: 1.8; }
+.telemetry-window-form :is(input,select) { width: 100%; min-width: 0; }
+.telemetry-window-form input[aria-invalid=true] { border-width: 2px; border-color: var(--formula-1); }
+.telemetry-window-presets { display: flex; flex-wrap: wrap; gap: .65rem; }
+.telemetry-window .telemetry-window-status { min-height: 1.9em; color: var(--formula-1); }
+.telemetry-window-applied { padding-block: 1rem; border-block: 1px solid var(--line-strong); }
+.telemetry-window-cards,.telemetry-window-events-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.telemetry-window-cards article { --trace: var(--formula-1); min-width: 0; padding: clamp(1rem,2vw,1.5rem); border: 1px solid var(--line-strong); border-top: 3px solid var(--trace); border-radius: .4rem; background: var(--canvas); }
+.telemetry-window-cards article[data-trace="1"] { --trace: var(--life); }
+.telemetry-window-cards header span { color: var(--trace); font-size: 1.0625rem; line-height: 1.8; }
+.telemetry-window-cards h4 { font-size: 1.15rem; margin: .5rem 0; line-height: 1.6; }
+.telemetry-window-coverage { padding-top: 1rem; border-top: 1px solid var(--line-strong); }
+.telemetry-window-coverage > span { display: block; font-size: 1rem; color: var(--muted); }
+.telemetry-window-coverage strong { display: block; font: clamp(2rem,4vw,3rem)/1.5 var(--font-mono); color: var(--trace); font-variant-numeric: tabular-nums; }
+.telemetry-window-coverage > div { height: .65rem; background: var(--line); border: 1px solid var(--line-strong); border-radius: .25rem; overflow: hidden; }
+.telemetry-window-coverage i { display: block; height: 100%; background: var(--trace); }
+.telemetry-window-cards dl { margin: 1rem 0 0; }
+.telemetry-window-cards dl > div { padding-block: .85rem; border-top: 1px solid var(--line-strong); }
+.telemetry-window-cards dt { color: var(--muted); font-size: 1rem; line-height: 1.8; }
+.telemetry-window-cards dd { font: 1.15rem/1.8 var(--font-mono); font-variant-numeric: tabular-nums; margin: .3rem 0 0; overflow-wrap: anywhere; }
+.telemetry-window-body > details { margin-block: 1rem; padding: 1rem; border: 1px solid var(--line-strong); border-radius: .35rem; background: var(--canvas); }
+.telemetry-window-body > details > summary { cursor: pointer; font-size: 1rem; font-weight: 600; line-height: 1.8; }
+.telemetry-window-events-grid > section { min-width: 0; }
+.telemetry-window-events h4,.telemetry-window-method h4 { font-size: 1.0625rem; line-height: 1.7; }
+.telemetry-window-events ol { padding-left: 1.4rem; max-height: 26rem; overflow: auto; }
+.telemetry-window-events li { padding: .7rem .3rem; border-top: 1px solid var(--line-strong); }
+.telemetry-window-events li > span { display: block; margin-bottom: .5rem; font-variant-numeric: tabular-nums; }
+.telemetry-window-export { margin-top: .75rem; white-space: normal; text-align: left; }
+.raid-review-guide { margin-top: 2rem; padding: clamp(1.25rem,3vw,2rem); border: 1px solid var(--line-strong); border-top: 3px solid var(--gaming); border-radius: .45rem; background: var(--surface); }
+.raid-review-guide > header { max-width: 75ch; }
+.raid-review-guide h3 { font-size: clamp(1.5rem,2.5vw,2.15rem); line-height: 1.4; margin: .75rem 0 1.25rem; }
+.raid-review-guide p { font-size: 1rem; line-height: 1.9; color: var(--muted); }
+.raid-review-guide > ol { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.25rem 2rem; list-style: none; padding: 0; margin: 1.5rem 0; }
+.raid-review-guide li { min-width: 0; border-top: 1px solid var(--line-strong); padding-top: 1rem; }
+.raid-review-guide li > span { font: 1rem var(--font-mono); color: var(--gaming); }
+.raid-review-guide h4 { font-size: 1.2rem; line-height: 1.7; margin: .6rem 0; }
+.raid-review-guide nav { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
+.raid-review-guide a { font-size: 1rem; line-height: 1.9; text-underline-offset: .3em; }
+@media(max-width:900px) { .telemetry-window-form { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(max-width:760px) { .telemetry-window-cards,.telemetry-window-events-grid,.raid-review-guide > ol { grid-template-columns: minmax(0,1fr); } }
+@media(max-width:480px) { .telemetry-window-form { grid-template-columns: minmax(0,1fr); } .telemetry-window-presets > button { flex: 1 1 40%; } }
+@media print { .telemetry-window-form,.telemetry-window-presets,.telemetry-window-help,.telemetry-window-status,.telemetry-window button,.telemetry-window summary { display: none !important; } .telemetry-window::details-content,.telemetry-window-body > details::details-content { display: block !important; content-visibility: visible !important; } .telemetry-window-cards,.telemetry-window-events-grid { display: block; } .telemetry-window-cards article { break-inside: avoid; margin-block: 1rem; } .telemetry-window-events ol { max-height: none; overflow: visible; } .telemetry-window,.telemetry-window-cards article,.telemetry-window-body > details { color: black !important; background: white !important; border-color: #777 !important; } }
