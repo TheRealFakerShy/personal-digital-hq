@@ -1410,13 +1410,13 @@ html[data-motion="enhanced"] .contact-aperture { transform: scale(calc(0.94 + va
 .kopi-screen-link { display:block; position:relative; color:inherit; }
 .kopi-screen-zoom { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.8rem; color:var(--kopi-muted); font-size:.875rem; }
 .kopi-screen-zoom b { color:var(--kopi-gold); font-size:1.25rem; }
-.kopi-lightbox { width:min(94vw,96rem); max-width:94vw; max-height:94svh; margin:auto; padding:1rem; border:1px solid var(--kopi-rule); color:var(--kopi-ink); background:var(--kopi-paper); }
+.kopi-lightbox { width:min(94vw,96rem); max-width:94vw; max-height:94svh; margin:auto; padding:1rem; border:1px solid var(--kopi-rule,var(--line-strong)); color:var(--kopi-ink,var(--text)); background:var(--kopi-paper,var(--canvas)); }
 .kopi-lightbox::backdrop { background:#080a0deb; }
 .kopi-lightbox img { display:block; width:100%; height:auto; }
-.kopi-lightbox__toolbar { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1rem; font-size:1rem; }
+.kopi-lightbox__toolbar { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1rem; padding-block:.5rem; font-size:1rem; position:sticky; top:0; z-index:1; background:var(--kopi-paper,var(--canvas)); }
 .kopi-lightbox__toolbar a { color:inherit; text-decoration:underline; }
 .kopi-lightbox__toolbar button { padding:.65rem 1rem; font:inherit; color:inherit; background:transparent; border:1px solid currentColor; cursor:pointer; }
-.kopi-lightbox__toolbar button:focus-visible { outline:3px solid var(--kopi-gold); outline-offset:3px; }
+.kopi-lightbox__toolbar button:focus-visible { outline:3px solid var(--kopi-gold,var(--focus)); outline-offset:3px; }
 @media (max-width:900px) { .about-background__columns { grid-template-columns:1fr; } .kopi-contribution ol,.kopi-lineage { grid-template-columns:1fr; } .kopi-contribution li { border-right:0; border-bottom:1px solid var(--line); padding:1.75rem 0; } .kopi-contribution li:last-child { border-bottom:0; } }
 .pillar-thread__link { display:inline-flex; align-items:center; gap:.75rem; margin-top:1.5rem; padding-bottom:.45rem; border-bottom:1px solid var(--pillar-accent); color:var(--pillar-accent); font:700 .875rem/1 var(--font-mono); letter-spacing:.08em; text-transform:uppercase; }
 .pillar-thread__link span { transition:transform .2s ease; }
