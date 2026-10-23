@@ -1,3 +1,4 @@
+import { EvidenceEntry } from "@/components/work/evidence-entry";
 import { CaseMaterials } from "@/components/work/case-materials";
 import { KopiProcess } from "@/components/work/kopi-process";
 import {CaseConnections} from "@/components/work/case-connections";
@@ -38,6 +39,7 @@ export function KopiCaseStudy({ content }: { content: KopiCaseContent }) {
       </section>
 
       <KopiProcess locale={content.locale} />
+      <EvidenceEntry locale={content.locale}/>
       <PrototypeViewer locale={content.locale} />
 
       <section className="kopi-lessons" data-motion-scene="section" aria-labelledby="kopi-lessons-heading">

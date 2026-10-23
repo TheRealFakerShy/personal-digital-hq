@@ -1,9 +1,58 @@
 import type { Locale } from "@/lib/site";
 
 type NoteCopy = { category: string; title: string; deck: string; facts: readonly [string, string, string]; paragraphs: readonly string[]; takeaway: string; nextLabel: string };
-export type LifeNote = { slug: string; date: string; keywords?: string; motif: "market" | "walk" | "kitchen" | "tower" | "interface" | "air" | "tools" | "race" | "practice" | "handoff" | "cities" | "brief"; href: string; en: NoteCopy; zh: NoteCopy };
+export type LifeNote = { slug: string; date: string; keywords?: string; motif: "questions" | "market" | "walk" | "kitchen" | "tower" | "interface" | "air" | "tools" | "race" | "practice" | "handoff" | "cities" | "brief"; href: string; en: NoteCopy; zh: NoteCopy };
 
 const notes: readonly LifeNote[] = [
+{
+  "slug": "ask-what-the-data-can-answer",
+  "date": "2026-10-23",
+  "motif": "questions",
+  "href": "/life/notes/ask-what-the-data-can-answer",
+  "keywords": "Kopi NUS BMS5212 framing evidence questions data granularity 问题 证据 粒度 数据 复盘 新加坡",
+  "en": {
+    "category": "Life / Returning to a project",
+    "title": "Ask what the data can answer.",
+    "deck": "After the Kopi presentation, I returned to the three management questions behind our three screens.",
+    "facts": [
+      "September 2026 / Kopi & Co",
+      "October / Individual reflection",
+      "A question before a recommendation"
+    ],
+    "paragraphs": [
+      "The Kopi & Co exercise began with a very definite brief: a fictional COO, forty minutes, three decisions and exactly three screens. I liked having something concrete to build. There was also a question to ask before filling each part of the interface: did the records contain what that decision would require?",
+      "In my early individual branch, one row described an outlet over a week. That made comparisons between outlets possible. If waste looked unusual, I could identify somewhere worth investigating. A product decision needed another level of detail: which products, with what sales, waste and margins?",
+      "Labour raised a similar question. Weekly hours and an efficiency gap could help begin a discussion. To build a workable roster, I would also need to know when demand arrived, who was available, which skills were required and what service coverage had to be maintained. The next useful question became much more specific.",
+      "At the 7 September presentation, I explained why outlet-level waste could not establish which product line to pull. Our team had built a fuller demonstration using synthetic product records. My separate branch kept its original data scope. Looking back, I want to keep the purpose and provenance of those versions easy to follow.",
+      "For my October individual reflection, I returned to the experience using framing and reframing. Prioritising an investigation, specifying the evidence for an intervention, and demonstrating a future workflow are different tasks. Writing those alternatives down helped me see what a satisfactory answer would look like in each case.",
+      "I also remembered the smaller audit questions. A complaint percentage could look dramatic because its starting rate was low. A priority change could leave the shortlist unchanged if no outlet triggered the relevant rule. Asking why the display looked that way was part of understanding the result.",
+      "If I began the sprint again, I would write down the three decisions and the evidence each needs before building. Then I would separate the useful next action from the questions that still need an answer. Sometimes a shorter, more precise list gives the following conversation a better place to begin."
+    ],
+    "takeaway": "Ask which missing information could change the next action.",
+    "nextLabel": "Try the evidence preparation studio"
+  },
+  "zh": {
+    "category": "生活 / 演示之后，再看一遍",
+    "title": "先问，这些数据能回答什么。",
+    "deck": "Kopi 演示之后，我又回到三屏界面背后的三个管理问题。",
+    "facts": [
+      "2026 年 9 月 / Kopi & Co",
+      "10 月 / 个人课程复盘",
+      "先问清楚，再提出建议"
+    ],
+    "paragraphs": [
+      "Kopi & Co 的课程任务一开始就很具体：一位虚构的 COO、四十分钟、三个决定，而且恰好要做三屏。我很喜欢这种有明确东西可以动手做的项目。只是每一屏开始填内容之前，还有一件事值得先想清楚：这些记录里，有没有作出那个决定所需的信息？",
+      "我早期个人分支的数据，一行代表一家门店的一周。有了这些数据，可以比较门店，也可以找出浪费表现异常、值得去查的地方。要进一步谈具体产品，就得继续问：是哪款产品，销量、浪费和利润率分别怎样？",
+      "人力也是类似的问题。周度工时和效率差距，能让讨论有一个起点。真正安排班次时，还得知道需求集中在哪些时段、谁能到岗、需要什么技能，以及服务至少要怎样保障。沿着这些条件问下去，下一步需要补什么，就具体了很多。",
+      "9 月 7 日演示时，我解释过为什么不能从门店层面的浪费，直接判断应该撤掉哪条产品线。小组用合成产品记录做出了更完整的演示，我自己的分支则保留了最初的数据范围。现在回看，我仍然想把两版各自用来做什么、材料来自哪里，交代清楚。",
+      "10 月写个人复盘，我又用问题框定与重构的方法，把这段经历重新想了一遍。优先调查哪里、采取措施前还要知道什么，以及怎样演示未来的工作流程，会把人带向不同的答案。把几种问法写下来，才更容易看清各自需要完成什么。",
+      "也会想起一些看起来很小的检查。投诉百分比可能因为起点很低，显得格外夸张；改了优先级，如果没有门店触发对应规则，名单也可能不变。多问一句为什么会显示成这样，也是把结果真正看明白的一部分。",
+      "如果重新开始那次冲刺，我想先把三个决定写下来，再逐项看看需要哪些材料。现有信息能支持的下一步先做起来，还缺的就继续问具体。有时，一张更短、更准确的清单，就能让后面的讨论更好推进。"
+    ],
+    "takeaway": "先问：补上哪条信息，可能改变下一步行动？",
+    "nextLabel": "去证据准备台，亲手试一次"
+  }
+},
 {
   "slug": "bugis-beyond-the-price",
   "date": "2026-10-23",
@@ -380,5 +429,5 @@ export const lifeNotes = [...notes].sort((a,b)=>b.date.localeCompare(a.date));
 export const noteFor = (slug: string) => lifeNotes.find(note => note.slug === slug);
 export function noteDate(date: string, locale: Locale) { return new Intl.DateTimeFormat(locale === "zh" ? "zh-CN" : "en-GB", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(`${date}T12:00:00Z`)); }
 export function noteNext(note: LifeNote) {
-  return ({market:"/work/negotiation",walk:"/life/notes/a-small-kitchen-plan",kitchen:"/life/notes/one-centimetre-short",tower:"/life/play",interface:"/work#decision-notebook",air:"/life",tools:"/life",race:"/formula-1",practice:"/gaming/raid-desk",handoff:"/work/requirements-to-rules",cities:"/life/city-observatory",brief:"/gaming/art-notebook"} as const)[note.motif];
+  return ({questions:"/work/evidence-studio",market:"/work/negotiation",walk:"/life/notes/a-small-kitchen-plan",kitchen:"/life/notes/one-centimetre-short",tower:"/life/play",interface:"/work#decision-notebook",air:"/life",tools:"/life",race:"/formula-1",practice:"/gaming/raid-desk",handoff:"/work/requirements-to-rules",cities:"/life/city-observatory",brief:"/gaming/art-notebook"} as const)[note.motif];
 }
