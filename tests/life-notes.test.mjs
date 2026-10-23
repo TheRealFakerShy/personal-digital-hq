@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-const slugs=['bugis-beyond-the-price','giving-an-idea-a-shape','singapore-on-foot','a-small-kitchen-plan','one-centimetre-short','interfaces-worth-using','a-grey-sky-and-a-longer-question','small-tools-from-familiar-interests','after-the-chequered-flag','the-next-pull','what-a-handoff-needs','one-moment-different-cities'];
+const slugs=['ask-what-the-data-can-answer','bugis-beyond-the-price','giving-an-idea-a-shape','singapore-on-foot','a-small-kitchen-plan','one-centimetre-short','interfaces-worth-using','a-grey-sky-and-a-longer-question','small-tools-from-familiar-interests','after-the-chequered-flag','the-next-pull','what-a-handoff-needs','one-moment-different-cities'];
 // Every card actually featured at Home must resolve and remain in the complete index.
 const featuredCount=4;
 test('Life notes and original game have complete static bilingual editions and discovery',async()=>{

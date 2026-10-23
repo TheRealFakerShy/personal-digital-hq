@@ -10,6 +10,7 @@ export type NavigationEntry = { id: string; href: string; title: string; detail:
 export function navigationEntries(locale: Locale): NavigationEntry[] {
   const zh = locale === "zh", other = zh ? "en" : "zh", prefix = zh ? "/zh" : "";
   const entries: NavigationEntry[] = [
+    {id:"evidence-studio",href:`${prefix}/work/evidence-studio`,title:zh?"证据准备台":"Evidence preparation studio",detail:zh?"从 Kopi 个人复盘，走到两步提问与版本对照":"A Kopi reflection, two-stage questions and version comparison",category:zh?"案例与工具":"Case & tool",keywords:"Kopi NUS BMS5212 evidence framing IWIK 证据 粒度 提问 决策 准备",featured:true},
     {id:"singapore-chapter",href:`${prefix}/life/singapore`,title:zh?"在新加坡，慢慢写下这一年。":"Singapore, in several chapters.",detail:zh?"2026 年的课堂、项目、Bugis 与日常":"NUS, projects, Bugis and everyday life in 2026",category:zh?"年度专题":"2026 chapter",keywords:"Singapore NUS 2026 Bugis 新加坡 国大 生活 课堂",featured:true},
     {id:"negotiation",href:`${prefix}/work/negotiation`,title:zh?"El-Tek 课堂谈判复盘":"The El-Tek negotiation reflection",detail:zh?"卖方小组、备选方案与条件组合":"A seller team, its fallback and complete offers",category:zh?"案例":"Case",keywords:"NUS BMS5413 BATNA negotiation 谈判 复盘 备选方案"},
     ...companionTerms.map(term=>({id:`term-${term.id}`,href:`${prefix}/${term.topic}#term-${term.id}`,title:term[locale].title,detail:term.original,category:zh?"阅读小词典":"Reading companion",keywords:term.keywords})),
