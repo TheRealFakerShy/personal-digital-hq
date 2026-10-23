@@ -6,7 +6,7 @@ import { parseTrailNotes, changeTrailNote, clearTrailNotes, trailWorkbookKey } f
 import { readingItem } from "../../lib/reading-catalogue";
 import { navigationEntries } from "../../lib/quick-navigation";
 
-test('@logic guided routes resolve all twenty-four stops in both languages and reject ambiguous route state',()=>{
+test('@logic guided routes resolve all registered stops in both languages and reject ambiguous route state',()=>{
  expect(Object.keys(fieldTrailGuides).sort()).toEqual(fieldReadingTrails.map(t=>t.id).sort());
  for(const trail of fieldReadingTrails){expect(trail.stops).toHaveLength(3);expect(fieldTrailGuides[trail.id].stops).toHaveLength(3);
  for(const locale of ['en','zh'] as const){for(let i=0;i<3;i++){const href=fieldTrailHref(trail.id,i,locale)!,url=new URL(href,'https://www.ronaldoli.com');expect(activeFieldTrail(url.search,url.pathname,locale)).toMatchObject({index:i,trail:{id:trail.id}});expect(url.hash).toBe(new URL(readingItem(trail.stops[i].id)!.path,'https://www.ronaldoli.com').hash);expect(fieldTrailGuides[trail.id].stops[i][locale]).toHaveLength(3);expect(fieldTrailGuides[trail.id].stops[i][locale].every(s=>s.trim().length>0)).toBe(true);expect(activeFieldTrail(url.search,'/contact',locale)).toBeNull();}
