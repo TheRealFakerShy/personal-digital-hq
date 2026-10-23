@@ -17,6 +17,7 @@ import "@/styles/city-creative.css";
 import "@/styles/city-observatory.css";
 import "@/styles/worldwide-reading.css";
 import "@/styles/shared-replay.css";
+import "@/styles/telemetry-window.css";
 import "@/styles/systems-fieldbook.css";
 import "@/styles/case-desks.css";
 import "@/styles/urban-notebook.css";

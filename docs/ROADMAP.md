@@ -3,7 +3,7 @@
 
 ## Current programme — 23 October 2026
 
-PR #47 is merged at `f6e15e9e89243`. This batch deepens the existing city-systems case with an exhaustive weighted-cost bike allocation desk, grouped Pareto points, exact relocation-price thresholds, endpoint ties, load-back into the existing stations and a complete CSV. It adds present-day reading questions to the greenway, Citi Bike and Cherry Street source discussions. See `BIKE_OBJECTIVE_AND_SOURCE_REVIEW.md`. A fresh production build, 95 applicable static checks and 86 browser-free logic checks pass. Actual supported Chrome QA covers editing, presets, allocation load-back, download and six bilingual/theme/width samples with the native 125% reading setting.
+PR #48 is merged at `ddf993aa16e26`. This batch deepens the F1 data studio and historical lap explorer with time-weighted interval analysis, explicit sample coverage, brake-run inspection and source-sample replay seeking, plus a CSV evidence audit. Gaming gains a four-step log review linked to the approved character profile, preparation desk and field note. See `TELEMETRY_INTERVALS_AND_LOG_REVIEW.md`. The fresh build, 97 applicable static checks and 90 logic/service checks pass. Actual Chrome QA covers both F1 contexts across six bilingual/theme/viewport samples and Gaming at 390/2048; CSV download retrieval remains unverified in the browser bridge, with format/content checks passing.
 
 Two tracks continue together:
 
@@ -14,7 +14,7 @@ Two tracks continue together:
 
 Additional priorities: broaden static-preview checks to real devices, the full enlarged-text/theme matrix, route workbooks, both original games and media playback; verify calendar import and offline printing from PR #43; enrich approved Work source material and preserve clear dates/statuses in F1 data views. No paid or public infrastructure is provisioned in this batch.
 
-Bike objectives/source review: `BIKE_OBJECTIVE_AND_SOURCE_REVIEW.md`. Layout/static preview: `EDITORIAL_LAYOUT_AND_STATIC_PREVIEW.md`. Guided routes/chapters: `GUIDED_ROUTES_AND_CHAPTERS.md`. Reading/project/mail update: `READING_COMPANION_AND_MAIL.md`. Account/media/play: `ACCOUNT_MEDIA_AND_PLAY.md`. Account/raid: `COMMUNITY_AND_RAID_DESK.md`. Portable data: `PORTABLE_WORKSPACE.md`. Decisions/feeds: `DECISION_JOURNAL_AND_FEEDS.md`. Resource/horizon models: `RESOURCE_SCHEDULING_AND_HORIZONS.md`. Sessions/offline notes: `FISHING_SESSIONS_AND_OFFLINE_NOTES.md`. Kopi provenance: `DECISION_THEATRE.md`. Historical sections below are retained as history, not a current completion checklist.
+Telemetry/log review: `TELEMETRY_INTERVALS_AND_LOG_REVIEW.md`. Bike objectives/source review: `BIKE_OBJECTIVE_AND_SOURCE_REVIEW.md`. Layout/static preview: `EDITORIAL_LAYOUT_AND_STATIC_PREVIEW.md`. Guided routes/chapters: `GUIDED_ROUTES_AND_CHAPTERS.md`. Reading/project/mail update: `READING_COMPANION_AND_MAIL.md`. Account/media/play: `ACCOUNT_MEDIA_AND_PLAY.md`. Account/raid: `COMMUNITY_AND_RAID_DESK.md`. Portable data: `PORTABLE_WORKSPACE.md`. Decisions/feeds: `DECISION_JOURNAL_AND_FEEDS.md`. Resource/horizon models: `RESOURCE_SCHEDULING_AND_HORIZONS.md`. Sessions/offline notes: `FISHING_SESSIONS_AND_OFFLINE_NOTES.md`. Kopi provenance: `DECISION_THEATRE.md`. Historical sections below are retained as history, not a current completion checklist.
 
 
 The roadmap is outcome-based. Dates are intentionally omitted until scope and available time are clear.
