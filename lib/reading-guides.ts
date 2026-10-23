@@ -1,6 +1,15 @@
 import type { Locale } from "@/lib/site";
 
 export const readingGuides = {
+  "brand-play": [
+    ["brand-section-1","First encounter","第一次接触"],
+    ["brand-section-2","Product portfolio","产品组合"],
+    ["brand-section-3","Race-weekend experience","比赛周末活动"],
+    ["brand-section-4","Brand fit","联名的吸引力"],
+    ["brand-section-5","Back to product work","回到产品问题"],
+    ["participation-title","Participation studio","参与路径设计台"],
+    ["brand-sources-title","Original work & sources","原作与资料"],
+  ],
   service: [
     ["service-concept-title", "The proposal", "服务构想"],
     ["service-contribution-title", "My chapter", "个人章节"],

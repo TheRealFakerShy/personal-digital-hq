@@ -23,6 +23,8 @@ export function QuickNavigator({ locale }: { locale: Locale }) {
   useEffect(() => {
     const handler = (event: KeyboardEvent) => {
       if (event.isComposing || event.altKey || !(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== "k") return;
+      const otherDialog=document.querySelector("dialog[open]");
+      if(otherDialog&&otherDialog!==dialog.current)return;
       const target = event.target;
       if (target instanceof HTMLElement && target.closest('input, textarea, [contenteditable="true"]') && !dialog.current?.contains(target)) return;
       if (show()) event.preventDefault();

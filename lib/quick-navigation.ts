@@ -10,6 +10,7 @@ export type NavigationEntry = { id: string; href: string; title: string; detail:
 export function navigationEntries(locale: Locale): NavigationEntry[] {
   const zh = locale === "zh", other = zh ? "en" : "zh", prefix = zh ? "/zh" : "";
   const entries: NavigationEntry[] = [
+    {id:"brand-play",href:`${prefix}/work/from-grid-to-bricks`,title:zh?"从发车格，到积木桌":"From grid to bricks",detail:zh?"F1 × 乐高的品牌分析与参与路径设计台":"An F1 × LEGO brand study and a participation studio",category:zh?"个人项目":"Individual study",keywords:"LEGO F1 NUS BMS5513 brand play 乐高 品牌 联名 参与",featured:true},
     {id:"start-sequence",href:`${prefix}/life/start-sequence`,title:zh?"起步时刻":"Start Sequence",detail:zh?"随机等待、抢跑判定与五回合记录":"Random waits, false starts and five-round records",category:zh?"原创小游戏":"Original game",keywords:"start reaction lights racing game 起步 熄灯 抢跑 反应 赛车 小游戏",featured:true},
     {id:"greenway-gallery",href:`${prefix}/work/urban-systems#greenway-gallery-title`,title:zh?"绿道研究原图展陈":"Greenway original figures",detail:zh?"需求、成本与表现、决策敏感性；三张原图与中文导读":"Needs, cost–performance and decision sensitivity; three original figures",category:zh?"原作展陈":"Source gallery",keywords:"greenway original Pareto figure gallery 绿道 原作 图表 帕累托 需求 敏感性"},
     {id:"evidence-studio",href:`${prefix}/work/evidence-studio`,title:zh?"证据准备台":"Evidence preparation studio",detail:zh?"从 Kopi 个人复盘，走到两步提问与版本对照":"A Kopi reflection, two-stage questions and version comparison",category:zh?"案例与工具":"Case & tool",keywords:"Kopi NUS BMS5212 evidence framing IWIK 证据 粒度 提问 决策 准备",featured:true},

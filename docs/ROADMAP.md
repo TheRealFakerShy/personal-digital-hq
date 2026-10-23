@@ -352,3 +352,13 @@ Continue original-source enrichment and the existing exhibit programme. These ne
 - [ ] Owner preview, squash-merge and production revision verification.
 
 Next: continue exhibiting suitable original case material beside its interactive tools; add a selected original Singapore photo sequence when the owner supplies public-safe photographs, captions and approximate dates. Keep auditing existing bilingual layouts and small-screen reading. Complete Start Sequence's real-device timed-round verification separately; the cloud timing guard limitation remains documented. The account/provider/Beijing filing decision continues on its existing track.
+
+### Independent site atlas and F1 × LEGO — 24 October 2026
+
+- [x] An independent editorial atlas across seven chapters, alongside existing navigation, with responsive layouts, native directory fallback, modal keyboard handling and search-dialog coordination.
+- [x] A bilingual individual Product & Brand Management case, original block artwork, three-route participation studio and official-source context.
+- [x] Discovery across Work, F1, Singapore, search, reading, discussion and sitemap; a ninth guided reading route with full workbook prompts.
+- [x] Existing-content quality: inventory-derived route counts, updated game-room wording, new chapter anchors and Chinese editorial review.
+- [ ] Owner review, squash-merge and production revision verification.
+
+Continue the original-source exhibit programme and the cross-project reading paths. Selected original Singapore photographs can add the next visual layer when available; the present batch is complete with existing approved material and original diagrams. Keep account hosting/provider/Beijing filing choices on their existing track, and complete the separately documented Start Sequence real-device timing check before claiming that verification.
