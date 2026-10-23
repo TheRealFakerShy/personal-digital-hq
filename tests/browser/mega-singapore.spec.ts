@@ -27,7 +27,7 @@ for(const prefix of ['', '/zh'])test(`Mega disclosures support focus, Escape, si
  const filters=page.locator('.singapore-filters button');await filters.last().click();await expect(page.locator('.singapore-scene:visible')).toHaveCount(1);await filters.first().click();await expect(page.locator('.singapore-scene:visible')).toHaveCount(5);
 });
 test('Fine-pointer hover opens the navigation and travelling into the panel preserves it',async({page})=>{
- await page.goto('/work');await page.locator('.mega-item').first().hover();const detail=page.locator('[data-mega="work"]');await expect(detail).toHaveAttribute('open','');await detail.locator('.mega-panel .mega-title').hover();await expect(detail).toHaveAttribute('open','');await page.locator('main h1').hover();await expect(detail).not.toHaveAttribute('open','');
+ await page.goto('/work');await page.locator('.mega-item').first().hover();const detail=page.locator('[data-mega="work"]');await expect(detail).toHaveAttribute('open','');await detail.locator('.mega-panel .mega-title').hover();await expect(detail).toHaveAttribute('open','');await page.locator('.site-header .brand').hover();await expect(detail).not.toHaveAttribute('open','');
 });
 test('Native disclosure links and all Singapore chapters remain readable without JavaScript',async({browser})=>{
  const context=await browser.newContext({javaScriptEnabled:false});const page=await context.newPage();await page.goto('/zh/life/singapore');const menu=page.locator('[data-mega="life"]');await menu.locator('summary').click();await expect(menu.locator('.mega-panel')).toBeVisible();await expect(page.locator('.singapore-scene')).toHaveCount(5);await expect(page.locator('.singapore-filters button').first()).toBeDisabled();await context.close();
