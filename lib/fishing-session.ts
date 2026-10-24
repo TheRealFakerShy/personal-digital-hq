@@ -29,13 +29,15 @@ export function planFishingSession(input: FishingSession): SessionPlan {
   const windows = config.fish.map(id => ({ fish: id, values: sessionWindows(windowFish.find(fish => fish.id === id)!, config.start, end) }));
   return scheduleFishingWindows(config, windows);
 }
-export function scheduleFishingWindows(input: FishingSession, candidates: {fish:number;values:FishingWindow[]}[]): SessionPlan {
+export function scheduleFishingWindows(input: FishingSession, candidates: {fish:number;values:FishingWindow[]}[], readyAt?: number): SessionPlan {
   const config = cleanFishingSession(input); if (!config) throw new RangeError("Invalid fishing session");
   const end = config.start + config.hours * 3600000, attempt = config.attempt * 60000, buffer = config.buffer * 60000;
+  const ready=readyAt===undefined?config.start:readyAt;
+  if(!Number.isInteger(ready)||ready<config.start||ready>end||ready%60000)throw new RangeError("Invalid ready time");
   if (!Array.isArray(candidates) || candidates.length !== config.fish.length || new Set(candidates.map(row=>row.fish)).size !== candidates.length || candidates.some(row=>!config.fish.includes(row.fish) || !Array.isArray(row.values) || row.values.length>128 || row.values.some(value=>!Number.isFinite(value.start)||!Number.isFinite(value.end)||value.start<config.start||value.end>end||value.end<=value.start))) throw new RangeError("Invalid candidate windows");
   const windows = config.fish.map(id=>({fish:id,values:[...candidates.find(row=>row.fish===id)!.values].sort((a,b)=>a.start-b.start||a.end-b.end)}));
   type State = { finish: number; visits: SessionVisit[] };
-  const states = new Map<number, State>([[0, { finish: config.start, visits: [] }]]);
+  const states = new Map<number, State>([[0, { finish: ready, visits: [] }]]);
   const key = (state: State) => state.visits.map(visit => String(visit.fish).padStart(8, "0")).join("-");
   for (let mask = 0; mask < 1 << windows.length; mask++) {
     const previous = states.get(mask); if (!previous) continue;
@@ -50,7 +52,7 @@ export function scheduleFishingWindows(input: FishingSession, candidates: {fish:
     });
   }
   const eligible = [...states.values()].filter(state => config.required === null || state.visits.some(visit => visit.fish === config.required)).sort((a,b) => b.visits.length - a.visits.length || a.finish - b.finish || key(a).localeCompare(key(b))), best = eligible[0];
-  return { config, windows, visits: best?.visits ?? [], finish: best?.finish ?? config.start, feasible: !!best };
+  return { config, windows, visits: best?.visits ?? [], finish: best?.finish ?? ready, feasible: !!best };
 }
 export function fishingSessionLink(value: FishingSession) {
   const state = cleanFishingSession(value); if (!state) throw new RangeError("Invalid fishing session");
