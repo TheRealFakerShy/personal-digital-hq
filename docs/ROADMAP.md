@@ -1,5 +1,11 @@
 # Roadmap
 
+## Current batch — F1 sector phase and fishing-session sensitivity / 25 October 2026
+
+PR #62 is confirmed in production at `13b214cb053d`. This batch deepens the two interest tools already published: F1 sector-time comparisons retain original sampling times and expose observed brake transitions; FF14 session sensitivity compares arrival/preparation under a fixed original deadline. Both reuse existing datasets and add auditable CSVs without a new API or backend. See `SECTOR_PHASE_AND_SESSION_SENSITIVITY.md` for definitions and verification limits.
+
+Continue improving source-backed content, navigation, language and responsive layouts across all pillars. Keep current-publication dates distinct from historical source dates; personal fishing progress stays at its last confirmed record. The original-work programme, pending submitted Google A2 source, unfinished-group-work boundary and backend decisions remain unchanged. Checked squash merges are authorized; branch deletion remains manual.
+
 ## Current batch — Negotiation Rehearsal / 24 October 2026
 
 PR #61 is confirmed in production at `875d8307401f`. This batch deepens an existing NUS thread with a bilingual three-scenario negotiation rehearsal, chronological questions/proposals and a complete model review. The El-Tek case gains native chapter navigation and concrete follow-up questions; source, model workbench, new rehearsal and Bugis remain distinct, connected experiences. See `NEGOTIATION_REHEARSAL.md` for model rules, provenance and validation limits.
