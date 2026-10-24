@@ -1,3 +1,4 @@
+import {exhibitionStudies} from "../../lib/exhibition-studies";
 import {test,expect} from '@playwright/test';
 import {exhibitionPieces,exhibitionRooms,exhibitionDefault,exhibitionSequence,chooseExhibitionPiece,stepExhibition,exhibitionHash,parseExhibitionHash,comparisonQuestion} from '../../lib/exhibition';
 import {readingItem} from '../../lib/reading-catalogue';
@@ -29,4 +30,9 @@ for(const prefix of ['', '/zh'])test(`Exhibition filters, keyboard selection, pa
 test('A shared comparison restores both pieces and native disclosures remain usable without scripts',async({page,browser})=>{
  const state={piece:'moonlit-catfish',pair:'greenway-needs-to-goals',view:'compare' as const};await page.goto('/zh/exhibition'+exhibitionHash(state));await expect(page.locator('.exhibition-comparison select')).toHaveValue(state.pair);await expect(page.locator('.exhibition-piece-rail [data-piece="moonlit-catfish"]')).toHaveAttribute('aria-pressed','true');
  const context=await browser.newContext({javaScriptEnabled:false});const plain=await context.newPage();await plain.goto('/zh/exhibition');await expect(plain.locator('.exhibit-piece')).toHaveCount(9);await plain.locator('#piece-moonlit-catfish > summary').click();await expect(plain.locator('#piece-moonlit-catfish')).toHaveAttribute('open','');await expect(plain.locator('#piece-moonlit-catfish .exhibit-case-link')).toBeVisible();await context.close();
+});
+
+test('@logic every exhibition piece has three independently localised close readings',()=>{
+ expect(Object.keys(exhibitionStudies).sort()).toEqual(exhibitionPieces.map(p=>p.id).sort());
+ for(const piece of exhibitionPieces)for(const locale of ['en','zh'] as const){const notes=exhibitionStudies[piece.id][locale];expect(notes).toHaveLength(3);expect(new Set(notes.map(n=>n[0])).size).toBe(3);expect(notes.every(n=>n.every(s=>s.trim().length>0))).toBe(true);}
 });
