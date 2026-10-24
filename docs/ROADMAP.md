@@ -1,5 +1,11 @@
 # Roadmap
 
+## Current batch — project routes and October NUS note / 24 October 2026
+
+PR #60 is confirmed in production at `7b1293aa8e9e`. The next batch upgrades the existing Work entry section to nine bilingual project routes, connecting source context, process and a concrete practice. A question filter, bilingual search, native route anchors and compact master/detail presentation deepen the original-to-tool programme without adding another Work chapter. A new reflection on the owner's 22 October NUS guest-speaker participation joins Life and Singapore after checking the current transcript. See `PROJECT_ROUTES_AND_OCTOBER_NOTE.md` for provenance, route scope and validation limits.
+
+Continue enriching the project-to-practice reading paths and testing existing modules, with native bilingual editing. Future Singapore visual work can use public-safe original photographs when supplied; Google A2 still needs its actual submitted final before a source-based case adaptation. Preserve the unfinished-group-work boundary, pending backend decisions, authorized checked squash merges and owner-managed branch cleanup.
+
 
 ## Current batch — original-work exhibition / 24 October 2026
 

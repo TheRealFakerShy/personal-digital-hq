@@ -1,9 +1,36 @@
 import type { Locale } from "@/lib/site";
 
 type NoteCopy = { category: string; title: string; deck: string; facts: readonly [string, string, string]; paragraphs: readonly string[]; takeaway: string; nextLabel: string };
-export type LifeNote = { slug: string; date: string; keywords?: string; motif: "conversation" | "questions" | "market" | "walk" | "kitchen" | "tower" | "interface" | "air" | "tools" | "race" | "practice" | "handoff" | "cities" | "brief"; href: string; en: NoteCopy; zh: NoteCopy };
+export type LifeNote = { slug: string; date: string; keywords?: string; nextPath?: string; motif: "conversation" | "questions" | "market" | "walk" | "kitchen" | "tower" | "interface" | "air" | "tools" | "race" | "practice" | "handoff" | "cities" | "brief"; href: string; en: NoteCopy; zh: NoteCopy };
 
 const notes: readonly LifeNote[] = [
+{
+  slug: "what-to-build-with-stronger-tools", date: "2026-10-24", motif: "tools", nextPath: "/work#work-case-connections-title",
+  href: "/life/notes/what-to-build-with-stronger-tools", keywords: "NUS AI creativity capability October professional value 创造力 能力 工具 课堂 十月 新加坡",
+  en: { category: "Singapore / A question about making", title: "What do I want to build with stronger tools?",
+    deck: "Two questions from a NUS guest-speaker session on 22 October, revisited while continuing this website.",
+    facts: ["22 October 2026 / NUS", "Creativity, capability and professional value", "A reflection written on 24 October"],
+    paragraphs: [
+      "In a NUS guest-speaker session on 22 October, we were asked what defines professional value when a job title no longer tells the whole story of what someone can do. I spoke about creativity: coming up with useful ideas, connecting them to a goal and thinking about the value they might create over time.",
+      "I want to keep the useful part of that answer in view. An interesting idea still needs a purpose. What problem does it help with? Who might use it? How would I tell whether the result is worth keeping? Those questions give creativity something concrete to work towards.",
+      "Later in the session, I asked another question. As AI and the baseline capabilities it makes available grow stronger, what happens to the expectations placed on someone entering a field or moving into a different role? I brought it up as an open question. Better tools make more things possible, and they also change what people may expect to see.",
+      "This website gives me a place to explore that tension through something I can actually make. An original project can sit beside an explanation of the choices behind it. A small interactive exercise can let a reader change an assumption and inspect the result. I can keep returning to the question of what each addition helps someone understand or do.",
+      "Kopi gives that question a specific form. A detailed interface invites attention, but the records behind it still determine which decisions it can support. In the greenway work, a diagram becomes more useful when the assumptions and limitations remain close enough to inspect. These are different projects, and both give me a reason to pay attention to the connection between an idea and what it can demonstrate.",
+      "I want to keep building, while getting more deliberate about the next thing to build. For this site, that means giving a visitor a clear way in, something worth trying and a route back to the material behind it. Finishing a feature is one step; returning to see whether it earns its place is another."
+    ], takeaway: "Choose something worth making, then make its value easier to inspect.", nextLabel: "Choose a project route" },
+  zh: { category: "新加坡 / 关于动手做的一点想法", title: "工具更强以后，我想把什么做出来？",
+    deck: "10 月 22 日 NUS 嘉宾分享里的两个问题，放到这个仍在不断生长的网站旁边，再想一遍。",
+    facts: ["2026 年 10 月 22 日 / NUS", "创造力、能力与专业价值", "10 月 24 日回看"],
+    paragraphs: [
+      "10 月 22 日，NUS 的一次嘉宾分享里，我们谈到一个问题：当职位名称已经不能完整说明一个人能做什么时，专业价值从哪里来？我当时说到了创造力：主动产生想法，让想法对实现目标有帮助，也考虑它能不能带来更长远的价值。",
+      "回看这段回答，我想把“有帮助”这件事再想具体一点。一个想法很有意思，还可以继续问：它回应了什么问题？谁会用到？做出来之后，怎样看它值不值得留下？有了这些问题，创造力也就有了可以落脚的地方。",
+      "分享后半段，我又问了另一个问题。如果 AI 越来越强，大家借助工具就能做到的事情越来越多，那么刚进入一个领域、或转向新角色的人，会面对怎样的要求？我把它当作一个开放的问题来问。工具让更多事情成为可能，也会影响别人期待看到什么。",
+      "这个网站，正好让我有一个可以边做边想的地方。项目原作旁边，可以放上当时怎样取舍的说明；一个互动练习，可以让读者改一项假设，自己看结果。每增加一项内容，我也可以继续问：它让人更容易理解了什么，又能用来做什么？",
+      "Kopi 就给了我一个很具体的例子。界面里的内容再丰富，能够支持什么决定，仍然要回到背后的记录。绿道项目换了一个方向，一张关系图，连着假设和局限一起看，才更容易读明白。两个项目各有各的背景，也都让我愿意多检查一步：想法和它实际能说明的事情，联系得够清楚吗？",
+      "我想继续做，也想越来越认真地选择下一件要做的事。放到网站上，就是让来的人容易找到入口，有值得亲手试的东西，也能回到相关材料继续读。把功能做完，是其中一步；过一阵再回来看看它是否有用，也同样值得花心思。"
+    ], takeaway: "选一件值得做的事，再把它的价值做得更具体。", nextLabel: "选一条项目路线，接着看" },
+},
+
 {
   slug: "leave-room-for-the-reply", date: "2026-10-23", motif: "conversation",
   href: "/life/notes/leave-room-for-the-reply", keywords: "NUS leadership listening conversation October 新加坡 领导力 倾听 提问 交流",
@@ -456,6 +483,7 @@ export const lifeNotes = [...notes].sort((a,b)=>b.date.localeCompare(a.date));
 export const noteFor = (slug: string) => lifeNotes.find(note => note.slug === slug);
 export function noteDate(date: string, locale: Locale) { return new Intl.DateTimeFormat(locale === "zh" ? "zh-CN" : "en-GB", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(`${date}T12:00:00Z`)); }
 export function noteNext(note: LifeNote) {
+  if(note.nextPath)return note.nextPath;
   return ({conversation:"/work/negotiation",questions:"/work/evidence-studio",market:"/work/negotiation",walk:"/life/notes/a-small-kitchen-plan",kitchen:"/life/notes/one-centimetre-short",tower:"/life/play",interface:"/work#decision-notebook",air:"/life",tools:"/life",race:"/formula-1",practice:"/gaming/raid-desk",handoff:"/work/requirements-to-rules",cities:"/life/city-observatory",brief:"/gaming/art-notebook"} as const)[note.motif];
 }
 

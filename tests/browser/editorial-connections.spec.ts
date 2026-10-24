@@ -1,4 +1,5 @@
 import {test,expect} from './fixtures';
+import {projectRoutes} from '../../lib/project-routes';
 import cv from '../../lib/cv-pages.json';
 import {cvReadingBlocks} from '../../lib/cv-text';
 
@@ -12,8 +13,8 @@ test('The Chinese CV text view finds a word split by the original PDF line wrapp
   await page.goto('/zh/cv/chinese');await page.locator('.cv-search summary').click();await page.locator('.cv-search input').fill('计算逻辑');await expect(page.locator('.cv-text')).toBeVisible();const profile=page.locator('.cv-text section').first().locator('p').filter({hasText:'具备管理学'});await expect(profile).toContainText('计算逻辑');await expect(profile.locator('mark')).toHaveText('计算逻辑');await expect(page.locator('.cv-search [role=status]')).toContainText('包含关键词的页码：');
 });
 
-for(const prefix of ['', '/zh'])test(`All three work cases connect to the other two, and the overview gives three native entries ${prefix||'en'}`,async({page})=>{
-  const routes=['kopi-and-co','requirements-to-rules','sustainable-education'];await page.goto(prefix+'/work');await expect(page.locator('#work-case-connections .case-connection-grid > a')).toHaveCount(3);
+for(const prefix of ['', '/zh'])test(`All three work cases connect to the other two, and the overview provides the full project navigator ${prefix||'en'}`,async({page})=>{
+  const routes=['kopi-and-co','requirements-to-rules','sustainable-education'];await page.goto(prefix+'/work');await expect(page.locator('#work-case-connections .route-desk-rail > a')).toHaveCount(projectRoutes.length);
   for(const route of routes){await page.goto(prefix+'/work/'+route);const links=page.locator('#work-case-connections .case-connection-grid > a');await expect(links).toHaveCount(2);const hrefs=await links.evaluateAll(nodes=>nodes.map(e=>e.getAttribute('href')));expect(hrefs).toEqual(routes.filter(r=>r!==route).map(r=>prefix+'/work/'+r));await links.first().focus();await expect(links.first()).toBeFocused();}
 });
 
