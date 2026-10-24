@@ -15,6 +15,7 @@ test('@logic selection keeps the comparison distinct and navigation wraps inside
 });
 test('@logic canonical view links round-trip every valid pair, while malformed and unknown settings are rejected',()=>{
  for(const piece of exhibitionPieces)for(const pair of exhibitionPieces)if(piece.id!==pair.id)for(const view of ['single','compare'] as const){const state={piece:piece.id,pair:pair.id,view};expect(parseExhibitionHash(exhibitionHash(state))).toEqual(state);}
+ expect(parseExhibitionHash('#view=compare&with=moonlit-catfish&piece=kopi-monday')).toEqual({piece:'kopi-monday',pair:'moonlit-catfish',view:'compare'});
  for(const p of exhibitionPieces){const parsed=parseExhibitionHash('#piece='+p.id)!;expect(parsed.piece).toBe(p.id);expect(parsed.pair).not.toBe(p.id);}
  for(const bad of ['','#unknown','#piece=bad','#piece=kopi-monday&with=kopi-monday','#piece=kopi-monday&view=bad','#piece=kopi-monday&with=bad','#piece=kopi-monday&piece=kopi-rules','#piece=kopi-monday&view=single&view=compare','#piece=kopi-monday&x=1','#piece='+ 'x'.repeat(251)])expect(parseExhibitionHash(bad)).toBeNull();
 });
