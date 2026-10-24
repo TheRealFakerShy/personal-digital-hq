@@ -1,5 +1,11 @@
 # Roadmap
 
+## Current batch — Negotiation Rehearsal / 24 October 2026
+
+PR #61 is confirmed in production at `875d8307401f`. This batch deepens an existing NUS thread with a bilingual three-scenario negotiation rehearsal, chronological questions/proposals and a complete model review. The El-Tek case gains native chapter navigation and concrete follow-up questions; source, model workbench, new rehearsal and Bugis remain distinct, connected experiences. See `NEGOTIATION_REHEARSAL.md` for model rules, provenance and validation limits.
+
+Continue strengthening existing project narratives and source-to-practice links alongside useful original interactions. Keep the pending Google A2 final-source requirement, unfinished group-work boundary, real-device validation and backend-service decisions in view. No new service cost or account provisioning is introduced; authorized checked squash merges and manual branch cleanup continue.
+
 ## Current batch — project routes and October NUS note / 24 October 2026
 
 PR #60 is confirmed in production at `7b1293aa8e9e`. The next batch upgrades the existing Work entry section to nine bilingual project routes, connecting source context, process and a concrete practice. A question filter, bilingual search, native route anchors and compact master/detail presentation deepen the original-to-tool programme without adding another Work chapter. A new reflection on the owner's 22 October NUS guest-speaker participation joins Life and Singapore after checking the current transcript. See `PROJECT_ROUTES_AND_OCTOBER_NOTE.md` for provenance, route scope and validation limits.
