@@ -32,7 +32,7 @@ test('Singapore hub and negotiation case join both editions, unique headings, di
   const explore=await readFile(`out${prefix}/explore.html`,'utf8');assert.ok(explore.includes(`href="${prefix}${path}"`));
  }
  for(const prefix of ['', '/zh']){
-  const hub=await readFile(`out${prefix}/life/singapore.html`,'utf8');assert.equal((hub.match(/class="singapore-scene"/g)||[]).length,9);assert.equal((hub.match(/aria-pressed="(?:true|false)"/g)||[]).length>=4,true);
+  const hub=await readFile(`out${prefix}/life/singapore.html`,'utf8');assert.equal((hub.match(/class="singapore-scene"/g)||[]).length,10);assert.equal((hub.match(/aria-pressed="(?:true|false)"/g)||[]).length>=4,true);
   const note=await readFile(`out${prefix}/life/notes/bugis-beyond-the-price.html`,'utf8');assert.match(note,/2026/);assert.match(note,/20/);
   const work=await readFile(`out${prefix}/work/negotiation.html`,'utf8');assert.match(work,/BMS5413/);assert.match(work,/虚构|fictional/);assert.match(work,/三人|three-person/);
  }

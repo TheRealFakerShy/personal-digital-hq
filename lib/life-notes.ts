@@ -5,6 +5,57 @@ export type LifeNote = { slug: string; date: string; keywords?: string; nextPath
 
 const notes: readonly LifeNote[] = [
 {
+  "slug": "old-projects-new-questions",
+  "date": "2026-10-25",
+  "motif": "questions",
+  "href": "/life/notes/old-projects-new-questions",
+  "nextPath": "/work/project-comparison",
+  "keywords": "Cornell Ithaca NUS Singapore greenway bike portfolio methods comparison 康奈尔 伊萨卡 新加坡 国大 绿道 单车 项目 对读 方法",
+  "en": {
+    "category": "Singapore / Returning to earlier work",
+    "title": "Returning to Ithaca’s coursework from Singapore.",
+    "deck": "A greenway, a bike model and a new set of management questions. A present-day reading of projects from different stages of my education.",
+    "facts": [
+      "A reflection written in October 2026",
+      "Cornell coursework / 2022–2023",
+      "NUS projects / 2026"
+    ],
+    "paragraphs": [
+      "Studying management in Singapore gives me another place from which to read my earlier systems-engineering work. Bringing those projects into this website, I want to leave more than a title and a finished image. A useful part of the record is the question behind it: what was being compared, which material made that possible, and where the work still needed another check.",
+      "The greenway report begins with needs and turns them into design goals and evaluation measures. Looking at it now, I want to keep the diagrams beside the discussion of simulated inputs. Generating many candidates gives us something to compare; understanding what a performance measure represents is another part of deciding which candidate deserves attention.",
+      "The Citi Bike report leaves a more uncomfortable result in view. Its implementation was incomplete, and the missing penalty terms mattered to the zero-relocation outcome. I want to keep that in the story. Returning to a formulation and asking whether the implementation expresses it can be more useful than presenting a result without explaining how it arose.",
+      "Kopi & Co brings a related question into a management setting. Outlet-week records can help identify where to investigate. Choosing a product or arranging an actual roster requires a different level of detail. The greenway, bike and coffee projects are very different, but each gives me a concrete reason to ask what the available material can support.",
+      "Another connection sits between Cherry Street and my F1 × LEGO Quick Take. One proposes a digital presence for a district; the other explores participation in a familiar sport. Reading them together, I can ask what someone new to the subject is invited to do first. The answer still has to fit the audience, place and kind of commitment involved.",
+      "I do not need every project to become an example of the same method. I would rather put two beside each other and keep the differences visible. A check worth borrowing might be as small as tracing one need to a metric, naming the next owner of a change, or watching a first action before redesigning an entrance.",
+      "The project reading desk is a way to make that return visible. Choose two projects, follow one perspective, then go back into their sources and processes. From Singapore, I can reopen work from Ithaca with questions I am still developing, while leaving the original dates, contributions and unfinished parts where a reader can find them."
+    ],
+    "takeaway": "Keep the useful question, then check what changes when it enters another setting.",
+    "nextLabel": "Put two projects side by side"
+  },
+  "zh": {
+    "category": "新加坡 / 回看早期作业",
+    "title": "在新加坡，回看伊萨卡的作业。",
+    "deck": "一份绿道报告、一个单车模型，还有读管理学之后继续追问的问题。把不同阶段的作业放在一起，再读一遍。",
+    "facts": [
+      "写于 2026 年 10 月",
+      "康奈尔课程原作 / 2022—2023",
+      "NUS 课程项目 / 2026"
+    ],
+    "paragraphs": [
+      "来新加坡读管理学，也让我有了一个新的位置，回看早些年的系统工程作业。把这些项目重新放到网站上，我想留下的不只是标题和完成图，还有当时究竟在比较什么、用了哪些材料，以及接下来仍值得检查的地方。",
+      "绿道报告从需求出发，把它们转成设计目标和评价指标。现在再读，我想把那些关系图与模拟输入的说明放在一起。生成很多候选方案，可以让比较有东西可看；指标里的“表现”究竟代表什么，则关系到哪些方案值得继续关注。",
+      "Citi Bike 报告留下的结果，更需要解释。实现尚未完成，缺失的惩罚项影响了全零调度的结果。我愿意把这一部分也写进项目经历。重新核对模型表达和程序行为，弄清结果是怎样产生的，本身就是值得保留的工作。",
+      "到了 Kopi & Co，相近的问题换了一个管理场景。门店周度记录，可以帮助决定先去哪里排查；具体调整产品或安排班次，还需要不同层次的资料。绿道、单车和咖啡门店差别很大，却都给了我一个具体理由，继续问现有材料到底能支持什么。",
+      "Cherry Street 与 F1 × 乐高之间，又可以换一种读法。一个为街区提出线上呈现构想，一个讨论怎样让人参与熟悉的运动。放在一起，我会问：第一次来的人，先被邀请做什么？答案仍要回到各自的访客、场景，以及开始参与时需要投入的东西。",
+      "我也不想把每个项目都讲成同一种方法的例子。更有意思的做法，是先把两个项目摆在一起，保留它们的差别。值得借用的检查，可能只是沿着一项需求找到指标，写清变更后由谁接手，或者先看一次实际操作，再改入口。",
+      "项目对读台，就是把这种回看做得更具体的一次尝试。选两项经历，沿着一个问题比较，再回到各自的原作与过程。在新加坡，可以带着仍在发展的新问题，重新打开伊萨卡的旧作业；原来的时间、分工和未完成之处，也一起留下。"
+    ],
+    "takeaway": "把值得继续问的问题留下，再看换了场景之后，哪些条件需要重新核对。",
+    "nextLabel": "选两个项目，放在一起读"
+  }
+},
+
+{
   slug: "what-to-build-with-stronger-tools", date: "2026-10-24", motif: "tools", nextPath: "/work#work-case-connections-title",
   href: "/life/notes/what-to-build-with-stronger-tools", keywords: "NUS AI creativity capability October professional value 创造力 能力 工具 课堂 十月 新加坡",
   en: { category: "Singapore / A question about making", title: "What do I want to build with stronger tools?",

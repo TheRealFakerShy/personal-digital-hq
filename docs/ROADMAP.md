@@ -1,5 +1,11 @@
 # Roadmap
 
+## Current batch — paired project reading and an Ithaca retrospective / 25 October 2026
+
+PR #63 is confirmed in production at `724886877aea`. This batch adds a nine-project, four-perspective reading desk with contribution notes, complete TXT guides and shareable pairs. A new present-day Singapore reflection revisits verified Cornell and NUS work; Life has sixteen notes and Singapore has ten scenes. Existing Work comparison/routes remain, with compact entrances instead of another overview chapter. See `PROJECT_READING_AND_ITHACA_NOTE.md` for sources, behaviour and verification scope.
+
+Continue the original-source programme and native bilingual quality work. Recent context is not a substitute for final source verification: unfinished group work and private recruiting/personal material remain outside publication; Google A2 still needs the actual submitted final. Public-safe Singapore photos can support the next visual sequence when supplied. No service provisioning or new ongoing fee is introduced; checked squash merges remain authorized and branch cleanup remains manual.
+
 ## Current batch — F1 sector phase and fishing-session sensitivity / 25 October 2026
 
 PR #62 is confirmed in production at `13b214cb053d`. This batch deepens the two interest tools already published: F1 sector-time comparisons retain original sampling times and expose observed brake transitions; FF14 session sensitivity compares arrival/preparation under a fixed original deadline. Both reuse existing datasets and add auditable CSVs without a new API or backend. See `SECTOR_PHASE_AND_SESSION_SENSITIVITY.md` for definitions and verification limits.

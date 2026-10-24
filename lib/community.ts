@@ -3,7 +3,7 @@ import { publishedContent } from "@/lib/published-content";
 
 export const discussionPaths = [...new Set([
   ...lifeNotes.map(note => note.href), ...publishedContent.map(item => item.path),
-  "/exhibition", "/work/negotiation-room", "/work/offer-studio", "/work/from-grid-to-bricks", "/life/start-sequence", "/work/evidence-studio", "/work/negotiation", "/life/singapore", "/work/requirements-to-rules", "/work/sustainable-education", "/work/service-planning", "/work/urban-systems", "/work/decision-theatre",
+  "/work/project-comparison", "/exhibition", "/work/negotiation-room", "/work/offer-studio", "/work/from-grid-to-bricks", "/life/start-sequence", "/work/evidence-studio", "/work/negotiation", "/life/singapore", "/work/requirements-to-rules", "/work/sustainable-education", "/work/service-planning", "/work/urban-systems", "/work/decision-theatre",
   "/formula-1/pit-wall", "/gaming/art-notebook", "/gaming/raid-desk", "/gaming/fish-watch", "/formula-1/telemetry", "/life/city-observatory", "/life/play",
 ])];
 export function discussionPath(input: string): string | null {

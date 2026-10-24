@@ -47,6 +47,7 @@ import "@/styles/brand-play.css";
 import "@/styles/offer-studio.css";
 import "@/styles/exhibition.css";
 import "@/styles/project-routes.css";
+import "@/styles/project-reading.css";
 import "@/styles/negotiation-rehearsal.css";
 import "@/styles/signal-scenarios.css";
 import "@/styles/site-atlas.css";
