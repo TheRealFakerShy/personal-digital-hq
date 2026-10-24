@@ -47,6 +47,7 @@ import "@/styles/brand-play.css";
 import "@/styles/offer-studio.css";
 import "@/styles/exhibition.css";
 import "@/styles/project-routes.css";
+import "@/styles/negotiation-rehearsal.css";
 import "@/styles/site-atlas.css";
 import { languageInit } from "@/lib/language-preference";
 import { themeInit } from "@/lib/theme";

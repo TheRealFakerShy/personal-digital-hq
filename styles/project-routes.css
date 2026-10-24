@@ -7,7 +7,7 @@
 .route-desk-search input { width:100%; min-width:0; border:1px solid var(--line-strong); border-radius:.3rem; padding:.8rem 1rem; background:var(--surface); color:var(--text); font:inherit; font-size:1rem; }
 .route-desk-status { font-size:.9375rem; line-height:1.8; color:var(--muted); min-height:1.8em; }
 .route-desk-layout { display:grid; grid-template-columns:minmax(15rem,.38fr) minmax(0,1fr); border:1px solid var(--line-strong); background:var(--surface); }
-.route-desk-rail { max-height:38rem; overflow-y:auto; align-self:start; scrollbar-color:var(--route-accent) var(--surface); }
+.route-desk-rail { max-height:38rem; overflow-y:auto; align-self:start; scrollbar-width:thin; scrollbar-color:color-mix(in srgb,var(--route-accent) 50%,var(--surface)) var(--surface); }
 .route-desk-rail a { display:grid; grid-template-columns:2rem minmax(0,1fr) auto; align-items:center; gap:.75rem; padding:1.2rem 1rem; min-height:5rem; border-bottom:1px solid var(--line); border-left:3px solid transparent; color:var(--text); }
 .route-desk-rail a > span:first-child { color:var(--route-accent); font-family:var(--font-mono); font-size:.875rem; }
 .route-desk-rail small { display:block; color:var(--muted); font-size:.8125rem; line-height:1.6; margin-bottom:.25rem; }
@@ -42,3 +42,5 @@
 @media(max-width:1000px) { .route-desk-controls { grid-template-columns:minmax(0,1fr); }.route-desk-layout { grid-template-columns:minmax(13rem,.4fr) minmax(0,1fr); } }
 @media(max-width:700px) { .route-desk-layout { grid-template-columns:minmax(0,1fr); }.route-desk-rail { display:flex; overflow-x:auto; max-height:none; border-bottom:1px solid var(--line-strong); }.route-desk-rail a { flex:0 0 15rem; border-bottom:0; }.route-desk-panels { border-left:0; }.route-desk-recent { grid-template-columns:minmax(0,1fr); }.route-desk-recent .eyebrow { grid-row:auto; }.route-desk-image { display:none; } }
 @media print { .pillar > .project-route-desk { display:block!important; }.route-desk-controls,.route-desk-rail,.route-desk-recent { display:none; }.route-desk-layout { display:block; }.route-desk-panel[hidden] { display:block; }.route-desk-panel { break-inside:avoid; } }
+
+.route-desk-followup { display:grid; gap:.3rem; padding:1rem; margin-top:1rem; border:1px solid var(--line-strong); background:color-mix(in srgb,var(--route-accent) 5%,var(--surface)); }.route-desk-followup strong { font-weight:550; line-height:1.8; }.route-desk-followup span { font-size:.9375rem; line-height:1.8; color:var(--muted); }
