@@ -1,3 +1,4 @@
+import {exhibitionPractice} from "../../lib/exhibition-practice";
 import {exhibitionStudies} from "../../lib/exhibition-studies";
 import {test,expect} from '@playwright/test';
 import {exhibitionPieces,exhibitionRooms,exhibitionDefault,exhibitionSequence,chooseExhibitionPiece,stepExhibition,exhibitionHash,parseExhibitionHash,comparisonQuestion} from '../../lib/exhibition';
@@ -35,4 +36,9 @@ test('A shared comparison restores both pieces and native disclosures remain usa
 test('@logic every exhibition piece has three independently localised close readings',()=>{
  expect(Object.keys(exhibitionStudies).sort()).toEqual(exhibitionPieces.map(p=>p.id).sort());
  for(const piece of exhibitionPieces)for(const locale of ['en','zh'] as const){const notes=exhibitionStudies[piece.id][locale];expect(notes).toHaveLength(3);expect(new Set(notes.map(n=>n[0])).size).toBe(3);expect(notes.every(n=>n.every(s=>s.trim().length>0))).toBe(true);}
+});
+
+test('@logic each original leads to a complete bilingual three-step practice',()=>{
+ expect(Object.keys(exhibitionPractice).sort()).toEqual(exhibitionPieces.map(p=>p.id).sort());
+ for(const p of Object.values(exhibitionPractice)){expect(p.path.startsWith('/')).toBe(true);for(const locale of ['en','zh'] as const){expect(p[locale].steps).toHaveLength(3);expect([p[locale].title,p[locale].body,p[locale].question,p[locale].link,...p[locale].steps].every(Boolean)).toBe(true);}}
 });

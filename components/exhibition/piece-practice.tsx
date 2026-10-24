@@ -1,0 +1,4 @@
+import Link from "next/link";
+import {exhibitionPractice} from "@/lib/exhibition-practice";
+import type {Locale} from "@/lib/site";
+export function PiecePractice({id,locale}:{id:string;locale:Locale}){const practice=exhibitionPractice[id];if(!practice)return null;const c=practice[locale],zh=locale==="zh";return <details className="exhibit-practice" aria-label={zh?"从这件作品接着试":"A next exercise from this piece"}><summary><span className="eyebrow">{zh?"看过原作 / 接着试一试":"FROM THE ORIGINAL / TRY A NEXT STEP"}</span><strong>{c.title}</strong><b aria-hidden="true">＋</b></summary><div><p>{c.body}</p><ol>{c.steps.map(step=><li key={step}>{step}</li>)}</ol><p className="exhibit-practice-question">{c.question}</p><Link href={`${zh?"/zh":""}${practice.path}`}>{c.link}<span aria-hidden="true"> ↗</span></Link></div></details>;}

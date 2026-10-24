@@ -1,4 +1,5 @@
 "use client";
+import {PiecePractice} from "./piece-practice";
 import {PieceStudy} from "./piece-study";
 import {useEffect,useRef,useState,type KeyboardEvent} from "react";
 import Link from "next/link";
@@ -7,7 +8,7 @@ import {useHydrated} from "@/lib/use-hydrated";
 import {exhibitionPieces,exhibitionRooms,roomCopy,exhibitionDefault,exhibitionPiece,chooseExhibitionPiece,stepExhibition,exhibitionSequence,exhibitionHash,parseExhibitionHash,comparisonQuestion,type ExhibitionState,type ExhibitionRoom,type ExhibitionPiece} from "@/lib/exhibition";
 import {siteUrl,type Locale} from "@/lib/site";
 function PieceImage({piece,locale}:{piece:ExhibitionPiece;locale:Locale}){const zh=locale==="zh";return <div className="exhibit-original" data-room={piece.room}><ScreenshotViewer src={piece.src} width={piece.width} height={piece.height} alt={piece[locale].alt} label={zh?"细看原图":"Inspect the original"} closeLabel={zh?"关闭原图":"Close original"} originalLabel={zh?"单独打开图像":"Open image separately"} priority={false}/></div>;}
-function PieceNote({piece,locale,full=true}:{piece:ExhibitionPiece;locale:Locale;full?:boolean}){const zh=locale==="zh",c=piece[locale];return <div className="exhibit-note"><p className="eyebrow">{c.label} / {roomCopy[piece.room][locale][0]}</p><h3>{c.title}</h3>{(full?c.paragraphs:c.paragraphs.slice(0,1)).map(p=><p key={p}>{p}</p>)}<blockquote>{c.look}</blockquote><PieceStudy id={piece.id} locale={locale}/><p className="exhibit-source">{c.source}</p><Link className="exhibit-case-link" href={`${zh?"/zh":""}${piece.path}`}>{zh?"回到原作与完整案例":"Read the original context and case"} ↗</Link></div>;}
+function PieceNote({piece,locale,full=true}:{piece:ExhibitionPiece;locale:Locale;full?:boolean}){const zh=locale==="zh",c=piece[locale];return <div className="exhibit-note"><p className="eyebrow">{c.label} / {roomCopy[piece.room][locale][0]}</p><h3>{c.title}</h3>{(full?c.paragraphs:c.paragraphs.slice(0,1)).map(p=><p key={p}>{p}</p>)}<blockquote>{c.look}</blockquote><PieceStudy id={piece.id} locale={locale}/><PiecePractice id={piece.id} locale={locale}/><p className="exhibit-source">{c.source}</p><Link className="exhibit-case-link" href={`${zh?"/zh":""}${piece.path}`}>{zh?"回到原作与完整案例":"Read the original context and case"} ↗</Link></div>;}
 export function ExhibitionWorkbench({locale}:{locale:Locale}){
  const zh=locale==="zh",ready=useHydrated(),[state,setState]=useState<ExhibitionState>(exhibitionDefault),[room,setRoom]=useState<ExhibitionRoom|"all">("all"),[message,setMessage]=useState(""),[fallback,setFallback]=useState(""),rail=useRef<HTMLDivElement>(null);
  const active=exhibitionPiece(state.piece)!,pair=exhibitionPiece(state.pair)!,sequence=exhibitionSequence(room),position=sequence.findIndex(p=>p.id===active.id),question=comparisonQuestion(active.room,pair.room,locale);
