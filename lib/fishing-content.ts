@@ -36,7 +36,7 @@ export const fishingContent: Record<Locale, FishingContent> = {
     ],
     closingHeading: "Mastery includes knowing what remains outside your control.",
     closing: "The shared thread with systems and management is practical: identify the constraint, choose what can be improved, and keep the evidence honest. In a raid, that can mean cleaner shared execution. At the water, it can mean a better attempt that still ends without a catch.",
-    disclosure: "Based on my own Chinese-server fishing experience. The experiment above uses hypothetical, independent per-window chances; it is not measured catch-rate data or a forecast for a specific fish.",
+    disclosure: "My Chinese-server fishing experience, alongside a probability experiment with independent windows and an adjustable assumed chance.",
     back: "Back to Gaming", workLink: "Explore the same evidence discipline in Work & Learning",
     metadata: { title: "FFXIV Fishing: Preparation, Windows & Chance", description: "TheFakerShy reflects on a real FFXIV catch, layered opportunity, and the difference between preparation and luck, with an illustrative probability experiment." },
   },
@@ -60,7 +60,7 @@ export const fishingContent: Record<Locale, FishingContent> = {
     learningHeading: "空军之后，下一窗怎么准备",
     learning: [
       { title: "先看卡在哪一步", body: "是没赶上窗口，前置没钓齐，还是最后脱钩了？先记清卡在哪一步，下一窗才知道该提前准备什么。" },
-      { title: "一次好运，不代表每次都容易", body: "有人一窗毕业，有人连跑几窗都没收获。经历很容易影响体感；想估计到底有多难，还得积累更多条件相近的记录。" },
+      { title: "同一条鱼，也会有不同的运气", body: "有人一窗毕业，有人连跑几窗都没收获。经历很容易影响体感；想估计到底有多难，还得积累更多条件相近的记录。" },
       { title: "把能做好的先做好", body: "饵带对了吗，技能留好了吗，窗口前能不能先处理一部分前置？把能改的细节做好，下一窗会从容一些。" },
     ],
     closingHeading: "认真准备，也给运气留点位置。",

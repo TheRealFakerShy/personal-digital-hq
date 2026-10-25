@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
+import {SharedBoard} from "./shared-board";
 import Link from "next/link";
 import { gameScore, layerGoal, newLayerGame, placeLayer } from "@/lib/layer-game";
 import type { Locale } from "@/lib/site";
@@ -11,6 +12,8 @@ const subscribeReduced=(notify:()=>void)=>{const media=matchMedia("(prefers-redu
 export function LayerGame({locale}:{locale:Locale}){
   const zh=locale==="zh",prefix=zh?"/zh":"";
   const [game,setGame]=useState(newLayerGame),[mode,setMode]=useState<"timing"|"planning">("planning"),[paused,setPaused]=useState(false),[x,setX]=useState(0),[best,setBest]=useState(0);
+  const [sharedRun,setSharedRun]=useState<{game:string;mode:string;moves:number[]}|null>(null);
+  const placements=useRef<number[]>([]),usedPlanning=useRef(false);
   const phase=useRef(0), board=useRef<HTMLDivElement>(null);
   const reduced=useSyncExternalStore(subscribeReduced,reducedSnapshot,()=>false);
   const top=game.layers.at(-1)!,height=game.layers.length-1,active=game.state==="playing",finished=game.state==="lost"||game.state==="won";
@@ -32,11 +35,11 @@ export function LayerGame({locale}:{locale:Locale}){
     };
     frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame);
   },[active,paused,mode,height,top.width]);
-  const start=()=>{setGame({...newLayerGame(),state:"playing"});phase.current=0;setX(0);setPaused(false);board.current?.focus({preventScroll:true});};
+  const start=()=>{setSharedRun(null);placements.current=[];usedPlanning.current=mode==="planning";setGame({...newLayerGame(),state:"playing"});phase.current=0;setX(0);setPaused(false);board.current?.focus({preventScroll:true});};
   const drop=()=>{
     if(!active||paused)return;
-    const result=placeLayer(game,x);setGame(result);
-    if(result.state!=="playing")setBest(value=>Math.max(value,gameScore(result)));
+    placements.current.push(x);if(mode==="planning")usedPlanning.current=true;const result=placeLayer(game,x);setGame(result);
+    if(result.state!=="playing"){setBest(value=>Math.max(value,gameScore(result)));setSharedRun({game:"tower",mode:usedPlanning.current?"planning":"timing",moves:[...placements.current]});}
     phase.current=0;setX(0);
   };
   const move=(delta:number)=>{if(active&&!paused&&mode==="planning")setX(value=>Math.max(0,Math.min(100-top.width,value+delta)));};
@@ -66,6 +69,7 @@ export function LayerGame({locale}:{locale:Locale}){
         <span className="layer-board-caption">{finished?(game.state==="won"?(zh?"搭好了。下一局，留更多余地。":"Built. Keep more room next time."):(zh?"换个时机，再试一次。":"Another moment. Another try.")):(zh?"留一点宽度，给下一层。":"Leave a little room for the next layer.")}</span>
       </div>
     </section>
+    <SharedBoard locale={locale} board={`tower_${sharedRun?.mode??mode}`} proof={sharedRun??undefined}/>
     <noscript><p className="layer-noscript">{zh?"小游戏需要启用 JavaScript。你仍然可以阅读玩法和下面的课堂札记。":"The game needs JavaScript. You can still read the rules and the classroom note below."}</p></noscript>
     <footer className="layer-game-story" data-motion-scene="section"><p className="eyebrow">{zh?"玩法背后的一件小事":"A small story behind the play"}</p><h2>{zh?"从课堂上那座塔说起。":"It began with a classroom tower."}</h2><p>{zh?"一次意面与鸡蛋的课堂挑战，我们选择 3A 方案，最后搭到 21 厘米。这是围绕对齐与余量另做的原创小游戏。回到真实的搭塔，早点测量、早点试，往往就能多留一点调整的空间。":"In a spaghetti-and-egg classroom challenge, our group chose option 3A and reached 21 cm. This original game explores alignment and room for error in a different way. Back with a real structure, measuring and testing earlier leaves more room to change it."}</p><Link className="journal-cta" href={`${prefix}/life/notes/one-centimetre-short`}>{zh?"阅读搭塔札记":"Read the classroom note"} ↗</Link></footer>
   </article>;

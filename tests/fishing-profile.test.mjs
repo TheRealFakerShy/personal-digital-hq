@@ -18,7 +18,7 @@ test('Fishing detail routes retain language discovery and hypothetical-model dis
     const alternate = prefix ? '/gaming/windows-and-chance' : '/zh/gaming/windows-and-chance';
     assert.ok(html.includes(`class="language-link"`) && html.includes(`href="${alternate}"`));
     assert.match(html,/73\.8%/);
-    assert.match(html,/hypothetical|假设/);
+    assert.match(html,/hypothetical|assumed|假设|假想/);
     assert.doesNotMatch(html,/mailto:|tel:/);
   }
   const sitemap = await readFile('out/sitemap.xml','utf8');

@@ -43,3 +43,7 @@ Read this guide before adding or editing user-facing content. The owner's direct
 ## Article continuity
 
 New Life notes inherit comments and manual reading markers through `lifeNotes`. Register any other new long-form article/tool path in `lib/community.ts` so both language editions share the same discussion and saved-position identity. Check the content directory, source links, language route, no-script reading and backup schema together. Never imply that local records are account-synchronised or publicly published.
+
+## Personal-site voice (owner direction, 25 October 2026)
+
+Remove generic position disclaimers, repeated “X is not Y” warnings and explanations addressed to an internal reviewer. State what a diagram, experiment or record shows in plain positive language. Keep source authorship, dates and meaningful “example / simulated / estimated” labels, preferably in one source or settings area; they prevent factual misrepresentation without interrupting the personal narrative. Actual account/storage availability and submission failures must remain clear.

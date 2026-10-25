@@ -10,7 +10,7 @@ const copy = {
   en: {
     label: "02 / An interactive thought experiment", title: "Take the pit wall.",
     intro: "Trade position for pace. Change one assumption and watch the catch window move.",
-    note: "Illustrative assumptions · not a replay of Hungary 2019 or a race forecast.",
+    note: "Illustrative assumptions · change the inputs and compare the time gap.",
     pin: "Pin current as A", clear: "Remove comparison", reference: "A · Fixed assumptions", exploring: "B · Exploring", comparison: "Compare the decisions", common: "Initial gap and remaining laps are shared. A keeps its pit loss, pace, trend and traffic assumptions while you explore B.", vs: "B compared with A at the finish", faster: "s quicker", slower: "s slower", same: "Same projected time", sharePair: "Share this comparison",
     presets: "Example scenarios", surge: "Late surge", traffic: "Traffic tax", converge: "Tyres converge",
     gap: "Gap before stopping", pit: "Pit-lane time loss", pace: "First-lap pace advantage", trend: "Advantage change each lap", laps: "Laps remaining", trafficLabel: "Traffic cost each lap",
@@ -18,7 +18,7 @@ const copy = {
     chart: "Projected gap to the leader (s) by elapsed lap", chase: "Stop & chase", stay: "Stay out · equal pace", zero: "Catch line", axis: "Elapsed laps", inspect: "Inspect elapsed lap", replay: "Replay", pause: "Pause", export: "Export scenario CSV", share: "Share this scenario", shareReady: "Scenario link copied.", shareManual: "Scenario link is ready. Select and copy it below.", link: "Scenario link", reduced: "Reduced motion is on. Use the lap slider to inspect the curve.", noJs: "JavaScript enables the controls. This fixed example assumes a 2 s gap, 20 s pit loss, and 22 laps remaining.",
     model: "Open the model & lap table", explanation: "Staying out assumes equal pace to the leader: its gap stays constant. After stopping, pace advantage changes linearly each lap; a constant traffic cost is subtracted. Both positive and negative pace advantages are allowed as the stint evolves.",
     formula: "Gap after n laps = initial gap + pit loss − n × (first-lap advantage − traffic cost) − advantage change × n × (n − 1) / 2.",
-    boundary: "A zero crossing means the model has recovered the time gap. It does not simulate an overtake. After crossing, the curve continues as a relative-time projection. Warm-up, fuel, tyre cliffs, rival stops, incidents and race rules are not modelled.", recovered: "Time recovered", inputHint: "Seconds unless labelled as laps. A positive trend grows the advantage; a negative trend erodes it.",
+    boundary: "At a zero crossing, both plans have the same cumulative time. The curve then continues to show their relative time difference, using the pit loss, pace advantage and degradation settings above.", recovered: "Time recovered", inputHint: "Seconds unless labelled as laps. A positive trend grows the advantage; a negative trend erodes it.",
   },
   zh: {
     label: "02 / 可以动手的思想实验", title: "坐上策略席。", intro: "用位置换速度。改变一个假设，看看追及窗口如何移动。", note: "示例假设 · 并非 2019 匈牙利站复盘数据或比赛预测。",
@@ -29,7 +29,7 @@ const copy = {
     chart: "随已行驶圈数变化的预计差距（秒）", chase: "进站后追击", stay: "留在赛道 · 等速", zero: "追及线", axis: "已行驶圈数", inspect: "检查已行驶圈数", replay: "回放", pause: "暂停", export: "导出情景 CSV", share: "分享当前情景", shareReady: "情景链接已复制。", shareManual: "情景链接已生成，可在下方选中复制。", link: "情景链接", reduced: "已启用减少动态效果。可以拖动圈数滑块检查曲线。", noJs: "启用 JavaScript 后可调整参数。当前固定示例假设差距 2 秒、进站损失 20 秒、剩余 22 圈。",
     model: "展开模型与逐圈数据", explanation: "留在赛道的基线假定与领跑者等速，因此差距恒定。进站后，速度优势每圈线性变化，并扣除固定的每圈受阻损失。随着长距离推进，速度优势可以为正，也可以为负。",
     formula: "n 圈后差距 = 初始差距 + 进站损失 − n ×（首圈优势 − 受阻损失）− 每圈优势变化量 × n × (n − 1) / 2。",
-    boundary: "穿过零点表示模型已收回时间差，不代表完成超车。追上后，曲线继续显示模型计算的相对时间差。暖胎、油量、轮胎悬崖、对手进站、事故及比赛规则均未建模。", recovered: "已收回时间", inputHint: "除圈数外均以秒计。正趋势使优势逐圈增长，负趋势使优势逐圈消退。",
+    boundary: "曲线穿过零点时，两套方案的累计用时相同；之后继续显示相对时间差。计算采用上方的进站损失、圈速优势和衰减设定。", recovered: "已收回时间", inputHint: "除圈数外均以秒计。正趋势使优势逐圈增长，负趋势使优势逐圈消退。",
   },
 } as const;
 

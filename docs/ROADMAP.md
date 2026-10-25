@@ -1,5 +1,11 @@
 # Roadmap
 
+## Current batch — shared scores, reading and cloud-service plan / 25 October 2026
+
+PR #64 is confirmed in production at `9bc85fc691af`. This batch implements native EdgeOne KV APIs for three weekly game boards and counted article reading, with complete game-proof recomputation and first-party opt-in submission. Live persistence still requires the owner to bind `LJL_HQ` and set `HQ_ENABLED=true` in the production project; no Tencent resources have been provisioned. Source-wide editorial review removes repeated negative disclaimers while retaining concise source/settings labels, and Life reading time/layout is improved. See `SHARED_SCORES_AND_READING.md` and `ONLINE_SERVICES_AND_FILING_20261025.md`.
+
+Next: real EdgeOne packaging/binding smoke test from two browsers, cloud consistency/quotas checks and retention/backup; then choose one managed account identity, preferably CloudBase after region/service-scope assessment. Current guest codes are not registered accounts and local workspaces do not become synced automatically. Beijing pre-check must consider the real complete site, not only login. Preserve original-source work, mainland/global testing, authorized squash merges and manual branch cleanup.
+
 ## Current batch — paired project reading and an Ithaca retrospective / 25 October 2026
 
 PR #63 is confirmed in production at `724886877aea`. This batch adds a nine-project, four-perspective reading desk with contribution notes, complete TXT guides and shareable pairs. A new present-day Singapore reflection revisits verified Cornell and NUS work; Life has sixteen notes and Singapore has ten scenes. Existing Work comparison/routes remain, with compact entrances instead of another overview chapter. See `PROJECT_READING_AND_ITHACA_NOTE.md` for sources, behaviour and verification scope.

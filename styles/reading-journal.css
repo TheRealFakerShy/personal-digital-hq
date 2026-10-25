@@ -31,3 +31,15 @@
 .journal-share p,.journal-share-status{font-size:1rem;line-height:1.8;color:var(--muted);margin:0;max-width:58ch}
 .journal-share-status{margin-top:1rem}.journal-share-fallback{display:grid;gap:.6rem;font-size:1rem;line-height:1.8;margin-top:1rem}.journal-share-fallback input{width:100%;min-width:0}
 .note-art--race{color:var(--formula-1)}.note-art--race .art-point{fill:var(--formula-1)}
+
+/* A quieter reading toolbar and a comfortable prose measure in both editions. */
+.reading-tools { gap:.65rem 1.25rem; align-items:center; padding:1rem 0; margin-block:1.5rem; flex-wrap:wrap; border-block:1px solid var(--line-strong); box-shadow:none; }
+.reading-tools > span,.reading-tools .article-views { font-size:.9375rem; color:var(--muted); line-height:1.7; }.reading-tools button { min-height:2.75rem; font-size:.9375rem; }
+.note-body.article-prose { max-width:72ch; margin-inline:auto; }.note-body .note-paragraph { font-size:calc(1.125rem * var(--reading-scale,1)); line-height:2; margin-block:0 1.65em; letter-spacing:.008em; }
+.shared-board { margin-block:1.5rem; border:1px solid var(--line-strong); background:var(--surface); border-radius:.5rem; color:var(--text); }.shared-board > summary { cursor:pointer; padding:1rem 1.25rem; font-size:1.0625rem; line-height:1.8; }.shared-board > div { padding:0 1.25rem 1.25rem; }.shared-board p { font-size:1rem; line-height:1.9; }.shared-board small { display:block; font-size:.9375rem; line-height:1.8; color:var(--muted); }.shared-board-actions { display:flex; flex-wrap:wrap; gap:.75rem; }.shared-board button { padding:.8rem 1rem; min-height:2.75rem; border:1px solid var(--line-strong); border-radius:.3rem; font:inherit; font-size:1rem; background:var(--bg); color:var(--text); cursor:pointer; }.shared-board ol { padding:0; list-style:none; }.shared-board li { display:grid; grid-template-columns:2rem minmax(0,1fr) auto; gap:.75rem; padding:1rem 0; border-bottom:1px solid var(--line); font-size:1rem; line-height:1.8; }.shared-board :is(strong,b) { font-weight:550; }.shared-board-note { color:var(--muted); }.shared-board :is(button,summary):focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+@media(max-width:640px) { .note-body .note-paragraph { line-height:1.95; letter-spacing:0; }.reading-tools { padding:1rem .25rem; }.shared-board li { grid-template-columns:1.75rem minmax(0,1fr); }.shared-board li b { grid-column:2; } }
+@media print { .shared-board { display:none!important; } }
+
+.note-hero > .note-publication { font-size:.9375rem; color:var(--muted); line-height:1.8; margin-block:.5rem 1rem; }
+
+.shared-board li strong { overflow-wrap:anywhere; }

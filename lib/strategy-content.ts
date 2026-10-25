@@ -25,7 +25,7 @@ export const strategyContent = {
     lessons: [
       ["Pay now. Recover later.", "The pit loss is immediate. The return accumulates over laps, so a shorter horizon can overturn an apparently attractive strategy."],
       ["Look at the shape, not just the average.", "An advantage that grows as the rival’s tyres age behaves differently from one that fades as fresh tyres settle. Change the trend and compare."],
-      ["Catching is not passing.", "The graph measures relative time. DRS, defensive driving, dirty air, weather, safety cars, and a rival’s response are outside this model. A crossing is a catch condition, not a win prediction."],
+      ["Catching is not passing.", "The graph compares cumulative time between the two plans; a crossing marks a zero time gap. Follow the race reports for DRS, defence, dirty air, weather and safety-car context."],
     ],
     sources: "Sources & method", sourceNote: "Race facts [1–2] are paraphrased from the reports below, both published 4 August 2019. The interpretation and illustrative model are my own. No official team data, telemetry, or affiliation is implied.",
     sourceNames: ["FIA · Hungarian Grand Prix race report", "Formula 1 · Hamilton’s post-race account"],
@@ -51,7 +51,7 @@ export const strategyContent = {
     lessons: [
       ["现在付出，逐圈收回。", "进站损失立即发生，收益却需要逐圈积累。只要缩短剩余距离，看似值得的策略就可能失效。"],
       ["不只看平均圈速，还要看优势怎样变化。", "对手旧胎逐渐衰退带来的优势增长，与新胎优势逐渐消退，并不是同一条曲线。调整趋势，观察区别。"],
-      ["追上，不等于超过。", "图表只计算相对时间。可调尾翼系统（DRS）、防守、脏空气、天气、安全车及对手应对均不在模型内。曲线交点代表追及条件，不代表必胜预测。"],
+      ["追上，不等于超过。", "图表比较两套方案的累计用时，交点表示时间差归零。真实比赛里的可调尾翼系统（DRS）、防守、脏空气、天气和安全车，可以再结合赛报继续看。"],
     ],
     sources: "来源与方法", sourceNote: "比赛经过参考下列两篇 2019 年 8 月 4 日的官方报道；策略解读与交互模型由我整理。",
     sourceNames: ["国际汽车联合会（FIA）· 匈牙利大奖赛赛报", "F1 官方 · 汉密尔顿赛后回顾"],
