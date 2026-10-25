@@ -1,0 +1,2 @@
+/** Reading estimate: 300 CJK characters/minute and 200 other words/minute. */
+export function readingMinutes(text:string){const cjk=(text.match(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu)||[]).length;const words=(text.replace(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu,' ').match(/[\p{L}\p{N}]+(?:['’][\p{L}]+)*/gu)||[]).length;return Math.max(1,Math.ceil(cjk/300+words/200));}
