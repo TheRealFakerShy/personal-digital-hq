@@ -22,9 +22,9 @@ export function checkGameProof(value:unknown):{board:string;score:number;label:s
  const go=rows.filter(r=>r.signal==='go').length;if(go!==(value.mode==='start'?5:3))return null;const stats=startStats(rows as StartResult[]);const median=Math.round(stats.median??2500);return {board:'start_'+value.mode,score:stats.correct*10000+(2500-median),label:`${stats.correct}/5 · ${stats.median===null?'—':median+' ms'}`};}
  return null;
 }
-function reply(value:unknown,status=200){return Response.json(value,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}});}
+function reply(value:unknown,status=200){return new Response(JSON.stringify(value),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}});}
 async function keys(kv:HqKV,prefix:string,pages=8){const rows:string[]=[];let cursor:string|undefined;for(let i=0;i<pages;i++){const result=await kv.list({prefix,limit:256,...(cursor?{cursor}:{})});rows.push(...result.keys.map(k=>k.key));if(result.complete)return {rows,complete:true};if(!result.cursor||result.cursor===cursor)break;cursor=result.cursor;}return {rows,complete:false};}
-export async function handleHqRequest(request:Request,env:HqEnv,now=Date.now()):Promise<Response>{
+export async function handleHqRequest(request:Request,env:HqEnv={},now=Date.now()):Promise<Response>{
  const u=new URL(request.url),action=u.pathname.split('/').at(-1),kv=env.LJL_HQ;
  if(!['GET','POST'].includes(request.method))return reply({error:'method'},405);
  if(action==='status')return reply({online:!!kv&&env.HQ_ENABLED==='true',version:1});

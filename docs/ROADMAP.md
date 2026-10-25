@@ -1,5 +1,11 @@
 # Roadmap
 
+## Current batch — bilingual note reader / 25 October 2026
+
+The owner has submitted the EdgeOne KV activation application; approval is pending. Preserve the shared-score and reading API contract while continuing independent content/UX work. PR #65 is confirmed in production at `6380bdd4391f`; its status endpoint returned HTTP 545 before this batch. This batch adds a paragraph-by-paragraph bilingual reader across all sixteen Life notes, native paragraph guides, single-note offline editions, reading estimates on journal cards, and paragraph/edition continuity across language switching and copied links. Runtime response construction and namespace lookup are hardened, but the 545 root cause and actual cloud writes still need production verification. See `BILINGUAL_NOTE_READER.md`.
+
+Next cloud step: once approved, verify the production project/domain, bind `LJL_HQ`, set server-side `HQ_ENABLED=true`, inspect function logs and test persistence from two browsers. If KV is unavailable, keep the frontend service contract and move the storage adapter to a suitable managed backend. Full accounts, backups, original-source content and ongoing native bilingual/layout quality remain part of the programme. No paid resource or account is provisioned.
+
 ## Current batch — shared scores, reading and cloud-service plan / 25 October 2026
 
 PR #64 is confirmed in production at `9bc85fc691af`. This batch implements native EdgeOne KV APIs for three weekly game boards and counted article reading, with complete game-proof recomputation and first-party opt-in submission. Live persistence still requires the owner to bind `LJL_HQ` and set `HQ_ENABLED=true` in the production project; no Tencent resources have been provisioned. Source-wide editorial review removes repeated negative disclaimers while retaining concise source/settings labels, and Life reading time/layout is improved. See `SHARED_SCORES_AND_READING.md` and `ONLINE_SERVICES_AND_FILING_20261025.md`.
