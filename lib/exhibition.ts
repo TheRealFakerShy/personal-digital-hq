@@ -1,3 +1,6 @@
+import type {ExhibitionState} from "@/lib/exhibition-state";
+export {exhibitionDefault,exhibitionHash,parseExhibitionHash} from "@/lib/exhibition-state";
+export type {ExhibitionState} from "@/lib/exhibition-state";
 import {greenwayPlates} from "@/lib/greenway-plates";
 import {artworks,artPath} from "@/lib/art-notebook";
 import type {Locale} from "@/lib/site";
@@ -30,14 +33,10 @@ export const exhibitionPieces:readonly ExhibitionPiece[]=[
  ...[greenwayPlates[1],greenwayPlates[0],greenwayPlates[2]].map(p=>({id:`greenway-${p.id}`,room:"models" as const,src:`/work/greenway/${p.id}.webp`,width:p.width,height:p.height,path:"/work/urban-systems#greenway-gallery-title",en:{title:p.en.title,alt:p.en.alt,label:p.figure,look:p.en.question,paragraphs:[p.en.body,modelExtras[p.id].en] as const,source:`Pedestrian Greenway Optimization System / Team report / 17 May 2023 / Report pp. ${p.page}`},zh:{title:p.zh.title,alt:p.zh.alt,label:p.figure,look:p.zh.question,paragraphs:[p.zh.body,modelExtras[p.id].zh] as const,source:`Pedestrian Greenway Optimization System / 团队报告 / 2023 年 5 月 17 日 / 原报告第 ${p.page} 页`}})),
  ...artworks.map((a,i)=>({id:a.id,room:"imagination" as const,src:artPath(a.id),width:a.width,height:a.height,path:"/gaming/art-notebook",en:{title:a.en.title,alt:a.en.alt,label:`STUDY 0${i+1}`,look:artExtras[i].look.en,paragraphs:artExtras[i].en,source:"Personal creative direction / AI-assisted FFXIV-inspired fan art"},zh:{title:a.zh.title,alt:a.zh.alt,label:`创作 0${i+1}`,look:artExtras[i].look.zh,paragraphs:artExtras[i].zh,source:"个人画面要求与修改方向 / AI 辅助 FF14 同人创作"}})),
 ];
-export type ExhibitionState={piece:string;pair:string;view:"single"|"compare"};
-export const exhibitionDefault=():ExhibitionState=>({piece:exhibitionPieces[0].id,pair:exhibitionPieces[3].id,view:"single"});
 export const exhibitionPiece=(id:string)=>exhibitionPieces.find(p=>p.id===id);
-export function chooseExhibitionPiece(state:ExhibitionState,id:string):ExhibitionState{if(!exhibitionPiece(id))return state;return {...state,piece:id,pair:id===state.pair?state.piece:state.pair};}
+export function chooseExhibitionPiece(state:ExhibitionState,id:string):ExhibitionState{if(!exhibitionPiece(id))return state;if(id===state.piece)return state;return {view:state.view,piece:id,pair:id===state.pair?state.piece:state.pair};}
 export const exhibitionSequence=(room:ExhibitionRoom|"all")=>exhibitionPieces.filter(p=>room==="all"||p.room===room);
 export function stepExhibition(state:ExhibitionState,room:ExhibitionRoom|"all",direction:number):ExhibitionState{const items=exhibitionSequence(room),index=items.findIndex(p=>p.id===state.piece);return chooseExhibitionPiece(state,items[(Math.max(0,index)+direction%items.length+items.length)%items.length].id);}
-export function exhibitionHash(state:ExhibitionState){return "#"+new URLSearchParams({piece:state.piece,with:state.pair,view:state.view}).toString();}
-export function parseExhibitionHash(raw:string):ExhibitionState|null{if(raw.length>250||!raw.startsWith("#"))return null;try{const p=new URLSearchParams(raw.slice(1));if([...p.keys()].some(k=>!["piece","with","view"].includes(k))||["piece","with","view"].some(k=>p.getAll(k).length>1))return null;const piece=p.get("piece"),pair=p.get("with")??(piece===exhibitionDefault().pair?exhibitionPieces[0].id:exhibitionDefault().pair),view=p.get("view")??"single";if(!piece||!exhibitionPiece(piece)||!exhibitionPiece(pair)||piece===pair||!(view==="single"||view==="compare"))return null;return {piece,pair,view};}catch{return null;}}
 export function comparisonQuestion(a:ExhibitionRoom,b:ExhibitionRoom,locale:Locale){const pair=[a,b].sort().join("/");const copy:Record<string,Record<Locale,readonly [string,string]>>={
  "interfaces/interfaces":{en:["From an entrance to an explanation.","Follow the same decision across screens. What needs to stay consistent as the amount of detail changes?"],zh:["从入口，走到依据。","沿着同一个决定对照两屏。信息展开之后，哪些定义与规则需要始终对得上？"]},
  "models/models":{en:["Follow the model’s chain of reasoning.","Read the need, measure and comparison together. Which assumption would you inspect before carrying a result forward?"],zh:["沿着模型，读完这一段推理。","把需求、指标和比较结果接着看。准备使用结果之前，你最想先核对哪项假设？"]},

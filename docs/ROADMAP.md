@@ -1,5 +1,11 @@
 # Roadmap
 
+## Current batch — original-image detail atlas / 25 October 2026
+
+PR #66 is confirmed in production at `b69080c043e5`. The HQ status endpoint now returns HTTP 200 with `online:false`; the earlier 545 was not reproduced after the compatibility release. The owner’s KV application is still under review, and no cloud persistence is activated. This batch deepens six existing public originals with eighteen bilingual image-region readings, context-preserving enlargement, complete TXT guides, precise share links and language continuity. It adds entrances from the exhibition, paired project reading and Kopi case without another overview chapter or external service. See `ORIGINAL_DETAIL_ATLAS.md`.
+
+Continue the source-to-process-to-practice programme, native bilingual review, real-device/print/media checks and approved Singapore originals when available. Await KV approval before binding and two-browser persistence testing; preserve backend portability and account/retention planning. Checked squash merges remain authorized; branch cleanup stays manual.
+
 ## Current batch — bilingual note reader / 25 October 2026
 
 The owner has submitted the EdgeOne KV activation application; approval is pending. Preserve the shared-score and reading API contract while continuing independent content/UX work. PR #65 is confirmed in production at `6380bdd4391f`; its status endpoint returned HTTP 545 before this batch. This batch adds a paragraph-by-paragraph bilingual reader across all sixteen Life notes, native paragraph guides, single-note offline editions, reading estimates on journal cards, and paragraph/edition continuity across language switching and copied links. Runtime response construction and namespace lookup are hardened, but the 545 root cause and actual cloud writes still need production verification. See `BILINGUAL_NOTE_READER.md`.
