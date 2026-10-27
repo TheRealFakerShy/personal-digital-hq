@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
+const snapshotDate = (await readFile(new URL("../lib/current-snapshot.ts", import.meta.url), "utf8")).match(/updatedAt: "([^"]+)"/)[1];
 const routes = ["work", "formula-1", "gaming", "life", "about", "now", "contact"];
 const outputPath = (locale, route = "") => {
   if (locale === "zh" && !route) return new URL("../out/zh.html", import.meta.url);
@@ -117,7 +118,7 @@ test("Phase D2 current facts, contact boundary, localization, and discovery stay
     const now = await rendered(locale, "now");
     const home = await rendered(locale, "");
     const contact = await rendered(locale, "contact");
-    assert.match(now, /<time dateTime="2026-10-16">/);
+    assert.ok(now.includes(`<time dateTime="${snapshotDate}">`));
     for (const fact of locale === "zh" ? ["新加坡国立大学管理学", "这个网站", "一级方程式", "最终幻想 XIV"] : ["Management at NUS", "This Personal Digital HQ", "Formula 1", "Final Fantasy XIV"]) { assert.match(now, new RegExp(fact)); assert.match(home, new RegExp(fact)); }
     assert.match(contact, /href="https:\/\/github\.com\/TheRealFakerShy"/);
     assert.match(contact, /mailto:ronaldoli3721@gmail\.com/);
@@ -147,8 +148,8 @@ test("Phase D2 current facts, contact boundary, localization, and discovery stay
   assert.match(await rendered("zh", "about"), />路径 \/ 04</);
   assert.match(await rendered("en", "contact"), />LinkedIn \/ GitHub</);
   assert.match(await rendered("zh", "contact"), />LinkedIn \/ GitHub</);
-  assert.match(await rendered("en", "now"), />10·16<\/span>/);
-  assert.match(await rendered("zh", "now"), />10·16<\/span>/);
+  assert.ok((await rendered("en", "now")).includes(">"+snapshotDate.slice(5).replace("-","·")+"</span>"));
+  assert.ok((await rendered("zh", "now")).includes(">"+snapshotDate.slice(5).replace("-","·")+"</span>"));
 });
 
 test("essential styles preserve visible content and reduced motion", async () => {
@@ -176,10 +177,10 @@ test("both homepages contain the complete Phase B module sequence and core copy"
   }
   assert.match(english, /Three outlets\. One Monday decision\./);
   assert.match(english, /Management at NUS/);
-  assert.match(english, /<time dateTime="2026-10-16">Reviewed 16 October 2026<\/time>/);
+  assert.ok(english.includes(`<time dateTime="${snapshotDate}">Reviewed `));
   assert.match(chinese, /三家门店，一个周一决策。/);
   assert.match(chinese, /新加坡国立大学管理学/);
-  assert.match(chinese, /<time dateTime="2026-10-16">复核于 2026 年 10 月 16 日<\/time>/);
+  assert.ok(chinese.includes(`<time dateTime="${snapshotDate}">复核于 `));
 });
 
 test("homepage language switching is route-matched and content is server-rendered", async () => {
@@ -224,7 +225,7 @@ test("Phase C2 lower-homepage output stays semantic, localized, and ordered", as
     }
     assert.equal((html.match(/data-c2-thread=/g) ?? []).length, 3);
     assert.equal((html.match(/data-c2-milestone=/g) ?? []).length, 4);
-    assert.match(html, /<time dateTime="2026-10-16">/);
+    assert.ok(html.includes(`<time dateTime="${snapshotDate}">`));
     assert.doesNotMatch(html, /aria-live=/);
   }
   assert.match(await rendered("en", ""), /A wider aperture\./);

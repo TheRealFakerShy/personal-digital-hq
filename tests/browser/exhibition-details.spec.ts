@@ -16,3 +16,45 @@ test('@logic each annotated view round-trips its image and detail, rejecting for
 test('@logic bilingual portable guides include all three observations, questions, attribution and the actual source route',()=>{
  for(const piece of exhibitionPieces.filter(p=>exhibitionDetails[p.id]))for(const locale of ['zh','en'] as const){const guide=detailGuide(piece,locale);expect(guide).toContain(piece[locale].source);expect(guide).toContain('https://www.ronaldoli.com'+(locale==='zh'?'/zh':'')+piece.path);for(const d of exhibitionDetails[piece.id])for(const field of ['title','seen','reading','question'] as const)expect(guide).toContain(d[locale][field]);}
 });
+
+for(const prefix of ["", "/zh"]) {
+  test("Back restores the initial hashless exhibition "+(prefix||"en"),async({page})=>{
+    await page.goto(prefix+"/exhibition");
+    const rail=page.locator(".exhibition-piece-rail");
+    await expect(rail.locator('[data-piece="kopi-monday"]')).toHaveAttribute("aria-pressed","true");
+    await rail.locator('[data-piece="moonlit-catfish"]').click();
+    await expect(page.locator("#piece-moonlit-catfish")).toBeVisible();
+    await page.goBack();
+    await expect(page).toHaveURL(new RegExp(prefix+"/exhibition$"));
+    await expect(rail.locator('[data-piece="kopi-monday"]')).toHaveAttribute("aria-pressed","true");
+    await expect(page.locator("#piece-kopi-monday")).toBeVisible();
+    await page.goForward();
+    await expect(page.locator("#piece-moonlit-catfish")).toBeVisible();
+  });
+
+  test("Enlargements clip to all eighteen selected image regions "+(prefix||"en"),async({page})=>{
+    await page.goto(prefix+"/exhibition");
+    await expect(page.locator(".exhibition-workbench")).toHaveAttribute("data-enhanced","true");
+    for(const piece of exhibitionPieces.filter(p=>exhibitionDetails[p.id])){
+      await page.locator(`.exhibition-piece-rail [data-piece="${piece.id}"]`).click();
+      const folder=page.locator("#detail-"+piece.id);
+      await folder.locator("summary").click();
+      for(const [index,detail] of exhibitionDetails[piece.id].entries()){
+        await folder.locator(".detail-choices button").nth(index).click();
+        const crop=folder.locator(".detail-crop svg");
+        await expect(crop).toHaveAttribute("viewBox",detailViewport(piece.width,piece.height,detail.box));
+        const actual=await crop.evaluate(svg=>{
+          const image=svg.querySelector("image")!,ref=image.getAttribute("clip-path")!;
+          const id=/^url\(#(.+)\)$/.exec(ref)?.[1];
+          const rect=id?document.getElementById(id)?.querySelector("rect"):null;
+          return {ref,rect:rect?["x","y","width","height"].map(k=>Number(rect.getAttribute(k))):null};
+        });
+        const [x,y,w,h]=detail.box;
+        expect(actual.ref).toMatch(/^url\(#original-detail-/);
+        expect(actual.rect).toEqual([piece.width*x/100,piece.height*y/100,piece.width*w/100,piece.height*h/100]);
+      }
+    }
+    const ids=await page.locator(".detail-crop clipPath").evaluateAll(nodes=>nodes.map(n=>n.id));
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+}

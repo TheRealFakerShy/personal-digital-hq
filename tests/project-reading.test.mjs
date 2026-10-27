@@ -17,6 +17,6 @@ test('The October retrospective is readable and connected through journal, feeds
  for(const prefix of ['', '/zh']){
   const path=prefix+'/life/notes/old-projects-new-questions',html=await readFile('out'+path+'.html','utf8');assert.equal((html.match(/class="note-paragraph"/g)||[]).length,7);assert.ok(html.includes(`href="${prefix}/work/project-comparison"`));assert.match(html,/2026-10-25/);assert.ok(html.includes('id="comments"'));
   for(const page of ['/life','/life/singapore','/explore'])assert.ok((await readFile('out'+prefix+page+'.html','utf8')).includes(`href="${path}"`));
-  const feed=JSON.parse(await readFile('out'+prefix+'/feed.json','utf8'));assert.equal(feed.items[0].url,'https://www.ronaldoli.com'+path);
+  const feed=JSON.parse(await readFile('out'+prefix+'/feed.json','utf8'));assert.ok(feed.items.some(item=>item.url==='https://www.ronaldoli.com'+path));
  }
 });

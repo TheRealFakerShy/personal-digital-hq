@@ -18,7 +18,7 @@ export function ExhibitionWorkbench({locale}:{locale:Locale}){
   function restore(raw:string=location.hash){
    shareRequest.current++;cancelAnimationFrame(frame);
    frame=requestAnimationFrame(()=>{
-    const next=parseExhibitionHash(raw);if(!next)return;
+    const next=raw===""?exhibitionDefault():parseExhibitionHash(raw);if(!next)return;
     setState(next);setRoom("all");setMessage("");setFallback("");
     if(next.detail)frame=requestAnimationFrame(()=>{
      const target=document.getElementById("detail-"+next.piece);
