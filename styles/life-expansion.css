@@ -82,3 +82,24 @@
 }
 
 .note-other > a.note-all { display: flex; justify-content: space-between; align-items: center; gap: 1rem; color: var(--life); font-size: 1.0625rem; min-height: 2.75rem; }
+
+/* A native, collapsible continuation of the existing game cabinet. */
+.wider-games { margin-block: 2.5rem; border-block: 1px solid var(--line-strong); }
+.wider-games > summary { position: relative; padding: 1.5rem 3rem 1.5rem 0; cursor: pointer; list-style: none; }
+.wider-games > summary::-webkit-details-marker { display: none; }
+.wider-games > summary .eyebrow { display: block; color: var(--gaming); }
+.wider-games > summary strong { display: block; font-size: clamp(1.5rem,2.5vw,2.4rem); line-height: 1.4; text-wrap: balance; }
+.wider-games-cue { position: absolute; right: 0; top: 2rem; color: var(--gaming); font-size: 1.8rem; }
+.wider-games[open] .wider-games-cue { transform: rotate(45deg); }
+.wider-games-intro { max-width: 64ch; margin: 0 0 2rem; color: var(--muted); line-height: 1.9; }
+.wider-games-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; padding-bottom: 2rem; }
+.wider-games-grid > article { min-width: 0; padding: clamp(1.25rem,3vw,2.25rem); border: 1px solid var(--line); background: var(--surface); scroll-margin-top: 8rem; }
+.wider-game-mark { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 6rem; margin-bottom: 1rem; color: var(--gaming); }
+.wider-game-mark > span { align-self: flex-start; font: .875rem/1.8 var(--font-mono); }
+.wider-game-mark svg { width: min(55%,11rem); stroke: currentColor; stroke-width: 1.5; }
+.wider-games-grid h3 { margin: .75rem 0 1rem; font-size: clamp(1.3rem,1.8vw,1.8rem); line-height: 1.5; text-wrap: balance; }
+.wider-games-grid p:not(.eyebrow) { font-size: 1rem; line-height: 1.9; color: var(--muted); }
+.wider-games-grid a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--gaming); font-size: 1rem; line-height: 1.7; }
+.wider-games :is(a,summary):focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+@media(max-width:600px) { .wider-games-grid { grid-template-columns: minmax(0,1fr); } }
+@media print { .wider-games > summary { list-style: none; }.wider-games-body { display: block; }.wider-games-cue { display: none; } }

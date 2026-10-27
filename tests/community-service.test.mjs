@@ -28,7 +28,7 @@ test('Comment wrapper preserves exit codes and distinguishes expected shutdown f
   assert.equal(serviceExitCode(7, null, true), 7); assert.equal(serviceExitCode(0, null, false), 0);
   assert.equal(serviceExitCode(null, 'SIGTERM', false), 1); assert.equal(serviceExitCode(null, 'SIGKILL', true), 1);
 });
-for (const signal of ['SIGTERM', 'SIGINT']) test(`Wrapper forwards ${signal} to a fixture child and exits successfully`, { timeout: 8000 }, async () => {
+for (const signal of ['SIGTERM', 'SIGINT']) test(`Wrapper forwards ${signal} to a fixture child and exits successfully`, { timeout: 8000, skip: process.platform === "win32" ? "Windows terminates child processes instead of delivering POSIX signals." : false }, async () => {
   const directory = await mkdtemp(join(tmpdir(), 'ljl-process-')); let child;
   try {
     const app = join(directory, 'node_modules/@waline/vercel'); await mkdir(app, { recursive: true });

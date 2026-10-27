@@ -5,6 +5,58 @@ export type LifeNote = { slug: string; date: string; publishedAt?: string; keywo
 
 const notes: readonly LifeNote[] = [
 {
+  "slug": "choose-the-problem-before-the-answer",
+  "date": "2026-10-27",
+  "publishedAt": "2026-10-27",
+  "motif": "questions",
+  "href": "/life/notes/choose-the-problem-before-the-answer",
+  "nextPath": "/work/evidence-studio",
+  "keywords": "NUS Singapore October problem framing strategy digital transformation evidence alternatives 新加坡 十月 问题选择 问题界定 数字化转型 证据 战略",
+  "en": {
+    "category": "Singapore / Choosing the question",
+    "title": "Choose the problem before building the answer.",
+    "deck": "As the final projects at NUS take shape, I keep returning to the step before a proposal: deciding which problem deserves the work.",
+    "facts": [
+      "October 2026 / NUS",
+      "Problem framing, evidence and alternatives",
+      "Written on 27 October"
+    ],
+    "paragraphs": [
+      "The final projects at NUS have brought me back to a familiar temptation. A promising idea appears, and it is easy to start thinking about the interface, the technology or the presentation. I enjoy that part. Before getting too far into it, I want to be able to explain the problem in a sentence someone else can question.",
+      "A broad theme gives a group somewhere to begin. It still leaves several decisions open: whose difficulty are we trying to understand, what is happening today, and what would improve if we addressed it? Writing those things down can reveal that we have been discussing several different problems under the same heading.",
+      "I find it useful to separate three questions. Does the problem remain unresolved? Is it important enough to deserve attention? What evidence would help us judge whether our proposed response fits? Each asks for something different. A large market can explain why a subject matters, while still leaving the specific difficulty to investigate.",
+      "Kopi gives me a concrete point of reference. Comparing outlet-week records can help decide which outlet to investigate first. Choosing a product change or arranging a roster takes more detailed material. Changing the question changes what I need to know, even when the dashboard looks equally complete.",
+      "I also want to keep alternatives open a little longer. If a proposal depends on one particular tool, what happens when I set that tool aside? There may be a change in process, a clearer handoff or a smaller trial worth comparing. Having another plausible route makes me explain why I prefer the first one.",
+      "Working in a group adds another useful check: can someone else restate the problem and still mean the same thing? We can agree on a topic while imagining different people, time horizons or outcomes. A short discussion of those differences can change which material we look for next.",
+      "That is the part I want to carry from this stage of studying in Singapore into later work. I still want to build ambitious things. Choosing the question carefully gives that ambition a more concrete direction: a person to help, a difficulty to examine and a next step we can actually assess."
+    ],
+    "takeaway": "Name the difficulty clearly enough that the next person can help you examine it.",
+    "nextLabel": "Try the question in the evidence studio"
+  },
+  "zh": {
+    "category": "新加坡 / 先选清问题",
+    "title": "先选清问题，再动手做。",
+    "deck": "NUS 的期末项目逐渐成形，我又回到提方案之前的那一步：这次，究竟要把哪个问题做深？",
+    "facts": [
+      "2026 年 10 月 / NUS",
+      "问题界定、证据与备选方案",
+      "写于 10 月 27 日"
+    ],
+    "paragraphs": [
+      "NUS 的几门期末项目，让我又遇到了一个很熟悉的冲动：有个想法听起来不错，就开始琢磨界面、技术和展示。我很喜欢把东西做出来。不过，在往前走太远之前，我想先把问题说成一句别人能够追问的话。",
+      "一个大方向，可以让小组开始讨论。但还有几件事要接着说清：我们想理解谁的困难，现在发生了什么，解决以后又会有什么变化？把这些写下来，有时才会发现，大家一直在同一个标题下面谈着几个不同的问题。",
+      "我现在会把三件事分开问：这个问题是否还没有解决？它是否重要到值得投入？又需要什么证据，才能判断我们提出的办法是否合适？这三问各有用处。市场规模很大，可以说明一个领域值得关注；具体卡在哪里，还得继续找。",
+      "Kopi 给了我一个很具体的参照。门店周度数据，可以帮忙判断先去排查哪家店；要进一步调整产品或安排班次，就需要更细的材料。即使仪表盘看起来一样完整，问题换了，要知道的东西也会变。",
+      "我也想让备选方案多留一会儿。如果暂时拿掉最先想到的那项技术，还能怎么做？也许可以改一个流程、把交接说清楚，或者先做一次小范围尝试。手里多一条说得通的路，反而更容易讲清为什么选择原来的方案。",
+      "小组讨论里，还有一个很有用的检查：换一个人复述，意思是否仍然一样？大家可以同意一个主题，心里却想着不同的人、不同的时间范围和不同的结果。花一点时间把差别讲出来，接下来要找什么材料，也可能随之改变。",
+      "这是我想从新加坡这一阶段的学习里，带到以后工作中的一件事。我仍然想做有想象力的东西。问题选得清楚，这份冲劲就有了更具体的方向：想帮谁、想弄清哪处困难，以及下一步做完之后，可以怎样判断。"
+    ],
+    "takeaway": "先把困难说清楚，让接手讨论的人知道还能怎样一起往下查。",
+    "nextLabel": "去证据准备台，换一个问题试试"
+  }
+},
+
+{
   "slug": "old-projects-new-questions",
   "publishedAt": "2026-10-25",
   "date": "2026-10-25",

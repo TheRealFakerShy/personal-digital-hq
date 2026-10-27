@@ -1,5 +1,5 @@
 import {cp,lstat,mkdir,readFile,readdir,writeFile,copyFile} from 'node:fs/promises';
-import {resolve,relative,dirname,join,sep,isAbsolute} from 'node:path';
+import {resolve,relative,dirname,basename,join,sep,isAbsolute} from 'node:path';
 import {constants} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {parseArgs} from 'node:util';
@@ -19,7 +19,7 @@ export async function prepareStaticPreview({source,destination}){
  await mkdir(destination); // Refuse an existing destination; never overwrite an older snapshot.
  const publicRoot=join(destination,'public');await cp(source,publicRoot,{recursive:true,errorOnExist:true,force:false});
  let aliases=0;
- for(const file of files){if(!file.endsWith('.html')||file.endsWith('/index.html'))continue;const local=relative(source,file),target=join(publicRoot,local.slice(0,-5),'index.html');await mkdir(dirname(target),{recursive:true});await copyFile(file,target,constants.COPYFILE_EXCL);aliases++;}
+ for(const file of files){if(!file.endsWith('.html')||basename(file)==='index.html')continue;const local=relative(source,file),target=join(publicRoot,local.slice(0,-5),'index.html');await mkdir(dirname(target),{recursive:true});await copyFile(file,target,constants.COPYFILE_EXCL);aliases++;}
  await mkdir(join(destination,'.openai'));await writeFile(join(destination,'.openai','hosting.json'),JSON.stringify({static:{directory:'public'}},null,2)+'\n');
  const links=routes.map(([label,path])=>`<a href="${path}" target="preview">${label}</a>`).join(' ');
  for(const width of responsiveWidths){const html=`<!doctype html><html lang="en"><meta charset="utf-8"><title>Responsive QA ${width}</title><style>body{margin:0;background:#ddd;font:16px/1.7 system-ui}nav{padding:12px;display:flex;gap:16px;flex-wrap:wrap}iframe{display:block;width:${width}px;height:1000px;margin:0 auto;border:0}a{color:#123b75}</style><nav aria-label="QA pages">${links}</nav><iframe title="Website preview at ${width} CSS pixels" name="preview" id="preview" src="/zh/work/"></iframe></html>\n`;await writeFile(join(publicRoot,`qa-${width}.html`),html);}

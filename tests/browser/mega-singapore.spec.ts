@@ -47,7 +47,7 @@ test('Integrated section triggers close on a second activation and retain native
 test('The native menu remains exclusive and reaches the chapter without scripts',async({browser})=>{
  const context=await browser.newContext({javaScriptEnabled:false});const page=await context.newPage();await page.goto('/life');
  await page.locator('[data-mega="work"] summary').click();await page.locator('[data-mega="life"] summary').click();
- await expect(page.locator('.mega-disclosure[open]')).toHaveCount(1);await page.locator('[data-mega="life"] .mega-overview').click();await expect(page).toHaveURL(/\/life\/?$/);await context.close();
+ await expect(page.locator('.mega-disclosure[open]')).toHaveCount(1);await expect(page.locator('[data-mega="life"] .mega-panel')).toHaveCSS('transform','none');await page.locator('[data-mega="life"] .mega-overview').click();await expect(page).toHaveURL(/\/life\/?$/);await context.close();
 });
 
 test('@logic editorial note continuations exclude the current article, resolve to published notes and retain a three-note limit',()=>{

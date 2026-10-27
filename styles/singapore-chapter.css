@@ -49,3 +49,16 @@
 @media(max-width:900px) { .singapore-hero,.negotiation-hero { grid-template-columns: minmax(0,1fr); }.singapore-cover,.negotiation-cover { min-height: 0; }.singapore-cover .note-art,.negotiation-cover .note-art { max-height: 16rem; }.singapore-index-heading { grid-template-columns: minmax(0,1fr); }.chapter-entry { grid-template-columns: minmax(0,.5fr) minmax(0,1.5fr); }.chapter-entry > span { display: none; } }
 @media(max-width:600px) { .singapore-scene { grid-template-columns: minmax(0,1fr); gap: 1.5rem; }.singapore-scene-art .note-art { max-height: 12rem; }.negotiation-facts { grid-template-columns: minmax(0,1fr); gap: 1.25rem; }.chapter-entry { grid-template-columns: minmax(0,1fr); }.chapter-entry .note-art { max-height: 9rem; }.singapore-cover,.negotiation-cover { padding: 1.25rem; border-radius: .3rem 2.5rem .3rem .3rem; } }
 @media print { .singapore-filters { display: none; }.singapore-scene[hidden] { display: grid; }.singapore-scene { break-inside: avoid; } }
+
+/* Jump links follow the selected topic and remain native anchors. */
+.singapore-jump { margin: 1.25rem 0 0; padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
+.singapore-jump ol { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .3rem 2rem; list-style: none; padding: 0; margin: 0; }
+.singapore-jump li { min-width: 0; }
+.singapore-jump li[hidden] { display: none; }
+.singapore-jump a { display: flex; gap: .75rem; align-items: baseline; min-height: 2.75rem; padding-block: .5rem; font-size: 1rem; line-height: 1.6; letter-spacing: normal; }
+.singapore-jump a > span { color: var(--chapter-accent); font: .8rem/1.8 var(--font-mono); }
+.singapore-scene h3 { scroll-margin-top: 8rem; }
+.singapore-scene h3:target { text-decoration: underline; text-decoration-color: var(--chapter-accent); text-decoration-thickness: 2px; text-underline-offset: .3em; }
+.singapore-scene .singapore-index-return { display: block; width: fit-content; margin-top: 1rem; color: var(--muted); font-size: .95rem; }
+@media(max-width:600px) { .singapore-jump ol { grid-template-columns: minmax(0,1fr); } }
+@media print { .singapore-jump,.singapore-index-return { display: none; } }

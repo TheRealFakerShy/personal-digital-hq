@@ -3,6 +3,31 @@ export const singaporeTopics=["all","learning","everyday","making"] as const;
 export type SingaporeTopic=typeof singaporeTopics[number];
 type Copy={period:string;title:string;body:readonly string[];link:string};
 export const singaporeScenes:readonly {id:string;topic:Exclude<SingaporeTopic,"all">;path:string;motif:"race"|"conversation"|"questions"|"market"|"interface"|"kitchen"|"cities"|"brief";en:Copy;zh:Copy}[]=[
+{
+  "id": "choosing-the-question",
+  "topic": "learning",
+  "path": "/life/notes/choose-the-problem-before-the-answer",
+  "motif": "questions",
+  "en": {
+    "period": "27 OCTOBER / FINAL PROJECTS",
+    "title": "Choose the question worth taking further.",
+    "body": [
+      "As the final projects take shape, I keep returning to the difficulty behind a promising idea: who experiences it, what remains unresolved and what material would help us decide what to do.",
+      "A new note connects that question with the earlier Kopi reflection, keeping alternative approaches open before settling on a proposal."
+    ],
+    "link": "Read the new October note"
+  },
+  "zh": {
+    "period": "10 月 27 日 / 期末项目",
+    "title": "这次，先把哪个问题做深？",
+    "body": [
+      "期末项目逐渐成形，我又回到一个想法背后的困难：谁在遇到它，还有什么没解决，接下来需要找什么材料？",
+      "这篇新札记，也接着回看 Kopi 留下的问题。先把备选路径留住，再想清为什么选定某个方案。"
+    ],
+    "link": "读一读这篇新札记"
+  }
+},
+
 {"id": "earlier-work", "topic": "learning", "path": "/life/notes/old-projects-new-questions", "motif": "questions", "en": {"period": "25 OCTOBER / REVISITING EARLIER WORK", "title": "From Singapore, another reading of Ithaca.", "body": ["The greenway and Citi Bike coursework leave different questions to revisit: what an evaluation measure represents, and whether an implementation expresses its intended objective. Kopi brings the level of available evidence into another setting.", "The new project reading desk puts two cases beside one another. It keeps the contributions and source routes close while asking which checks are worth carrying into another problem."], "link": "Read the new reflection"}, "zh": {"period": "10 月 25 日 / 此刻回看早期作业", "title": "从新加坡，再读伊萨卡的作业。", "body": ["绿道与 Citi Bike 原作留下了不同的问题：评价指标代表什么，程序又有没有表达原先的目标？到了 Kopi，材料的层次与决策需要的细节，也可以放在一起琢磨。", "新的项目对读台，让两项经历并排出现。分工与原作路径放在旁边，再问哪些检查值得带到另一个问题里。"], "link": "读一读这篇新札记"}},
 
  {id:"classroom",topic:"learning",path:"/work/negotiation",motif:"interface",en:{period:"28 JANUARY / NUS",title:"A strong position, and a useful reflection.",body:["In the El-Tek classroom negotiation, I was part of the three-person seller team. Our written reflection returned to a question that survived the exercise: why did a conversation with several negotiable conditions become so focused on price?","The experience adds a management perspective to my earlier systems-engineering work. A good alternative provides discipline; understanding the other side's priorities takes a different kind of attention. The website now offers two ways to explore that question: compare complete offers, or rehearse a conversation before revealing the full conditions."],link:"Read the negotiation reflection"},zh:{period:"1 月 28 日 / NUS",title:"有了底气，也要继续问。",body:["El-Tek 课堂谈判里，我是卖方三人组的一员。小组复盘时，我们回到一个很值得琢磨的问题：明明有几项条件可以谈，为什么最后却越来越围着价格打转？","从系统工程走到管理学，这类练习给我添了一种看问题的角度。有一个可靠的备选方案，可以让人守住底线；想弄明白对方在意什么，还得继续问。网站把这个问题继续展开：可以对照两版提案，也可以先问条件、走完一次谈判，再展开完整复盘。"],link:"阅读谈判复盘"}},
