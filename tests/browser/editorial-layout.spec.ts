@@ -1,4 +1,4 @@
-import {test,expect} from "@playwright/test";
+import {test,expect} from "./fixtures";
 import {directoryItems,filterDirectory} from "../../lib/content-directory";
 import {browseDirectory,directoryPage,directoryPageLinks,directoryPageSize} from "../../lib/directory-layout";
 import {pillarChapterGroups,pillarChapters} from "../../lib/pillar-chapters";

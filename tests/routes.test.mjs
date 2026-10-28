@@ -260,7 +260,7 @@ test("Phase D1 exports eight authored pillar documents with shared semantics and
       assert.equal((html.match(/<h1/g) ?? []).length, 1);
       assert.ok(html.indexOf("<h1") < html.indexOf("<h2"));
       if(pillar === "life") { assert.match(html,/id="field-notes-title"/); assert.equal((html.match(/class="journal-card(?: |")/g)??[]).length,noteCount); }
-      else { assert.equal((html.match(/class="pillar-lenses"/g) ?? []).length, 1); assert.equal((html.match(/class="pillar-thread"/g) ?? []).length, 1); }
+      else { assert.equal((html.match(/class="pillar-lenses"/g) ?? []).length, 1); assert.equal((html.match(/class="pillar-thread"/g) ?? []).length, pillar === "gaming" ? 2 : 1); }
       assert.equal((html.match(/class="pillar-related"/g) ?? []).length, 1);
       assert.doesNotMatch(html, /href="#"|href=""|Coming soon|即将推出/);
       for (const sibling of ["work", "formula-1", "gaming", "life"].filter((id) => id !== pillar)) {

@@ -17,12 +17,16 @@ This file is the starting point when a conversation fills up.
 1. AGENTS.md and docs/CONTENT_STYLE.md.
 2. The applicable current package documentation under node_modules/next/dist/docs.
 3. docs/CONTENT_SOURCES.md and the source notes for the area being changed.
-4. Latest delivery record: docs/SINGAPORE_EDITORIAL_AND_EXHIBITION_REPAIRS.md.
+4. Latest design batch: docs/DESIGN_RESEARCH_20261029.md; earlier content delivery: docs/SINGAPORE_EDITORIAL_AND_EXHIBITION_REPAIRS.md.
 5. The latest PR and review findings. An earlier merge is separate from a verified production deployment.
 
 ## Current batch status
 
-The owner explicitly re-authorized all repository writes, PR operations, squash merges and deployment in this conversation on 27 October 2026. The checked batch is on codex/singapore-editorial-and-exhibition-fixes-20261027. Production was verified at 8f221fb1979d before this batch; verify the remote head and production identity for current publication status.
+The owner's latest instruction is **PR only**: implement, verify and create the PR; the owner performs squash merge and branch deletion. This supersedes earlier broad authorization to merge. Do not merge, deploy or delete the feature branch for the 29 October design batch.
+
+Design work is based on remote main `25a4b6206d7ff1f964fa0f0046267aaf4598e7e9` (PR #77), tree `56081a291164983af8895308e2828554a2d39cf9`. Preserve the integrated PRISM XIV 0.5 workbench, `/prism/index.html`, both `/gaming/gear-lab` wrappers and its existing data and tests. The design branch is `codex/immersive-design-and-navigation-20261029`. Verify remote main again before the next batch.
+
+Shell networking was unavailable in this environment. The local baseline was materialized from all changed remote files and verified against the exact remote Git tree. Its local snapshot commit is synthetic; remote design commits must use the actual remote main as parent, without replaying that synthetic baseline.
 
 ## Current content map
 
@@ -42,4 +46,4 @@ Reuse previously supplied public originals where useful. Request specific new mu
 
 ## Verify each batch
 
-Run appropriate formatting, lint, type, production-build and static-output checks; use targeted browser coverage for changed interactions. Check both languages and themes at a narrow width with enlarged text. Report exactly what passed and any limits. Merge and then verify production independently; preserve failed-deployment diagnostics and do not describe a merge alone as a successful release.
+Run appropriate formatting, lint, type, production-build and static-output checks; use targeted browser coverage for changed interactions. Check both languages and themes at a narrow width with enlarged text. Report exactly what passed and any limits. Stop at the PR under the current workflow. After the owner merges, verify production independently if requested; preserve failed-deployment diagnostics and do not describe a PR or merge alone as a successful release.

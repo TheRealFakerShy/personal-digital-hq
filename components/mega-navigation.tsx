@@ -2,7 +2,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useRef, type KeyboardEvent, type PointerEvent, type MouseEvent } from "react";
 import { NoteArt } from "@/components/life/note-art";
 import { isMegaId, megaPanels, megaPath, type MegaId } from "@/lib/mega-navigation";
 import { hrefFor, navigation, routes, type Locale, type RouteKey } from "@/lib/site";
@@ -11,12 +11,23 @@ import { useHydrated } from "@/lib/use-hydrated";
 export function MegaNavigation({ locale, route }: { locale: Locale; route?: RouteKey }) {
   const pathname = usePathname(), zh = locale === "zh", ready = useHydrated();
   const root = useRef<HTMLElement>(null), timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  function cancel() { if (timer.current) clearTimeout(timer.current); timer.current = null; }
-  function close() { cancel(); root.current?.querySelectorAll<HTMLDetailsElement>("details[open]").forEach(item => { item.open = false; }); }
-  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pinned = useRef<MegaId | null>(null);
+  function cancel() { if (timer.current) clearTimeout(timer.current); timer.current = null; if(closeTimer.current)clearTimeout(closeTimer.current);closeTimer.current=null; }
+  function close() { cancel(); pinned.current=null; root.current?.querySelectorAll<HTMLDetailsElement>("details[open]").forEach(item => { item.open = false; }); }
+  useEffect(()=>{
+    const header=root.current?.closest(".site-header");
+    const enter=()=>{if(closeTimer.current)clearTimeout(closeTimer.current);closeTimer.current=null;};
+    const leave=()=>{enter();if(timer.current)clearTimeout(timer.current);timer.current=null;if(pinned.current)return;closeTimer.current=setTimeout(()=>{if(root.current?.contains(document.activeElement))return;root.current?.querySelectorAll<HTMLDetailsElement>("details[open]").forEach(item=>{item.open=false;});},500);};
+    header?.addEventListener("pointerenter",enter);header?.addEventListener("pointerleave",leave);
+    return()=>{header?.removeEventListener("pointerenter",enter);header?.removeEventListener("pointerleave",leave);};
+  },[]);
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current);if(closeTimer.current)clearTimeout(closeTimer.current); }, []);
   useEffect(() => {
     if (timer.current) clearTimeout(timer.current);
     timer.current = null;
+    if(closeTimer.current)clearTimeout(closeTimer.current);closeTimer.current=null;
+    pinned.current=null;
     root.current?.closest(".site-header")?.querySelectorAll<HTMLDetailsElement>("details[open]").forEach(item => { item.open = false; });
   }, [pathname]);
   function reveal(id: MegaId) {
@@ -26,13 +37,13 @@ export function MegaNavigation({ locale, route }: { locale: Locale; route?: Rout
     target.open = true;
   }
   function hover(event: PointerEvent, id: MegaId) {
-    if (event.pointerType !== "mouse" || !matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+    if (pinned.current || document.documentElement.dataset.navigation==="click" || event.pointerType !== "mouse" || !matchMedia("(hover:hover) and (pointer:fine)").matches) return;
     cancel(); timer.current = setTimeout(() => reveal(id), 160);
   }
-  function leave(event: PointerEvent) {
-    if (event.pointerType !== "mouse") return;
-    cancel(); const item = event.currentTarget;
-    timer.current = setTimeout(() => { if (!item.contains(document.activeElement)) close(); }, 280);
+  function activate(event: MouseEvent, id: MegaId) {
+    cancel();const open=event.currentTarget.closest("details")?.open;
+    if(open&&pinned.current!==id){event.preventDefault();pinned.current=id;return;}
+    pinned.current=open?null:id;
   }
   function key(event: KeyboardEvent, id: MegaId) {
     if (event.key !== "ArrowDown") return;
@@ -41,12 +52,11 @@ export function MegaNavigation({ locale, route }: { locale: Locale; route?: Rout
   }
   return <nav ref={root} className="mega-navigation" aria-label={zh ? "主导航" : "Primary navigation"}>
     <ul>{routes.map((id, index) => <li className={isMegaId(id) ? "mega-item" : ""} key={id}
-      onPointerLeave={isMegaId(id) ? leave : undefined} onPointerEnter={isMegaId(id) ? cancel : close}
       onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) close(); }}>
-      {isMegaId(id) ? <details name="site-sections" data-mega={id} className="mega-disclosure" onToggle={event => { if (event.currentTarget.open) reveal(id); }}>
+      {isMegaId(id) ? <details name="site-sections" data-mega={id} className="mega-disclosure" onToggle={event => { if (event.currentTarget.open) reveal(id); else if(pinned.current===id)pinned.current=null; }}>
         <summary data-nav-signal={id} data-current={route === id || undefined}
           aria-label={zh ? `展开${navigation.zh[id]}导航` : `Explore ${navigation.en[id]}`}
-          onPointerEnter={event => hover(event, id)} onClick={cancel} onKeyDown={event => key(event, id)}>
+          onPointerEnter={event => hover(event, id)} onClick={event=>activate(event,id)} onKeyDown={event => key(event, id)}>
           <span className="nav-index" aria-hidden="true">0{index + 1}</span><span className="mega-label">{navigation[locale][id]}</span><span className="mega-label-short" aria-hidden="true">{zh ? ({work:"工作", "formula-1":"F1", gaming:"游戏", life:"生活"}[id]) : ({work:"Work", "formula-1":"F1", gaming:"Games", life:"Life"}[id])}</span><span className="mega-toggle" aria-hidden="true" />
         </summary>
         <div className="mega-panel" data-section={id} aria-labelledby={`mega-title-${id}`}>

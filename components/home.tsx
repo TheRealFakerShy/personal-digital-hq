@@ -1,4 +1,5 @@
 import {DecisionTheatreEntry} from "@/components/decision-theatre-entry";
+import {CinematicChapters} from "@/components/home/cinematic-chapters";
 import { CourseArchive } from "@/components/course-archive";
 import Link from "next/link";
 import { SignalDispatch } from "@/components/signal-dispatch";
@@ -24,6 +25,7 @@ export function Home({ locale }: { locale: Locale }) {
       <Hero content={content.hero} locale={locale} />
       <IdentityAndThesis identity={content.identity} thesis={content.thesis} />
       <SignalStoryEngine content={content.signalEngine} locale={locale} />
+      <CinematicChapters locale={locale}/>
       <SelectedThreads content={content.selectedThreads} locale={locale} />
       <CourseArchive locale={locale}/>
       <DecisionTheatreEntry locale={locale}/>
