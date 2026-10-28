@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 import { megaIds, megaPanels, megaPath } from '../../lib/mega-navigation';
 import { singaporeScenes, singaporeTopics, filterSingaporeScenes } from '../../lib/singapore-chapter';
 import { readingItem } from '../../lib/reading-catalogue';
@@ -14,7 +14,7 @@ test('@logic new chapter filters partition every scene and preserve registered r
  const note=lifeNotes.find(n=>n.motif==='market')!;expect(journalTopic(note)).toBe('learning');expect(noteNext(note)).toBe('/work/negotiation');expect(filterJournal(lifeNotes,'learning','Bugis')).toContain(note);
 });
 test('@logic navigation keeps complete bilingual groups and same-locale destinations',()=>{
- for(const id of megaIds){const panel=megaPanels[id];expect(panel.groups).toHaveLength(2);expect(panel.groups.flatMap(g=>g.links)).toHaveLength(id==='work'?7:6);for(const locale of ['en','zh'] as const){expect(panel[locale].every(Boolean)).toBe(true);for(const link of [...panel.groups.flatMap(g=>g.links),panel.feature]){expect(link[locale].every(Boolean)).toBe(true);expect(megaPath(locale,link.path)).toBe((locale==='zh'?'/zh':'')+link.path);}}}
+ for(const id of megaIds){const panel=megaPanels[id];expect(panel.groups).toHaveLength(2);expect(panel.groups.flatMap(g=>g.links)).toHaveLength(id==='work'||id==='gaming'?7:6);for(const locale of ['en','zh'] as const){expect(panel[locale].every(Boolean)).toBe(true);for(const link of [...panel.groups.flatMap(g=>g.links),panel.feature]){expect(link[locale].every(Boolean)).toBe(true);expect(megaPath(locale,link.path)).toBe((locale==='zh'?'/zh':'')+link.path);}}}
 });
 for(const prefix of ['', '/zh'])test(`Mega disclosures support focus, Escape, single-open behaviour and touch-sized layouts ${prefix||'en'}`,async({page})=>{
  await page.goto(prefix+'/life/singapore');const nav=page.locator('.mega-navigation');
@@ -28,7 +28,7 @@ for(const prefix of ['', '/zh'])test(`Mega disclosures support focus, Escape, si
  const filters=page.locator('.singapore-filters button');await filters.last().click();await expect(page.locator('.singapore-scene:visible')).toHaveCount(filterSingaporeScenes('making').length);await filters.first().click();await expect(page.locator('.singapore-scene:visible')).toHaveCount(singaporeScenes.length);
 });
 test('Fine-pointer hover opens the navigation and travelling into the panel preserves it',async({page})=>{
- await page.goto('/work');await page.locator('.mega-item').first().hover();const detail=page.locator('[data-mega="work"]');await expect(detail).toHaveAttribute('open','');await detail.locator('.mega-panel .mega-title').hover();await expect(detail).toHaveAttribute('open','');await page.locator('.site-header .brand').hover();await expect(detail).not.toHaveAttribute('open','');
+ await page.goto('/work');await page.locator('.mega-item').first().hover();const detail=page.locator('[data-mega="work"]');await expect(detail).toHaveAttribute('open','');await detail.locator('.mega-panel .mega-title').hover();await expect(detail).toHaveAttribute('open','');await page.locator('.site-header .brand').hover();await expect(detail).toHaveAttribute('open','');await page.mouse.move(1,880);await expect(detail).not.toHaveAttribute('open','');
 });
 test('Native disclosure links and all Singapore chapters remain readable without JavaScript',async({browser})=>{
  const context=await browser.newContext({javaScriptEnabled:false});const page=await context.newPage();await page.goto('/zh/life/singapore');const menu=page.locator('[data-mega="life"]');await menu.locator('summary').click();await expect(menu.locator('.mega-panel')).toBeVisible();await expect(page.locator('.singapore-scene')).toHaveCount(singaporeScenes.length);await expect(page.locator('.singapore-filters button').first()).toBeDisabled();await context.close();

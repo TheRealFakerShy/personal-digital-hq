@@ -12,6 +12,13 @@ test('Static QA copies the completed export, adds index aliases and does not mod
 test('Static QA refuses an existing destination and any destination inside its input export',async()=>{
  const {root,source}=await fixture();try{const destination=join(root,'existing');await mkdir(destination);await writeFile(join(destination,'keep.txt'),'original');await assert.rejects(prepareStaticPreview({source,destination}));assert.equal(await readFile(join(destination,'keep.txt'),'utf8'),'original');await assert.rejects(prepareStaticPreview({source,destination:join(source,'nested')}));await assert.rejects(prepareStaticPreview({source,destination:source}));await assert.rejects(prepareStaticPreview({source,destination:join(source,'..preview')}));}finally{await rm(root,{recursive:true,force:true});}
 });
-test('Static QA refuses symlinks and incomplete builds before creating a destination',async()=>{
- const {root,source}=await fixture();try{await symlink(process.platform==='win32'?root:join(root,'private-owner-file.txt'),join(source,'outside.txt'),process.platform==='win32'?'junction':'file');const destination=join(root,'preview');await assert.rejects(prepareStaticPreview({source,destination}),/symbolic links/);await assert.rejects(readFile(join(destination,'.openai','hosting.json')));const incomplete=join(root,'incomplete');await mkdir(incomplete);await writeFile(join(incomplete,'index.html'),'partial build');await assert.rejects(prepareStaticPreview({source:incomplete,destination}));}finally{await rm(root,{recursive:true,force:true});}
+test('Static QA refuses symlinks before creating a destination',async(t)=>{
+ const {root,source}=await fixture();try{
+  try{await symlink(process.platform==='win32'?root:join(root,'private-owner-file.txt'),join(source,'outside.txt'),process.platform==='win32'?'junction':'file');}
+  catch(error){if(process.platform==='win32'&&error.code==='EPERM'){t.skip('This Windows sandbox does not permit junction creation.');return;}throw error;}
+  const destination=join(root,'preview');await assert.rejects(prepareStaticPreview({source,destination}),/symbolic links/);await assert.rejects(readFile(join(destination,'.openai','hosting.json')));
+ }finally{await rm(root,{recursive:true,force:true});}
+});
+test('Static QA refuses incomplete builds before creating a destination',async()=>{
+ const {root}=await fixture();try{const incomplete=join(root,'incomplete'),destination=join(root,'preview');await mkdir(incomplete);await writeFile(join(incomplete,'index.html'),'partial build');await assert.rejects(prepareStaticPreview({source:incomplete,destination}));await assert.rejects(readFile(join(destination,'.openai','hosting.json')));}finally{await rm(root,{recursive:true,force:true});}
 });

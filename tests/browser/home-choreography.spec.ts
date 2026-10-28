@@ -152,10 +152,8 @@ test("homepage state is cleaned on navigation and reinitialized on return", asyn
   await page.evaluate(() => window.scrollTo(0, 6000));
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(5000);
   await expect(page.locator(".site-header")).toHaveClass(/is-scrolled/);
-  await page
-    .getByRole("navigation")
-    .getByRole("link", { name: "Work", exact: true })
-    .click();
+  await page.locator('[data-mega="work"] > summary').press('Enter');
+  await page.locator('[data-mega="work"] .mega-overview').click();
   await expect(page).toHaveURL(/\/work$/);
   await expect(page.locator("html")).not.toHaveAttribute("data-motion", "enhanced");
   await expect(page.locator(".site-header")).not.toHaveClass(/is-scrolled/);
@@ -233,8 +231,8 @@ test("threads stay semantic and Now keeps one localized ISO date", async ({
   page,
 }) => {
   for (const [route, date] of [
-    ["/", "Reviewed 16 October 2026"],
-    ["/zh", "复核于 2026 年 10 月 16 日"],
+    ["/", "Reviewed 27 October 2026"],
+    ["/zh", "复核于 2026 年 10 月 27 日"],
   ]) {
     await page.goto(route);
     const threads = page.locator("[data-c2-thread]");
@@ -243,7 +241,7 @@ test("threads stay semantic and Now keeps one localized ISO date", async ({
       await expect(threads.nth(index)).toHaveAttribute("href", /.+/);
     }
     const time = page.locator(".now time");
-    await expect(time).toHaveAttribute("datetime", "2026-10-16");
+    await expect(time).toHaveAttribute("datetime", "2026-10-27");
     await expect(time).toHaveText(date);
   }
 });
@@ -273,10 +271,8 @@ test("deep-route teardown removes all C2 controller-owned state", async ({ page 
   await page.goto("/");
   await page.locator('[data-c2-region="journey"]').scrollIntoViewIfNeeded();
   await expect(page.locator("html")).toHaveAttribute("data-c2", "enhanced");
-  await page
-    .getByRole("navigation")
-    .getByRole("link", { name: "Work", exact: true })
-    .click();
+  await page.locator('[data-mega="work"] > summary').press('Enter');
+  await page.locator('[data-mega="work"] .mega-overview').click();
   await expect(page).toHaveURL(/\/work$/);
   expect(
     await page.evaluate(() => ({

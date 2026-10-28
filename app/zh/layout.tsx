@@ -52,6 +52,8 @@ import "@/styles/negotiation-rehearsal.css";
 import "@/styles/signal-scenarios.css";
 import "@/styles/site-atlas.css";
 import { languageInit } from "@/lib/language-preference";
+import "@/styles/immersive-design.css";
+import { displayInit } from "@/lib/display-preferences";
 import { themeInit } from "@/lib/theme";
 
 export const metadata: Metadata = {
@@ -62,6 +64,6 @@ export const metadata: Metadata = {
 };
 
 export default function ChineseLayout({ children }: Readonly<{ children: ReactNode }>) {
-  return <html lang="zh-CN" data-scroll-behavior="smooth" suppressHydrationWarning><head><link rel="alternate" type="application/rss+xml" title="Ronaldo Li · 生活与随笔" href={`${siteUrl}/zh/feed.xml`}/><link rel="alternate" type="application/feed+json" title="Ronaldo Li · JSON Feed" href={`${siteUrl}/zh/feed.json`}/><script dangerouslySetInnerHTML={{ __html: languageInit }} /><script dangerouslySetInnerHTML={{ __html: themeInit }} /></head><body>{children}</body></html>;
+  return <html lang="zh-CN" data-scroll-behavior="smooth" suppressHydrationWarning><head><link rel="alternate" type="application/rss+xml" title="Ronaldo Li · 生活与随笔" href={`${siteUrl}/zh/feed.xml`}/><link rel="alternate" type="application/feed+json" title="Ronaldo Li · JSON Feed" href={`${siteUrl}/zh/feed.json`}/><script dangerouslySetInnerHTML={{ __html: languageInit }} /><script dangerouslySetInnerHTML={{ __html: themeInit }} /><script dangerouslySetInnerHTML={{__html:displayInit}}/></head><body>{children}</body></html>;
 }
 

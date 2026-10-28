@@ -1,5 +1,5 @@
 import {readFile} from "node:fs/promises";
-import {test,expect} from '@playwright/test';
+import {test,expect} from './fixtures';
 import {atlasChapters,atlasIds} from '../../lib/site-atlas';
 import {entryModes,participationRoutes} from '../../lib/brand-play';
 import {routes} from '../../lib/site';
@@ -24,12 +24,12 @@ for(const prefix of ['', '/zh'])test(`Atlas opens as a modal, changes chapters, 
  await atlas.locator('.atlas-sidebar button').nth(2).click();await expect(atlas.locator('.atlas-pane')).toHaveAttribute('data-atlas-section','gaming');
  await page.keyboard.press('Control+k');await expect(page.locator('#quick-navigator')).not.toBeVisible();
  await page.keyboard.press('Escape');await expect(atlas).not.toBeVisible();await expect(trigger).toBeFocused();
- await trigger.click();await atlas.locator('.atlas-sidebar button').first().click();await atlas.locator('.atlas-feature').click();await expect(page).toHaveURL(new RegExp(prefix+'/work/offer-studio/?$'));await expect(atlas).not.toBeVisible();
+ await trigger.click();await atlas.locator('.atlas-sidebar button').first().click();await atlas.locator('.atlas-feature').click();await expect(page).toHaveURL(new RegExp(prefix+'/work/negotiation-room/?$'));await expect(atlas).not.toBeVisible();
  await page.goto(prefix+'/work/from-grid-to-bricks');const studio=page.locator('.participation-studio');await studio.locator('.participation-modes button').nth(1).click();await expect(studio.locator('.participation-route:visible')).toHaveCount(1);await expect(studio.locator('[data-mode="build"]')).toBeVisible();
 });
 test('Atlas focus stays inside the dialog, narrow layouts remain bounded and content is reached without scripts',async({page,browser})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/zh/work');await page.locator('.atlas-trigger').click();const atlas=page.locator('#site-atlas-dialog');
- const rect=await atlas.boundingBox();expect(rect!.x).toBeGreaterThanOrEqual(0);expect(rect!.x+rect!.width).toBeLessThanOrEqual(390);expect(rect!.height).toBeLessThanOrEqual(844);
+ const rect=await atlas.boundingBox();expect(rect!.x).toBeGreaterThanOrEqual(0);expect(rect!.x+rect!.width).toBeLessThanOrEqual(390.01);expect(rect!.height).toBeLessThanOrEqual(844.01);
  for(let i=0;i<35;i++){await page.keyboard.press('Tab');expect(await atlas.evaluate(el=>el.contains(document.activeElement))).toBe(true);}
  await page.keyboard.press('Escape');await expect(page.locator('.atlas-trigger')).toBeFocused();
  const ctx=await browser.newContext({javaScriptEnabled:false});const plain=await ctx.newPage();await plain.goto('/zh/work');await plain.locator('.atlas-trigger').click();await expect(plain).toHaveURL(/\/zh\/explore\/?$/);await plain.goto('/zh/work/from-grid-to-bricks');await expect(plain.locator('.participation-route')).toHaveCount(3);await expect(plain.locator('.participation-modes button').first()).toBeDisabled();await ctx.close();

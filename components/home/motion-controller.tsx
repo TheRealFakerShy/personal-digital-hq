@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import {motionPreference} from "@/lib/motion-preference";
 
 const SIGNALS = ["work", "formula-1", "gaming", "life"] as const;
 const C2_REGIONS = ["threads", "life", "now", "journey", "contact"] as const;
@@ -35,7 +36,7 @@ export function MotionController() {
     const milestones = Array.from(
       journey?.querySelectorAll<HTMLElement>("[data-c2-milestone]") ?? [],
     );
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const reducedMotion = motionPreference();
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     let frame = 0;
     let pointerFrame = 0;
@@ -69,7 +70,7 @@ export function MotionController() {
     const updateScroll = () => {
       frame = 0;
       header?.classList.toggle("is-scrolled", window.scrollY > 24);
-      if (hero && heroVisible && !reducedMotion.matches && !document.hidden) {
+      if (hero && heroVisible && !(reducedMotion.matches || root.dataset.motionChoice === "reduced") && !document.hidden) {
         const rect = hero.getBoundingClientRect();
         hero.style.setProperty(
           "--hero-scroll",
@@ -88,7 +89,7 @@ export function MotionController() {
         ).story;
         if (active.dataset.signal) setSignal(active.dataset.signal);
       }
-      if (!reducedMotion.matches && !document.hidden) {
+      if (!(reducedMotion.matches || root.dataset.motionChoice === "reduced") && !document.hidden) {
         visibleC2.forEach((region) => {
           const rect = region.getBoundingClientRect();
           const progress = clamp(
@@ -163,7 +164,7 @@ export function MotionController() {
     setSignal(stories[0]?.dataset.signal ?? SIGNALS[0]);
 
     const onPointerMove = (event: PointerEvent) => {
-      if (!hero || !heroVisible || !finePointer.matches || reducedMotion.matches)
+      if (!hero || !heroVisible || !finePointer.matches || (reducedMotion.matches || root.dataset.motionChoice === "reduced"))
         return;
       const rect = hero.getBoundingClientRect();
       pointerX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
@@ -171,7 +172,7 @@ export function MotionController() {
       if (!pointerFrame) {
         pointerFrame = window.requestAnimationFrame(() => {
           pointerFrame = 0;
-          if (!heroVisible || reducedMotion.matches || document.hidden) return;
+          if (!heroVisible || (reducedMotion.matches || root.dataset.motionChoice === "reduced") || document.hidden) return;
           hero.style.setProperty("--pointer-x", pointerX.toFixed(3));
           hero.style.setProperty("--pointer-y", pointerY.toFixed(3));
         });
@@ -189,13 +190,14 @@ export function MotionController() {
       engine?.classList.toggle("is-in-view", engineVisible && !document.hidden);
       if (!document.hidden) scheduleScroll();
     };
-    const onMotionPreference = () => scheduleScroll();
+    const onMotionPreference = () => { hero?.style.removeProperty("--hero-scroll");onPointerLeave();scheduleScroll(); };
 
     window.addEventListener("scroll", scheduleScroll, { passive: true });
     hero?.addEventListener("pointermove", onPointerMove, { passive: true });
     hero?.addEventListener("pointerleave", onPointerLeave);
     document.addEventListener("visibilitychange", onVisibilityChange);
     reducedMotion.addEventListener("change", onMotionPreference);
+    window.addEventListener("ljl-display-change",onMotionPreference);
     updateScroll();
 
     return () => {
@@ -208,6 +210,7 @@ export function MotionController() {
       hero?.removeEventListener("pointerleave", onPointerLeave);
       document.removeEventListener("visibilitychange", onVisibilityChange);
       reducedMotion.removeEventListener("change", onMotionPreference);
+      window.removeEventListener("ljl-display-change",onMotionPreference);
       if (controllerId === activeController) {
         hero?.style.removeProperty("--hero-scroll");
         hero?.style.removeProperty("--pointer-x");

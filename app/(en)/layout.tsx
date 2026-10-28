@@ -52,6 +52,8 @@ import "@/styles/negotiation-rehearsal.css";
 import "@/styles/signal-scenarios.css";
 import "@/styles/site-atlas.css";
 import { languageInit } from "@/lib/language-preference";
+import "@/styles/immersive-design.css";
+import { displayInit } from "@/lib/display-preferences";
 import { themeInit } from "@/lib/theme";
 
 export const metadata: Metadata = {
@@ -64,7 +66,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning><head><link rel="alternate" type="application/rss+xml" title="Ronaldo Li · Life & Notes" href={`${siteUrl}/feed.xml`}/><link rel="alternate" type="application/feed+json" title="Ronaldo Li · JSON Feed" href={`${siteUrl}/feed.json`}/><script dangerouslySetInnerHTML={{ __html: languageInit }} /><script dangerouslySetInnerHTML={{ __html: themeInit }} /></head>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning><head><link rel="alternate" type="application/rss+xml" title="Ronaldo Li · Life & Notes" href={`${siteUrl}/feed.xml`}/><link rel="alternate" type="application/feed+json" title="Ronaldo Li · JSON Feed" href={`${siteUrl}/feed.json`}/><script dangerouslySetInnerHTML={{ __html: languageInit }} /><script dangerouslySetInnerHTML={{ __html: themeInit }} /><script dangerouslySetInnerHTML={{__html:displayInit}}/></head>
       <body>{children}</body>
     </html>
   );

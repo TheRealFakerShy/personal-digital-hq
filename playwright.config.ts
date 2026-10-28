@@ -12,7 +12,7 @@ export default defineConfig({
     timezoneId: "Asia/Singapore",
     storageState: { cookies: [], origins: [{ origin: "http://127.0.0.1:4173", localStorage: [{ name: "ronaldo-auto-source", value: "system" }] }] },
   },
-  webServer: {
+  webServer: process.env.PW_OFFLINE_EXPORT === "1" ? undefined : {
     command: "node scripts/serve-export.mjs",
     url: "http://127.0.0.1:4173",
     reuseExistingServer: true,
