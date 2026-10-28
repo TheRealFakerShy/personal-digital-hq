@@ -1,5 +1,5 @@
-import {Catalog,recommend} from './core.mjs?v=0.2.0';
-import {fromExternal,acceptExternal,toAsvel,toXivgear,toText,toCsv} from './transfer.mjs?v=0.2.0';
+import {Catalog,recommend} from './core.js?v=0.2.1';
+import {fromExternal,acceptExternal,toAsvel,toXivgear,toText,toCsv} from './transfer.js?v=0.2.1';
 let manifest,common;const loaded=new Map(),inflight=new Map();let currentProgress=()=>{};const timings=[];
 const now=()=>performance.now();
 async function cachedData(info,label,allowCache=true){

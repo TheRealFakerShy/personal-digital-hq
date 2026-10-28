@@ -1,5 +1,5 @@
 /* MIT: Copyright (c) 2018 - 2021 Asvel. Adapted sharing codec; see ../NOTICE.txt. */
-import * as base62 from './base62.mjs';
+import * as base62 from './base62.js';
 const reverseMapping = (map) => {
     const ret = {};
     for (let index = 0; index < map.length; index++) {

@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {gunzipSync} from 'node:zlib';
-import {Catalog,group,recommend} from '../public/prism/core.mjs';
+import {Catalog,group,recommend} from '../public/prism/core.js';
 const data=JSON.parse(gunzipSync(fs.readFileSync('public/prism/catalog.json.gz'))),c=new Catalog(data);
 const fixtures=JSON.parse(fs.readFileSync('tests/fixtures/prism-parity.json','utf8'));
 test('browser stats reproduce desktop fixtures across roles, levels, HQ/NQ and sync',()=>{for(const f of fixtures){const x=f.project,p=c.preview(x.scenario,x.entries,x.food_id);for(const k in f.expected)assert.deepEqual(p[k],f.expected[k],`${x.scenario.job}/${x.scenario.effective_level}: ${k}`);assert.deepEqual(c.parse(x),x);}});
