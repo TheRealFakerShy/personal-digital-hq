@@ -10,7 +10,7 @@ belong to SQUARE ENIX and their respective rightsholders. This is a fan tool.
 
 Stat-rule references: Asvel ffxiv-gearing adapter commit
 8d75ef89c317401727066a28025fb4d860a92f20 and AkhMorning level-parameter tables.
-Share-link codec: vendor/share.mjs and vendor/base62.mjs are JavaScript
+Share-link codec: vendor/share.js and vendor/base62.js are JavaScript
 transpilation of Asvel/ffxiv-gearing src/share.ts and src/utils/base62.ts,
 source blobs 46ca4c01feaf15867c34c71d32c12f92f9f8ab7c and
 1d0a239050d27b146d701cce12984fd485632720. Modified to emit version 5 for

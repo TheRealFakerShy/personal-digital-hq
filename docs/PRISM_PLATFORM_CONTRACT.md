@@ -4,9 +4,9 @@
 
 ## 共用内容
 
-- `public/prism/core.mjs`是网页属性、同步、装备验证与有界搜索的当前实现；平台外壳不得另写一套近似公式后声称等价。
+- `public/prism/core.js`是网页属性、同步、装备验证与有界搜索的当前实现；平台外壳不得另写一套近似公式后声称等价。
 - `data/manifest.json`固定国服版本、源目录指纹、公共规则和职业族文件SHA256。保留`catalog.json.gz`作为可复现构建和现有项目指纹的基准。
-- `transfer.mjs`与Asvel协议编解码、魔晶石ID映射负责互通；平台窗口不自行改变装备ID、品质或同步设置。
+- `transfer.js`与Asvel协议编解码、魔晶石ID映射负责互通；平台窗口不自行改变装备ID、品质或同步设置。
 - 项目继续使用v4通用格式，支持`prism:{id,name,notes}`可选元数据和`snapshots`。桌面旧版可能不显示新备注，但不得把未知扩展当作循环模拟结果。
 - 整体迁移容器为`{kind:"prism-workspace",version:2,projects,appearance}`。方案库属于本机数据；网页版本尚无账户同步。
 
