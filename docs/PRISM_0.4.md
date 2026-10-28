@@ -1,0 +1,37 @@
+# PRISM XIV 0.4 — gearing stages and a bilingual workbench
+
+This update changes the existing `public/prism` browser application. CN equipment remains pinned to `76c520ea90f9a91122ee38e84a8ff1fe7e8c37d2` (7.57). No desktop shell or Next.js route code changes.
+
+## What changed
+
+- Independent Chinese / English / automatic interface language, with persistent selection. English item, coffer, currency, materia and duty names come from the same pinned EXD repository and load by job family. Chinese names remain in Huiji URLs. Shared names are about 241 KB JSON and the selected family is 142–337 KB JSON; English requests happen only in English mode. They do not delay the stat worker.
+- System / light / dark appearance, quick theme control, live system-theme changes, refined liquid glass navigation and toolbars, larger metadata, keyboard focus, reduced motion and transparency support.
+- Explicit progression / BiS / custom stage controls for recognized raid tiers from ARR through Dawntrail. Savage progression budgets include crafted and normal-raid baseline plus up to ten item levels for unaugmented tomestone gear and extreme weapons. Current-tier Savage rewards, late crafted upgrades and late relic/deep-dungeon stages are excluded where identified. Ultimate progression excludes its own reward while retaining synced earlier raid/tomestone gear.
+- Six bounded searches span overall, critical, fast and slow preferences; equivalent sets are deduplicated. An optional sustained GCD target participates only in full-set scoring. Candidate pools retain speed diversity. A result that misses the target is explicitly labeled.
+- Fixed manual slots can be supplemented by search. Mixed sets distinguish chosen and calculated slots. Manual provenance survives native JSON and snapshots preserve food quality.
+- Legal five-meld planning, per-slot refinement, original game materia icons, full materia names and links, and per-meld effective gains / overcap losses. The editor only offers legal grades and fixes the old selector that also collected decorative spans.
+- Manual food first, separate HQ/NQ control, effects in the dropdown, exact applied gains, item links, and optional recommendation / item-level filtering below. All 420 foods join `Item.ItemAction -> ItemAction.Data[1] -> ItemFood`; HQ and NQ use separate raw columns, never a guessed ratio. NQ propagates to stat previews, potency/potion estimates, comparisons and native exports. External adapters that cannot represent NQ food reject explicitly.
+- Correct Huiji `物品:名称` links in cards, sources, food, materia and text/CSV exports; quests use `任务:名称`. ID-only fallbacks use the Wiki's `Data:Item/<id>.json` page. Acquisition records preserve coffer names, duty IDs, currencies, NPC coordinates and upgrade ingredients. Ingredients can expand into their own source records when available; otherwise the exact named material page remains accessible.
+- Sustained GCD highlights level-correct Samurai Fuka, Viper Swiftscaled, Ninja attack-speed trait and Monk Greased Lightning. The unbuffed base remains visible. Temporary Ley Lines / Presence of Mind are not treated as permanent haste; AST Lightspeed is not incorrectly treated as a GCD buff.
+
+## Calculation and source evidence
+
+- [Xivgear integer GCD math](https://github.com/xiv-gear-planner/gear-planner/blob/main/packages/xivmath/src/xivmath.ts), [job/level haste settings](https://github.com/xiv-gear-planner/gear-planner/blob/main/packages/xivmath/src/xivconstants.ts), and [food / party / potion order](https://github.com/xiv-gear-planner/gear-planner/blob/main/packages/xivmath/src/xivstats.ts).
+- Official job guides: [SAM](https://na.finalfantasyxiv.com/jobguide/samurai/), [VPR](https://na.finalfantasyxiv.com/jobguide/viper/), [MNK](https://na.finalfantasyxiv.com/jobguide/monk/), [NIN](https://na.finalfantasyxiv.com/jobguide/ninja/), [BLM](https://na.finalfantasyxiv.com/jobguide/blackmage/), [WHM](https://na.finalfantasyxiv.com/jobguide/whitemage/), [AST](https://na.finalfantasyxiv.com/jobguide/astrologian/).
+- [Official 7.0 materia restrictions](https://na.finalfantasyxiv.com/lodestone/topics/detail/c807875c5f8f7529887c86d2955f709eae0231ef): grade XII cannot occupy the second or later overmeld. Grades VI/VIII/X share the restriction; legal grade and item-level checks are centralized.
+- [Allagan Studies speed tiers](https://www.akhmorning.com/allagan-studies/stats/speed/). Applying haste after an already rounded display GCD is incorrect: at level 100, 536 speed and 13% haste give 2.16 seconds, not 2.15.
+- [Pinned raw food effects](https://github.com/fae-industries/xiv-data/blob/76c520ea90f9a91122ee38e84a8ff1fe7e8c37d2/exd/chs/ItemFood.csv), [Asvel's source joins](https://github.com/Asvel/ffxiv-gearing/blob/master/data/convert.ts). `scripts/build-prism-locales.mjs` rebuilds name maps, icon IDs and exact food foreign keys; `scripts/build-prism-food-qualities.mjs` builds the quality effects.
+- [Official 7.2 rewards](https://eu.finalfantasyxiv.com/lodestone/topics/detail/e8dc09ebc782c9c57de6489532ed55804541e0c7/) confirm i760 armor / i765 weapon coffers and job-dependent opening.
+- Huiji's own [item module](https://ff14.huijiwiki.com/wiki/模块:Item/Page) uses the Chinese item-name namespace. Examples: [焦糖爆米花](https://ff14.huijiwiki.com/wiki/物品:焦糖爆米花), [ID data](https://ff14.huijiwiki.com/wiki/Data:Item/49240.json). Huiji may return 403 to automated retrieval; this update verifies URL construction and representative pages, not universal HTTP availability.
+
+## Boundaries that affect interpretation
+
+The search remains bounded and uses a stat objective, not a complete rotation / encounter DPS simulator or a proof of global BiS. Overall is shown first; other profiles express different priorities. A target GCD is a preference and any miss is visible. The SAM 7.2 progression regression found four distinct 2.14-second sets, with mixed i740 crafted pentamelds and i750 unaugmented tomestone equipment. Speed benefits differ by job; a recommended fast set is not a claim about an optimal rotation.
+
+Stage presets are equipment budgets in the current snapshot, not a historical server emulator. The data does not provide a complete per-item release-patch or weekly inventory ledger. It cannot prove that every same-ilvl sidegrade existed on a particular launch day, that a player has enough weekly tomestones, or that a token requiring earlier-floor clears is already owned. Users can lower ceilings, refine sources, fix owned gear or use custom mode. Existing acquisition coverage is retained; missing coffer-to-floor joins are not invented.
+
+Stats include level/job/race bases, gear, party bonus, sync, legal materia and selected food. Critical/direct rates use exact integer tiers, not equipment-only bonuses. Milestone-level HP coverage and the potency model retain their existing limits. Current 7.57 job actions apply even in old expansion sync scenarios.
+
+## Validation
+
+The full 34-test Prism Node suite passes, including all existing desktop parity fixtures, role sharding and Worker cache recovery. New cases cover haste breakpoints, old-expansion meld grades, exact NQ caps and party order, native NQ/provenance roundtrips, explicit external-export refusal, progression exclusions, fixed-slot completion, distinct candidate sets, named Wiki links and English terminology. Browser QA separately covers languages, themes, a SAM progression search, target GCD, NQ food, editor legality, manual fixed-slot completion and responsive layout.

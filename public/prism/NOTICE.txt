@@ -83,3 +83,5 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+
+Prism 0.4: English names, food effect joins and materia icon identifiers use the same pinned fae-industries/xiv-data source. On-demand icon images are retrieved from XIVAPI. Game names, data and artwork remain property of SQUARE ENIX. Calculation and rule sources are recorded in docs/PRISM_0.4.md.

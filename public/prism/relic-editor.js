@@ -1,6 +1,6 @@
-import {names} from './core.js?v=0.3.0';
-import {validateAllocation,inferRolls} from './relic-rules.js?v=0.3.0';
-import {escapeHTML as esc} from './presentation.js?v=0.3.0';
+import {names} from './core.js?v=0.4.0';
+import {validateAllocation,inferRolls} from './relic-rules.js?v=0.4.0';
+import {escapeHTML as esc} from './presentation.js?v=0.4.0';
 export function createRelicEditor({rpc}){
  const el=document.getElementById('relic-editor');let rule,project,position,version=0;
  const choices=(selected='')=>'<option value="">不分配</option>'+rule.stats.map(k=>`<option value="${k}" ${selected===k?'selected':''}>${names[k]}</option>`).join('');
