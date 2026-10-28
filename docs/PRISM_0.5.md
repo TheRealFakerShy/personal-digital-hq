@@ -37,6 +37,8 @@
 
 自动审阅追加回归：先选择冰晶技能，再导入同职业手动威力 777 的方案；已确认技能选择恢复为空、威力保留 777，计算及再次导出均不沿用前一套方案的技能。
 
+线上追加检查修复了首次加载状态中的中英混排：英文界面的职业装备加载提示现在整体本地化，中文提示保持原义。
+
 国际服 Wiki 代表页面 Historia Blade、Hyosho Ranryu、Rock-fisted Popoto Stew、Babyface Champion’s Head Gear Coffer 返回 HTTP 200，且不是空页面。外部 Wiki 是否开放自动访问不由本工具控制。
 
 ![六套风格与独立外观设置](assets/prism-v05-styles.png)
