@@ -16,7 +16,8 @@ await Promise.all(Array.from({length:2},async()=>{while(next<checks.length){cons
   const ok=response.ok&&html.includes(marker);if(!ok)failed=true;
   console.log(`${ok?'OK':'FAIL'} ${path} · HTTP ${response.status}${response.ok&&!html.includes(marker)?' · expected content missing':''}`);
 }catch(error){failed=true;console.error(`FAIL ${path} · ${error.message}`);}}}));
-const modules=['app.js','core.js','worker.js','workbench.js','transfer.js','materia-ids.js','vendor/share.js','vendor/base62.js'];
+const modules=['app.js','core.js','worker.js','workbench.js','transfer.js','materia-ids.js','vendor/share.js','vendor/base62.js','gear-model.js','relic-rules.js','relic-editor.js','presentation.js','potency-preview.js'];
 next=0;await Promise.all(Array.from({length:2},async()=>{while(next<modules.length){const path='/prism/'+modules[next++];try{const response=await fetch(new URL(path,origin),{cache:'no-store',signal:AbortSignal.timeout(15000)});const type=response.headers.get('content-type')||'';const ok=response.ok&&/(?:java|ecma)script/i.test(type);await response.arrayBuffer();if(!ok)failed=true;console.log(`${ok?'OK':'FAIL'} module ${path} · HTTP ${response.status} · ${type}`);}catch(error){failed=true;console.error(`FAIL module ${path} · ${error.message}`);}}}));
 if(failed)process.exitCode=1;
+
 
