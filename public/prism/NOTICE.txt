@@ -85,3 +85,13 @@ SOFTWARE.
 
 
 Prism 0.4: English names, food effect joins and materia icon identifiers use the same pinned fae-industries/xiv-data source. On-demand icon images are retrieved from XIVAPI. Game names, data and artwork remain property of SQUARE ENIX. Calculation and rule sources are recorded in docs/PRISM_0.4.md.
+
+Prism 0.5: acquisition/* contains supplemental coffer and duty associations
+derived from Critical-Impact/LuminaSupplemental commit
+bd265c2b39868387937ae5b0c038593af997e0f9 (GPL-3.0).
+These data files are distributed separately under GPL-3.0; see
+licenses/LuminaSupplemental-GPL-3.0.txt and acquisition/SOURCE.txt.
+Community-observed probabilities are not used. The independent browser
+application remains under the original project license.
+Bilingual action descriptions, job mappings and recipe ingredients are from
+the pinned CN 7.57 EXD sheets. Action math profiles are original and explicit.

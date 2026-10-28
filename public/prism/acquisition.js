@@ -1,0 +1,2 @@
+// Supplemental source associations do not change gear stats or the project hash.
+export function enrichSources(items,supplement){return items.map(g=>{const sources=(g.sources??[]).map(d=>d.kind==='craft'&&supplement.recipes[d.recipe_id]?{...d,...supplement.recipes[d.recipe_id]}:d);for(const d of supplement.containers[g.id]??[])if(!sources.some(s=>s.kind==='container'&&s.container_id===d.container_id))sources.push(d);return {...g,sources};});}
