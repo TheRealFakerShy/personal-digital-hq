@@ -53,7 +53,11 @@ export function potencyPreview(catalog,scenario,preview,options={}){
  let base;if(magical){const apDet=floor(ap*det/1000);base=floor(apDet*floor(weapon*potency/100)/100);base=floor(base*ten/1000);}
  else{base=floor(potency*ap/100);base=floor(base*det/1000);base=floor(base*ten/1000);base=floor(base*weapon/100);}
  base=potency?Math.max(1,floor(base*trait)+(potency<100?1:0)):0;
- result.damage=outcomeCases(base,cr,cm,dh);
+ const multipliers=options.damageMultipliers??[];
+ if(!Array.isArray(multipliers)||multipliers.length>8)throw Error('技能倍率无效');
+ for(const multiplier of multipliers)base=floor(base*number(multiplier,.01,10,'技能倍率'));
+ result.damage=outcomeCases(base,options.autoCrit?1:cr,cm,dh);
+ result.damage_multipliers=multipliers;
  result.factors={main_stat:main,ap,weapon,det,ten,trait,formula:magical?'caster':'physical'};
  if(level===100&&job.role===4){
   // Healing has its own main-stat scalar. Do not reuse damage f(AP).

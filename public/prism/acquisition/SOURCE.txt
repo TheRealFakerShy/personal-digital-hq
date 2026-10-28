@@ -1,0 +1,29 @@
+Supplemental acquisition data, PRISM 0.5
+
+Community data source (fixed commit):
+https://github.com/Critical-Impact/LuminaSupplemental/tree/bd265c2b39868387937ae5b0c038593af997e0f9
+
+Original data under src/LuminaSupplemental.Excel/Generated/:
+ItemSupplement.csv, DungeonChestItem.csv, DungeonChest.csv
+
+License: GPL-3.0. A copy accompanies this distribution at
+../licenses/LuminaSupplemental-GPL-3.0.txt.
+This notice applies to the supplemental community associations in these
+data files; original browser application code is separately licensed.
+
+Modifications: retain source types Loot (3) and Coffer (7), join output item
+to source coffer, then join DungeonChestItem.ChestId to DungeonChest.RowId
+and ContentFinderConditionId. Remove observed probabilities. Add pinned
+CN 7.57 names, icons and full duty names; shard by equipment family.
+Recipe ingredients use the pinned Recipe sheet and its explicit item IDs.
+
+Pinned game data:
+https://github.com/fae-industries/xiv-data/tree/76c520ea90f9a91122ee38e84a8ff1fe7e8c37d2
+
+Reproducible transformation source accompanies these files as
+build-prism-acquisition.mjs.txt and prism-csv.mjs.txt.
+The referenced gear-model.js is served at ../gear-model.js.
+Run the generator from the project root with Node.js; it reads the existing
+public/prism/data/manifest.json, role data and locale files. Download the
+three community CSVs above to review/raw/ first. Raw game sheets download
+from the pinned source when absent locally.

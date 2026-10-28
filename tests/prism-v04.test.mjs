@@ -64,8 +64,8 @@ test('English localization preserves CN proper names while translating stats and
 test('food quality foreign keys and original icon IDs cover every catalog food and materia grade',()=>{
  const effectIds=JSON.parse(fs.readFileSync('data/prism/food-effect-ids.json','utf8')),c=catalog('SAM');
  for(const f of common.foods.filter(f=>f.slot===-1)){assert.ok(effectIds[f.id]?.effect);assert.equal(effectIds[f.id].hq,true);assert.ok(c.foods.get(f.id).nq);}
- const names=JSON.parse(fs.readFileSync('public/prism/locales/en-common.json','utf8'));
+ const names=JSON.parse(gunzipSync(fs.readFileSync('public/prism/locales/en-common.json.gz')));
  for(const icons of Object.values(materiaIcons)){assert.equal(icons.length,12);assert.ok(icons.every(x=>Number.isInteger(x)&&x>0));}
  assert.equal(names['焦糖爆米花'],'Caramel Popcorn');assert.equal(names['武略魔晶石拾贰型'],'Savage Aim Materia XII');
- const gear=JSON.parse(fs.readFileSync('public/prism/locales/en-striking.json','utf8'));assert.equal(gear['仪仗强袭护臂'],'Ceremonial Armguards of Striking');
+ const gear=JSON.parse(gunzipSync(fs.readFileSync('public/prism/locales/en-striking.json.gz')));assert.equal(gear['仪仗强袭护臂'],'Ceremonial Armguards of Striking');
 });
