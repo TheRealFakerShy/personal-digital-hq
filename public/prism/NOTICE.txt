@@ -10,7 +10,15 @@ belong to SQUARE ENIX and their respective rightsholders. This is a fan tool.
 
 Stat-rule references: Asvel ffxiv-gearing adapter commit
 8d75ef89c317401727066a28025fb4d860a92f20 and AkhMorning level-parameter tables.
-No xivgear simulator code or job-rotation source is included in this web app.
+Share-link codec: vendor/share.mjs and vendor/base62.mjs are JavaScript
+transpilation of Asvel/ffxiv-gearing src/share.ts and src/utils/base62.ts,
+source blobs 46ca4c01feaf15867c34c71d32c12f92f9f8ab7c and
+1d0a239050d27b146d701cce12984fd485632720. Modified to emit version 5 for
+mirror compatibility and reject malformed decoded gear counts above 40.
+The original Asvel MIT notice is reproduced below.
+Materia item IDs are derived from exd/chs/Materia.csv at the data commit above.
+Xivgear JSON fields follow its public interchange schema; the adapter is our
+own implementation. No xivgear simulator code or job-rotation source is included in this web app.
 No NumPy, Python runtime or paid API is included or needed.
 
 MIT License
