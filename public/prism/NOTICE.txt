@@ -1,0 +1,47 @@
+Prism XIV browser workbench (2026)
+
+The browser stat adapter follows the AetherLab/Prism desktop stats-preview-0.4.0
+rules. Original browser implementation under the MIT project license below.
+
+Game data: CN 7.57, fae-industries/xiv-data, source commit
+76c520ea90f9a91122ee38e84a8ff1fe7e8c37d2. Derived catalog from the previously
+delivered Prism XIV 0.5 project. Final Fantasy XIV names, icons and game data
+belong to SQUARE ENIX and their respective rightsholders. This is a fan tool.
+
+Stat-rule references: Asvel ffxiv-gearing adapter commit
+8d75ef89c317401727066a28025fb4d860a92f20 and AkhMorning level-parameter tables.
+No xivgear simulator code or job-rotation source is included in this web app.
+No NumPy, Python runtime or paid API is included or needed.
+
+MIT License
+Copyright (c) 2026 AetherLab contributors
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to including this copyright and permission notice
+in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE
+FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR THE USE
+OR OTHER DEALINGS IN THE SOFTWARE.
+
+MIT License
+Copyright (c) 2018 - 2021 Asvel
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

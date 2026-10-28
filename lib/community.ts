@@ -4,7 +4,7 @@ import { publishedContent } from "@/lib/published-content";
 export const discussionPaths = [...new Set([
   ...lifeNotes.map(note => note.href), ...publishedContent.map(item => item.path),
   "/work/project-comparison", "/exhibition", "/work/negotiation-room", "/work/offer-studio", "/work/from-grid-to-bricks", "/life/start-sequence", "/work/evidence-studio", "/work/negotiation", "/life/singapore", "/work/requirements-to-rules", "/work/sustainable-education", "/work/service-planning", "/work/urban-systems", "/work/decision-theatre",
-  "/formula-1/pit-wall", "/gaming/art-notebook", "/gaming/raid-desk", "/gaming/fish-watch", "/formula-1/telemetry", "/life/city-observatory", "/life/play",
+  "/formula-1/pit-wall", "/gaming/art-notebook", "/gaming/raid-desk", "/gaming/gear-lab", "/gaming/fish-watch", "/formula-1/telemetry", "/life/city-observatory", "/life/play",
 ])];
 export function discussionPath(input: string): string | null {
   const path = input.split(/[?#]/, 1)[0].replace(/^\/zh(?=\/)/, "").replace(/\/+$/, "");
@@ -41,3 +41,4 @@ export function commentDraftUpdate(drafts: CommentDraft[], path: string, text: s
   if (discussionPath(path) !== path || !text.trim() || text.length > commentLimit || !/^\d{4}-\d{2}-\d{2}T/.test(savedAt) || !Number.isFinite(Date.parse(savedAt))) return null;
   return [...drafts.filter(item => item.path !== path), { path, text, savedAt }];
 }
+

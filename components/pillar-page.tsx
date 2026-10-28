@@ -1,4 +1,5 @@
 import { ExhibitionEntry } from "@/components/exhibition/exhibition-page";
+import {GearLabEntry} from "@/components/gaming/gear-lab";
 import { OfferEntry } from "@/components/offer-studio/offer-case";
 import { BrandPlayEntry } from "@/components/brand-play/brand-play-case";
 import { PillarReadingIndex } from "@/components/pillar-reading-index";
@@ -42,6 +43,7 @@ export function PillarPage({ content }: { content: PillarContent }) {
       <div className="pillar-introduction">{content.introduction.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
     </header>
     <PillarReadingIndex topic={content.id} locale={locale}/>
+    {content.id === "gaming" ? <GearLabEntry locale={locale}/> : null}
     {content.id === "life" ? <LifeJournal locale={locale} /> : <><section className="pillar-lenses" data-motion-scene="section" aria-labelledby={`${content.id}-lenses`}>
       <div className="pillar-section-heading"><p className="eyebrow">{content.ui.lensesOverline}</p><h2 id={`${content.id}-lenses`}>{content.lensesHeading}</h2></div>
       <ol>{content.lenses.map((lens, index) => <li key={lens.title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{lens.title}</h3><p>{lens.body}</p></li>)}</ol>
@@ -58,4 +60,5 @@ export function PillarPage({ content }: { content: PillarContent }) {
     </nav>
   </article>;
 }
+
 
