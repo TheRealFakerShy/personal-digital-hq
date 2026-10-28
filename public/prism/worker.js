@@ -1,5 +1,8 @@
-import {Catalog,recommend} from './core.js?v=0.2.1';
-import {fromExternal,acceptExternal,toAsvel,toXivgear,toText,toCsv} from './transfer.js?v=0.2.1';
+import {ruleFor,linkPairedEntries} from './relic-rules.js?v=0.3.0';
+import {itemAllowed} from './gear-model.js?v=0.3.0';
+import {potencyPreview} from './potency-preview.js?v=0.3.0';
+import {Catalog,recommend} from './core.js?v=0.3.0';
+import {fromExternal,acceptExternal,toAsvel,toXivgear,toText,toCsv} from './transfer.js?v=0.3.0';
 let manifest,common;const loaded=new Map(),inflight=new Map();let currentProgress=()=>{};const timings=[];
 const now=()=>performance.now();
 async function cachedData(info,label,allowCache=true){
@@ -22,7 +25,7 @@ function preview(c,args){const p=c.preview(args.scenario,args.entries,args.food_
 async function projectCatalog(raw){if(!raw||typeof raw!=='object')throw Error('项目内容无效');if(!Array.isArray(raw.snapshots??[])||(raw.snapshots?.length??0)>100)throw Error('对照方案数量无效');const jobs=[...new Set([raw.scenario?.job,...(raw.snapshots??[]).map(x=>x.scenario?.job)])];if(jobs.some(j=>!common.jobs[j]))throw Error('项目职业无效');const cs=[];for(const j of jobs)cs.push(await catalog(j));if(cs.length===1)return cs[0];const items=new Map(cs.flatMap(c=>[...c.items]));return new Catalog({...common,items:[...items.values()]});}
 self.onmessage=async({data:{id,method,args={}}})=>{try{
  currentProgress=p=>postMessage({id,loadProgress:p});let value;
- if(method==='load'){await catalog(args.job||'WHM');value={manifest:common.manifest,jobs:common.jobs,duties:common.duties,ui:common.ui,foods:common.foods.filter(g=>g.slot===-1),caps:Object.keys(common.caps),timings};}
+ if(method==='load'){await catalog(args.job||'WHM');value={manifest:common.manifest,jobs:common.jobs,duties:common.duties,ui:common.ui,foods:common.foods.filter(g=>g.slot===-1),medicines:common.medicines??[],sourceCoverage:common.sourceCoverage,caps:Object.keys(common.caps),timings};}
  else if(method==='clear-cache'){try{await caches.delete('prism-data-v2');}catch{}value=true;}
  else if(method==='diagnostics')value={timings,loaded:[...loaded.keys()],snapshot:manifest?.snapshot,manifest};
  else if(method==='parse'){
@@ -35,14 +38,17 @@ self.onmessage=async({data:{id,method,args={}}})=>{try{
   const c=['payload','transfer'].includes(method)?await projectCatalog(args):await catalog(args.scenario?.job);
   if(method==='ensure')value=true;
   else if(method==='recommend')value=await recommend(c,args.scenario,args.options,p=>postMessage({id,progress:p}));
-  else if(method==='query'){const rows=c.query(c.scenario(args.scenario),args.position,args.text,args.maxIL).filter(g=>(!args.minIL||g.level>=args.minIL)&&(!args.rarity||g.rarity===args.rarity));value={items:rows.slice(0,150),total:rows.length};}
+  else if(method==='query'){const rows=c.query(c.scenario(args.scenario),args.position,args.text,args.maxIL).filter(g=>itemAllowed(g,args)&&(!args.minIL||g.level>=args.minIL)&&(!args.rarity||g.rarity===args.rarity));value={items:rows.slice(0,150),total:rows.length};}
   else if(method==='items'){if(!Array.isArray(args.ids)||args.ids.length>32)throw Error('物品请求无效');value=args.ids.map(id=>c.items.get(id)).filter(Boolean);}
   else if(method==='preview')value=preview(c,args);
   else if(method==='payload')value=c.payload(args.scenario,args.entries,args.food_id,args.snapshots,args.prism);
   else if(method==='duty')value=c.applyDuty(args.scenario,args.id);
-  else if(method==='editor'){const g=c.items.get(args.id);if(!g)throw Error('装备不存在');value={gear:g,rule:c.d.relic_rules[args.id]??null};}
+  else if(method==='editor'){const g=c.items.get(args.id);if(!g)throw Error('装备不存在');value={gear:g,rule:ruleFor(c,g,args.scenario.job)};}
+  else if(method==='link-relic')value=linkPairedEntries(c,c.scenario(args.scenario),args.entries,args.position);
+  else if(method==='potency'){const p=c.preview(args.scenario,args.entries,args.food_id),options=args.options??{};value=potencyPreview(c,p.scenario,p,options);if(options.medicineId){const medicine=common.medicines?.find(m=>m.id===options.medicineId);if(!medicine||medicine.stat!==c.d.jobs[p.scenario.job].main)throw Error('爆发药与职业主属性不匹配');if(!['NQ','HQ'].includes(options.quality??'HQ'))throw Error('药品品质无效');const nq=options.quality==='NQ',gain=Math.min(nq?medicine.nq_cap:medicine.cap,Math.floor(p.stats[medicine.stat]*(nq?medicine.nq_rate:medicine.rate)));const before=value;value=potencyPreview(c,p.scenario,p,{...options,mainStatBonus:gain});value.without_medicine=before;value.medicine={...medicine,gain};}}
   else if(method==='transfer'){const project=c.payload(args.scenario,args.entries,args.food_id,args.snapshots,args.prism);value={project,text:toText(c,project),csv:toCsv(c,project)};try{value.asvel=toAsvel(c,project);}catch(e){value.asvelError=e.message;}try{value.xivgear=toXivgear(c,project);value.xivgearUrl='https://xivgear.app/?page='+encodeURIComponent('importset|'+JSON.stringify(value.xivgear));}catch(e){value.xivgearError=e.message;}}
   else throw Error('未知操作');
  }
  postMessage({id,value});
  }catch(e){postMessage({id,error:e.message});}};
+

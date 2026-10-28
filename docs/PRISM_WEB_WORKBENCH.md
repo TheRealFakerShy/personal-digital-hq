@@ -91,3 +91,9 @@ Xivgear导出单套JSON或直接打开长链接，包括职业、计算等级、
 ### 0.2.1：生产脚本MIME兼容修正
 
 正式部署核查发现EdgeOne为`.mjs`返回`application/octet-stream`，因此页面HTML可访问不等于配装器已启动。浏览器模块改为标准`.js`路径，保留ESM导入/Module Worker；局部`package.json`声明模块类型供Node夹具复用。正式部署检查增加全部8个脚本的HTTP状态与JavaScript Content-Type校验，之后仍须实际打开页面验证Worker和缓存。这个生产问题无法由本地预览或Node计算测试发现，已单独记录。
+
+
+
+## 0.3装备工作台升级
+
+详见PRISM_0_3_RELEASE.md、PRISM_RELIC_RULES.md与PRISM_DAMAGE_MODEL.md。新增肝武自由分配、具体来源、完整属性与防御、交互镶嵌、数值实验室和药品对比。

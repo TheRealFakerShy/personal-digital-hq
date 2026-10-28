@@ -2,63 +2,63 @@
   "version": 2,
   "snapshot": "c095653689830120e9c51e49813e02d873dd3e50192b80eb5d69f7b4af571784",
   "common": {
-    "file": "common-4dbb6424dbe7.json.gz",
-    "bytes": 66553,
-    "sha256": "4dbb6424dbe753cdb3797b391ef7e9a5c4b6850148687c7a0cc68a7a4a1f5694"
+    "file": "common-067a04bd05d3.json.gz",
+    "bytes": 76059,
+    "sha256": "067a04bd05d3c1f5663a9e9e6944b2eecbd7fb18a99b9140a965fe6321a9a8e8"
   },
   "chunks": {
     "tank": {
-      "file": "tank-f19caafd2cf1.json.gz",
-      "bytes": 228441,
-      "sha256": "f19caafd2cf1f538c3e41d63c00e5086364bbba6f8b19083165671a4ba6d1573",
+      "file": "tank-d6142529b7ef.json.gz",
+      "bytes": 440394,
+      "sha256": "d6142529b7ef900cd9d9c696391ce280dd17c4530877eb0d9f4f4030a8dbf164",
       "items": 6860
     },
     "healer": {
-      "file": "healer-81deebbf6580.json.gz",
-      "bytes": 190811,
-      "sha256": "81deebbf6580834828f89e1c389b3d5e062ec43c296b22ed5e1152fdd809cf70",
+      "file": "healer-0cb5e2430944.json.gz",
+      "bytes": 365605,
+      "sha256": "0cb5e24309448a7e91c63d5009476c485dcff40152e511f8ae13df8b04b5eaa2",
       "items": 5842
     },
     "striking": {
-      "file": "striking-4eb1808721c0.json.gz",
-      "bytes": 180689,
-      "sha256": "4eb1808721c013278a2b606588cfaba8721ceec4877389951670bc0f0da45dc2",
+      "file": "striking-9ac8c3b71166.json.gz",
+      "bytes": 360000,
+      "sha256": "9ac8c3b7116614409a4a5d8575bec8d42c34e21141ac96b0cc77a957e0dd223e",
       "items": 5432
     },
     "maiming": {
-      "file": "maiming-de79a0aba09f.json.gz",
-      "bytes": 174986,
-      "sha256": "de79a0aba09fc61b0b7ffc4c38bfb33a20e2ebdba376f7f2b8979cb7a0958df7",
+      "file": "maiming-9e3d56955ebc.json.gz",
+      "bytes": 349792,
+      "sha256": "9e3d56955ebcfdb7b21e51475c030995c9d1125c6e8b32926117240147900afc",
       "items": 5325
     },
     "scouting": {
-      "file": "scouting-80f74a7e87c5.json.gz",
-      "bytes": 167950,
-      "sha256": "80f74a7e87c50df2fbea4f0184d2c626bfc140d7078499bced499e88068e86d2",
+      "file": "scouting-b8b7264bc934.json.gz",
+      "bytes": 335430,
+      "sha256": "b8b7264bc9347528688dad732c30324e782e8a894ea70d6d6493c9682baf1490",
       "items": 5087
     },
     "ranged": {
-      "file": "ranged-49b24732cf63.json.gz",
-      "bytes": 185872,
-      "sha256": "49b24732cf6336587c4a8fd66f3276b9c7cecdac69919d8c24c6dc6be4db3f10",
+      "file": "ranged-f1ef281b81c1.json.gz",
+      "bytes": 365472,
+      "sha256": "f1ef281b81c17ddde884c7e304e7e586c8d5480c8b7b8fbff5d1b7c426964f61",
       "items": 5625
     },
     "caster": {
-      "file": "caster-7ef92ee9b644.json.gz",
-      "bytes": 189021,
-      "sha256": "7ef92ee9b6448f968dd13eeb4ab6fc842c1ec1cc2488d36289a0f740a301b105",
+      "file": "caster-727dd342086d.json.gz",
+      "bytes": 364670,
+      "sha256": "727dd342086d9a2689459af8d5b61d9c8f2172427ed8c691ab0af0134a9670d4",
       "items": 5733
     },
     "craft": {
-      "file": "craft-8a3d9f0a9347.json.gz",
-      "bytes": 109941,
-      "sha256": "8a3d9f0a93473b2f3ee0b1ed4ec0b121dbecb57881454a7e0a94472e30fe6c8f",
+      "file": "craft-a36b7f0fccbc.json.gz",
+      "bytes": 249113,
+      "sha256": "a36b7f0fccbc37f5458d1ae936a5a8b250c4016cfcf3415d774a7e82e44f6ba7",
       "items": 4065
     },
     "gather": {
-      "file": "gather-21cc969faaf3.json.gz",
-      "bytes": 85303,
-      "sha256": "21cc969faaf3415cc88899b3aecde1828648e2c0a827285bf75cf69012fbebce",
+      "file": "gather-aba105279078.json.gz",
+      "bytes": 197823,
+      "sha256": "aba105279078048174aa9ab8b561fe2c385f90c561ff6ba221ddf5567b0ed8d2",
       "items": 2914
     }
   },
