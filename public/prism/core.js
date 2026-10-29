@@ -1,10 +1,10 @@
-import {jobScore,jobModel} from './job-models.js?v=0.7.0';
-import {speedTarget,speedDistance} from './planner-rules.js?v=0.7.0';
-import {foodNQ} from './food-qualities.js?v=0.7.0';
-import {allowedGrades,speedProfile,stageAllows,encounterProfile} from './combat-rules.js?v=0.7.0';
-import {potencyPreview,AP_COEFFICIENTS} from './potency-preview.js?v=0.7.0';
-import {ruleFor,validateAllocation,allocationsFor,linkPairedEntries,pairedSelection} from './relic-rules.js?v=0.7.0';
-import {itemAllowed,defenseFor} from './gear-model.js?v=0.7.0';
+import {jobScore,jobModel} from './job-models.js?v=0.8.0';
+import {speedTarget,speedDistance} from './planner-rules.js?v=0.8.0';
+import {foodNQ} from './food-qualities.js?v=0.8.0';
+import {allowedGrades,speedProfile,stageAllows,encounterProfile} from './combat-rules.js?v=0.8.0';
+import {potencyPreview,AP_COEFFICIENTS} from './potency-preview.js?v=0.8.0';
+import {ruleFor,validateAllocation,allocationsFor,linkPairedEntries,pairedSelection} from './relic-rules.js?v=0.8.0';
+import {itemAllowed,defenseFor} from './gear-model.js?v=0.8.0';
 /* Prism browser engine. Original implementation; CN snapshot 7.57.
  * Stat operations preserve the desktop v0.4 rules and integer floors.
  * Recommendation is a bounded coordinate search, not a global BiS proof. */

@@ -1,0 +1,21 @@
+export const v08Text={
+  "PRISM XIV / 折光 · 网页版 0.8.0": "PRISM XIV · Web 0.8.0",
+  "天仪 · 以太观测台": "Astrolabe · Aether observatory",
+  "星环仪 / 径向刻度与仪表": "Armillary rings / radial instruments",
+  "秘典 · 羊皮与朱砂": "Codex · Parchment & cinnabar",
+  "书页分栏 / 章节与印记": "Book columns / chapters & seals",
+  "Anthropic 排版 · 本机字体／内置回退": "Anthropic styling · Local font / bundled fallback",
+  "OpenAI 排版 · 本机字体／内置回退": "OpenAI styling · Local font / bundled fallback",
+  "我的授权字体": "My licensed fonts",
+  "导入自己的授权字体": "Import your licensed fonts",
+  "可导入有权使用的 WOFF2、WOFF、TTF 或 OTF；字体只保存在此浏览器，不随方案备份导出。": "Import WOFF2, WOFF, TTF or OTF fonts you have permission to use. Fonts stay in this browser and are excluded from project backups.",
+  "字体用途": "Font role",
+  "界面与控件": "Interface & controls",
+  "标题与阅读": "Headings & reading",
+  "代码与数字": "Code & numbers",
+  "选择字体文件": "Choose a font file",
+  "当前配装 · 副属性收益": "Current set · Secondary stat gains",
+  "计算依据与职业机制": "Calculation basis & job mechanics",
+  "按当前职业、同步等级、食品与装备，分别增加36点有效属性。职业参考评分采用技能组合；普通直伤与直接治疗分别计算；表中增量未限制装备属性上限和目标GCD。": "Compare 36 extra effective points using your current job, sync, food and gear. Job scoring uses an action mix; ordinary damage and direct healing are calculated separately. These increments ignore item stat caps and target GCD constraints.",
+  "这些是当前配装附近的增量收益。装备属性上限、GCD档位、治疗所需信仰和战斗停手时间会影响实际取舍；参考技能组合尚未还原完整战斗时间轴。": "These are marginal gains near the current set. Item caps, GCD tiers, healer Piety needs and encounter downtime affect tradeoffs; the reference action mix does not reconstruct a complete encounter timeline."
+};

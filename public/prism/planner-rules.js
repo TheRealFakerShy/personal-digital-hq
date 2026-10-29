@@ -1,4 +1,4 @@
-import {gcd,jobHaste} from './combat-rules.js?v=0.7.0';
+import {gcd,jobHaste} from './combat-rules.js?v=0.8.0';
 
 // Provenance and solver locks are independent. Missing pins migrate v0.4 plans.
 export function pinnedPositions(build){return [...new Set(build?.prism?.pinnedPositions??build?.prism?.manualPositions??[])].filter(pos=>build?.entries?.[pos]);}

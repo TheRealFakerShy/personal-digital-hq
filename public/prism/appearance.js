@@ -1,5 +1,7 @@
 const KEY='ljl-prism-appearance-v1';
 export const themes=[
+ {id:'astrolabe',name:'天仪 · 以太观测台',note:'星环仪 / 径向刻度与仪表',scene:'constellation',palette:'cyan',font:'anthropic-ui'},
+ {id:'codex',name:'秘典 · 羊皮与朱砂',note:'书页分栏 / 章节与印记',scene:'none',palette:'amber',font:'anthropic-ui'},
  {id:'prism',name:'折光 · 液态玻璃',note:'透亮曲面 / 冷光边缘',scene:'none',palette:'cyan',font:'prism-sans'},
  {id:'hrothgar',name:'苍鬃 · 星穹工坊',note:'硌狮族 / 铜石与星环',scene:'hrothgar-art',palette:'amber',font:'prism-sans'},
  {id:'namazu',name:'鲶灯 · 水畔灯市',note:'鲶鱼精 / 漆光与浮灯',scene:'namazu-art',palette:'cyan',font:'prism-sans'},
@@ -14,16 +16,16 @@ export const themes=[
 export const preferenceControls={design:'design',background:'background',theme:'theme',glass:'glass',size:'text-size',font:'font',palette:'palette',density:'density',contrast:'contrast',motion:'motion',icons:'icons',width:'workspace-width',sceneStrength:'scene-strength',pointer:'pointer-light',ambient:'ambient',layout:'settings-gear-layout'};
 export function normalizeAppearance(raw={}){
  const p=raw&&typeof raw==='object'?raw:{},one=(key,values,fallback)=>values.includes(p[key])?p[key]:fallback;
- return {...p,design:one('design',themes.map(x=>x.id),'prism'),background:one('background',['none','crystal','constellation','fatcat','namazu','hrothgar-art','namazu-art','golden-frog-art'],'none'),theme:one('theme',['dark','light','system'],'system'),glass:one('glass',['soft','clear','frost','solid'],'soft'),size:one('size',['16','18','20'],String(p.size)==='18'?'18':String(p.size)==='20'?'20':'16'),font:typeof p.font==='string'&&p.font.length<=100?p.font:'prism-sans',palette:one('palette',['cyan','violet','amber','rose'],'cyan'),density:one('density',['comfortable','compact'],'comfortable'),contrast:one('contrast',['normal','high'],'normal'),motion:one('motion',['system','subtle','reduce'],'system'),icons:one('icons',['on','off'],'on'),width:one('width',['wide','focused'],'wide'),sceneStrength:Number.isFinite(Number(p.sceneStrength))?Math.max(0,Math.min(70,Math.round(Number(p.sceneStrength)))):38,pointer:one('pointer',['on','off'],'on'),ambient:one('ambient',['on','off'],'on'),layout:one('layout',['cards','list'],'cards')};
+ return {...p,design:one('design',themes.map(x=>x.id),'prism'),background:one('background',['none','crystal','constellation','fatcat','namazu','hrothgar-art','namazu-art','golden-frog-art'],'none'),theme:one('theme',['dark','light','system'],'system'),glass:one('glass',['soft','clear','frost','solid'],'soft'),size:one('size',['16','18','20'],String(p.size)==='18'?'18':String(p.size)==='20'?'20':'16'),font:typeof p.font==='string'&&p.font.length<=100?p.font:'anthropic-ui',palette:one('palette',['cyan','violet','amber','rose'],'cyan'),density:one('density',['comfortable','compact'],'comfortable'),contrast:one('contrast',['normal','high'],'normal'),motion:one('motion',['system','subtle','reduce'],'system'),icons:one('icons',['on','off'],'on'),width:one('width',['wide','focused'],'wide'),sceneStrength:Number.isFinite(Number(p.sceneStrength))?Math.max(0,Math.min(70,Math.round(Number(p.sceneStrength)))):38,pointer:one('pointer',['on','off'],'on'),ambient:one('ambient',['on','off'],'on'),layout:one('layout',['cards','list'],'cards')};
 }
 export function preferences(){try{return normalizeAppearance(JSON.parse(localStorage.getItem(KEY)||'{}'));}catch{return normalizeAppearance();}}
 export function motionAllowed(){return document.body.dataset.motion!=='reduce'&&!matchMedia('(prefers-reduced-motion: reduce)').matches;}
 export function transition(update){if(motionAllowed()&&document.startViewTransition&&!document.documentElement.dataset.transitioning){document.documentElement.dataset.transitioning='true';const t=document.startViewTransition(update);t.finished.catch(()=>{}).finally(()=>delete document.documentElement.dataset.transitioning);return t.updateCallbackDone.catch(()=>{});}update();return Promise.resolve();}
 export function applyAppearance(raw){
- const p=normalizeAppearance(raw),body=document.body;
+ const p=normalizeAppearance(raw),body=document.body;body.dataset.typeface=p.font;
  for(const key of ['design','background','glass','palette','density','contrast','motion','icons','width','pointer','ambient','layout'])body.dataset[key]=p[key];
  body.dataset.theme=p.theme==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):p.theme;
- const font={'prism-sans':'"Geist", "Noto Sans SC"','prism-serif':'"Lora", "Noto Sans SC"','prism-mono':'"Geist Mono", "Noto Sans SC"','system-ui':'system-ui'}[p.font]??JSON.stringify(p.font);
+ const font={'anthropic-ui':'"User Sans", "Anthropic Local Sans", "Geist", "Noto Sans SC"','openai-ui':'"User Sans", "OpenAI Local", "Geist", "Noto Sans SC"','licensed-ui':'"User Sans", "Geist", "Noto Sans SC"','prism-sans':'"Geist", "Noto Sans SC"','prism-serif':'"Lora", "Noto Sans SC"','prism-mono':'"Geist Mono", "Noto Sans SC"','system-ui':'system-ui'}[p.font]??JSON.stringify(p.font);
  document.documentElement.style.setProperty('--font',font);document.documentElement.style.setProperty('--size',p.size+'px');document.documentElement.style.setProperty('--scene-strength',p.sceneStrength/100);
  for(const[key,id]of Object.entries(preferenceControls)){const el=document.getElementById(id);if(!el)continue;if(key==='font'&&![...el.options].some(x=>x.value===p.font)){const o=new Option(p.font,p.font);el.add(o);}el.value=String(p[key]);}
  const gear=document.getElementById('gear-layout');if(gear)gear.value=p.layout;
