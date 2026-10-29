@@ -3,6 +3,7 @@ export const singaporeTopics=["all","learning","everyday","making"] as const;
 export type SingaporeTopic=typeof singaporeTopics[number];
 type Copy={period:string;title:string;body:readonly string[];link:string};
 export const singaporeScenes:readonly {id:string;topic:Exclude<SingaporeTopic,"all">;path:string;motif:"race"|"conversation"|"questions"|"market"|"interface"|"kitchen"|"cities"|"brief";en:Copy;zh:Copy}[]=[
+ {id:"upclose",topic:"learning",path:"/work/upclose",motif:"brief",en:{period:"OCTOBER / UPCLOSE",title:"Look beyond the job title.",body:["In our seven-person Product & Brand Management team, UpClose brought a career question into product design: how can someone understand the work before making a major commitment? The concept connects professional conversations, practical tasks and reflection.","The team's exploratory questionnaire collected 69 responses. The case keeps the questions and denominators beside the findings, then follows the design into six stages and a conversation brief authored for this website."],link:"Open the UpClose project"},zh:{period:"10 月 / UPCLOSE",title:"职位名称之外，工作是什么样？",body:["在产品与品牌管理课的七人团队里，UpClose 把一个职业问题带进了产品设计：作出重要选择之前，怎样更具体地了解一份工作？团队将职业人士会谈、实践任务和反思接成一段体验。","探索性问卷收集了 69 份回答。专题把问法与分母放在发现旁边，再沿着六阶段方案，展开到本站新编的会谈准备单。"],link:"进入 UpClose 项目"}},
 {
   "id": "choosing-the-question",
   "topic": "learning",

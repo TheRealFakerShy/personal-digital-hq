@@ -1,9 +1,11 @@
+import {upcloseNote} from "@/lib/upclose-note";
 import type { Locale } from "@/lib/site";
 
 type NoteCopy = { category: string; title: string; deck: string; facts: readonly [string, string, string]; paragraphs: readonly string[]; takeaway: string; nextLabel: string };
 export type LifeNote = { slug: string; date: string; publishedAt?: string; keywords?: string; nextPath?: string; motif: "conversation" | "questions" | "market" | "walk" | "kitchen" | "tower" | "interface" | "air" | "tools" | "race" | "practice" | "handoff" | "cities" | "brief"; href: string; en: NoteCopy; zh: NoteCopy };
 
 const notes: readonly LifeNote[] = [
+upcloseNote,
 {
   "slug": "choose-the-problem-before-the-answer",
   "date": "2026-10-27",

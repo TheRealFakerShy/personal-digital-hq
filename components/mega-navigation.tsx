@@ -13,6 +13,7 @@ export function MegaNavigation({ locale, route }: { locale: Locale; route?: Rout
   const root = useRef<HTMLElement>(null), timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pinned = useRef<MegaId | null>(null);
+  const previousPath = useRef(pathname);
   function cancel() { if (timer.current) clearTimeout(timer.current); timer.current = null; if(closeTimer.current)clearTimeout(closeTimer.current);closeTimer.current=null; }
   function close() { cancel(); pinned.current=null; root.current?.querySelectorAll<HTMLDetailsElement>("details[open]").forEach(item => { item.open = false; }); }
   useEffect(()=>{
@@ -24,6 +25,10 @@ export function MegaNavigation({ locale, route }: { locale: Locale; route?: Rout
   },[]);
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current);if(closeTimer.current)clearTimeout(closeTimer.current); }, []);
   useEffect(() => {
+    // Preserve a native disclosure opened before hydration. Dismiss it only
+    // when the visitor actually moves to another route.
+    if(previousPath.current===pathname)return;
+    previousPath.current=pathname;
     if (timer.current) clearTimeout(timer.current);
     timer.current = null;
     if(closeTimer.current)clearTimeout(closeTimer.current);closeTimer.current=null;

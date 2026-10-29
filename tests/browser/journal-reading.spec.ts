@@ -18,13 +18,13 @@ for (const prefix of ['', '/zh']) test(`Journal filters, full-text search, date 
   await journal.locator('.journal-topics button').last().click(); await expect(journal.locator('.journal-empty')).toBeVisible();
   await journal.locator('.journal-empty button').click(); await expect(search).toHaveValue(''); await expect(journal.locator('.journal-card:visible')).toHaveCount(lifeNotes.length);
   await journal.locator('#journal-order').selectOption('oldest'); await expect(journal.locator('.journal-card:visible').first()).toHaveAttribute('href', prefix + '/life/notes/singapore-on-foot');
-  await journal.locator('.journal-topics button').nth(2).focus(); await page.keyboard.press('Enter'); await expect(journal.locator('.journal-card:visible')).toHaveCount(2);
+  await journal.locator('.journal-topics button').nth(2).focus(); await page.keyboard.press('Enter'); await expect(journal.locator('.journal-card:visible')).toHaveCount(filterJournal(lifeNotes, 'learning', '').length);
 });
 
 for (const prefix of ['', '/zh']) test(`Paragraph sharing preserves a valid fragment and retains clipboard fallback ${prefix || 'en'}`, async ({ page }) => {
   const path = prefix + '/life/notes/small-tools-from-familiar-interests';
   await page.goto(path); await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (value: string) => { document.body.dataset.copied = value; } } }));
-  await page.locator('a[href="#note-paragraph-4"]').click(); await expect(page).toHaveURL(/#note-paragraph-4$/);
+  await page.locator('.note-permalink[href="#note-paragraph-4"]').click(); await expect(page).toHaveURL(/#note-paragraph-4$/);
   await page.getByRole('button', { name: prefix ? '复制链接' : 'Copy link', exact: true }).click();
   await expect(page.locator('body')).toHaveAttribute('data-copied', 'https://www.ronaldoli.com' + path + '#note-paragraph-4');
   await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async () => { throw Error('denied'); } } }));
@@ -54,7 +54,7 @@ test('The personal report distinguishes experience and projections, and the tool
 test('No-script notes keep native paragraph links; print reveals all filtered cards', async ({ browser, page }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'reduce' }); const plain = await context.newPage();
   await plain.goto('http://127.0.0.1:4173/zh/life'); await expect(plain.locator('.journal-card:visible')).toHaveCount(lifeNotes.length); await expect(plain.locator('#journal-search')).toBeDisabled();
-  await plain.goto('http://127.0.0.1:4173/zh/life/notes/small-tools-from-familiar-interests'); await plain.locator('a[href="#note-paragraph-3"]').click(); await expect(plain.locator('#note-paragraph-3')).toBeInViewport(); await context.close();
+  await plain.goto('http://127.0.0.1:4173/zh/life/notes/small-tools-from-familiar-interests'); await plain.locator('.note-permalink[href="#note-paragraph-3"]').click(); await expect(plain.locator('#note-paragraph-3')).toBeInViewport(); await context.close();
   await page.goto('/life'); await page.locator('#journal-search').fill('Apple'); await expect(page.locator('.journal-card:visible')).toHaveCount(1); await page.emulateMedia({ media: 'print' }); await expect(page.locator('.journal-card:visible')).toHaveCount(lifeNotes.length); await expect(page.locator('.journal-controls')).not.toBeVisible();
 });
 

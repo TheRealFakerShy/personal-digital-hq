@@ -1,5 +1,17 @@
 # Public content sources and attribution
 
+## UpClose team concept — 29 October 2026
+
+Source: the owner-supplied `BMS5513_Group_5_Final Report.pdf`, 32 pages, received 29 October Singapore time. The cover identifies Jinglin Li as one of seven team members. The case presents research and design as team work; it does not assign individual ownership to sections absent a contribution record. No student numbers, other team members' identities, respondent-level records or full PDF are published.
+
+The report's fieldwork ran 19–24 October 2026. All 69 submissions were retained; the prior-first-hand-insight item had 68 valid answers because one response was blank (§1.2, Appendix 2.2, pp. 24–25). The sample contains six people aged 18–20, 58 aged 21–26 and five aged 27 or older, so it is not described as 69 respondents all within the proposed 16–26 target. Findings are exploratory convenience-sample descriptions, not population estimates or observed adoption.
+
+Counts follow Appendix Tables A2.2–A2.7, pp. 26–31. In particular, six of 68 did not know whom to contact and three of 68 tried without a response: 8.8% and 4.4%. A body-text approximation of 4.3% is not reused. The report's broader 19.1% claim about never obtaining first-hand insight is not repeated because the underlying response categories include people who had not needed it. AI Comfortable is kept separate from Only with my approval. Multiple-response percentages retain their own denominators and are not normalized to 100%.
+
+Programme durations follow §2.1, p. 10: Sprint 2 days × 3 hours; Deep Dive 3 weeks × 2 hours; Reform 12 weeks × 1 hour. Preferred-format counts follow Table A2.4, p. 28: 26, 30 and 13 respectively. Preference is not presented as measured effectiveness.
+
+The six-stage illustration, evidence-reading interface and conversation brief are authored website extensions. The brief has no mentor, recruitment or submission backend; entered text stays on the current page until copied/downloaded and is cleared on refresh. The external MVP URL is the link supplied in the report; the research browser could not inspect it, so no current service or signup availability is claimed. The related Life note is a newly authored reflection on the report, dated 29 October, not an invented account of an interview, job offer or user study.
+
 Reviewed: 15 October 2026. PR #9 is merged and its production routes were checked on 15 October. The next profile and Gaming batch remains a preview until merge.
 
 ## About
