@@ -1,4 +1,4 @@
-import {gcd,jobHaste} from './combat-rules.js?v=0.5.0';
+import {gcd,jobHaste} from './combat-rules.js?v=0.6.0';
 
 // Provenance and solver locks are independent. Missing pins migrate v0.4 plans.
 export function pinnedPositions(build){return [...new Set(build?.prism?.pinnedPositions??build?.prism?.manualPositions??[])].filter(pos=>build?.entries?.[pos]);}
@@ -22,3 +22,4 @@ export function speedTarget({mode='active',value,job,level}){
  return {mode,value:n,min,max,active:gcd(min,level,jobHaste(job,level.level??100).percent),base:gcd(min,level)};
 }
 export function speedDistance(target,stats,key){if(!target)return 0;return Math.max(target.min-(stats[key]??0),0,(stats[key]??0)-target.max);}
+

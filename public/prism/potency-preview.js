@@ -44,7 +44,7 @@ export function potencyPreview(catalog,scenario,preview,options={}){
  if(wd<=0)return{...result,reason:'选择武器后显示威力预览。'};
  const trait=number(options.trait??standardTrait(scenario.job,level),.01,10,'职业基础倍率');
  const main=stats[job.main]+bonus,ap=Math.max(0,Math.trunc(AP_COEFFICIENTS[level][job.role===1?0:1]*(main-l.main)/l.main)+100);
- const det=1000+floor(140*((stats.DET??l.main)-l.main)/l.div);
+ const det=1000+floor(140*((stats.DET??l.main)-l.main)/l.div)+(options.autoDirect?floor(140*((stats.DHT??l.sub)-l.sub)/l.div):0);
  const ten=job.role===1?1000+floor(112*((stats.TEN??l.sub)-l.sub)/l.div):1000;
  const weapon=floor(l.main*job.modifiers[job.main]/1000+wd);
  const cr=clamp(floor(200*((stats.CRT??l.sub)-l.sub)/l.div+50)/1000);
@@ -56,7 +56,9 @@ export function potencyPreview(catalog,scenario,preview,options={}){
  const multipliers=options.damageMultipliers??[];
  if(!Array.isArray(multipliers)||multipliers.length>8)throw Error('技能倍率无效');
  for(const multiplier of multipliers)base=floor(base*number(multiplier,.01,10,'技能倍率'));
- result.damage=outcomeCases(base,options.autoCrit?1:cr,cm,dh);
+ result.damage=outcomeCases(base,options.noCrit?0:options.autoCrit?1:cr,cm,options.noDirect?0:options.autoDirect?1:dh);
+ const hits=number(options.hits??1,1,20,'攻击段数');if(!Number.isInteger(hits))throw Error('攻击段数无效');
+ if(hits>1){const perHit=result.damage;result.damage={...perHit,base:perHit.base*hits,expected:perHit.expected*hits,min:perHit.min*hits,max:perHit.max*hits,per_hit:perHit,hits};}
  result.damage_multipliers=multipliers;
  result.factors={main_stat:main,ap,weapon,det,ten,trait,formula:magical?'caster':'physical'};
  if(level===100&&job.role===4){
@@ -69,3 +71,4 @@ export function potencyPreview(catalog,scenario,preview,options={}){
  }
  return result;
 }
+
