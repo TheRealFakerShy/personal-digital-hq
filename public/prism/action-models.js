@@ -1,4 +1,4 @@
-import {actionTraits} from './action-traits.js?v=0.6.0';
+import {actionTraits} from './action-traits.js?v=0.6.1';
 // Explicitly reviewed direct-hit profiles. Descriptions come from the pinned 7.57
 // sheets. Generic extraction only accepts the direct-attack potency field.
 const profiles={
@@ -55,7 +55,7 @@ export function actionVariants(action,job,level){
  const timeline=actionTraits[jobIds[job]]?.[action.name]??[],current=timeline.filter(([lv])=>lv<=level).at(-1),latest=timeline.at(-1);
  // An earlier trait gives an exact base value, but does not identify old combo bonuses.
  if(latest&&level<latest[0]&&!current&&!reviewed)return [];
- const potency=current?.[1]??Number(baseMatch[1]),older=latest&&level<latest[0];
+ const potency=level>=100?Number(baseMatch[1]):current?.[1]??Number(baseMatch[1]),older=latest&&level<latest[0];
  const hits=Number(first.match(/连续(\d+)次/)?.[1]??1),autoCrit=/该技能必定暴击/.test(text),autoDirect=/该技能必定暴击并且直击|该技能必定直击/.test(text);
  const multipliers=reviewed?.damageMultipliers??maintained(job,level);
  const note='按所选条件计算直接伤害；持续伤害另计。',en='Direct damage under the selected conditions; damage over time is separate.';
