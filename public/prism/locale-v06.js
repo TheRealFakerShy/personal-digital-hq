@@ -1,5 +1,5 @@
 export const v06Text={
- 'PRISM XIV / 折光 · 网页版 0.6.0':'PRISM XIV · Web 0.6.0',
+ 'PRISM XIV / 折光 · 网页版 0.6.1':'PRISM XIV · Web 0.6.1',
  '肝武系列 · 按资料片包含或排除':'Relic series · Include or exclude by expansion',
  '每个系列独立开关，适用于推荐计算和手动选装。':'Each series has its own switch, used for both recommendations and manual gear selection.',
  '2.x 上古／黄道武器 · 古武':'2.x Zodiac weapons',

@@ -88,3 +88,14 @@ critical direct hit, 320-potency Heated Slug Shot combo under Reassemble, Englis
 action conditions, all six styles in both themes at a 390px iframe width
 (375px document viewport after scrollbar) with 20px text and no horizontal
 overflow, plus explicit reduced motion (background animation is `none`).
+
+## 0.6.1 trait reconciliation
+
+Automated review identified Scholar Ruin II using the last parsed level-72
+threshold (200) at level 100 instead of the pinned action potency (220).
+The trait generator now recognises inline potency upgrades on subsequent
+lines, including the level-82 Ruin II upgrade. Maximum-level base potency
+uses the pinned action field, independently of timeline completeness.
+A new regression reconciles all 503 computable direct-attack base values
+against their pinned records and checks Ruin II at 72/80/82/90/100.
+The 0.6.1 module URLs invalidate cached 0.6.0 code.

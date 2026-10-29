@@ -1,10 +1,10 @@
-import {actionOptions,actionVariants} from './action-models.js?v=0.6.0';
-import {localizedName,isEnglish,registerLocalizedNames} from './locale.js?v=0.6.0';
-import {materiaName,materiaLink,materiaIcon} from './materia.js?v=0.6.0';
-import {gcd,jobHaste} from './combat-rules.js?v=0.6.0';
-import {describeSource} from './gear-model.js?v=0.6.0';
-import {names,slots} from './core.js?v=0.6.0';
-import {dutyType,wikiItem,wikiPage} from './gear-model.js?v=0.6.0';
+import {actionOptions,actionVariants} from './action-models.js?v=0.6.1';
+import {localizedName,isEnglish,registerLocalizedNames} from './locale.js?v=0.6.1';
+import {materiaName,materiaLink,materiaIcon} from './materia.js?v=0.6.1';
+import {gcd,jobHaste} from './combat-rules.js?v=0.6.1';
+import {describeSource} from './gear-model.js?v=0.6.1';
+import {names,slots} from './core.js?v=0.6.1';
+import {dutyType,wikiItem,wikiPage} from './gear-model.js?v=0.6.1';
 export const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const esc=escapeHTML,num=n=>Number(n).toLocaleString('zh-CN',{maximumFractionDigits:1});
 const statText=stats=>Object.entries(stats).filter(([,v])=>v).map(([k,v])=>`${esc(names[k]??k)} <b>${num(k==='DLY'?v/1000:v)}${k==='DLY'?'秒':''}</b>`).join(' · ');
@@ -33,7 +33,7 @@ export function mountPresentation({rpc,getBuild,meta,message}){
  document.addEventListener('click',async e=>{const button=e.target.closest('[data-source-item]');if(!button)return;const build=getBuild();if(!build)return;trace.innerHTML='<div class="section-title"><h2>来源追溯</h2><button data-trace-close aria-label="关闭来源追溯">✕</button></div><div id="trace-content"></div>';trace.querySelector('[data-trace-close]').onclick=()=>trace.close();const content=trace.querySelector('#trace-content');try{const rows=await rpc('items',{scenario:build.scenario,ids:[Number(button.dataset.sourceItem)]}),g=rows[0];content.innerHTML=g?'<h3>'+esc(g.name)+'</h3>'+sourcesHTML(g,meta,20):'<p>'+esc(button.dataset.sourceName)+'</p><a href="'+wikiItem(Number(button.dataset.sourceItem),button.dataset.sourceName)+'" target="_blank" rel="noopener">查看兑换材料的获取途径 ↗</a>';}catch(err){content.textContent=err.message;}if(!trace.open)trace.showModal();});
  const lab=$('combat-lab');const medicine=document.createElement('label');medicine.innerHTML='爆发药（可选）<select id="lab-medicine"><option value="">不使用爆发药</option></select>';const quality=document.createElement('label');quality.innerHTML='药品品质<select id="lab-medicine-quality"><option value="HQ">HQ</option><option value="NQ">NQ</option></select>';$('lab-calculate').before(medicine,quality);
  let actionRows=[],actionJob='',actionLevel=0,actionVersion=0;
- async function fillActions(b){const token=++actionVersion,job=b.scenario.job,level=b.scenario.effective_level,keep=$('lab-action').value;if(actionJob!==job){const response=await fetch('./actions/'+job+'.json?v=0.6.0');if(!response.ok)throw Error('技能目录载入失败');const data=await response.json();if(token!==actionVersion)return;actionRows=data.actions;registerLocalizedNames(Object.fromEntries(actionRows.map(a=>[a.name,a.en])));actionJob=job;}actionLevel=level;
+ async function fillActions(b){const token=++actionVersion,job=b.scenario.job,level=b.scenario.effective_level,keep=$('lab-action').value;if(actionJob!==job){const response=await fetch('./actions/'+job+'.json?v=0.6.1');if(!response.ok)throw Error('技能目录载入失败');const data=await response.json();if(token!==actionVersion)return;actionRows=data.actions;registerLocalizedNames(Object.fromEntries(actionRows.map(a=>[a.name,a.en])));actionJob=job;}actionLevel=level;
  const rows=actionRows.filter(a=>a.level<=level),supported=rows.filter(a=>actionOptions(a,job,level)),reference=rows.filter(a=>!actionOptions(a,job,level));
  $('lab-action').innerHTML='<option value="">手动输入威力</option>'+[[supported,'可计算的直接伤害'],[reference,'技能说明 · 含基础形态']].map(([list,label])=>'<optgroup label="'+label+'">'+list.map(a=>'<option value="'+a.id+'">Lv.'+a.level+' '+esc(isEnglish()?a.en:a.name)+'</option>').join('')+'</optgroup>').join('');if(rows.some(a=>String(a.id)===keep))$('lab-action').value=keep;}
  function selectedAction(){const action=actionRows.find(a=>String(a.id)===$('lab-action').value);return action?{action,model:actionOptions(action,actionJob,actionLevel,$('lab-condition').value||'base')}:null;}

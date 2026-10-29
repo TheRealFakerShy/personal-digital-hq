@@ -28,6 +28,11 @@ test('independent direct-potency and condition fixtures cover all standard comba
  assert.equal(actionOptions(action('PCT',34650),'PCT',100).potency,490);
 });
 
+test('maximum-level direct potency matches all pinned action records and Ruin II respects its 82 trait',()=>{
+ let checked=0;for(const file of fs.readdirSync('public/prism/actions')){const {job,actions:rows}=json('public/prism/actions/'+file);for(const a of rows){const model=actionOptions(a,job,100),line=a.description.replaceAll('**','').split('\n').find(x=>/攻击.*威力[：:]\d+/.test(x)),m=line?.match(/威力[：:](\d+)(?![～~\d])/);if(!model||!m)continue;assert.equal(model.potency,Number(m[1]),job+' '+a.id);checked++;}}
+ assert.equal(checked,503);const ruin=action('SCH',17870);for(const level of [72,80])assert.equal(actionOptions(ruin,'SCH',level).potency,200);for(const level of [82,90,100])assert.equal(actionOptions(ruin,'SCH',level).potency,220);
+});
+
 test('guaranteed direct hits use the additive DH determination term; multihits sum independent strikes',()=>{
  const c=catalog('MCH'),s=c.scenario({job:'MCH'}),g=c.query(s,'mainhand','',795)[0],p=c.preview(s,{mainhand:{id:g.id,materias:[]}});
  const normal=potencyPreview(c,s,p,{potency:900}),forced=potencyPreview(c,s,p,actionOptions(action('MCH',36982),'MCH',100));
