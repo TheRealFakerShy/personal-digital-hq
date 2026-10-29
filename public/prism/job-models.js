@@ -1,5 +1,5 @@
-import {AP_COEFFICIENTS} from './potency-preview.js?v=0.6.1';
-import {jobHaste,gcd} from './combat-rules.js?v=0.6.1';
+import {AP_COEFFICIENTS} from './potency-preview.js?v=0.7.0';
+import {jobHaste,gcd} from './combat-rules.js?v=0.7.0';
 // Reference action baskets, NOT an event/rotation simulator. Entries are
 // [potency, count per reference window, timing, crit rule, direct rule, unlock].
 // Timing: gcd = speed-scaled throughput; fixed = cooldown/resource/fixed recast;
