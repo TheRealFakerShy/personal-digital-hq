@@ -1,0 +1,580 @@
+[
+  {
+    "name": "screenshot-prism",
+    "token": "fl8GbjKKfUeik3KCEaAvsOlpTlPZ9WcZ0yMlHY6AOqGZj",
+    "raw": {
+      "externalAsvel": true,
+      "scenario": {
+        "job": "MCH",
+        "character_level": 90,
+        "effective_level": 90,
+        "item_level_sync": 635
+      },
+      "entries": [
+        {
+          "id": 38078,
+          "materias": [
+            [
+              "DHT",
+              10
+            ],
+            [
+              "DHT",
+              10
+            ]
+          ]
+        },
+        {
+          "id": 38078,
+          "materias": [
+            [
+              "DHT",
+              10
+            ],
+            [
+              "DHT",
+              10
+            ]
+          ]
+        },
+        {
+          "id": 38143,
+          "materias": [
+            [
+              "DET",
+              10
+            ],
+            [
+              "DET",
+              10
+            ]
+          ]
+        },
+        {
+          "id": 40782,
+          "materias": [
+            [
+              "DHT",
+              10
+            ],
+            [
+              "DHT",
+              10
+            ]
+          ]
+        },
+        {
+          "id": 49622,
+          "materias": []
+        },
+        {
+          "id": 49696,
+          "materias": []
+        },
+        {
+          "id": 49717,
+          "materias": []
+        },
+        {
+          "id": 50868,
+          "materias": []
+        },
+        {
+          "id": 50962,
+          "materias": []
+        },
+        {
+          "id": 51011,
+          "materias": [],
+          "customStats": {
+            "CRT": 447,
+            "DET": 447,
+            "DHT": 108
+          }
+        },
+        {
+          "id": 51150,
+          "materias": []
+        }
+      ],
+      "food_id": null
+    },
+    "normalized": {
+      "prism": {
+        "name": "国服配装器导入",
+        "notes": "对方协议不含实际等级、种族和队伍设置；实际等级按装备需求推断，请核对。",
+        "id": ""
+      },
+      "schema_version": 4,
+      "project_type": "universal",
+      "rules_version": "stats-preview-0.4.0",
+      "scenario": {
+        "job": "MCH",
+        "character_level": 100,
+        "effective_level": 90,
+        "item_level_sync": 635,
+        "clan": 0,
+        "sex": "M",
+        "party_bonus": 0,
+        "region": "CN",
+        "data_patch": "7.57",
+        "duty_id": null
+      },
+      "entries": {
+        "ring1": {
+          "id": 38078,
+          "quality": "NQ",
+          "materias": [
+            [
+              "DHT",
+              10
+            ],
+            [
+              "DHT",
+              10
+            ]
+          ]
+        },
+        "ring2": {
+          "id": 38078,
+          "quality": "NQ",
+          "materias": [
+            [
+              "DHT",
+              10
+            ],
+            [
+              "DHT",
+              10
+            ]
+          ]
+        },
+        "neck": {
+          "id": 38143,
+          "quality": "NQ",
+          "materias": [
+            [
+              "DET",
+              10
+            ],
+            [
+              "DET",
+              10
+            ]
+          ]
+        },
+        "hands": {
+          "id": 40782,
+          "quality": "NQ",
+          "materias": [
+            [
+              "DHT",
+              10
+            ],
+            [
+              "DHT",
+              10
+            ]
+          ]
+        },
+        "feet": {
+          "id": 49622,
+          "quality": "NQ",
+          "materias": []
+        },
+        "body": {
+          "id": 49696,
+          "quality": "NQ",
+          "materias": []
+        },
+        "ears": {
+          "id": 49717,
+          "quality": "NQ",
+          "materias": []
+        },
+        "head": {
+          "id": 50868,
+          "quality": "NQ",
+          "materias": []
+        },
+        "wrists": {
+          "id": 50962,
+          "quality": "NQ",
+          "materias": []
+        },
+        "mainhand": {
+          "id": 51011,
+          "quality": "NQ",
+          "materias": [],
+          "customStats": {
+            "CRT": 447,
+            "DET": 447,
+            "DHT": 108
+          }
+        },
+        "legs": {
+          "id": 51150,
+          "quality": "HQ",
+          "materias": []
+        }
+      },
+      "food_id": null,
+      "snapshots": [],
+      "data_source_commit": "76c520ea90f9a91122ee38e84a8ff1fe7e8c37d2",
+      "catalog_sha256": "c095653689830120e9c51e49813e02d873dd3e50192b80eb5d69f7b4af571784"
+    },
+    "variants": [
+      {
+        "food_id": null,
+        "stats": {
+          "STR": 333,
+          "DEX": 2989,
+          "VIT": 3149,
+          "INT": 315,
+          "MND": 330,
+          "CRT": 2443,
+          "DHT": 993,
+          "SPS": 400,
+          "SKS": 400,
+          "TEN": 400,
+          "DET": 2061,
+          "PIE": 390,
+          "PDMG": 126,
+          "MDMG": 0,
+          "DLY": 2640
+        },
+        "score": 329855.04393419344,
+        "single": 3884.8159799999994
+      },
+      {
+        "food_id": 49240,
+        "stats": {
+          "STR": 333,
+          "DEX": 2989,
+          "VIT": 3446,
+          "INT": 315,
+          "MND": 330,
+          "CRT": 2534,
+          "DHT": 993,
+          "SPS": 400,
+          "SKS": 400,
+          "TEN": 400,
+          "DET": 2212,
+          "PIE": 390,
+          "PDMG": 126,
+          "MDMG": 0,
+          "DLY": 2640
+        },
+        "score": 335111.75446713454,
+        "single": 3949.26127
+      }
+    ]
+  },
+  {
+    "name": "screenshot-friend",
+    "token": "14YQK722TzPFNmrfQCW09O5Y2Pex28dBSZOBGmNNz757KEvQZ",
+    "raw": {
+      "externalAsvel": true,
+      "scenario": {
+        "job": "MCH",
+        "character_level": 90,
+        "effective_level": 90,
+        "item_level_sync": 635
+      },
+      "entries": [
+        {
+          "id": 38073,
+          "materias": [
+            [
+              "CRT",
+              10
+            ],
+            [
+              "DET",
+              10
+            ]
+          ]
+        },
+        {
+          "id": 38078,
+          "materias": [
+            [
+              "DET",
+              10
+            ],
+            [
+              "DHT",
+              10
+            ]
+          ]
+        },
+        {
+          "id": 38078,
+          "materias": [
+            [
+              "DET",
+              10
+            ],
+            [
+              "DHT",
+              10
+            ]
+          ]
+        },
+        {
+          "id": 38143,
+          "materias": [
+            [
+              "DET",
+              10
+            ],
+            [
+              "DET",
+              10
+            ]
+          ]
+        },
+        {
+          "id": 39927,
+          "materias": [],
+          "customStats": {
+            "CRT": 287,
+            "DET": 72,
+            "DHT": 287
+          }
+        },
+        {
+          "id": 40782,
+          "materias": [
+            [
+              "DHT",
+              10
+            ],
+            [
+              "DHT",
+              10
+            ]
+          ]
+        },
+        {
+          "id": 40784,
+          "materias": [
+            [
+              "CRT",
+              10
+            ],
+            [
+              "DET",
+              10
+            ]
+          ]
+        },
+        {
+          "id": 46612,
+          "materias": []
+        },
+        {
+          "id": 49286,
+          "materias": []
+        },
+        {
+          "id": 49287,
+          "materias": []
+        },
+        {
+          "id": 49289,
+          "materias": []
+        }
+      ],
+      "food_id": 49240
+    },
+    "normalized": {
+      "prism": {
+        "name": "国服配装器导入",
+        "notes": "对方协议不含实际等级、种族和队伍设置；实际等级按装备需求推断，请核对。",
+        "id": ""
+      },
+      "schema_version": 4,
+      "project_type": "universal",
+      "rules_version": "stats-preview-0.4.0",
+      "scenario": {
+        "job": "MCH",
+        "character_level": 100,
+        "effective_level": 90,
+        "item_level_sync": 635,
+        "clan": 0,
+        "sex": "M",
+        "party_bonus": 0,
+        "region": "CN",
+        "data_patch": "7.57",
+        "duty_id": null
+      },
+      "entries": {
+        "wrists": {
+          "id": 38073,
+          "quality": "NQ",
+          "materias": [
+            [
+              "CRT",
+              10
+            ],
+            [
+              "DET",
+              10
+            ]
+          ]
+        },
+        "ring1": {
+          "id": 38078,
+          "quality": "NQ",
+          "materias": [
+            [
+              "DET",
+              10
+            ],
+            [
+              "DHT",
+              10
+            ]
+          ]
+        },
+        "ring2": {
+          "id": 38078,
+          "quality": "NQ",
+          "materias": [
+            [
+              "DET",
+              10
+            ],
+            [
+              "DHT",
+              10
+            ]
+          ]
+        },
+        "neck": {
+          "id": 38143,
+          "quality": "NQ",
+          "materias": [
+            [
+              "DET",
+              10
+            ],
+            [
+              "DET",
+              10
+            ]
+          ]
+        },
+        "mainhand": {
+          "id": 39927,
+          "quality": "NQ",
+          "materias": [],
+          "customStats": {
+            "CRT": 293,
+            "DET": 72,
+            "DHT": 293
+          }
+        },
+        "hands": {
+          "id": 40782,
+          "quality": "NQ",
+          "materias": [
+            [
+              "DHT",
+              10
+            ],
+            [
+              "DHT",
+              10
+            ]
+          ]
+        },
+        "feet": {
+          "id": 40784,
+          "quality": "NQ",
+          "materias": [
+            [
+              "CRT",
+              10
+            ],
+            [
+              "DET",
+              10
+            ]
+          ]
+        },
+        "ears": {
+          "id": 46612,
+          "quality": "NQ",
+          "materias": []
+        },
+        "head": {
+          "id": 49286,
+          "quality": "HQ",
+          "materias": []
+        },
+        "body": {
+          "id": 49287,
+          "quality": "HQ",
+          "materias": []
+        },
+        "legs": {
+          "id": 49289,
+          "quality": "HQ",
+          "materias": []
+        }
+      },
+      "food_id": 49240,
+      "snapshots": [],
+      "data_source_commit": "76c520ea90f9a91122ee38e84a8ff1fe7e8c37d2",
+      "catalog_sha256": "c095653689830120e9c51e49813e02d873dd3e50192b80eb5d69f7b4af571784"
+    },
+    "variants": [
+      {
+        "food_id": null,
+        "stats": {
+          "STR": 333,
+          "DEX": 2985,
+          "VIT": 3143,
+          "INT": 315,
+          "MND": 330,
+          "CRT": 2421,
+          "DHT": 1410,
+          "SPS": 400,
+          "SKS": 400,
+          "TEN": 400,
+          "DET": 1679,
+          "PIE": 390,
+          "PDMG": 126,
+          "MDMG": 0,
+          "DLY": 2640
+        },
+        "score": 328624.1474421873,
+        "single": 3878.7559040000015
+      },
+      {
+        "food_id": 49240,
+        "stats": {
+          "STR": 333,
+          "DEX": 2985,
+          "VIT": 3440,
+          "INT": 315,
+          "MND": 330,
+          "CRT": 2512,
+          "DHT": 1410,
+          "SPS": 400,
+          "SKS": 400,
+          "TEN": 400,
+          "DET": 1830,
+          "PIE": 390,
+          "PDMG": 126,
+          "MDMG": 0,
+          "DLY": 2640
+        },
+        "score": 334463.87943038804,
+        "single": 3952.069759999999
+      }
+    ]
+  }
+]

@@ -1,19 +1,28 @@
-import {actionOptions} from './action-models.js?v=0.6.1';
-import {potencyPreview} from './potency-preview.js?v=0.6.1';
-import {ruleFor} from './relic-rules.js?v=0.6.1';
-import {wikiItem,describeSource} from './gear-model.js?v=0.6.1';
+import {actionOptions} from './action-models.js?v=0.7.0';
+import {potencyPreview} from './potency-preview.js?v=0.7.0';
+import {ruleFor,validateAllocation,allocationsFor} from './relic-rules.js?v=0.7.0';
+import {wikiItem,describeSource} from './gear-model.js?v=0.7.0';
 /* Interoperability preserves item IDs and reports unsupported settings explicitly. */
-import {names,slots} from './core.js?v=0.6.1';
-import {stringify as encodeAsvel,parse as decodeAsvel} from './vendor/share.js?v=0.6.1';
-import {materiaIds} from './materia-ids.js?v=0.6.1';
+import {names,slots} from './core.js?v=0.7.0';
+import {stringify as encodeAsvel,parse as decodeAsvel} from './vendor/share.js?v=0.7.0';
+import {materiaIds} from './materia-ids.js?v=0.7.0';
 const levels=[50,60,70,80,90,100];
 const slotKeys={mainhand:'Weapon',offhand:'OffHand',head:'Head',body:'Body',hands:'Hand',legs:'Legs',feet:'Feet',ears:'Ears',neck:'Neck',wrists:'Wrist',ring1:'RingLeft',ring2:'RingRight'};
 const statKeys={CRT:'crit',DET:'determination',DHT:'dhit',SPS:'spellspeed',SKS:'skillspeed',TEN:'tenacity',PIE:'piety'};
 const races=['Midlander','Highlander','Wildwood','Duskwight','Plainsfolk','Dunesfolk','Seekers of the Sun','Keepers of the Moon','Sea Wolf','Hellsguard','Raen','Xaela','Helion','The Lost','Rava','Veena'];
 const materiaById=new Map(Object.entries(materiaIds).flatMap(([stat,ids])=>ids.map((id,i)=>[id,[stat,i+1]])).filter(([id])=>id>0));
 const fail=m=>{throw Error(m);};
+// Some Asvel shares contain effective (clipped) discrete relic stats.
+// Recover only a unique legal native allocation; normal JSON remains strict.
+export function restoreSyncedAsvelAllocation(c,g,scenario,input){
+ if(!input)return input;const rule=ruleFor(c,g,scenario.job),target=c.target(g,scenario);
+ if(rule?.kind!=='discrete'||target===null||validateAllocation(rule,input).valid)return input;
+ if(Object.values(input).some(v=>!Number.isInteger(v)||v<0))return input;
+ const keys=Object.keys(input).filter(k=>input[k]>0).sort(),caps=c.cap(g,target),matches=allocationsFor(rule).filter(a=>{const nativeKeys=Object.keys(a).filter(k=>a[k]>0).sort();return JSON.stringify(keys)===JSON.stringify(nativeKeys)&&keys.every(k=>Math.min(a[k],caps[k])===input[k]);});
+ return matches.length===1?matches[0]:input;
+}
 export function acceptExternal(c,raw){
- if(raw.externalAsvel){const entries={},position={1:'mainhand',13:'mainhand',2:'offhand',3:'head',4:'body',5:'hands',7:'legs',8:'feet',9:'ears',10:'neck',11:'wrists',12:'ring1'};let level=raw.scenario.character_level;for(const x of raw.entries){const g=c.items.get(x.id);if(!g)fail('此装备不在当前国服职业数据包中：'+x.id);let pos=position[g.slot];if(pos==='ring1'&&entries.ring1)pos='ring2';if(!pos||entries[pos])fail('对方方案包含未支持或重复的装备部位');entries[pos]={id:x.id,materias:x.materias,...(x.customStats?{customStats:x.customStats}:{})};level=Math.max(level,g.equipLevel);}return c.payload({...raw.scenario,character_level:level},entries,raw.food_id,[],{name:'国服配装器导入',notes:'对方协议不含实际等级、种族和队伍设置；实际等级按装备需求推断，请核对。'});}
+ if(raw.externalAsvel){const entries={},position={1:'mainhand',13:'mainhand',2:'offhand',3:'head',4:'body',5:'hands',7:'legs',8:'feet',9:'ears',10:'neck',11:'wrists',12:'ring1'};let level=raw.scenario.character_level;for(const x of raw.entries){const g=c.items.get(x.id);if(!g)fail('此装备不在当前国服职业数据包中：'+x.id);let pos=position[g.slot];if(pos==='ring1'&&entries.ring1)pos='ring2';if(!pos||entries[pos])fail('对方方案包含未支持或重复的装备部位');entries[pos]={id:x.id,materias:x.materias,...(x.customStats?{customStats:restoreSyncedAsvelAllocation(c,g,raw.scenario,x.customStats)}:{})};level=Math.max(level,g.equipLevel);}return c.payload({...raw.scenario,character_level:level},entries,raw.food_id,[],{name:'国服配装器导入',notes:'对方协议不含实际等级、种族和队伍设置；实际等级按装备需求推断，请核对。'});}
  if(raw.externalXivgear){let level=raw.scenario.character_level;for(const x of Object.values(raw.entries)){const g=c.items.get(x.id);if(!g)fail('国际服装备ID未包含在此国服快照中：'+x.id);level=Math.max(level,g.equipLevel);}return c.payload({...raw.scenario,character_level:level},raw.entries,raw.food_id,[],raw.prism);}
  return c.parse(raw);
 }

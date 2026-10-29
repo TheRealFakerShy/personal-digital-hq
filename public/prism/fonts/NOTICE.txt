@@ -1,0 +1,17 @@
+PRISM XIV — Bundled typefaces
+
+Geist / Geist Mono — Vercel, SIL Open Font License 1.1.
+https://github.com/vercel/geist-font
+See Geist-OFL.txt. Unmodified variable WOFF2 fonts.
+
+Lora — SIL Open Font License 1.1.
+https://github.com/google/fonts/tree/main/ofl/lora
+See Lora-OFL.txt. Unmodified Google Fonts Latin variable WOFF2 build.
+
+Noto Sans SC — Adobe / Google, SIL Open Font License 1.1.
+https://github.com/google/fonts/tree/main/ofl/notosanssc
+See NotoSansSC-OFL.txt. Generated static weight 400 with fontTools 4.61.1;
+39 Unicode subsets retain the source's 30,890 Unicode mappings.
+Source TTF SHA-256: a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da.
+Bold may be synthesized by the browser. font-display: swap.
+No external font requests. Per-file hashes and Unicode ranges: manifest.json.

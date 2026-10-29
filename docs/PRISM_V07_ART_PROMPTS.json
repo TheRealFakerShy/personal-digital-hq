@@ -1,0 +1,17 @@
+{
+  "method": "Built-in image generation",
+  "assets": [
+    {
+      "name": "public/prism/scenes/hrothgar.webp",
+      "prompt": "Use case: stylized-concept. Asset type: premium FFXIV gear-workbench full-bleed landscape backdrop, 1536x1024. Primary request: a noble male Hrothgar lion humanoid artisan, broad powerful shoulders, tawny fur, rich dark mane, leonine face and feline muzzle, wearing refined midnight blue and bronze fantasy adventurer clothing, half-length portrait at FAR RIGHT looking gently toward left. Scene: monumental stone observatory with engraved circular celestial brass architecture and dusky mountains, smoky midnight teal and burnished copper. Sophisticated hand-painted game key art, painterly realistic fur and aged bronze, dramatic soft rim lighting, quiet confidence. Left two thirds spacious dim atmospheric gradients with very little detail to support readable app panels. Rich COLOR, subtle, premium, beautifully textured. No text, logos, watermark, no actual UI, no flat vector, no domestic fat cat."
+    },
+    {
+      "name": "public/prism/scenes/namazu.webp",
+      "prompt": "Use case: stylized-concept. Asset type: premium fantasy gear-workbench full-bleed landscape backdrop, 1536x1024. Primary request: charming Namazu catfish folk inspired by FFXIV, plump upright blue-grey fish bodies, round white faces, tiny round eyes, broad lipless smiles, long delicate whiskers, tiny limbs, wearing indigo happi coats and cream rope belts, standing by shallow lantern-lit water. Main character and a smaller companion at FAR RIGHT. Scene: elegant Japanese summer river festival with vermilion bridge and paper lanterns among mist, fine ink-like reeds and golden reflections. High-end cinematic painted illustration with tactile washi and lacquer textures, rich deep indigo turquoise and warm coral, endearing but artful. Left two thirds dark quiet open water and atmospheric gradient for app panels. Full COLOR, restrained luminance. No text logos watermark UI, no flat vector, no human faces."
+    },
+    {
+      "name": "public/prism/scenes/golden-frog.webp",
+      "prompt": "Use case: stylized-concept. Asset type: premium fantasy gear-workbench full-bleed landscape backdrop, 1536x1024. Primary request: a whimsical golden yellow frog-head mascot named Qiegao, oversized rounded yellow frog costume head with two high round bulbous eyes, dark small pupils, wide simple curved smiling mouth, warm honey yellow face, a small matching yellow clothed body. Main character at FAR RIGHT on polished golden honey stone steps beside abstract crescent brass portals. Scene: surreal luxurious amber atelier, soft gold silk folds and floating luminous motes, dark caramel backdrop, playful frog but luxury editorial finish, detailed painted 3D-like illustration, tactile satin and brushed gold, soft warm bloom. Left two thirds open dark amber atmospheric negative space for readable app panels. Full COLOR, elegant lighting. No text logos watermark UI, no flat vector, no green frog."
+    }
+  ]
+}

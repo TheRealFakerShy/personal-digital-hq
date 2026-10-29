@@ -12,3 +12,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 Before adding or changing user-facing prose, read [docs/CONTENT_STYLE.md](docs/CONTENT_STYLE.md). Follow its Chinese localisation, evidence and delivery requirements.
 
+
+
+## PRISM delivery (owner direction, 29 October 2026)
+
+For changes to `public/prism/` and its supporting code, validate locally and open a pull request with detailed changes and test results. The owner handles squash and merge. Do not merge, deploy, or check production deployment unless the owner explicitly requests it in a later instruction. Preserve existing features and keep user-facing copy free of internal discussion and filler.
