@@ -1,8 +1,9 @@
-import {v07Text} from './locale-v07.js?v=0.7.0';
-import {v06Text} from './locale-v06.js?v=0.7.0';
-import {loadJSON} from './data-json.js?v=0.7.0';
-import {interfaceText,dynamicText} from './locale-v05.js?v=0.7.0';
-Object.assign(interfaceText,v06Text,v07Text);
+import {v08Text} from './locale-v08.js?v=0.8.0';
+import {v07Text} from './locale-v07.js?v=0.8.0';
+import {v06Text} from './locale-v06.js?v=0.8.0';
+import {loadJSON} from './data-json.js?v=0.8.0';
+import {interfaceText,dynamicText} from './locale-v05.js?v=0.8.0';
+Object.assign(interfaceText,v06Text,v07Text,v08Text);
 // Interface language is independent of the host site's language and appearance.
 const localizedNames={};let namesTrie=null;
 function replaceNameTokens(text){if(!namesTrie){namesTrie={};for(const [cn,en]of Object.entries(localizedNames)){let node=namesTrie;for(const ch of cn)node=node[ch]??={};node.$=en;}}let out='';for(let i=0;i<text.length;){let node=namesTrie,end=i,value=null;for(let j=i;j<text.length&&node[text[j]];j++){node=node[text[j]];if(node.$!==undefined){end=j+1;value=node.$;}}if(value!==null){out+=value;i=end;}else out+=text[i++];}return out;}
@@ -85,7 +86,7 @@ export function mountLocale(){
  const select=document.getElementById('language'),key='prism-language-v1';let mode='auto';try{mode=localStorage.getItem(key)||'auto';}catch{}if(!['auto','zh','en'].includes(mode))mode='auto';select.value=mode;
  const texts=new WeakMap(),attributes=new WeakMap(),links=new WeakMap();let english=false;const fetched=new Set(),fetching=new Map();
  const familyFor=job=>['PLD','WAR','DRK','GNB','GLA','MRD'].includes(job)?'tank':['WHM','SCH','AST','SGE','CNJ'].includes(job)?'healer':['MNK','SAM','PGL'].includes(job)?'striking':['DRG','RPR','LNC'].includes(job)?'maiming':['NIN','VPR','ROG'].includes(job)?'scouting':['BRD','MCH','DNC','ARC'].includes(job)?'ranged':['CRP','BSM','ARM','GSM','LTW','WVR','ALC','CUL'].includes(job)?'craft':['MIN','BTN','FSH'].includes(job)?'gather':'caster';
- async function loadNames(){if(!english)return;const family=familyFor(document.getElementById('job')?.value||'WHM');for(const name of ['common',family]){if(fetched.has(name))continue;if(fetching.has(name)){await fetching.get(name);continue;}const promise=(async()=>{try{const data=await loadJSON('./locales/en-'+name+'.json.gz?v=0.7.0');Object.assign(localizedNames,data);namesTrie=null;fetched.add(name);}catch{select.title='English names unavailable; CN names remain available.';}finally{fetching.delete(name);}})();fetching.set(name,promise);await promise;}apply(false);}
+ async function loadNames(){if(!english)return;const family=familyFor(document.getElementById('job')?.value||'WHM');for(const name of ['common',family]){if(fetched.has(name))continue;if(fetching.has(name)){await fetching.get(name);continue;}const promise=(async()=>{try{const data=await loadJSON('./locales/en-'+name+'.json.gz?v=0.8.0');Object.assign(localizedNames,data);namesTrie=null;fetched.add(name);}catch{select.title='English names unavailable; CN names remain available.';}finally{fetching.delete(name);}})();fetching.set(name,promise);await promise;}apply(false);}
  function resolve(){const requested=new URL(location.href).searchParams.get('lang');return mode==='auto'?(requested==='en'||requested==='zh'?requested:(navigator.language??'zh').toLowerCase().startsWith('zh')?'zh':'en'):mode;}
  function walk(root){const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=walker.nextNode())){if(n.parentElement?.closest('script,style,textarea,pre,code,[data-no-translate]'))continue;const old=texts.get(n),source=old&&n.nodeValue===old.output?old.source:n.nodeValue,trim=source.trim();if(!trim)continue;const output=english?source.replace(trim,translate(trim)):source;if(n.parentElement?.tagName==='OPTION'&&!n.parentElement.hasAttribute('value'))n.parentElement.value=trim;texts.set(n,{source,output});if(n.nodeValue!==output)n.nodeValue=output;}
  for(const e of [root,...root.querySelectorAll('[aria-label],[title],[placeholder],optgroup[label]')]){if(!e.getAttribute)continue;let map=attributes.get(e)??{};for(const attr of ['aria-label','title','placeholder','label']){const current=e.getAttribute(attr);if(current===null)continue;const old=map[attr],source=old&&current===old.output?old.source:current,output=english?translate(source):source;map[attr]={source,output};if(output!==current)e.setAttribute(attr,output);}attributes.set(e,map);}

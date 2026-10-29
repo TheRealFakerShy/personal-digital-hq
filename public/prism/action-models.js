@@ -1,4 +1,4 @@
-import {actionTraits} from './action-traits.js?v=0.7.0';
+import {actionTraits} from './action-traits.js?v=0.8.0';
 // Explicitly reviewed direct-hit profiles. Descriptions come from the pinned 7.57
 // sheets. Generic extraction only accepts the direct-attack potency field.
 const profiles={
