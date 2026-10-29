@@ -5,7 +5,7 @@ const groupLabels:Record<ChapterGroup,Record<Locale,string>>={overview:{en:"Star
 const chapters:Record<PillarTopic,readonly (readonly [string,string,string,ChapterGroup])[]>={
  work:[
   ["work-lenses","Start here","从这里读起","overview"],["work-thread","The featured question","本栏主线","overview"],
-  ["theatre-entry-title","Kopi Decision Theatre","Kopi 决策剧场","cases"],["work-case-connections-title","Nine project routes","九条项目路线","cases"],["exhibition-entry-title","The original-work exhibition","原作展厅","cases"],["case-comparison-title","Compare three methods","三个案例的方法对照","cases"],
+  ["upclose-entry-title","UpClose career exploration","UpClose 职业探索","cases"],["theatre-entry-title","Kopi Decision Theatre","Kopi 决策剧场","cases"],["work-case-connections-title","Nine project routes","九条项目路线","cases"],["exhibition-entry-title","The original-work exhibition","原作展厅","cases"],["case-comparison-title","Compare three methods","三个案例的方法对照","cases"],
   ["requirements-entry-title","Requirements to acceptance","从需求到验收","cases"],["systems-entry-title","Sustainable education","可持续教育项目","cases"],["urban-entry-title","Cities as systems","城市系统项目","cases"],["brand-play-entry-title","F1 × LEGO brand study","F1 × 乐高品牌分析","cases"],["offer-entry-title","Offer Studio","条件组合实验室","cases"],["service-entry-title","Service, scope & cost","服务、范围与成本","cases"],
   ["project-fieldbook","Seven project notes","七项项目短档案","methods"],["workflow-notebook","Working-rule experiment","工作流程实验","methods"],["decision-notebook","Decisions revisited","跨领域判断笔记","methods"],["learning-network","Learning network","学习经历","methods"],
   ["work-companion","Terms & examples","术语与例子","further"],["work-media","Watch & read further","影像与延伸阅读","further"],["work-related","Another thread","继续探索","further"],

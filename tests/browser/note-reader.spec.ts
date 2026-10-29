@@ -5,7 +5,7 @@ import {anthologyHtml} from '../../lib/note-anthology';
 import {onRequest} from '../../edge-functions/api/hq/[action]';
 import type {HqKV} from '../../server/hq-service';
 
-test('@logic all sixteen notes retain complete corresponding editions, stable paragraph anchors and actual reading estimates',()=>{
+test('@logic all published notes retain complete corresponding editions, stable paragraph anchors and actual reading estimates',()=>{
  expect(lifeNotes.length).toBeGreaterThanOrEqual(16);
  for(const note of lifeNotes)for(const locale of ['en','zh'] as const){const rows=noteParagraphs(note,locale);expect(rows.map(r=>r.primary)).toEqual([...note[locale].paragraphs]);expect(rows.map(r=>r.secondary)).toEqual([...note[locale==='en'?'zh':'en'].paragraphs]);expect(new Set(rows.map(r=>r.id)).size).toBe(rows.length);expect(rows[0].id).toBe('note-paragraph-1');expect(noteMinutes(note,locale)).toBeGreaterThan(0);}
  const note=lifeNotes[0],missing={...note,en:{...note.en,paragraphs:note.en.paragraphs.slice(1)}};expect(noteParagraphs(missing,'en')).toHaveLength(note.zh.paragraphs.length);

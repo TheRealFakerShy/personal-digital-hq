@@ -22,7 +22,7 @@ test('@logic chapter groups preserve all published destinations, their global nu
  const en=pillarChapterGroups(topic,'en'),zh=pillarChapterGroups(topic,'zh');expect(en.map(g=>g.id)).toEqual(zh.map(g=>g.id));expect(new Set(en.map(g=>g.id)).size).toBe(en.length);
  for(const locale of ['en','zh'] as const){const groups=pillarChapterGroups(topic,locale),flattened=groups.flatMap(g=>g.chapters);expect(flattened.map(({id,label})=>({id,label}))).toEqual(pillarChapters(topic,locale));expect(flattened.map(c=>c.index)).toEqual(flattened.map((_,i)=>i));expect(groups.every(g=>g.label&&g.chapters.length)).toBe(true);}
  total+=pillarChapters(topic,'en').length;
- }expect(total).toBe(46);
+ }expect(total).toBe(47);
 });
 
 test('Directory pagination, compact layout, filtering and keyboard destinations work together',async({page})=>{

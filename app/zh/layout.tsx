@@ -53,6 +53,7 @@ import "@/styles/signal-scenarios.css";
 import "@/styles/site-atlas.css";
 import { languageInit } from "@/lib/language-preference";
 import "@/styles/immersive-design.css";
+import "@/styles/upclose.css";
 import { displayInit } from "@/lib/display-preferences";
 import { themeInit } from "@/lib/theme";
 

@@ -2,6 +2,7 @@ import { lifeNotes } from "@/lib/life-notes";
 import { publishedContent } from "@/lib/published-content";
 
 export const discussionPaths = [...new Set([
+  "/work/upclose",
   ...lifeNotes.map(note => note.href), ...publishedContent.map(item => item.path),
   "/work/project-comparison", "/exhibition", "/work/negotiation-room", "/work/offer-studio", "/work/from-grid-to-bricks", "/life/start-sequence", "/work/evidence-studio", "/work/negotiation", "/life/singapore", "/work/requirements-to-rules", "/work/sustainable-education", "/work/service-planning", "/work/urban-systems", "/work/decision-theatre",
   "/formula-1/pit-wall", "/gaming/art-notebook", "/gaming/raid-desk", "/gaming/gear-lab", "/gaming/fish-watch", "/formula-1/telemetry", "/life/city-observatory", "/life/play",
