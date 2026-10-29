@@ -1,6 +1,6 @@
-import {names} from './core.js?v=0.5.0';
-import {validateAllocation,inferRolls} from './relic-rules.js?v=0.5.0';
-import {escapeHTML as esc} from './presentation.js?v=0.5.0';
+import {names} from './core.js?v=0.6.0';
+import {validateAllocation,inferRolls} from './relic-rules.js?v=0.6.0';
+import {escapeHTML as esc} from './presentation.js?v=0.6.0';
 export function createRelicEditor({rpc}){
  const el=document.getElementById('relic-editor');let rule,project,position,version=0;
  const choices=(selected='')=>'<option value="">不分配</option>'+rule.stats.map(k=>`<option value="${k}" ${selected===k?'selected':''}>${names[k]}</option>`).join('');
@@ -10,3 +10,4 @@ export function createRelicEditor({rpc}){
  return{read,open(next,entry,pos,b){rule=next;position=pos;project=b;version++;el.textContent='';if(!rule)return;const stats=entry.customStats??{};let form='';if(rule.kind==='discrete'){const high=Object.keys(stats).filter(k=>stats[k]===rule.large),low=Object.keys(stats).find(k=>stats[k]===rule.small);form=`<div class="relic-grid">${[high[0],high[1],low].map((k,i)=>`<label class="relic-stat">${i<2?'高值副属性':'低值副属性'} +${i<2?rule.large:rule.small}<select data-relic-choice="${i}" data-amount="${i<2?rule.large:rule.small}">${choices(k)}</select></label>`).join('')}</div>`;}else if(rule.kind==='random'){const rows=inferRolls(rule,stats)??[];form=`<div class="relic-grid">${Array.from({length:5},(_,i)=>`<div class="relic-stat"><label>随机词条 ${i+1}<select data-roll-stat="${i}">${choices(rows[i]?.stat)}</select></label><label>当前数值<select data-roll-value="${i}"><option value="0">未设置</option>${rule.rollValues.map(n=>`<option value="${n}" ${rows[i]?.value===n?'selected':''}>${n}</option>`).join('')}</select></label></div>`).join('')}</div><p class="quiet">录入已经获得的词条；同属性可以重复。${rule.canReroll?'此阶段可在涌火之地重新鉴定。':'此阶段继承涌火词条。'}</p>`;}else{form=`<div class="relic-grid">${rule.stats.map(k=>`<label class="relic-stat">${names[k]} · 上限${rule.caps[k]??0}<input data-relic-stat="${k}" type="number" min="0" max="${rule.caps[k]??0}" step="1" value="${stats[k]??0}"></label>`).join('')}</div>`;}
  el.innerHTML=`<div class="relic-heading"><h3>${esc(rule.label)}</h3><a href="${rule.source}" target="_blank" rel="noopener">阶段与规则 ↗</a></div>${rule.manualOnly?'<p class="quiet">继承阶段：按游戏内当前武器录入属性，升级点数转换正在补充。</p>':''}${form}<div class="relic-feedback" aria-live="polite"></div>`;el.oninput=refresh;el.onchange=refresh;refresh();}};
 }
+
