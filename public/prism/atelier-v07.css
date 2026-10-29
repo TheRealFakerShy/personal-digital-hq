@@ -43,3 +43,4 @@ body[data-background=hrothgar-art]{--scene-art:url('./scenes/hrothgar.webp')}bod
 @media(prefers-reduced-motion:no-preference){body[data-motion=system][data-ambient=on] .intro::after{animation:world-glint 16s ease-in-out 1s infinite}}
 @keyframes world-glint{0%,35%{opacity:0;transform:translateX(-70%)}55%{opacity:.7}80%,100%{opacity:0;transform:translateX(65%)}}
 .tab,#settings-heading{scroll-margin-top:125px}@media(max-width:1250px){.tab,#settings-heading{scroll-margin-top:175px}}@media(max-width:760px){.tab,#settings-heading{scroll-margin-top:16px}}
+body[data-design=nocturne] .intro h1,body[data-design=porcelain] .intro h1,body[data-design=atelier] .intro h1{font-family:Lora,'Noto Sans SC',serif}body[data-design=terminal] .metric strong,body[data-design=terminal] .attribute-tile strong,body[data-design=terminal] .eyebrow{font-family:'Geist Mono','Noto Sans SC',monospace}
