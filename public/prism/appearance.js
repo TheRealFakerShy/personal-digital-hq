@@ -3,9 +3,11 @@ export const themes=[
  {id:'astrolabe',name:'天仪 · 以太观测台',note:'星环仪 / 径向刻度与仪表',scene:'constellation',palette:'cyan',font:'anthropic-ui'},
  {id:'codex',name:'秘典 · 羊皮与朱砂',note:'书页分栏 / 章节与印记',scene:'none',palette:'amber',font:'anthropic-ui'},
  {id:'prism',name:'折光 · 液态玻璃',note:'透亮曲面 / 冷光边缘',scene:'none',palette:'cyan',font:'prism-sans'},
- {id:'hrothgar',name:'苍鬃 · 星穹工坊',note:'硌狮族 / 铜石与星环',scene:'hrothgar-art',palette:'amber',font:'prism-sans'},
+ {id:'hrothgar',name:'苍鬃 · 暖灯酒馆',note:'硌狮族同伴 / 铜饰、皮革与烛光',scene:'hrothgar-art',palette:'amber',font:'anthropic-ui'},
  {id:'namazu',name:'鲶灯 · 水畔灯市',note:'鲶鱼精 / 漆光与浮灯',scene:'namazu-art',palette:'cyan',font:'prism-sans'},
- {id:'golden-frog',name:'金呱 · 琥珀画廊',note:'金色青蛙 / 缎面与鎏金',scene:'golden-frog-art',palette:'amber',font:'prism-serif'},
+ {id:'golden-frog',name:'金呱 · 琥珀画廊',note:'黄金呱 / 象牙纸、鎏金与展签',scene:'golden-frog-art',palette:'amber',font:'prism-serif'},
+ {id:'river-crown',name:'泓冠 · 钓场手帖',note:'黄金呱与鱼皇 / 湖蓝、金线与远山',scene:'river-crown-art',palette:'cyan',font:'anthropic-ui'},
+ {id:'astral-mage',name:'星蚀 · 黑魔法阵',note:'熊头套黑魔 / 切面、星芒与紫晶',scene:'astral-mage-art',palette:'violet',font:'anthropic-ui'},
  {id:'lumen',name:'光庭 · 铂金',note:'建筑留白 / 精细银线',scene:'constellation',palette:'cyan',font:'prism-sans'},
  {id:'nocturne',name:'夜曲 · 黑金',note:'克制的金属光泽',scene:'none',palette:'amber',font:'prism-serif'},
  {id:'porcelain',name:'青瓷 · 温润',note:'柔和曲面与沉静绿意',scene:'none',palette:'cyan',font:'prism-serif'},
@@ -14,9 +16,13 @@ export const themes=[
  {id:'atelier',name:'画室 · 纸与墨',note:'温暖纸感与衬线标题',scene:'none',palette:'amber',font:'prism-serif'}
 ];
 export const preferenceControls={design:'design',background:'background',theme:'theme',glass:'glass',size:'text-size',font:'font',palette:'palette',density:'density',contrast:'contrast',motion:'motion',icons:'icons',width:'workspace-width',sceneStrength:'scene-strength',pointer:'pointer-light',ambient:'ambient',layout:'settings-gear-layout'};
+export function normalizeFont(font){
+ const migrated={'editorial-ui':'prism-serif','horizon-ui':'prism-sans','clear-ui':'prism-sans'};
+ return typeof font==='string'&&font.length>0&&font.length<=100?(Object.hasOwn(migrated,font)?migrated[font]:font):'anthropic-ui';
+}
 export function normalizeAppearance(raw={}){
  const p=raw&&typeof raw==='object'?raw:{},one=(key,values,fallback)=>values.includes(p[key])?p[key]:fallback;
- return {...p,design:one('design',themes.map(x=>x.id),'prism'),background:one('background',['none','crystal','constellation','fatcat','namazu','hrothgar-art','namazu-art','golden-frog-art'],'none'),theme:one('theme',['dark','light','system'],'system'),glass:one('glass',['soft','clear','frost','solid'],'soft'),size:one('size',['16','18','20'],String(p.size)==='18'?'18':String(p.size)==='20'?'20':'16'),font:typeof p.font==='string'&&p.font.length<=100?p.font:'anthropic-ui',palette:one('palette',['cyan','violet','amber','rose'],'cyan'),density:one('density',['comfortable','compact'],'comfortable'),contrast:one('contrast',['normal','high'],'normal'),motion:one('motion',['system','subtle','reduce'],'system'),icons:one('icons',['on','off'],'on'),width:one('width',['wide','focused'],'wide'),sceneStrength:Number.isFinite(Number(p.sceneStrength))?Math.max(0,Math.min(70,Math.round(Number(p.sceneStrength)))):38,pointer:one('pointer',['on','off'],'on'),ambient:one('ambient',['on','off'],'on'),layout:one('layout',['cards','list'],'cards')};
+ return {...p,design:one('design',themes.map(x=>x.id),'prism'),background:one('background',['none','crystal','constellation','fatcat','namazu','hrothgar-art','namazu-art','golden-frog-art','river-crown-art','astral-mage-art'],'none'),theme:one('theme',['dark','light','system'],'system'),glass:one('glass',['soft','clear','frost','solid'],'soft'),size:one('size',['16','18','20'],String(p.size)==='18'?'18':String(p.size)==='20'?'20':'16'),font:normalizeFont(p.font),palette:one('palette',['cyan','violet','amber','rose'],'cyan'),density:one('density',['comfortable','compact'],'comfortable'),contrast:one('contrast',['normal','high'],'normal'),motion:one('motion',['system','subtle','reduce'],'system'),icons:one('icons',['on','off'],'on'),width:one('width',['wide','focused'],'wide'),sceneStrength:Number.isFinite(Number(p.sceneStrength))?Math.max(0,Math.min(70,Math.round(Number(p.sceneStrength)))):38,pointer:one('pointer',['on','off'],'on'),ambient:one('ambient',['on','off'],'on'),layout:one('layout',['cards','list'],'cards')};
 }
 export function preferences(){try{return normalizeAppearance(JSON.parse(localStorage.getItem(KEY)||'{}'));}catch{return normalizeAppearance();}}
 export function motionAllowed(){return document.body.dataset.motion!=='reduce'&&!matchMedia('(prefers-reduced-motion: reduce)').matches;}

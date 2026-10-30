@@ -1,4 +1,4 @@
-import {motionAllowed} from './appearance.js?v=0.8.0';
+import {motionAllowed} from './appearance.js?v=0.9.0';
 // Event-driven surface light: one compositor frame per pointer event batch,
 // no persistent render loop, no page-sized blur animation.
 function mountSurfaceMotion(){

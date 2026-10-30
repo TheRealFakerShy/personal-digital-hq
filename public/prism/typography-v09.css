@@ -1,0 +1,6 @@
+/* Use the existing bundled Geist, Lora and Noto Sans SC families. */
+body :is(h1,h2,h3){text-wrap:balance}
+body :is(p,li){text-wrap:pretty}
+.gear-card .name{letter-spacing:.006em}
+.item-meta{letter-spacing:.025em}
+.metric strong{font-variant-numeric:tabular-nums lining-nums}

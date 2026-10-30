@@ -1,0 +1,70 @@
+{
+  "provenance": "Earlier owner-requested image creations; local originals retained for comparison",
+  "prepared": "2026-10-30",
+  "assets": [
+    {
+      "description": "Owner-provided Hrothgar tavern artwork",
+      "source_sha256": "a947d5f721611bb06026cc5bf08b6a597fd565b283a9d6875b8eb226b1caf6dc",
+      "outputs": [
+        {
+          "path": "public/prism/scenes/hrothgar-rp.webp",
+          "sha256": "402dd89f62d223fe9ea994e503cceb89017eb37b07d6c250dd4ed1db70920348",
+          "bytes": 197464
+        },
+        {
+          "path": "public/prism/scenes/hrothgar-rp-thumb.webp",
+          "sha256": "a7fedf8a061dd257a47803ca9e2aa34eb257c1043ebd83a99d09c7d1dd587679",
+          "bytes": 33392
+        }
+      ]
+    },
+    {
+      "description": "Qiegao golden frog concept artwork",
+      "source_sha256": "1ecb1f4232f996961224b9d3d747b27e5e78439cab1c637f50c46f1ab18275fd",
+      "outputs": [
+        {
+          "path": "public/prism/scenes/golden-frog-concept.webp",
+          "sha256": "8cf7f989654d1ac35d93171e3de75930c082d8e0a446543c15bccdc8d1ad0e94",
+          "bytes": 89500
+        },
+        {
+          "path": "public/prism/scenes/golden-frog-concept-thumb.webp",
+          "sha256": "c08502be5407cb1d9560fccc7d911ac7c7c520d17b5bedf20b7ab3a23299046f",
+          "bytes": 47900
+        }
+      ]
+    },
+    {
+      "description": "Qiegao fishing artwork",
+      "source_sha256": "f5ee58d535ea208fedccf7e900556064e99a760ccf66944c0767733998948a72",
+      "outputs": [
+        {
+          "path": "public/prism/scenes/river-crown.webp",
+          "sha256": "a049980f6ced9487ffd9eaa64ee244c020cec95440cf979aceff6afe844494ef",
+          "bytes": 213358
+        },
+        {
+          "path": "public/prism/scenes/river-crown-thumb.webp",
+          "sha256": "e893e8526c0a330cf3be398f987b6e88f2002851b6778f0d43831fee5616a5c1",
+          "bytes": 56286
+        }
+      ]
+    },
+    {
+      "description": "Lecturer black mage artwork",
+      "source_sha256": "d2382eb730713d224f65c0324e3e00304eec382a6dd1c81ebf5c0a9c9683440e",
+      "outputs": [
+        {
+          "path": "public/prism/scenes/astral-mage.webp",
+          "sha256": "c49707d6fabbb6675f0f83364ea64212fa72e91fe85578e86ce8c38fb7499438",
+          "bytes": 302068
+        },
+        {
+          "path": "public/prism/scenes/astral-mage-thumb.webp",
+          "sha256": "9a81c47cce0e51c9a1dd5aacdeaae6b70857246bd3db8b556ebda22c8fb75410",
+          "bytes": 77026
+        }
+      ]
+    }
+  ]
+}
