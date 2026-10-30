@@ -1,5 +1,5 @@
 export const v08Text={
-  "PRISM XIV / 折光 · 网页版 0.8.0": "PRISM XIV · Web 0.8.0",
+  "PRISM XIV / 折光 · 网页版 0.9.0": "PRISM XIV · Web 0.8.0",
   "天仪 · 以太观测台": "Astrolabe · Aether observatory",
   "星环仪 / 径向刻度与仪表": "Armillary rings / radial instruments",
   "秘典 · 羊皮与朱砂": "Codex · Parchment & cinnabar",

@@ -1,11 +1,11 @@
-import {actionOptions} from './action-models.js?v=0.8.0';
-import {potencyPreview} from './potency-preview.js?v=0.8.0';
-import {ruleFor,validateAllocation,allocationsFor} from './relic-rules.js?v=0.8.0';
-import {wikiItem,describeSource} from './gear-model.js?v=0.8.0';
+import {actionOptions} from './action-models.js?v=0.9.0';
+import {potencyPreview} from './potency-preview.js?v=0.9.0';
+import {ruleFor,validateAllocation,allocationsFor} from './relic-rules.js?v=0.9.0';
+import {wikiItem,describeSource} from './gear-model.js?v=0.9.0';
 /* Interoperability preserves item IDs and reports unsupported settings explicitly. */
-import {names,slots} from './core.js?v=0.8.0';
-import {stringify as encodeAsvel,parse as decodeAsvel} from './vendor/share.js?v=0.8.0';
-import {materiaIds} from './materia-ids.js?v=0.8.0';
+import {names,slots} from './core.js?v=0.9.0';
+import {stringify as encodeAsvel,parse as decodeAsvel} from './vendor/share.js?v=0.9.0';
+import {materiaIds} from './materia-ids.js?v=0.9.0';
 const levels=[50,60,70,80,90,100];
 const slotKeys={mainhand:'Weapon',offhand:'OffHand',head:'Head',body:'Body',hands:'Hand',legs:'Legs',feet:'Feet',ears:'Ears',neck:'Neck',wrists:'Wrist',ring1:'RingLeft',ring2:'RingRight'};
 const statKeys={CRT:'crit',DET:'determination',DHT:'dhit',SPS:'spellspeed',SKS:'skillspeed',TEN:'tenacity',PIE:'piety'};
