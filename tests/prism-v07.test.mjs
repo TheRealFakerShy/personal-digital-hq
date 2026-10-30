@@ -47,5 +47,5 @@ test('stat experiments preserve current preview and exact tier floors across job
 
 test('appearance migration preserves job preferences and clamps settings without erasing old styles',()=>{
  for(const theme of themes){const raw={design:theme.id,background:theme.scene,job:'MCH',layout:'list',motion:'subtle',width:'focused',font:'prism-serif',sceneStrength:61},p=normalizeAppearance(raw);assert.deepEqual(normalizeAppearance(JSON.parse(JSON.stringify(p))),p);for(const key of Object.keys(raw))assert.equal(p[key],raw[key]);}
- assert.ok(themes.length>=10);assert.equal(normalizeAppearance({sceneStrength:400}).sceneStrength,70);assert.equal(normalizeAppearance({sceneStrength:-1}).sceneStrength,0);assert.equal(normalizeAppearance({sceneStrength:'bad'}).sceneStrength,38);assert.equal(normalizeAppearance({motion:'bad'}).motion,'system');assert.equal(normalizeAppearance(null).font,'anthropic-ui');
+ assert.ok(themes.length>=10);assert.equal(normalizeAppearance({sceneStrength:400}).sceneStrength,70);assert.equal(normalizeAppearance({sceneStrength:-1}).sceneStrength,0);assert.equal(normalizeAppearance({sceneStrength:'bad'}).sceneStrength,38);assert.equal(normalizeAppearance({motion:'bad'}).motion,'system');assert.equal(normalizeAppearance(null).font,'prism-sans');
 });

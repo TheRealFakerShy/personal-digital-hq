@@ -1,0 +1,302 @@
+{
+  "scenario": {
+    "job": "BLM",
+    "character_level": 100,
+    "effective_level": 90,
+    "item_level_sync": 635,
+    "clan": 0,
+    "sex": "M",
+    "party_bonus": 0,
+    "region": "CN",
+    "data_patch": "7.57",
+    "duty_id": null
+  },
+  "options": {
+    "speedTarget": {
+      "mode": "active",
+      "value": 2.5
+    },
+    "food": false,
+    "goal": "damage"
+  },
+  "rows": [
+    {
+      "profile": "overall",
+      "score": 323422.09674317425,
+      "hit": 4201.448512,
+      "ilvl": 756,
+      "stats": {
+        "STR": 177,
+        "DEX": 389,
+        "VIT": 2894,
+        "INT": 3005,
+        "MND": 291,
+        "CRT": 630,
+        "DHT": 2432,
+        "SPS": 400,
+        "SKS": 400,
+        "TEN": 400,
+        "DET": 2332,
+        "PIE": 390,
+        "PDMG": 0,
+        "MDMG": 126
+      },
+      "weapon": "幻境咒杖·秘影",
+      "allocation": {
+        "DHT": 447,
+        "DET": 447,
+        "CRT": 108
+      },
+      "entries": {
+        "mainhand": {
+          "id": 51006,
+          "quality": "NQ",
+          "materias": [],
+          "customStats": {
+            "DHT": 447,
+            "DET": 447,
+            "CRT": 108
+          }
+        },
+        "head": {
+          "id": 50883,
+          "quality": "NQ",
+          "materias": []
+        },
+        "body": {
+          "id": 44636,
+          "quality": "NQ",
+          "materias": []
+        },
+        "hands": {
+          "id": 49459,
+          "quality": "NQ",
+          "materias": []
+        },
+        "legs": {
+          "id": 51165,
+          "quality": "HQ",
+          "materias": []
+        },
+        "feet": {
+          "id": 40799,
+          "quality": "NQ",
+          "materias": [
+            [
+              "DET",
+              10
+            ],
+            [
+              "DET",
+              10
+            ]
+          ]
+        },
+        "ears": {
+          "id": 49466,
+          "quality": "NQ",
+          "materias": []
+        },
+        "neck": {
+          "id": 49416,
+          "quality": "NQ",
+          "materias": []
+        },
+        "wrists": {
+          "id": 49476,
+          "quality": "NQ",
+          "materias": []
+        },
+        "ring1": {
+          "id": 46971,
+          "quality": "HQ",
+          "materias": []
+        },
+        "ring2": {
+          "id": 46971,
+          "quality": "HQ",
+          "materias": []
+        }
+      }
+    },
+    {
+      "profile": "overall",
+      "score": 323413.55949093454,
+      "hit": 4202.392423999999,
+      "ilvl": 767,
+      "stats": {
+        "STR": 177,
+        "DEX": 389,
+        "VIT": 2895,
+        "INT": 3005,
+        "MND": 291,
+        "CRT": 508,
+        "DHT": 2432,
+        "SPS": 400,
+        "SKS": 400,
+        "TEN": 400,
+        "DET": 2428,
+        "PIE": 390,
+        "PDMG": 0,
+        "MDMG": 126
+      },
+      "weapon": "幻境咒杖·秘影",
+      "allocation": {
+        "DHT": 447,
+        "DET": 447,
+        "CRT": 108
+      },
+      "entries": {
+        "mainhand": {
+          "id": 51006,
+          "quality": "NQ",
+          "materias": [],
+          "customStats": {
+            "DHT": 447,
+            "DET": 447,
+            "CRT": 108
+          }
+        },
+        "head": {
+          "id": 50883,
+          "quality": "NQ",
+          "materias": []
+        },
+        "body": {
+          "id": 44636,
+          "quality": "NQ",
+          "materias": []
+        },
+        "hands": {
+          "id": 49459,
+          "quality": "NQ",
+          "materias": []
+        },
+        "legs": {
+          "id": 51165,
+          "quality": "HQ",
+          "materias": []
+        },
+        "feet": {
+          "id": 50887,
+          "quality": "NQ",
+          "materias": []
+        },
+        "ears": {
+          "id": 49466,
+          "quality": "NQ",
+          "materias": []
+        },
+        "neck": {
+          "id": 49416,
+          "quality": "NQ",
+          "materias": []
+        },
+        "wrists": {
+          "id": 49476,
+          "quality": "NQ",
+          "materias": []
+        },
+        "ring1": {
+          "id": 46086,
+          "quality": "HQ",
+          "materias": []
+        },
+        "ring2": {
+          "id": 46086,
+          "quality": "HQ",
+          "materias": []
+        }
+      }
+    },
+    {
+      "profile": "crit",
+      "score": 321367.6405883694,
+      "hit": 4176.078385000001,
+      "ilvl": 770,
+      "stats": {
+        "STR": 177,
+        "DEX": 389,
+        "VIT": 2889,
+        "INT": 3001,
+        "MND": 291,
+        "CRT": 2445,
+        "DHT": 1358,
+        "SPS": 400,
+        "SKS": 400,
+        "TEN": 400,
+        "DET": 1508,
+        "PIE": 390,
+        "PDMG": 0,
+        "MDMG": 126
+      },
+      "weapon": "虚王法杖",
+      "entries": {
+        "mainhand": {
+          "id": 50899,
+          "quality": "NQ",
+          "materias": []
+        },
+        "head": {
+          "id": 49710,
+          "quality": "NQ",
+          "materias": []
+        },
+        "body": {
+          "id": 51163,
+          "quality": "HQ",
+          "materias": []
+        },
+        "hands": {
+          "id": 46607,
+          "quality": "NQ",
+          "materias": []
+        },
+        "legs": {
+          "id": 49636,
+          "quality": "NQ",
+          "materias": []
+        },
+        "feet": {
+          "id": 51166,
+          "quality": "HQ",
+          "materias": []
+        },
+        "ears": {
+          "id": 49719,
+          "quality": "NQ",
+          "materias": []
+        },
+        "neck": {
+          "id": 49647,
+          "quality": "NQ",
+          "materias": []
+        },
+        "wrists": {
+          "id": 38150,
+          "quality": "NQ",
+          "materias": [
+            [
+              "DET",
+              10
+            ],
+            [
+              "DET",
+              10
+            ]
+          ]
+        },
+        "ring1": {
+          "id": 49657,
+          "quality": "NQ",
+          "materias": []
+        },
+        "ring2": {
+          "id": 49580,
+          "quality": "NQ",
+          "materias": []
+        }
+      }
+    }
+  ]
+}

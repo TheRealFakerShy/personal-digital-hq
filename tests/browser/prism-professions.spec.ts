@@ -26,6 +26,8 @@ test("profession targets follow level changes before creating a set", async ({ p
   await expect(page.locator("#fisher-large")).toHaveCount(0);
   await page.selectOption("#job", "WHM");
   await expect(page.locator("#profession-panel")).toBeHidden();
+  await expect(page.locator("#target-gcd")).toBeEnabled();
+  await expect(page.locator("#target-stat")).toBeEnabled();
 });
 
 test("equipment details stay within a phone viewport and restore keyboard focus", async ({ page }) => {

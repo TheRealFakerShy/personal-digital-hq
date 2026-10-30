@@ -18,7 +18,7 @@ export const themes=[
 export const preferenceControls={design:'design',background:'background',theme:'theme',glass:'glass',size:'text-size',font:'font',palette:'palette',density:'density',contrast:'contrast',motion:'motion',icons:'icons',width:'workspace-width',sceneStrength:'scene-strength',pointer:'pointer-light',ambient:'ambient',layout:'settings-gear-layout'};
 export function normalizeFont(font){
  const migrated={'editorial-ui':'prism-serif','horizon-ui':'prism-sans','clear-ui':'prism-sans'};
- return typeof font==='string'&&font.length>0&&font.length<=100?(Object.hasOwn(migrated,font)?migrated[font]:font):'anthropic-ui';
+ return typeof font==='string'&&font.length>0&&font.length<=100?(Object.hasOwn(migrated,font)?migrated[font]:font):'prism-sans';
 }
 export function normalizeAppearance(raw={}){
  const p=raw&&typeof raw==='object'?raw:{},one=(key,values,fallback)=>values.includes(p[key])?p[key]:fallback;

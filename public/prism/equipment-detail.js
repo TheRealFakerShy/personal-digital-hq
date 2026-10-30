@@ -1,7 +1,8 @@
-import {names,slots} from './core.js?v=0.9.0';
-import {isEnglish,localizedName,translate} from './locale.js?v=0.9.0';
-import {materiaName,materiaLink,materiaIcon} from './materia.js?v=0.9.0';
-import {wikiItem,wikiPage} from './gear-model.js?v=0.9.0';
+import {bindIconFallbacks} from './icon-loader.js?v=0.9.1';
+import {names,slots} from './core.js?v=0.9.1';
+import {isEnglish,localizedName,translate} from './locale.js?v=0.9.1';
+import {materiaName,materiaLink,materiaIcon} from './materia.js?v=0.9.1';
+import {wikiItem,wikiPage} from './gear-model.js?v=0.9.1';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const text=(cn,en)=>isEnglish()?en:cn;
 const name=s=>isEnglish()?localizedName(s):s;
@@ -45,7 +46,7 @@ export function mountEquipmentDetails({rpc,getBuild,getPreview,meta,hideTooltip}
  const dialog=document.createElement('dialog');dialog.id='equipment-detail-dialog';dialog.className='equipment-detail-dialog';dialog.setAttribute('aria-labelledby','equipment-detail-title');document.body.append(dialog);
  let selected=null,opener=null,generation=0;const metadata=new Map(),pending=new Map();meta.sourceItems??={};
  const icons=()=>document.body.dataset.icons!=='off';
- const imageErrors=root=>{for(const img of root.querySelectorAll('img'))img.onerror=()=>img.remove();};
+ const imageErrors=bindIconFallbacks;
  function current(pos){const p=getPreview(),v=p?.items[pos],g=p?.items_info?.[v?.entry.id];return g?{g,v,pos,meta,icons:icons()}:null;}
  function paint(){const data=current(selected);if(!data){dialog.close();return;}dialog.innerHTML=detailHTML(data);dialog.querySelector('[data-detail-close]').onclick=()=>dialog.close();imageErrors(dialog);}
  async function hydrate(gs,scenario){if(!icons())return;const ids=[...new Set(gs.flatMap(sourceItemIDs))].filter(id=>!metadata.has(id));const missing=ids.filter(id=>!pending.has(id)),tasks=ids.filter(id=>pending.has(id)).map(id=>pending.get(id));for(let i=0;i<missing.length;i+=32){const batch=missing.slice(i,i+32);const task=rpc('items',{scenario,ids:batch}).then(rows=>{for(const id of batch)metadata.set(id,null);for(const g of rows){metadata.set(g.id,g);meta.sourceItems[g.id]=g;}}).finally(()=>{for(const id of batch)pending.delete(id);});for(const id of batch)pending.set(id,task);tasks.push(task);}await Promise.all(tasks);}

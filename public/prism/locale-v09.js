@@ -43,5 +43,5 @@ export const v09Text={
  '鉴别力优先':'Perception focus',
  'CP／GP余量':'CP / GP reserve',
  '主副手独立；GCD与属性收益按当前职业计算。':'Tools are job-specific. GCD and stat gains use the current job.',
- 'PRISM XIV / 折光 · 网页版 0.9.0':'PRISM XIV · Web 0.9.0'
+ 'PRISM XIV / 折光 · 网页版 0.9.1':'PRISM XIV · Web 0.9.1'
 };
