@@ -1,12 +1,12 @@
-import {normalizeSharedJobs,combatSharedAllowed} from './shared-gear.js?v=0.9.0';
-import {normalizeProfession,professionAssessment,professionScore,sharedGearAllowed} from './profession-models.js?v=0.9.0';
-import {jobScore,jobModel} from './job-models.js?v=0.9.0';
-import {speedTarget,speedDistance} from './planner-rules.js?v=0.9.0';
-import {foodNQ} from './food-qualities.js?v=0.9.0';
-import {allowedGrades,speedProfile,stageAllows,encounterProfile} from './combat-rules.js?v=0.9.0';
-import {potencyPreview,AP_COEFFICIENTS} from './potency-preview.js?v=0.9.0';
-import {ruleFor,validateAllocation,allocationsFor,linkPairedEntries,pairedSelection} from './relic-rules.js?v=0.9.0';
-import {itemAllowed,defenseFor} from './gear-model.js?v=0.9.0';
+import {normalizeSharedJobs,combatSharedAllowed} from './shared-gear.js?v=0.9.1';
+import {normalizeProfession,professionAssessment,professionScore,sharedGearAllowed} from './profession-models.js?v=0.9.1';
+import {jobScore,jobModel} from './job-models.js?v=0.9.1';
+import {speedTarget,speedDistance} from './planner-rules.js?v=0.9.1';
+import {foodNQ} from './food-qualities.js?v=0.9.1';
+import {allowedGrades,speedProfile,stageAllows,encounterProfile} from './combat-rules.js?v=0.9.1';
+import {potencyPreview,AP_COEFFICIENTS} from './potency-preview.js?v=0.9.1';
+import {ruleFor,validateAllocation,allocationsFor,linkPairedEntries,pairedSelection} from './relic-rules.js?v=0.9.1';
+import {itemAllowed,defenseFor} from './gear-model.js?v=0.9.1';
 /* Prism browser engine. Original implementation; CN snapshot 7.57.
  * Stat operations preserve the desktop v0.4 rules and integer floors.
  * Recommendation is a bounded coordinate search, not a global BiS proof. */
@@ -65,18 +65,23 @@ export async function recommend(c,raw,options={},progress=()=>{}){
  for(const allocation of allocations){const x={...base,...(allocation?{customStats:allocation}:{})};variants.push(x);if(c.target(g,s)===null&&g.materiaSlot)for(const stat of stats)variants.push(meld(g,x,[stat,...stats.filter(k=>k!==stat)]));}}
  const ranked=variants.map(x=>{const p=value({[pos]:x});return {x,v:p?(profession?professionScore(p.stats,profession):objective(c,s,p)):null,speed:p?.stats[speedKey]??0,stats:p?.stats??{}};}).filter(x=>x.v!==null).sort((a,b)=>b.v-a.v),unique=new Set();
  // Keep both speed extremes and different items instead of 64 melds of one relic.
- const shortlist=ranked.slice(0,256),diverse=[...(profession?stats.flatMap(stat=>ranked.slice().sort((a,b)=>(b.stats[stat]??0)-(a.stats[stat]??0)||b.v-a.v).slice(0,8)):[]),...ranked.slice(0,32),...shortlist.slice().sort((a,b)=>a.speed-b.speed||b.v-a.v).slice(0,16),...shortlist.slice().sort((a,b)=>b.speed-a.speed||b.v-a.v).slice(0,16),...ranked];const byId=new Map();pools[pos]=diverse.filter(a=>{const k=key(a.x),n=byId.get(a.x.id)??0;if(unique.has(k)||n>=6)return false;unique.add(k);byId.set(a.x.id,n+1);return true;}).slice(0,64).map(a=>a.x);
+ const shortlist=ranked.slice(0,256),diverse=[...stats.flatMap(stat=>ranked.slice().sort((a,b)=>(b.stats[stat]??0)-(a.stats[stat]??0)||b.v-a.v).slice(0,8)),...ranked.slice(0,32),...shortlist.slice().sort((a,b)=>a.speed-b.speed||b.v-a.v).slice(0,16),...shortlist.slice().sort((a,b)=>b.speed-a.speed||b.v-a.v).slice(0,16),...ranked];const byId=new Map();pools[pos]=diverse.filter(a=>{const k=key(a.x),n=byId.get(a.x.id)??0;if(unique.has(k)||n>=12)return false;unique.add(k);byId.set(a.x.id,n+1);return true;}).slice(0,64).map(a=>a.x);
  if(!pools[pos].length&&pos!=='offhand')throw Error(`${slots[pos]}没有符合阶段、来源和装等限制的装备，请调整范围或固定一件自选装备`);
  }
  const candidates=[],profiles=profession?(profession.kind==='craft'?['overall','craftsmanship','control','resource','overall','overall']:['overall','gathering','perception','resource','overall','overall']):['overall','crit','fast','slow','overall','overall'];
  for(let seed=0;seed<profiles.length;seed++){const profile=profiles[seed];let set={...locked};
- for(const pos of positions){if(locked[pos])continue;if(pos==='offhand'&&c.items.get(set.mainhand?.id)?.slot===13)continue;const pool=pools[pos];for(const x of [...pool.slice(seed>3?seed-3:0),...pool]){const next=linkPairedEntries(c,s,{...set,[pos]:x},pos);if(Object.keys(locked).some(k=>key(next[k])!==key(locked[k])))continue;if(value(next)){set=next;break;}}}
+ for(const pos of positions){if(locked[pos])continue;if(pos==='offhand'&&c.items.get(set.mainhand?.id)?.slot===13)continue;const pool=pools[pos],seedStat=!profession?[null,'CRT',speedKey,speedKey,'DHT','DET'][seed]:null;
+ const ordered=seedStat?pool.slice().sort((a,b)=>{const pa=value({[pos]:a}),pb=value({[pos]:b}),sign=seed===3?1:-1;return sign*((pa?.stats[seedStat]??0)-(pb?.stats[seedStat]??0))||metric(pb,profile)-metric(pa,profile);}):pool;
+ for(const x of [...ordered.slice(profession&&seed>3?seed-3:0),...ordered]){const next=linkPairedEntries(c,s,{...set,[pos]:x},pos);if(Object.keys(locked).some(k=>key(next[k])!==key(locked[k])))continue;if(value(next)){set=next;break;}}}
  let p=value(set),best=p?metric(p,profile):-Infinity;
  const accept=next=>{if(Object.keys(locked).some(k=>key(next[k])!==key(locked[k])))return false;const q=value(next);evaluated++;if(q&&!q.missing.length&&metric(q,profile)>best+1e-7){set=next;p=q;best=metric(q,profile);return true;}return false;};
  for(let round=0;round<3;round++){let changed=false;for(const pos of positions){if(locked[pos]||pos==='offhand'&&c.items.get(set.mainhand?.id)?.slot===13)continue;for(const x of pools[pos]){let next=linkPairedEntries(c,s,{...set,[pos]:x},pos);if(pos==='mainhand'&&c.items.get(x.id)?.slot===13)delete next.offhand;if(accept(next))changed=true;}progress({evaluated,stage:`比较${slots[pos]} · 候选 ${seed+1}/${profiles.length}`});await new Promise(r=>setTimeout(r,0));}if(!changed)break;}
+ // Re-evaluate the selected relic's legal allocations in the full-set context.
+ // A low-Crit partial preview must not decide the final Crit allocation.
+ for(const pos of positions){if(locked[pos]||!set[pos])continue;const rule=ruleFor(c,c.items.get(set[pos].id),s.job);if(!rule||rule.manualOnly)continue;for(const customStats of allocationsFor(rule))accept(linkPairedEntries(c,s,{...set,[pos]:{...set[pos],customStats}},pos));}
  // Refine every meld independently against the whole set; caps and grade legality stay central.
  for(let round=0;round<2;round++){let changed=false;for(const pos of positions){if(locked[pos]||!set[pos])continue;const g=c.items.get(set[pos].id);if(c.target(g,s)!==null)continue;const n=g.materiaAdvanced&&g.materiaSlot&&options.overmeld?5:g.materiaSlot;for(let i=0;i<n;i++)for(const stat of stats){const grade=allowedGrades(g,i).at(-1);if(!grade)continue;const materias=Array.from({length:n},(_,k)=>set[pos].materias[k]??null);materias[i]=[stat,grade];if(accept({...set,[pos]:{...set[pos],materias}}))changed=true;}}if(!changed)break;}
- if(p&&!p.missing.length){let food=fixedFood,quality=foodQuality;for(const f of options.food===true&&fixedFood===null?c.foods.values():[]){if(options.foodMaxIL&&f.level>options.foodMaxIL)continue;const q=c.preview(s,set,f.id,'HQ');evaluated++;if(metric(q,profile)>best){p=q;best=metric(q,profile);food=f.id;quality='HQ';}}if(!duty||p.average_ilvl>=duty.min_ilvl)candidates.push({entries:set,food_id:food,...(quality==='NQ'?{food_quality:'NQ'}:{}),preview:p,score:metric(p),profile,rotation_gcd:profession?null:speedProfile(c,s,p).active,...(profession?{profession:professionAssessment(p.stats,profession)}:{})});}
+ if(p&&!p.missing.length){let food=fixedFood,quality=foodQuality;for(const f of options.food===true&&fixedFood===null?c.foods.values():[]){if(options.foodMaxIL&&f.level>options.foodMaxIL)continue;const q=c.preview(s,set,f.id,'HQ');evaluated++;if(metric(q,profile)>best){p=q;best=metric(q,profile);food=f.id;quality='HQ';}}if(!duty||p.average_ilvl>=duty.min_ilvl)candidates.push({entries:set,food_id:food,...(quality==='NQ'?{food_quality:'NQ'}:{}),preview:p,score:metric(p),comparison:{reference_score:objective(c,s,p),expected_hit:profession?null:potencyPreview(c,s,p,{potency:100}).damage?.expected??null},profile,rotation_gcd:profession?null:speedProfile(c,s,p).active,...(profession?{profession:professionAssessment(p.stats,profession)}:{})});}
  }
  candidates.sort((a,b)=>(target?speedDistance(target,a.preview.stats,speedKey)-speedDistance(target,b.preview.stats,speedKey):0)||b.score-a.score||Number(b.profile==='overall')-Number(a.profile==='overall'));const seen=new Set(),results=candidates.filter(a=>{const k=key(a.entries)+a.food_id;if(seen.has(k))return false;seen.add(k);return true;});ok(results.length,'未找到满足副本入场平均装等的完整方案，请放宽获取范围');results[0].seedProfile=results[0].profile;results[0].profile='overall';
  return {scenario:s,results,search:{evaluated,excluded,candidateLimit:64,global_optimum_proven:false,targetGcd:target?.mode==='active'?target.value:null,speedTarget:target,stage,encounter:encounterProfile(duty),locked:Object.keys(locked),sharedJobs,jobModel:jobModel(s.job,s.effective_level),...(profession?{profession}:{} )},goal,model:profession?'多起点装备与逐孔镶嵌搜索；先缩小目标属性缺口，再比较所选属性偏好。当前搜索仍有缺口时，可放宽来源、装等或禁忌镶嵌范围。':'多起点装备与逐孔镶嵌搜索；综合、暴击及快慢GCD候选。属性评分不代表职业循环DPS。'};

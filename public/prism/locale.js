@@ -1,10 +1,11 @@
-import {v09Text} from './locale-v09.js?v=0.9.0';
-import {v08Text} from './locale-v08.js?v=0.9.0';
-import {v07Text} from './locale-v07.js?v=0.9.0';
-import {v06Text} from './locale-v06.js?v=0.9.0';
-import {loadJSON} from './data-json.js?v=0.9.0';
-import {interfaceText,dynamicText} from './locale-v05.js?v=0.9.0';
-Object.assign(interfaceText,v06Text,v07Text,v08Text,v09Text);
+import {v091Text} from './locale-v091.js?v=0.9.1';
+import {v09Text} from './locale-v09.js?v=0.9.1';
+import {v08Text} from './locale-v08.js?v=0.9.1';
+import {v07Text} from './locale-v07.js?v=0.9.1';
+import {v06Text} from './locale-v06.js?v=0.9.1';
+import {loadJSON} from './data-json.js?v=0.9.1';
+import {interfaceText,dynamicText} from './locale-v05.js?v=0.9.1';
+Object.assign(interfaceText,v06Text,v07Text,v08Text,v09Text,v091Text);
 // Interface language is independent of the host site's language and appearance.
 const localizedNames={};let namesTrie=null;
 function replaceNameTokens(text){if(!namesTrie){namesTrie={};for(const [cn,en]of Object.entries(localizedNames)){let node=namesTrie;for(const ch of cn)node=node[ch]??={};node.$=en;}}let out='';for(let i=0;i<text.length;){let node=namesTrie,end=i,value=null;for(let j=i;j<text.length&&node[text[j]];j++){node=node[text[j]];if(node.$!==undefined){end=j+1;value=node.$;}}if(value!==null){out+=value;i=end;}else out+=text[i++];}return out;}
@@ -70,7 +71,7 @@ Object.assign(fragments,{'可调武器未分配副属性：':'Relic stat allocat
 registerLocalizedNames(Object.fromEntries(Object.entries(cnJobs).map(([cn,key])=>[cn,jobs[key]])));
 Object.assign(fragments,{'对方协议不含实际等级、种族和队伍设置；实际等级按装备需求推断，请核对。':'The link omits character level, clan and party settings. Character level is inferred from equipment requirements.'});
 const patterns=Object.entries(fragments).sort(([a],[b])=>b.length-a.length);
-export function translate(source){if(interfaceText[source]!==undefined)return interfaceText[source];if(cnJobs[source])return jobs[cnJobs[source]];const ready=source.match(/^数据已就绪 · (\d+) ms · 已按需载入(.+)装备$/);if(ready)return 'Data ready · '+ready[1]+' ms · Loaded on demand: '+translate(ready[2])+' equipment';const dynamic=dynamicText(source);if(dynamic)source=dynamic;if(/^查看.+详情$/.test(source))return 'Inspect '+replaceNameTokens(source.slice(2,-2));if(translations[source]!==undefined)return translations[source];if(localizedNames[source])return localizedNames[source];let out=source;
+export function translate(source){for(const[zh,en]of [['武器分配：','Relic allocation: '],['目标评分：','Goal score: '],['100威力直伤期望：','100-potency expected hit: ']])if(source.startsWith(zh))return en+translate(source.slice(zh.length));if(interfaceText[source]!==undefined)return interfaceText[source];if(cnJobs[source])return jobs[cnJobs[source]];const ready=source.match(/^数据已就绪 · (\d+) ms · 已按需载入(.+)装备$/);if(ready)return 'Data ready · '+ready[1]+' ms · Loaded on demand: '+translate(ready[2])+' equipment';const dynamic=dynamicText(source);if(dynamic)source=dynamic;if(/^查看.+详情$/.test(source))return 'Inspect '+replaceNameTokens(source.slice(2,-2));if(translations[source]!==undefined)return translations[source];if(localizedNames[source])return localizedNames[source];let out=source;
  if(/^找到 \d+ 件/.test(source))return source.replace(/^找到 (\d+) 件 · 展示前150件，可继续搜索缩小范围$/,'$1 items found · Showing up to 150. Refine your search for more.');
  const heading=source.match(/^(.+?)( · Lv\..*)$/);if(heading&&cnJobs[heading[1]])return jobs[cnJobs[heading[1]]]+heading[2];
  const foodName=source.match(/^(.+) (HQ|NQ) ↗$/);if(foodName)return replaceNames(foodName[1])+' '+foodName[2]+' ↗';
@@ -87,7 +88,7 @@ export function mountLocale(){
  const select=document.getElementById('language'),key='prism-language-v1';let mode='auto';try{mode=localStorage.getItem(key)||'auto';}catch{}if(!['auto','zh','en'].includes(mode))mode='auto';select.value=mode;
  const texts=new WeakMap(),attributes=new WeakMap(),links=new WeakMap();let english=false;const fetched=new Set(),fetching=new Map();
  const familyFor=job=>['PLD','WAR','DRK','GNB','GLA','MRD'].includes(job)?'tank':['WHM','SCH','AST','SGE','CNJ'].includes(job)?'healer':['MNK','SAM','PGL'].includes(job)?'striking':['DRG','RPR','LNC'].includes(job)?'maiming':['NIN','VPR','ROG'].includes(job)?'scouting':['BRD','MCH','DNC','ARC'].includes(job)?'ranged':['CRP','BSM','ARM','GSM','LTW','WVR','ALC','CUL'].includes(job)?'craft':['MIN','BTN','FSH'].includes(job)?'gather':'caster';
- async function loadNames(){if(!english)return;const family=familyFor(document.getElementById('job')?.value||'WHM');for(const name of ['common',family]){if(fetched.has(name))continue;if(fetching.has(name)){await fetching.get(name);continue;}const promise=(async()=>{try{const data=await loadJSON('./locales/en-'+name+'.json.gz?v=0.9.0');Object.assign(localizedNames,data);namesTrie=null;fetched.add(name);}catch{select.title='English names unavailable; CN names remain available.';}finally{fetching.delete(name);}})();fetching.set(name,promise);await promise;}apply(false);}
+ async function loadNames(){if(!english)return;const family=familyFor(document.getElementById('job')?.value||'WHM');for(const name of ['common',family]){if(fetched.has(name))continue;if(fetching.has(name)){await fetching.get(name);continue;}const promise=(async()=>{try{const data=await loadJSON('./locales/en-'+name+'.json.gz?v=0.9.1');Object.assign(localizedNames,data);namesTrie=null;fetched.add(name);}catch{select.title='English names unavailable; CN names remain available.';}finally{fetching.delete(name);}})();fetching.set(name,promise);await promise;}apply(false);}
  function resolve(){const requested=new URL(location.href).searchParams.get('lang');return mode==='auto'?(requested==='en'||requested==='zh'?requested:(navigator.language??'zh').toLowerCase().startsWith('zh')?'zh':'en'):mode;}
  function walk(root){const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=walker.nextNode())){if(n.parentElement?.closest('script,style,textarea,pre,code,[data-no-translate]'))continue;const old=texts.get(n),source=old&&n.nodeValue===old.output?old.source:n.nodeValue,trim=source.trim();if(!trim)continue;const output=english?source.replace(trim,translate(trim)):source;if(n.parentElement?.tagName==='OPTION'&&!n.parentElement.hasAttribute('value'))n.parentElement.value=trim;texts.set(n,{source,output});if(n.nodeValue!==output)n.nodeValue=output;}
  for(const e of [root,...root.querySelectorAll('[aria-label],[title],[placeholder],optgroup[label]')]){if(!e.getAttribute)continue;let map=attributes.get(e)??{};for(const attr of ['aria-label','title','placeholder','label']){const current=e.getAttribute(attr);if(current===null)continue;const old=map[attr],source=old&&current===old.output?old.source:current,output=english?translate(source):source;map[attr]={source,output};if(output!==current)e.setAttribute(attr,output);}attributes.set(e,map);}

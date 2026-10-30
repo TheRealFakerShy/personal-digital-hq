@@ -1,5 +1,5 @@
-import {jobScore,jobModel} from './job-models.js?v=0.9.0';
-import {potencyPreview} from './potency-preview.js?v=0.9.0';
+import {jobScore,jobModel} from './job-models.js?v=0.9.1';
+import {potencyPreview} from './potency-preview.js?v=0.9.1';
 // Reuse the same model as recommendation. Hypothetical points are applied
 // after food, without claiming that any particular socket can provide them.
 export function statAnalysis(c,s,p,points=36){

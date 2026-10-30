@@ -1,0 +1,25 @@
+/* Component sizing follows the card's available width, including loaded icons. */
+body{font-optical-sizing:auto;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.gear-card .gear-info{min-width:0;max-width:100%}
+.gear-card .gear-info .name{margin-block:.4rem .7rem;font-size:1.14rem;line-height:1.6}
+.gear-card .gear-info .name .equipment-name{font-family:inherit;font-size:inherit;font-weight:650;line-height:inherit;letter-spacing:.005em;min-height:0;padding:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;text-align:start}
+.equipment-sources{container-type:inline-size}
+.gear-card>.equipment-sources{grid-column:1/-1;border-top:1px solid var(--line);padding-top:.8rem;margin-top:.15rem}
+.source-heading{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:start;gap:.55rem}
+.source-heading:not(:has(img)){grid-template-columns:minmax(0,1fr)}
+.source-heading>*{min-width:0;max-width:100%}
+.source-title{overflow-wrap:anywhere;word-break:normal;white-space:normal}
+.coffer-duties{min-width:0;max-width:100%}
+.coffer-duties a{min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+.gear-card .materia-socket{box-sizing:border-box;padding:0;min-width:28px;width:28px;min-height:28px;height:28px;display:inline-grid;place-items:center;line-height:1;flex:0 0 28px}
+.source-cost-row>*{min-width:0;max-width:100%}
+.source-amount{overflow-wrap:anywhere;white-space:normal}
+#combat-shared-label,.profession-shared{display:grid;grid-template-columns:1.2rem minmax(0,1fr);align-items:start;gap:.65rem;text-align:start}
+#combat-shared-label input,.profession-shared input{width:1.1rem!important;min-width:1.1rem;min-height:1.1rem;height:1.1rem;flex:none;margin:.25rem 0 0;padding:0}
+#combat-shared-label span,.profession-shared span{min-width:0;overflow-wrap:anywhere}
+#combat-shared-jobs{display:block;line-height:1.7;margin-top:.35rem}
+#alternatives button{min-width:0;flex:1 1 220px;max-width:100%;overflow-wrap:anywhere}
+.candidate-benchmark{display:block;margin-top:.55rem;padding-top:.45rem;border-top:1px solid var(--line);font-size:.76rem;line-height:1.65;font-variant-numeric:tabular-nums}
+.source-icon{max-width:28px}
+@container(max-width:300px){.source-cost-row{grid-template-columns:28px minmax(0,1fr) auto}.source-cost-row .source-trace{grid-column:2/-1;justify-self:end}.source-cost-row:not(:has(img)){grid-template-columns:minmax(0,1fr) auto}.source-cost-row:not(:has(img)) .source-trace{grid-column:1/-1}}
+@media(max-width:700px){.gear-card .gear-info .name{font-size:1.08rem}.source-cost-row{grid-template-columns:28px minmax(0,1fr) auto}.source-cost-row .source-trace{grid-column:2/-1;justify-self:end}.source-cost-row:not(:has(img)){grid-template-columns:minmax(0,1fr) auto}.source-cost-row:not(:has(img)) .source-trace{grid-column:1/-1}.gear-card{min-width:0}.gear-card .gear-actions{flex-wrap:wrap}.gear-card .gear-actions button{max-width:100%;overflow-wrap:anywhere}.source-title{font-size:.88rem}}

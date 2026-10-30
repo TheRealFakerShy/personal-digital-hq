@@ -13,7 +13,7 @@ test('saved v0.9 font preferences migrate to available bundled families',()=>{
   assert.equal(migrated.size,'20');
  }
  for(const font of ['anthropic-ui','openai-ui','licensed-ui','prism-sans','prism-serif','prism-mono','PingFang SC','constructor','toString'])assert.equal(normalizeFont(font),font);
- for(const font of [null,undefined,{},'', 'x'.repeat(101)])assert.equal(normalizeFont(font),'anthropic-ui');
+ for(const font of [null,undefined,{},'', 'x'.repeat(101)])assert.equal(normalizeFont(font),'prism-sans');
  const css=fs.readFileSync(new URL('../public/prism/typography-v09.css',import.meta.url),'utf8');
  assert.doesNotMatch(css,/@font-face|atelier-sans|atelier-serif|horizon-cn|clear-cn/);
  const html=fs.readFileSync(new URL('../public/prism/index.html',import.meta.url),'utf8');

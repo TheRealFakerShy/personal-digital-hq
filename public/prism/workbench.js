@@ -1,9 +1,9 @@
-import {pinnedPositions,foodGroup,jobFoodGroup} from './planner-rules.js?v=0.9.0';
-import {localizedName} from './locale.js?v=0.9.0';
-import {createRelicEditor} from './relic-editor.js?v=0.9.0';
-import {allowedGrades} from './combat-rules.js?v=0.9.0';
-import {wikiItem} from './gear-model.js?v=0.9.0';
-import {names} from './core.js?v=0.9.0';
+import {pinnedPositions,foodGroup,jobFoodGroup} from './planner-rules.js?v=0.9.1';
+import {localizedName} from './locale.js?v=0.9.1';
+import {createRelicEditor} from './relic-editor.js?v=0.9.1';
+import {allowedGrades} from './combat-rules.js?v=0.9.1';
+import {wikiItem} from './gear-model.js?v=0.9.1';
+import {names} from './core.js?v=0.9.1';
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LIB='ljl-prism-library-v2',LAST='ljl-prism-project-v1',PREF='ljl-prism-appearance-v1';
 const identifier=()=>globalThis.crypto?.randomUUID?.()??Date.now().toString(36)+Math.random().toString(36).slice(2);
