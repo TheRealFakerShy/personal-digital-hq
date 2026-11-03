@@ -3,6 +3,28 @@ export const singaporeTopics=["all","learning","everyday","making"] as const;
 export type SingaporeTopic=typeof singaporeTopics[number];
 type Copy={period:string;title:string;body:readonly string[];link:string};
 export const singaporeScenes:readonly {id:string;topic:Exclude<SingaporeTopic,"all">;path:string;motif:"race"|"conversation"|"questions"|"market"|"interface"|"kitchen"|"cities"|"brief";en:Copy;zh:Copy}[]=[
+{
+  "id": "the-walk-a-map-leaves-out",
+  "topic": "everyday",
+  "path": "/life/notes/the-walk-a-map-leaves-out",
+  "motif": "cities",
+  "en": {
+    "period": "3 NOVEMBER / ON FOOT",
+    "title": "What happens between the two ends of a route?",
+    "body": [
+      "A walk home after class and an afternoon in Sentosa are measured differently in the February notes. The new reflection takes those everyday journeys back to the Greenway coursework, and asks what a route comparison should keep visible."
+    ],
+    "link": "Read the walking reflection"
+  },
+  "zh": {
+    "period": "11 月 3 日 / 步行",
+    "title": "从起点到终点，中间还有什么？",
+    "body": [
+      "下课回去的路，和在圣淘沙走上大半天，数字能记下它们的长短。新札记把这两种日常带回康奈尔的绿道作业，想想比较路线时，还该把哪些细节留在纸面上。"
+    ],
+    "link": "读步行札记"
+  }
+},
  {id:"upclose",topic:"learning",path:"/work/upclose",motif:"brief",en:{period:"OCTOBER / UPCLOSE",title:"Look beyond the job title.",body:["In our seven-person Product & Brand Management team, UpClose brought a career question into product design: how can someone understand the work before making a major commitment? The concept connects professional conversations, practical tasks and reflection.","The team's exploratory questionnaire collected 69 responses. The case keeps the questions and denominators beside the findings, then follows the design into six stages and a conversation brief authored for this website."],link:"Open the UpClose project"},zh:{period:"10 月 / UPCLOSE",title:"职位名称之外，工作是什么样？",body:["在产品与品牌管理课的七人团队里，UpClose 把一个职业问题带进了产品设计：作出重要选择之前，怎样更具体地了解一份工作？团队将职业人士会谈、实践任务和反思接成一段体验。","探索性问卷收集了 69 份回答。专题把问法与分母放在发现旁边，再沿着六阶段方案，展开到本站新编的会谈准备单。"],link:"进入 UpClose 项目"}},
 {
   "id": "choosing-the-question",
