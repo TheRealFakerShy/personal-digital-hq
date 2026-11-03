@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { FrontierControls } from "@/components/work/frontier-controls";
+import { frontierOptions } from "@/lib/greenway-frontier";
 import { ScreenshotViewer } from "@/components/work/screenshot-viewer";
 import type { Locale } from "@/lib/site";
 
@@ -7,14 +9,9 @@ import { greenwayPlates as plates } from "@/lib/greenway-plates";
 
 function FrontierExercise({ locale }: { locale: Locale }) {
   const zh = locale === "zh";
-  const options = [
-    { id: "A", cost: 60, performance: 4 },
-    { id: "B", cost: 72, performance: 5 },
-    { id: "C", cost: 78, performance: 4 },
-  ];
 
   return (
-    <section className="greenway-frontier-exercise" aria-labelledby="greenway-frontier-title">
+    <section id="greenway-frontier" className="greenway-frontier-exercise" aria-labelledby="greenway-frontier-title">
       <header>
         <p className="eyebrow">{zh ? "读图练习 / 本站示例" : "READING EXERCISE / WORKED EXAMPLE"}</p>
         <h3 id="greenway-frontier-title">{zh ? "三个候选，能先排除哪个？" : "Which of three options can you rule out?"}</h3>
@@ -23,7 +20,7 @@ function FrontierExercise({ locale }: { locale: Locale }) {
           : "Look back at the original figure. Right means higher modelled satisfaction. Down means lower modelled cost. Practise the same comparison with three invented options, using illustrative cost units and satisfaction scores."}</p>
       </header>
       <ul className="greenway-frontier-options">
-        {options.map(({ id, cost, performance }) => (
+        {frontierOptions.map(({ id, cost, performance }) => (
           <li key={id}>
             <strong>{zh ? `方案 ${id}` : `Option ${id}`}</strong>
             <dl>
@@ -33,6 +30,8 @@ function FrontierExercise({ locale }: { locale: Locale }) {
           </li>
         ))}
       </ul>
+      <FrontierControls locale={locale} />
+      <noscript><style>{".greenway-frontier-controls { display: none; }"}</style><p>{zh ? "启用 JavaScript 可调整门槛。也可以直接展开下面的算例。" : "Enable JavaScript to adjust the limits, or open the worked examples below."}</p></noscript>
       <div className="greenway-drawers">
         <details>
           <summary><strong>{zh ? "先做两两比较" : "Compare the options in pairs"}</strong><span>{zh ? "查看哪些方案值得留下" : "See which options survive"} ＋</span></summary>
