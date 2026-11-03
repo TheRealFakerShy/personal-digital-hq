@@ -1,0 +1,14 @@
+.desk { max-width: 76rem; margin: 2rem auto; padding: clamp(1rem,4vw,3rem); border: 1px solid var(--line-strong); border-radius: 1rem; background: var(--canvas); }
+.desk header h2 { margin-block: .45em; font-size: clamp(1.7rem,4vw,3.4rem); line-height: 1.18; text-wrap: balance; }
+.desk header p:last-child,.prompt { max-width: 62ch; line-height: 1.75; }
+.controls { display: flex; gap: .5rem; flex-wrap: wrap; margin-block: 1.4rem; }
+.controls button,.download { max-width: 100%; min-height: 2.75rem; padding: .45rem .8rem; border: 1px solid var(--line-strong); border-radius: .55rem; font: inherit; color: inherit; background: transparent; overflow-wrap: anywhere; }
+.controls button { cursor: pointer; }
+.controls button[aria-pressed="true"] { border-color: currentColor; font-weight: 700; box-shadow: inset 0 -2px currentColor; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap: .75rem; padding: 0; list-style: none; }
+.cards li { min-width: 0; display: flex; flex-direction: column; padding: 1rem; border: 1px solid var(--line); border-radius: .65rem; }
+.cards li > span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.cards h3 { margin-block: .6rem 0; }
+.cards p { line-height: 1.7; }
+.cards a { margin-top: auto; padding-block: .6rem; text-decoration: underline; text-underline-offset: .2em; }
+.download { display: inline-flex; align-items: center; margin-block-start: .75rem; }
