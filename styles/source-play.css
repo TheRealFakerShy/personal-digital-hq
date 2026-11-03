@@ -107,3 +107,13 @@
 @media(max-width:600px) { .greenway-drawers,.start-modes,.start-invitation { grid-template-columns: minmax(0,1fr); }.greenway-gallery { padding: 1rem; }.start-metrics { grid-template-columns: minmax(0,1fr); gap: .7rem; }.start-metrics > div { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem; }.start-metrics dd { margin: 0; font-size: 1.7rem; }.start-result-strip { gap: .35rem; }.start-result-strip > div { padding: .5rem .3rem; }.start-result-strip strong { font-size: .85rem; overflow-wrap: anywhere; }.start-light-rig { gap: .5rem; }.start-arena { padding: 1.25rem .9rem; }.start-cue { min-height: 5rem; }.start-response > span { font-size: 1.25rem; }.start-invitation-lights { justify-content: start; }.start-invitation-lights i { width: 2rem; } }
 @media(prefers-reduced-motion:no-preference) { .start-invitation a { transition: text-decoration-color .2s ease; } }
 @media print { .greenway-drawers > details > * { display: block!important; }.greenway-featured,.greenway-drawers,.start-context { display: block; }.greenway-gallery,.greenway-plate { background: #fff; color: #111; }.start-desk,.start-result-strip,.start-record-actions,.start-copy-fallback,.start-invitation-lights { display: none; }.start-results { break-inside: avoid; } }
+
+.greenway-frontier-controls { min-inline-size: 0; padding: 1rem; border: 1px solid var(--line-strong); border-radius: .3rem; }
+.greenway-frontier-controls legend { max-inline-size: 100%; padding-inline: .35rem; font-weight: 600; }
+.greenway-frontier-presets { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .8rem; }
+.greenway-frontier-presets button { min-height: 2.75rem; padding: .4rem .75rem; color: var(--text); background: var(--canvas); border: 1px solid var(--line-strong); border-radius: .3rem; font: inherit; cursor: pointer; }
+.greenway-frontier-presets button[aria-pressed="true"] { color: var(--work); border-color: currentColor; font-weight: 700; }
+.greenway-frontier-inputs { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap: .75rem 1.25rem; }
+.greenway-frontier-inputs label { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .25rem .75rem; }
+.greenway-frontier-inputs input { grid-column: 1 / -1; inline-size: 100%; min-height: 2.75rem; margin: 0; accent-color: var(--work); }
+.greenway-frontier-result { margin-block-start: .75rem; border-block-start: 1px solid var(--line); padding-block-start: .5rem; }
