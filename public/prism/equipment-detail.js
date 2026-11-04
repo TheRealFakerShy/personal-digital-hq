@@ -1,6 +1,6 @@
 import {bindIconFallbacks} from './icon-loader.js?v=0.9.1';
-import {names,slots} from './core.js?v=0.9.1';
-import {isEnglish,localizedName,translate} from './locale.js?v=0.9.1';
+import {names,slots} from './core.js?v=0.9.2';
+import {isEnglish,localizedName,translate} from './locale.js?v=0.9.2';
 import {materiaName,materiaLink,materiaIcon} from './materia.js?v=0.9.1';
 import {wikiItem,wikiPage} from './gear-model.js?v=0.9.1';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

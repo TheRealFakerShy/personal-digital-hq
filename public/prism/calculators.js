@@ -1,7 +1,7 @@
 import {gcd,jobHaste} from './combat-rules.js?v=0.9.1';
-import {names} from './core.js?v=0.9.1';
-import {escapeHTML as esc} from './presentation.js?v=0.9.1';
-import {isEnglish,localizedName} from './locale.js?v=0.9.1';
+import {names} from './core.js?v=0.9.2';
+import {escapeHTML as esc} from './presentation.js?v=0.9.2';
+import {isEnglish,localizedName} from './locale.js?v=0.9.2';
 
 export function speedTiers({speed,level,haste=0,limit=6,max=10000}){
  if(!Number.isInteger(speed)||!level||!Number.isFinite(level.sub)||!(level.div>0)||speed<level.sub||speed>max||!Number.isInteger(limit)||limit<1||limit>50||!Number.isFinite(haste)||haste<0||haste>=100)throw Error('速度或等级参数无效');

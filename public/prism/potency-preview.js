@@ -1,3 +1,4 @@
+import {previewJob} from './evercold-prep-data.js?v=0.9.2';
 /* Own implementation; formulas referenced, not third-party simulation code.
  * References: xivgear xivmath.ts (caster/physical floor order) and xivconstants.ts
  * (six milestone AP coefficients); Allagan Studies damage/healing equations;
@@ -6,6 +7,13 @@
  * integrates that stated model exactly; it is not a rotation or pet model.
  */
 export const AP_COEFFICIENTS=Object.freeze({50:[56,75],60:[91,114],70:[105,125],80:[115,165],90:[156,195],100:[190,237]});
+export function attackCoefficients(job, level) {
+ if(AP_COEFFICIENTS[level])return AP_COEFFICIENTS[level];
+ if(previewJob(job)&&level>90&&level<100){
+  return AP_COEFFICIENTS[90].map((low,index)=>Math.round(low+(AP_COEFFICIENTS[100][index]-low)*(level-90)/10));
+ }
+ return null;
+}
 const floor=x=>Math.floor(x+1e-9),clamp=x=>Math.max(0,Math.min(1,x));
 const number=(x,min,max,name)=>{if(typeof x!=='number'||!Number.isFinite(x)||x<min||x>max)throw Error(name+'无效');return x;};
 export function standardTrait(job,level){
@@ -38,12 +46,13 @@ export function potencyPreview(catalog,scenario,preview,options={}){
  const result={model:'potency-preview-1',level,job:scenario.job,potency,damage:null,healing:null};
  if(!job?.role||!l||scenario.job==='BST')return{...result,reason:'此职业使用生产采集属性规划。'};
  if(scenario.job==='BLU')return{...result,reason:'青魔法师的魔法基本性能补正随技能模型接入，当前可进行装备与同步属性规划。'};
- if(!AP_COEFFICIENTS[level])return{...result,reason:'已安装50、60、70、80、90、100级的威力换算系数。'};
+ const coefficients=attackCoefficients(scenario.job,level);
+ if(!coefficients)return{...result,reason:'已安装50、60、70、80、90、100级的威力换算系数。'};
  for(const key of [job.main,'CRT','DHT','DET','TEN'])number(stats[key]??0,0,1e7,key);
  const magical=['INT','MND'].includes(job.main),wd=stats[magical?'MDMG':'PDMG']??0;
- if(wd<=0)return{...result,reason:'选择武器后显示威力预览。'};
- const trait=number(options.trait??standardTrait(scenario.job,level),.01,10,'职业基础倍率');
- const main=stats[job.main]+bonus,ap=Math.max(0,Math.trunc(AP_COEFFICIENTS[level][job.role===1?0:1]*(main-l.main)/l.main)+100);
+ if(wd<=0)return{...result,reason:previewJob(scenario.job)?'参考武器未载入。':'选择武器后显示威力预览。'};
+ const trait=number(options.trait??standardTrait(previewJob(scenario.job)?.reference??scenario.job,level),.01,10,'职业基础倍率');
+ const main=stats[job.main]+bonus,ap=Math.max(0,Math.trunc(coefficients[job.role===1?0:1]*(main-l.main)/l.main)+100);
  const det=1000+floor(140*((stats.DET??l.main)-l.main)/l.div)+(options.autoDirect?floor(140*((stats.DHT??l.sub)-l.sub)/l.div):0);
  const ten=job.role===1?1000+floor(112*((stats.TEN??l.sub)-l.sub)/l.div):1000;
  const weapon=floor(l.main*job.modifiers[job.main]/1000+wd);
