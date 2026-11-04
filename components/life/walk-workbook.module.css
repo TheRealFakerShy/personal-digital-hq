@@ -1,0 +1,17 @@
+.workbook { margin-block: 2rem; padding: clamp(.9rem,4vw,2.5rem); border: 1px solid var(--line-strong); border-radius: 1rem; background: var(--canvas); scroll-margin-top: 6rem; }
+.workbook h2 { font-size: clamp(1.65rem,4vw,3.2rem); line-height: 1.18; margin-block: .35em; text-wrap: balance; }
+.workbook p { max-width: 68ch; line-height: 1.7; }
+.switcher,.actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-block: 1rem; }
+.workbook button { min-height: 2.75rem; max-width: 100%; padding: .45rem .75rem; border: 1px solid var(--line-strong); border-radius: .45rem; background: var(--canvas); color: inherit; font: inherit; }
+.workbook button:not(:disabled) { cursor: pointer; }
+.switcher button[aria-pressed="true"] { border-color: currentColor; box-shadow: inset 0 -2px currentColor; font-weight: 700; }
+.method { padding: .8rem 1rem; border-inline-start: .2rem solid var(--life,currentColor); }
+.method h3,.method p { margin-block: .35rem; }
+.entries { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap: .8rem; margin-block: 1rem; }
+.entries fieldset { min-inline-size: 0; padding: .75rem; border: 1px solid var(--line); border-radius: .6rem; }
+.entries legend { padding-inline: .4rem; font-weight: 700; }
+.entries label { display: grid; gap: .3rem; margin-block: .5rem; }
+.entries input,.entries textarea { box-sizing: border-box; width: 100%; min-width: 0; min-height: 2.75rem; padding: .45rem .6rem; border: 1px solid var(--line-strong); border-radius: .4rem; background: var(--canvas); color: inherit; font: inherit; }
+.entries textarea { resize: vertical; }
+.result { font-variant-numeric: tabular-nums; font-weight: 700; }
+.note { color: var(--muted); }
