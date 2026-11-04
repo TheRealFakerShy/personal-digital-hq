@@ -1,6 +1,6 @@
 import {professionKind,professionKeys,professionPresets,normalizeProfession,professionAssessment,craftJobs,gatherJobs,sharedGearAllowed} from './profession-models.js?v=0.9.1';
-import {names,slots} from './core.js?v=0.9.1';
-import {isEnglish,translate} from './locale.js?v=0.9.1';
+import {names,slots} from './core.js?v=0.9.2';
+import {isEnglish,translate} from './locale.js?v=0.9.2';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const t=(zh,en)=>isEnglish()?en:zh;
 export function defaultProfession(job,level){const rows=professionPresets(job,level),choice=rows.filter(p=>p.type!=='bonus').at(-1);return normalizeProfession(job,{targets:choice?.targets??{}});}

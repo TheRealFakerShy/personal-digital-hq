@@ -1,9 +1,9 @@
-import {jobScore,jobModel} from './job-models.js?v=0.9.1';
-import {potencyPreview} from './potency-preview.js?v=0.9.1';
+import {jobScore,jobModel} from './job-models.js?v=0.9.2';
+import {potencyPreview} from './potency-preview.js?v=0.9.2';
 // Reuse the same model as recommendation. Hypothetical points are applied
 // after food, without claiming that any particular socket can provide them.
 export function statAnalysis(c,s,p,points=36){
- if(!c.d.jobs[s.job]?.role||!p.items.mainhand)return null;
+ if(!c.d.jobs[s.job]?.role||!(p.items.mainhand||p.reference_weapon))return null;
  const l=c.d.levels[s.effective_level],score=jobScore(c,s,p),hit=potencyPreview(c,s,p,{potency:100}).damage?.expected??null;
  if(!score)return null;
  const coefficient=(key,n)=>Math.floor(n*(p.stats[key]-(key==='DET'?l.main:l.sub))/l.div);
@@ -13,7 +13,7 @@ export function statAnalysis(c,s,p,points=36){
 }
 
 export function statPriorities(c,s,p,points=36){
- const j=c.d.jobs[s.job];if(!j.role||!p.items.mainhand)return null;
+ const j=c.d.jobs[s.job];if(!j.role||!(p.items.mainhand||p.reference_weapon))return null;
  const l=c.d.levels[s.effective_level],base=jobScore(c,s,p),original=potencyPreview(c,s,p,{potency:100});if(!base)return null;
  const keys=['CRT','DET','DHT',['MND','INT'].includes(j.main)?'SPS':'SKS',...(j.role===1?['TEN']:[])];
  const rows=keys.map(stat=>{const q={...p,stats:{...p.stats,[stat]:p.stats[stat]+points},effects:{...p.effects}};

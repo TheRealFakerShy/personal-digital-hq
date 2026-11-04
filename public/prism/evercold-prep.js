@@ -1,7 +1,7 @@
 import {interfaceText} from './locale-v05.js?v=0.9.1';
-import {prepJobs, prepSlots, prepLevels} from './evercold-prep-data.js?v=evercold-1';
+import {prepJobs, prepSlots, prepLevels} from './evercold-prep-data.js?v=0.9.2';
 import {loadJSON} from './data-json.js?v=0.9.1';
-import {translate} from './locale.js?v=0.9.1';
+import {translate} from './locale.js?v=0.9.2';
 import {wikiItem} from './gear-model.js?v=0.9.1';
 import {bindIconFallbacks} from './icon-loader.js?v=0.9.1';
 
@@ -17,13 +17,25 @@ Object.assign(interfaceText, {
   '候选来自国服 7.57 同职能的共通装备。武器栏、正式适用职业、GCD 与伤害模型待 8.0 数据核对。':'Candidates use shared role gear from CN 7.57. Weapon slots, job eligibility, GCD and damage models await 8.0 data.',
   '备装进度':'Gear preparation progress',
   '重试加载':'Retry loading',
+  '在主配装器试算':'Simulate in the workbench',
+  '90–100 级前瞻场景。可搭配现有共通防具、饰品、魔晶石与食品。面板沿用国服 7.57 规则和同职能参考武器。':'Level 90–100 preview. Build a set with existing shared armour, accessories, materia and food. The stats use CN 7.57 rules and a same-role reference weapon.',
+  '本次参考武器':'Reference weapon',
+  '参考武器未载入。':'Reference weapon unavailable.',
+  '属性与平均装等计入这把 7.57 武器的参考数值。共通装备的正式职业适用范围以 8.0 实装为准。':'Stats and average item level include this 7.57 weapon as a reference. Final job eligibility for shared gear depends on the 8.0 release.',
+  '估算平均装等':'Estimated average item level',
+  '同步后估算平均装等':'Estimated synced item level',
+  '输入威力，试算伤害 ↗':'Enter potency to estimate damage ↗',
+  '坚城卫':'Bastion',
+  '迅风猎手':'Zephyr',
+  '坚城卫 · 8.0 前瞻':'Bastion · 8.0 Preview',
+  '迅风猎手 · 8.0 前瞻':'Zephyr · 8.0 Preview',
 });
 
 const storageKey = 'prism-evercold-prep-v1';
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char =>
   ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[char]);
 
-export function mountEvercoldPrep(rpc, initial) {
+export function mountEvercoldPrep(rpc, initial, simulate) {
   const root = document.getElementById('prep');
   const jobInput = root.querySelector('#prep-job');
   const levelInput = root.querySelector('#prep-level');
@@ -31,6 +43,7 @@ export function mountEvercoldPrep(rpc, initial) {
   const status = root.querySelector('#prep-status');
   const progress = root.querySelector('#prep-progress');
   const retry = root.querySelector('#prep-retry');
+  const simulateButton = root.querySelector('#prep-simulate');
   const cache = new Map();
   const dictionaries = new Map();
   let generation = 0;
@@ -103,6 +116,7 @@ export function mountEvercoldPrep(rpc, initial) {
     root.querySelector('#prep-role').textContent = t(profile.zh + ' · ' + profile.role + ' · 国服 7.57', profile.en + ' · ' + profile.roleEn + ' · CN 7.57');
     status.textContent = t('正在读取现有装备…', 'Loading existing gear…');
     retry.hidden = true;
+    simulateButton.disabled = true;
     progress.value = 0;
     active = null;
     slots.replaceChildren();
@@ -132,7 +146,8 @@ export function mountEvercoldPrep(rpc, initial) {
           picks[slot] = {id: item.id, ready: raw[slot]?.ready === true};
         }
       }
-      active = {rows, picks, names};
+      active = {rows, picks, names, job: profile.job, level};
+      simulateButton.disabled = false;
       saved[key] = picks;
       paint();
     } catch {
@@ -144,6 +159,19 @@ export function mountEvercoldPrep(rpc, initial) {
     }
   }
 
+  simulateButton.onclick = async () => {
+    if (!active) return;
+    const current = active;
+    simulateButton.disabled = true;
+    try {
+      const entries = Object.fromEntries(Object.entries(current.picks).map(([slot, item]) => [slot, {id:item.id, materias:[]}]));
+      await simulate(current.job, current.level, entries);
+    } catch {
+      status.textContent = t('暂时无法打开试算，请重试。', 'Could not open the simulation. Try again.');
+    } finally {
+      if (current === active) simulateButton.disabled = false;
+    }
+  };
   jobInput.onchange = levelInput.onchange = retry.onclick = open;
   slots.onchange = event => {
     if (!active) return;
