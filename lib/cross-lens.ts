@@ -43,4 +43,26 @@ export const crossLensDecks = [
       ["/life/notes/the-walk-a-map-leaves-out", "生活 · 同一条路", "在虚构的两条路里，替一个途中需要休息的人选一次，再替一个赶时间的人选一次。", "Life · The same route", "Choose between the two imagined routes for someone who needs a rest, then for someone in a hurry."],
     ],
   },
+  {
+    id: "handoff",
+    zh: ["交给下一个人时，该留下什么？", "留一条能接着做的记录。写清决定、缘由和还要确认的一件事。"],
+    en: ["What should the next person inherit?", "Leave a record someone can act on. Include the decision, its reason, and one thing still to check."],
+    stops: [
+      ["/work/requirements-to-rules", "工作 · 从需求到规则", "挑一条规则，写一个通过的例子和一个卡在边界的例子。交接时把两个例子放在规则旁边。", "Work · Requirements to rules", "Pick one rule. Hand it over with a passing example and a case right at the boundary."],
+      ["/formula-1/pit-wall", "F1 · 指挥墙", "把进站决定写成一句交接：计划哪一圈停、基于什么假设、看到什么变化就重算。", "F1 · Pit wall", "Hand over a pit call in one line: planned lap, the assumption behind it, and the signal to recalculate."],
+      ["/gaming/raid-desk", "游戏 · 下次开打前", "为刚加入队伍的人写一条提示。说清看哪个信号、往哪里走、谁先动。", "Gaming · Before the next pull", "Write a cue for a new teammate. Give them the signal, the destination, and who moves first."],
+      ["/life/notes/interfaces-worth-using", "生活 · 把页面分享出去", "想想别人打开你分享的比较链接时，需要看到哪些已选条件，才能读懂你当时看的是什么。", "Life · Sharing an interface", "Decide which choices a shared comparison must reopen so the recipient can understand what you saw."],
+    ],
+  },
+  {
+    id: "small-test",
+    zh: ["先试哪一步，最能减少猜测？", "从一个会改变决定的疑问出发，设计一次小到能做完的试验。"],
+    en: ["What is the smallest useful test?", "Pick an uncertainty that would change a decision. Design a test small enough to finish."],
+    stops: [
+      ["/work/upclose#upclose-pilot", "工作 · UpClose 试点", "挑一个环节先验证，例如预约后能否到场。先写明观察什么，再决定是否值得扩到下一组。", "Work · UpClose pilot", "Test one step first, such as whether bookings turn into attendance. Decide what to observe before expanding the pilot."],
+      ["/formula-1/the-cost-of-a-stop", "F1 · 进站的代价", "先只改一次进站损失，看看策略排序何时变化。把那个临界点记下来，再问假设有多可信。", "F1 · Cost of a stop", "Change only the pit-loss assumption. Note where the strategy ranking flips, then ask how plausible that value is."],
+      ["/gaming/gear-lab", "游戏 · 单件装备对比", "固定职业、同步条件和目标，只换一个装备部位。记下具体变动，再决定是否需要整套重配。", "Gaming · One gear swap", "Hold job, sync and objective fixed. Swap one slot and inspect what changed before rebuilding the set."],
+      ["/life/notes/the-walk-a-map-leaves-out", "生活 · 下一次散步", "从遮阴、过街等待和休息点中挑一项。先比较同一路段的两个时段，再决定要不要多走一条路。", "Life · The next walk", "Pick shade, crossing wait, or places to rest. Observe the same stretch at two times before adding a second route."],
+    ],
+  },
 ] as const;
