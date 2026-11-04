@@ -69,6 +69,7 @@ export function DecisionReplay({ locale }: { locale: Locale }) {
         )}
         <div className={styles.onward}>
           {first !== null && <button type="button" onClick={() => selectScenario(index)}>{zh ? "重来一次" : "Replay this scenario"}</button>}
+          <a href="#threshold-map">{zh ? "调整条件，看看哪里会翻转" : "Change the inputs and find the threshold"} ↓</a>
           <Link href={(zh ? "/zh" : "") + scenario.path}>{copy.link} ↗</Link>
         </div>
         <noscript><p>{zh ? "这是第一道练习的情境。启用 JavaScript 可以选择并揭开新情况。" : "The first scenario is shown. Enable JavaScript to make a choice and reveal the new detail."}</p></noscript>
