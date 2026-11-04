@@ -12,3 +12,12 @@
 .cards p { line-height: 1.7; }
 .cards a { margin-top: auto; padding-block: .6rem; text-decoration: underline; text-underline-offset: .2em; }
 .download { display: inline-flex; align-items: center; margin-block-start: .75rem; }
+
+.notebook { margin-block-start: 1.25rem; padding: clamp(.85rem,3vw,1.4rem); border: 1px solid var(--line-strong); border-radius: .7rem; }
+.notebook label { font-weight: 700; }
+.notebook p { max-width: 66ch; }
+.notebook textarea { box-sizing: border-box; width: 100%; min-width: 0; resize: vertical; padding: .65rem; color: inherit; background: var(--canvas); border: 1px solid var(--line-strong); border-radius: .4rem; font: inherit; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin-block-start: .65rem; }
+.actions button,.actions a { display: inline-flex; align-items: center; min-height: 2.75rem; max-width: 100%; padding: .4rem .65rem; border: 1px solid var(--line-strong); border-radius: .45rem; background: transparent; color: inherit; font: inherit; }
+.actions button { cursor: pointer; }
+.notebook [role="status"] { min-height: 1.5em; margin-block-end: 0; }
