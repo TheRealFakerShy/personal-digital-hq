@@ -59,7 +59,7 @@ export const crossLensDecks = [
     zh: ["先试哪一步，最能减少猜测？", "从一个会改变决定的疑问出发，设计一次小到能做完的试验。"],
     en: ["What is the smallest useful test?", "Pick an uncertainty that would change a decision. Design a test small enough to finish."],
     stops: [
-      ["/work/upclose#upclose-pilot", "工作 · UpClose 试点", "挑一个环节先验证，例如预约后能否到场。先写明观察什么，再决定是否值得扩到下一组。", "Work · UpClose pilot", "Test one step first, such as whether bookings turn into attendance. Decide what to observe before expanding the pilot."],
+      ["/work/upclose#upclose-pilot-lab", "工作 · UpClose 试点", "挑一个环节先验证，例如预约后能否到场。先写明观察什么，再决定是否值得扩到下一组。", "Work · UpClose pilot", "Test one step first, such as whether bookings turn into attendance. Decide what to observe before expanding the pilot."],
       ["/formula-1/the-cost-of-a-stop", "F1 · 进站的代价", "先只改一次进站损失，看看策略排序何时变化。把那个临界点记下来，再问假设有多可信。", "F1 · Cost of a stop", "Change only the pit-loss assumption. Note where the strategy ranking flips, then ask how plausible that value is."],
       ["/gaming/gear-lab", "游戏 · 单件装备对比", "固定职业、同步条件和目标，只换一个装备部位。记下具体变动，再决定是否需要整套重配。", "Gaming · One gear swap", "Hold job, sync and objective fixed. Swap one slot and inspect what changed before rebuilding the set."],
       ["/life/notes/the-walk-a-map-leaves-out", "生活 · 下一次散步", "从遮阴、过街等待和休息点中挑一项。先比较同一路段的两个时段，再决定要不要多走一条路。", "Life · The next walk", "Pick shade, crossing wait, or places to rest. Observe the same stretch at two times before adding a second route."],
