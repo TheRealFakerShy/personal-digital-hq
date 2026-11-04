@@ -1,0 +1,20 @@
+.lab { margin-block: 2rem; padding: clamp(.85rem,4vw,2.5rem); border: 1px solid var(--line-strong); border-radius: 1rem; background: var(--canvas); scroll-margin-top: 6rem; }
+.lab h2 { font-size: clamp(1.7rem,4vw,3rem); line-height: 1.18; margin-block: .35em; }
+.lab p { max-width: 68ch; line-height: 1.7; }
+.scenarios { display: flex; flex-wrap: wrap; gap: .45rem; margin-block: 1rem; }
+.scenarios button,.controls select { min-height: 2.75rem; max-width: 100%; padding: .45rem .7rem; border: 1px solid var(--line-strong); border-radius: .45rem; background: var(--canvas); color: inherit; font: inherit; }
+.scenarios button { cursor: pointer; }
+.scenarios button[aria-pressed="true"] { border-color: currentColor; font-weight: 700; box-shadow: inset 0 -2px currentColor; }
+.controls,.context,.gates { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: .75rem; }
+.controls label { display: grid; gap: .3rem; min-inline-size: 0; }
+.controls input { min-height: 2.75rem; width: 100%; margin: 0; accent-color: var(--gaming,currentColor); }
+.gates { list-style: none; padding: 0; }
+.gates li,.context > div { padding: .9rem; border: 1px solid var(--line); border-radius: .55rem; min-inline-size: 0; }
+.gates h3,.context h3 { margin: 0; font-size: 1.05rem; }
+.gates p,.context p { margin-block: .5rem 0; }
+.track { display: block; height: .45rem; margin-block: .55rem; background: var(--line); border-radius: 1rem; overflow: hidden; }
+.track span { display: block; height: 100%; background: var(--gaming,currentColor); border-radius: inherit; }
+.result { font-variant-numeric: tabular-nums; font-weight: 700; }
+.lab summary { padding-block: .75rem; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.compare { margin-block: 1.2rem; padding-block: .7rem; border-block: 1px solid var(--line); }
+.compare h3 { margin-block: .35rem; }
