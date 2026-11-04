@@ -1,3 +1,4 @@
+import {getPrepCandidates, prepJobs, prepLevels} from './evercold-prep-data.js?v=evercold-1';
 import {statAnalysis} from './stat-analysis.js?v=0.9.1';
 import {loadJSON} from './data-json.js?v=0.9.1';
 import {enrichSources} from './acquisition.js?v=0.9.1';
@@ -34,6 +35,10 @@ self.onmessage=async({data:{id,method,args={}}})=>{try{
  currentProgress=p=>postMessage({id,loadProgress:p});let value;
  if(method==='load'){await catalog(args.job||'WHM');value={manifest:common.manifest,jobs:common.jobs,levels:common.levels,duties:common.duties,ui:common.ui,foods:[...(await catalog(args.job||'WHM')).foods.values()],medicines:common.medicines??[],sourceCoverage:common.sourceCoverage,caps:Object.keys(common.caps),timings};}
  else if(method==='clear-cache'){try{await caches.delete('prism-data-v2');}catch{}value=true;}
+ else if(method==='evercold-prep'){
+  if(!Object.hasOwn(prepJobs,args.job)||!prepLevels.includes(args.level))throw Error('备装等级或职业无效');
+  value=getPrepCandidates(await catalog(prepJobs[args.job].reference),args.job,args.level);
+ }
  else if(method==='diagnostics')value={timings,loaded:[...loaded.keys()],snapshot:manifest?.snapshot,manifest};
  else if(method==='parse'){
   await metadata();let raw=typeof args==='string'?await fromExternal(args,common):args;
