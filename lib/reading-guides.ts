@@ -1,6 +1,7 @@
 import type { Locale } from "@/lib/site";
 
 export const readingGuides = {
+  ocbc: [["ocbc-context-title","The project & my role","项目与我的参与"],["ocbc-initiatives-title","Three initiatives","三条主线"],["ocbc-service-title","Service and expenses","服务与费用"],["ocbc-economics-title","Separate the economics","分清经济口径"],["ocbc-pilot-title","Two-site rehearsal","两站点试点推演"],["ocbc-roadmap-title","Staged investment","分阶段投入"],["ocbc-sources-title","Original work & extensions","原作与延伸"]],
   rehearsal: [["rehearsal-how-title","How to begin","怎样开始"],["rehearsal-title","The conversation","开始演练"],["rehearsal-context-title","From the reflection","从复盘出发"],["rehearsal-source-title","Source & model","经历与模型"]],
   negotiation: [["negotiation-heading-1","The exercise","课堂练习"],["negotiation-heading-2","The fallback","备选方案"],["negotiation-heading-3","A narrower conversation","为何谈窄"],["negotiation-heading-4","Beyond price","价格之外"],["negotiation-heading-5","What I take forward","带到下一次"],["negotiation-next-title","Questions to try","再多问一步"]],
   offers: [["offer-context-title","Where it began","从经历出发"],["offer-lab-title","Build an offer","组合提案"],["offer-comparison-title","Compare A and B","对照两版"],["offer-model-title","Scoring rules","计分规则"],["offer-reading-title","The next question","接下来问什么"],["offer-sources-title","Sources","经历与资料"]],
