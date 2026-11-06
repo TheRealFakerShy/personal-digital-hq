@@ -78,6 +78,8 @@ export const readingGuides = {
     ["fishing-story-title", "The catch", "一次钓获"],
     ["fishing-layers-title", "Opportunity", "机会链"],
     ["probability-title", "Probability lab", "概率实验"],
+    ["fishing-chain-title", "Three gates", "三关推演"],
+    ["fishing-sample-title", "Sample precision", "样本精度"],
     ["fishing-learning-title", "Next attempt", "下一次尝试"],
     ["gaming-context-title", "Field guide", "延伸资料"],
   ],
