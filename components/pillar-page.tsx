@@ -1,3 +1,4 @@
+import {TimeBridgeInvitation} from "@/components/life/time-bridge-invitation";
 import {OcbcEntry} from "@/components/work/ocbc-entry";
 import {UpCloseEntry} from "@/components/work/upclose-entry";
 import { ExhibitionEntry } from "@/components/exhibition/exhibition-page";
@@ -46,7 +47,7 @@ export function PillarPage({ content }: { content: PillarContent }) {
     </header>
     <PillarReadingIndex topic={content.id} locale={locale}/>
     {content.id === "gaming" ? <GearLabEntry locale={locale}/> : null}
-    {content.id === "life" ? <LifeJournal locale={locale} /> : <><section className="pillar-lenses" data-motion-scene="section" aria-labelledby={`${content.id}-lenses`}>
+    {content.id === "life" ? <><LifeJournal locale={locale} /><TimeBridgeInvitation locale={locale}/></> : <><section className="pillar-lenses" data-motion-scene="section" aria-labelledby={`${content.id}-lenses`}>
       <div className="pillar-section-heading"><p className="eyebrow">{content.ui.lensesOverline}</p><h2 id={`${content.id}-lenses`}>{content.lensesHeading}</h2></div>
       <ol>{content.lenses.map((lens, index) => <li key={lens.title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{lens.title}</h3><p>{lens.body}</p></li>)}</ol>
     </section>
