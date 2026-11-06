@@ -1,4 +1,6 @@
 "use client";
+import {TimeBridgeInvitation} from "@/components/life/time-bridge-invitation";
+
 import Link from "next/link";
 import { WalkWorkbook } from "@/components/life/walk-workbook";
 import { useState } from "react";
@@ -15,5 +17,6 @@ export function SingaporeChapter({locale}:{locale:Locale}){
  <nav className="singapore-jump" aria-label={zh?"跳到一段经历":"Jump to a chapter"}><ol>{singaporeScenes.map((scene,i)=><li key={scene.id} hidden={topic!=="all"&&scene.topic!==topic}><a className="singapore-jump-link" href={`#singapore-${scene.id}`}><span>{String(i+1).padStart(2,"0")}</span>{scene[locale].title}</a></li>)}</ol></nav>
  <div className="singapore-scenes">{singaporeScenes.map((scene,i)=><section className="singapore-scene" key={scene.id} hidden={topic!=="all"&&scene.topic!==topic} aria-labelledby={`singapore-${scene.id}`}><div className="singapore-scene-art"><span>{String(i+1).padStart(2,"0")}</span><NoteArt motif={scene.motif}/></div><div><p className="eyebrow">{scene[locale].period}</p><h3 tabIndex={-1} id={`singapore-${scene.id}`}>{scene[locale].title}</h3>{scene[locale].body.map(p=><p key={p}>{p}</p>)}<Link href={`${prefix}${scene.path}`}>{scene[locale].link} ↗</Link><a className="singapore-index-return" href="#singapore-index-title">{zh?"回到章节目录 ↑":"Back to the chapter index ↑"}</a></div></section>)}</div></section>
  <WalkWorkbook locale={locale} />
+ <TimeBridgeInvitation locale={locale}/>
  <aside className="singapore-onward"><h2>{zh?"再往里读一点。":"Keep following a thread."}</h2><Link href={`${prefix}/life#field-notes`}>{zh?"翻阅全部生活札记":"Browse all field notes"} ↗</Link><Link href={`${prefix}/work/negotiation`}>{zh?"从课堂谈判，读到项目复盘":"From a negotiation to a project reflection"} ↗</Link><Link href={`${prefix}/exhibition`}>{zh?"从课堂原型，走进原作展厅":"From a classroom interface into the exhibition"} ↗</Link><p>{zh?"这页记录已发生的经历与此刻的回看，后续会继续补进新的故事。":"This chapter brings together past experiences and present-day reflections, with room for the next story."}</p></aside></article>;
 }
