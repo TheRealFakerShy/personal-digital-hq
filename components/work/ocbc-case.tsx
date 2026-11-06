@@ -1,3 +1,4 @@
+import {ServiceFlowInvitation} from "@/components/work/service-flow-invitation";
 import Link from "next/link";
 import {ReadingGuide} from "@/components/reading-guide";
 import {ReadingSurface} from "@/components/reading-surface";
@@ -63,6 +64,7 @@ export function OcbcCase({locale}:{locale:Locale}) {
         ].map(([year,title,body])=><li key={year}><span>{year}</span><div><h3>{title}</h3><p>{body}</p></div></li>)}</ol>
         <div className={s.prose}><p>{zh?"这份方案给我留下的一个具体问题，是怎样设计交接处的证据：客户离开原站点之后，谁记录请求是否完成；费用转移到另一个团队之后，谁核实整个流程的变化。把这些问题写进实施安排，数字才有机会被逐步检验。":"The question I carry forward concerns evidence at a handoff: who records completion after a customer leaves the original site, and who checks the whole process when costs move to another team? Making those responsibilities explicit gives the numbers a way to be tested over time."}</p></div>
       </section>
+      <ServiceFlowInvitation locale={locale} context="ocbc"/>
       <section className={s.sources} aria-labelledby="ocbc-sources-title"><p className="eyebrow">07 / {zh?"原作与延伸":"ORIGINAL WORK & EXTENSIONS"}</p><h2 id="ocbc-sources-title" tabIndex={-1} data-reading-section="">{zh?"沿着原稿，回到每个判断。":"Keep a route back to the original."}</h2>
         <dl><div><dt>{zh?"主依据":"Primary source"}</dt><dd>OCBC_Group1_Final.pdf · {zh?"18 页最终稿，2026 年 11 月提供":"18-slide final deck, supplied November 2026"}.</dd></div><div><dt>{zh?"个人参与":"My contribution"}</dt><dd>{zh?"第 2 页贡献表：与两位组员共同负责 Initiative 1，第 3—7 页。":"Slide 2 contribution table: Initiative 1, slides 3–7, shared with two teammates."}</dd></div><div><dt>{zh?"本页导读":"This reading"}</dt><dd>{zh?"第 4—7 页支撑重点案例；第 8—18 页支撑团队整体脉络。金额保留原稿的模型、代理值和有条件情境口径。":"Slides 4–7 support the detailed case; slides 8–18 establish the wider proposal. Values retain the deck’s modelled, proxy and conditional bases."}</dd></div><div><dt>{zh?"本站新增":"Website additions"}</dt><dd>{zh?"原创流程示意、两站点试点简化模型、三组假设情境、36 个月累计运营贡献、简单回收期、固定对照与记录导出。":"Original process illustration, simplified two-site model, three hypothetical presets, 36-month cumulative operating contribution, simple payback, pinned comparison and memo export."}</dd></div></dl>
         <p>{zh?"本页选择性转述团队成果。原始课件中的组员信息与完整课程提交文件保留在个人档案中。":"This page selectively presents the team work. Teammate details and complete course submissions remain in the personal archive."}</p>
