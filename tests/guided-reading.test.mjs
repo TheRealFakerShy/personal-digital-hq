@@ -17,7 +17,7 @@ test('Both exploration exports expose ten native guides and thirty guided source
  }
 });
 test('All four pillars export complete localized chapter indexes with real native destinations',async()=>{
- const expected={work:21,'formula-1':10,gaming:10,life:12};
+ const expected={work:22,'formula-1':10,gaming:10,life:12};
  for(const prefix of ['', '/zh'])for(const [pillar,count]of Object.entries(expected)){
   const html=await readFile(`out${prefix}/${pillar}.html`,'utf8'),rail=html.match(/<nav\b[^>]*class="pillar-reading-index pillar-chapter-index"[\s\S]*?<\/nav>/)?.[0];
   assert.ok(rail,`${prefix}/${pillar}`);
