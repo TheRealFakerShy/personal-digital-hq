@@ -1,6 +1,7 @@
 import type { Locale } from "@/lib/site";
 
 export const readingGuides = {
+  "edition-atelier": [["edition-context-title", "From scene to view", "从画面到观看"], ["edition-lab-title", "Make an edition", "动手装帧"], ["edition-reading-title", "Format, framing and type", "尺寸、裁切与文字"], ["edition-briefs-title", "Three small briefs", "三个小命题"], ["edition-records-title", "Keep the making", "成图与底稿"], ["edition-sources-title", "Work and source", "画作与来源"]],
   "season-run-in": [["run-in-question-title", "Gap and gain", "差距与追分"], ["run-in-lab-title", "Build your run-in", "逐场推演"], ["run-in-reading-title", "Possible, projected, locked", "机会、预测与锁定"], ["run-in-experiments-title", "Three more experiments", "继续动手"], ["run-in-connections-title", "Back to the circuit", "从赛季回到赛道"], ["run-in-method-title", "Scoring and method", "积分与方法"]],
   "time-bridge": [["meet-context-title","Time in its place","把时间放回地点"],["meet-lab-title","Cross-city workspace","跨城时间工作台"],["meet-reading-title","Midnight & clock changes","午夜与钟表变化"],["meet-onward-title","Follow the cities","继续读城市"],["meet-method-title","Method & references","方法与资料"]],
   "service-flow": [["flow-question-title","Follow the whole request","看完整个请求"],["flow-lab-title","Service flow lab","服务流实验室"],["flow-reading-title","Read the changes","怎样读变化"],["flow-connections-title","Project connections","回到项目"],["flow-method-title","Method & authorship","方法与作品说明"]],

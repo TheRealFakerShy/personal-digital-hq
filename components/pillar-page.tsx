@@ -19,6 +19,7 @@ import {CaseConnections} from "@/components/work/case-connections";
 import {SustainableEducationEntry} from "@/components/work/sustainable-education-case";
 import {ProjectFieldbook} from "@/components/work/project-fieldbook";
 import { ArtInvitation } from "@/components/gaming/art-invitation";
+import { EditionAtelierEntry } from "@/components/exhibition/edition-atelier-case";
 import { LifeJournal } from "@/components/life/life-journal";
 import { GameCabinet } from "@/components/gaming/game-cabinet";
 import { DecisionNotebook } from "@/components/work/decision-notebook";
@@ -48,7 +49,7 @@ export function PillarPage({ content }: { content: PillarContent }) {
     </header>
     <PillarReadingIndex topic={content.id} locale={locale}/>
     {content.id === "gaming" ? <GearLabEntry locale={locale}/> : null}
-    {content.id === "life" ? <><LifeJournal locale={locale} /><TimeBridgeInvitation locale={locale}/></> : <><section className="pillar-lenses" data-motion-scene="section" aria-labelledby={`${content.id}-lenses`}>
+    {content.id === "life" ? <><LifeJournal locale={locale} /><TimeBridgeInvitation locale={locale}/><EditionAtelierEntry locale={locale}/></> : <><section className="pillar-lenses" data-motion-scene="section" aria-labelledby={`${content.id}-lenses`}>
       <div className="pillar-section-heading"><p className="eyebrow">{content.ui.lensesOverline}</p><h2 id={`${content.id}-lenses`}>{content.lensesHeading}</h2></div>
       <ol>{content.lenses.map((lens, index) => <li key={lens.title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{lens.title}</h3><p>{lens.body}</p></li>)}</ol>
     </section>
@@ -56,7 +57,7 @@ export function PillarPage({ content }: { content: PillarContent }) {
       <p className="eyebrow">{content.thread.marker}</p><div><h2 id={`${content.id}-thread`}>{content.thread.title}</h2><p>{content.thread.body}</p>{content.thread.href && content.thread.cta ? <Link className="pillar-thread__link" href={content.thread.href}>{content.thread.cta}<span aria-hidden="true">↗</span></Link> : null}</div><aside aria-label={content.ui.evidenceNote}>{content.thread.note}</aside>
     </section>
     </>}
-    {content.id === "work" ? <><OcbcEntry locale={locale}/><UpCloseEntry locale={locale}/><DecisionTheatreEntry locale={locale}/><ChapterEntry locale={locale} section="work"/><CaseConnections locale={locale}/><ExhibitionEntry locale={locale}/><CaseComparison locale={locale}/><RequirementsCaseEntry locale={locale} /><SustainableEducationEntry locale={locale} /><UrbanSystemsEntry locale={locale}/><BrandPlayEntry locale={locale}/><OfferEntry locale={locale}/><ServicePlanningEntry locale={locale}/><ProjectFieldbook locale={locale} /><WorkflowNotebook locale={locale} /><DecisionNotebook locale={locale} /><LearningNetwork locale={locale} /></> : content.id === "formula-1" ? <><SeasonRunInEntry locale={locale}/><PitWallEntry locale={locale}/><RaceWeekend locale={locale} /><RaceDataStudio locale={locale} /><StartInvitation locale={locale} context="race"/><BrandPlayEntry locale={locale}/></> : content.id === "gaming" ? <><RaidJournal locale={locale} /><GameCabinet locale={locale} /><ArtInvitation locale={locale} /><FishingWindowDesk locale={locale} /></> : null}
+    {content.id === "work" ? <><OcbcEntry locale={locale}/><UpCloseEntry locale={locale}/><DecisionTheatreEntry locale={locale}/><ChapterEntry locale={locale} section="work"/><CaseConnections locale={locale}/><ExhibitionEntry locale={locale}/><CaseComparison locale={locale}/><RequirementsCaseEntry locale={locale} /><SustainableEducationEntry locale={locale} /><UrbanSystemsEntry locale={locale}/><BrandPlayEntry locale={locale}/><OfferEntry locale={locale}/><ServicePlanningEntry locale={locale}/><ProjectFieldbook locale={locale} /><WorkflowNotebook locale={locale} /><DecisionNotebook locale={locale} /><LearningNetwork locale={locale} /></> : content.id === "formula-1" ? <><SeasonRunInEntry locale={locale}/><PitWallEntry locale={locale}/><RaceWeekend locale={locale} /><RaceDataStudio locale={locale} /><StartInvitation locale={locale} context="race"/><BrandPlayEntry locale={locale}/></> : content.id === "gaming" ? <><RaidJournal locale={locale} /><GameCabinet locale={locale} /><ArtInvitation locale={locale} /><EditionAtelierEntry locale={locale}/><FishingWindowDesk locale={locale} /></> : null}
     <ReadingCompanion topic={content.id} locale={locale}/><MediaShelf topic={content.id} locale={locale}/>
     <nav data-motion-scene="context" className="pillar-related" aria-labelledby={`${content.id}-related`}>
       <p className="eyebrow">{content.ui.relatedOverline}</p><h2 id={`${content.id}-related`}>{content.relatedHeading}</h2>
