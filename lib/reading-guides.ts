@@ -1,6 +1,7 @@
 import type { Locale } from "@/lib/site";
 
 export const readingGuides = {
+  "sound-room": [["sound-context-title", "Start by listening", "从听见开始"], ["sound-lab-title", "Arrange four steps", "编排四段声音"], ["sound-listening-title", "Pitch, voicing and timing", "音高、转位与时间"], ["sound-experiments-title", "Three listening experiments", "三个试听实验"], ["sound-connections-title", "Keep making", "继续创作"], ["sound-method-title", "Sound and method", "声音与方法"]],
   "edition-atelier": [["edition-context-title", "From scene to view", "从画面到观看"], ["edition-lab-title", "Make an edition", "动手装帧"], ["edition-reading-title", "Format, framing and type", "尺寸、裁切与文字"], ["edition-briefs-title", "Three small briefs", "三个小命题"], ["edition-records-title", "Keep the making", "成图与底稿"], ["edition-sources-title", "Work and source", "画作与来源"]],
   "season-run-in": [["run-in-question-title", "Gap and gain", "差距与追分"], ["run-in-lab-title", "Build your run-in", "逐场推演"], ["run-in-reading-title", "Possible, projected, locked", "机会、预测与锁定"], ["run-in-experiments-title", "Three more experiments", "继续动手"], ["run-in-connections-title", "Back to the circuit", "从赛季回到赛道"], ["run-in-method-title", "Scoring and method", "积分与方法"]],
   "time-bridge": [["meet-context-title","Time in its place","把时间放回地点"],["meet-lab-title","Cross-city workspace","跨城时间工作台"],["meet-reading-title","Midnight & clock changes","午夜与钟表变化"],["meet-onward-title","Follow the cities","继续读城市"],["meet-method-title","Method & references","方法与资料"]],
