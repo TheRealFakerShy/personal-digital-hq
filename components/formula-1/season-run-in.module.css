@@ -1,0 +1,76 @@
+.page { --accent: var(--formula-1); color: var(--text); }
+.hero { position: relative; isolation: isolate; padding: clamp(3rem, 8vw, 8rem) var(--gutter); overflow: hidden; border-bottom: 1px solid var(--line); }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 90% 15%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 62%), repeating-linear-gradient(125deg, transparent 0 65px, color-mix(in srgb, var(--line) 35%, transparent) 66px 67px); }
+.heroGrid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; max-width: 88rem; margin: auto; align-items: center; }
+.hero h1 { font-size: clamp(2.8rem, 5.7vw, 6.3rem); line-height: 1.02; letter-spacing: -.055em; max-width: 13ch; margin: 1.25rem 0; text-wrap: balance; }
+.hero p { max-width: 53ch; line-height: 1.8; font-size: 1.12rem; }
+.hero a { text-decoration-thickness: 1px; text-underline-offset: .3em; }
+.ticket { border: 1px solid var(--line-strong); border-top: 4px solid var(--accent); padding: clamp(1.3rem, 3vw, 2.5rem); background: var(--canvas); transform: rotate(2deg); box-shadow: 1rem 1rem 0 color-mix(in srgb, var(--accent) 8%, transparent); }
+.ticket > span, .ticket small { font: .83rem var(--font-mono); color: var(--muted); }
+.ticket div { display: flex; align-items: baseline; gap: 1rem; border-bottom: 1px dashed var(--line); padding: 1rem 0; font: clamp(2rem, 5vw, 4.5rem) var(--font-mono); }
+.ticket b { color: var(--accent); font-size: .4em; }
+.ticket p { font-size: .95rem; }
+.body { max-width: 88rem; margin: auto; padding: 0 var(--gutter); }
+.body > section { padding: clamp(2.5rem, 6vw, 5rem) 0; border-bottom: 1px solid var(--line); }
+.body h2 { max-width: 25ch; font-size: clamp(1.9rem, 3.3vw, 3.6rem); letter-spacing: -.035em; line-height: 1.17; margin: .8rem 0 1.6rem; text-wrap: balance; }
+.body p { font-size: calc(1.08rem * var(--reading-scale, 1)); line-height: 1.85; }
+.prose { max-width: 70ch; }
+.essays { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+.essays h3 { font-size: 1.4rem; line-height: 1.4; }
+.essays span { color: var(--accent); font: .9rem var(--font-mono); }
+.connections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.connections a { padding: 1.6rem; background: var(--surface); border: 1px solid var(--line); text-decoration: none; }
+.connections a:hover { border-color: var(--accent); }
+.connections h3 { margin: 0; font-size: 1.3rem; }
+.connections p { margin-bottom: 0; }
+.lab { padding: clamp(1rem, 3vw, 2rem); background: var(--surface); border: 1px solid var(--line-strong); min-width: 0; }
+.lab h3 { font-size: 1.5rem; line-height: 1.4; margin: 2rem 0 1rem; }
+.lab label { display: grid; gap: .5rem; font-size: 1rem; min-width: 0; }
+.lab input, .lab select, .lab textarea { color: var(--text); background: var(--canvas); border: 1px solid var(--line-strong); border-radius: 0; padding: .75rem; font: inherit; max-width: 100%; min-width: 0; }
+.lab button { color: var(--text); background: var(--canvas); border: 1px solid var(--line-strong); padding: .75rem 1rem; font: inherit; line-height: 1.35; cursor: pointer; min-height: 44px; }
+.lab button:hover:enabled { border-color: var(--accent); }
+.lab button:disabled { opacity: .5; cursor: default; }
+.lab :is(a, button, input, select, textarea):focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.lab .note { font-size: .97rem; color: var(--muted); }
+.presetRow, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin: 1rem 0; }
+.actions a { font-size: 1rem; padding: .5rem 0; }
+.pointsForm { display: grid; grid-template-columns: 1fr 1fr auto; gap: 1rem; align-items: end; }
+.scoreboard { display: grid; grid-template-columns: 1.5fr 1fr 1fr; border: 1px solid var(--line); margin: 1.5rem 0 2.5rem; }
+.scoreboard > div { padding: 1.5rem; border-inline-end: 1px solid var(--line); min-width: 0; }
+.scoreboard > div:last-child { border: 0; }
+.scoreboard span { font: .82rem var(--font-mono); color: var(--muted); }
+.scoreboard strong { display: block; font: clamp(2.8rem, 5vw, 5rem) var(--font-mono); margin: .5rem 0; color: var(--accent); }
+.scoreboard h3 { margin: .7rem 0; }
+.scoreboard p { margin: .5rem 0 0; font-size: 1rem; }
+.sessionList { list-style: none; padding: 0; }
+.sessionList li { display: grid; grid-template-columns: auto 1.4fr 1fr 1fr auto auto; gap: .8rem; align-items: end; padding: 1rem 0; border-top: 1px solid var(--line); }
+.sessionNumber { align-self: center; font: 1.5rem var(--font-mono); color: var(--muted); }
+.lab .sessionGain { font: .95rem/1.7 var(--font-mono); margin: 0; padding-bottom: .5rem; }
+.trajectory svg { width: 100%; height: auto; overflow: visible; background: var(--canvas); }
+.chartScroll { overflow-x: auto; max-width: 100%; }
+.chartScroll svg { min-width: 640px; display: block; }
+.trajectory svg line { stroke: var(--line-strong); stroke-dasharray: 5 5; }
+.trajectory svg polyline { fill: none; stroke: var(--accent); stroke-width: 3; }
+.trajectory svg circle { fill: var(--canvas); stroke: var(--accent); stroke-width: 2; }
+.trajectory svg text { fill: var(--text); font: 15px var(--font-mono); }
+.tableWrap { overflow-x: auto; margin: 1.5rem 0; max-width: 100%; }
+.tableWrap table { border-collapse: collapse; width: 100%; font: 1rem/1.5 var(--font-mono); }
+.tableWrap caption { text-align: start; font: .95rem/1.7 var(--font-sans); color: var(--muted); padding: .7rem 0; }
+.tableWrap th, .tableWrap td { text-align: start; padding: .8rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.matrixSection { margin-top: 3rem; border-top: 1px solid var(--line-strong); padding-top: 1rem; }
+.matrixSection > label { max-width: 24rem; }
+.matrix th { font-size: .85rem; }
+.matrix td { padding: .15rem; text-align: center; }
+.matrix button { min-width: 3.2rem; padding: .55rem .35rem; font: .95rem var(--font-mono); }
+.matrix button[data-lead="a"] { background: color-mix(in srgb, var(--formula-1) 15%, var(--canvas)); }
+.matrix button[data-lead="b"] { background: color-mix(in srgb, var(--life) 15%, var(--canvas)); }
+.matrix button[data-lead="tie"] { border-color: var(--text); font-weight: 700; }
+.comparison { border-block: 1px solid var(--line); margin-top: 2rem; padding-bottom: 1.5rem; }
+.comparison pre { white-space: pre-wrap; overflow-wrap: anywhere; font: .95rem/1.7 var(--font-mono); }
+.entry { display: grid; grid-template-columns: 1fr auto; gap: 2rem; padding: var(--space-5) var(--gutter); margin: 2rem 0; border-block: 1px solid var(--line); background: linear-gradient(120deg, color-mix(in srgb, var(--formula-1) 9%, var(--canvas)), var(--canvas)); }
+.entry h2 { font-size: clamp(1.8rem, 3vw, 3rem); margin: .5rem 0; }
+.entry p { max-width: 62ch; font-size: 1.1rem; line-height: 1.8; }
+.entry > div:last-child { align-self: center; font: 2.2rem var(--font-mono); color: var(--formula-1); }
+@media(max-width: 950px) { .sessionList li { grid-template-columns: auto 1fr 1fr; }.sessionNumber { grid-row: span 2; }.scoreboard { grid-template-columns: 1fr 1fr; }.scoreboard > div:first-child { grid-column: 1 / -1; border-bottom: 1px solid var(--line); }.essays, .connections { grid-template-columns: 1fr; gap: 1.2rem; } }
+@media(max-width: 640px) { .heroGrid { grid-template-columns: 1fr; }.hero h1 { max-width: 16ch; }.ticket { transform: none; }.pointsForm { grid-template-columns: 1fr 1fr; }.pointsForm > button { grid-column: 1 / -1; }.lab { padding: 1rem; }.scoreboard > div { padding: 1rem; }.scoreboard strong { font-size: clamp(1.5rem, 7vw, 2.7rem); }.sessionList li { grid-template-columns: 1fr 1fr; }.sessionNumber { display: none; }.sessionList li > label:first-of-type { grid-column: 1 / -1; }.entry { grid-template-columns: 1fr; }.entry > div:last-child { display: none; } }
+@media print { .hero::before, .presetRow, .actions { display: none; }.hero { padding: 1rem 0; }.heroGrid { grid-template-columns: 1fr; }.ticket { display: none; }.body { padding: 0; }.lab { border: 0; padding: 0; }.tableWrap { overflow: visible; }.matrix { font-size: 8pt; }.matrix button { min-width: 0; min-height: 0; padding: 2pt; }.tableWrap th, .tableWrap td { padding: 3pt; } }
