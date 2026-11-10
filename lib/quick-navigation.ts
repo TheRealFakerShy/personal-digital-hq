@@ -10,6 +10,7 @@ export type NavigationEntry = { id: string; href: string; title: string; detail:
 export function navigationEntries(locale: Locale): NavigationEntry[] {
   const zh = locale === "zh", other = zh ? "en" : "zh", prefix = zh ? "/zh" : "";
   const entries: NavigationEntry[] = [
+    {id:"orbit-studio",href:`${prefix}/life/orbit-studio`,title:zh?"轨迹绘图室":"Orbit Studio",detail:zh?"双臂旋转、动态走笔、作品对照与图片导出":"Rotating vectors, pen replay, artwork comparison and image exports",category:zh?"创作工具":"Creative tool",keywords:"orbit generative drawing SVG PNG vector 轨迹 绘图 旋转 向量 参数 创作",featured:true},
     {id:"project-loom",href:`${prefix}/work/project-loom`,title:zh?"项目编排台":"Project Loom",detail:zh?"自建任务、依赖、关键路径与进度导出":"Editable tasks, dependencies, critical paths and schedule exports",category:zh?"项目工具":"Project tool",keywords:"project loom schedule dependency critical path CPM float Gantt 项目 编排 依赖 关键路径 工期 总时差 甘特图",featured:true},
     {id:"sound-room",href:`${prefix}/life/sound-room`,title:zh?"声音实验室":"Sound Room",detail:zh?"试听、和弦编排、音符时间线与 WAV 导出":"Audition, chord arrangement, note timeline and WAV export",category:zh?"声音创作":"Sound and making",keywords:"music sound synth chord inversion arpeggio WAV 音乐 声音 和弦 转位 分解 音符 合成",featured:true},
     {id:"edition-atelier",href:`${prefix}/life/edition-atelier`,title:zh?"创作装帧工坊":"Edition Atelier",detail:zh?"海报、卡片、封面与可续改设计":"Posters, cards, covers and editable design recipes",category:zh?"创作工具":"Creative tool",keywords:"art edition atelier poster card cover PNG JSON typography crop 创作 装帧 海报 卡片 封面 裁切 配色 题字",featured:true},

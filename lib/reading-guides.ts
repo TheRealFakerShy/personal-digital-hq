@@ -1,6 +1,7 @@
 import type { Locale } from "@/lib/site";
 
 export const readingGuides = {
+  "orbit-studio": [["orbit-context-title","Begin with a point","从一个点开始"],["orbit-lab-title","Make an orbit","创作一幅轨迹"],["orbit-reading-title","Direction, reach and return","方向、伸展与闭合"],["orbit-experiments-title","Three small studies","三份动手练习"],["orbit-connections-title","Keep making","继续创造"],["orbit-method-title","Method and keeping the work","画法与保存方式"]],
   "project-loom": [["loom-context-title", "From list to network", "从清单到网络"], ["loom-lab-title", "Build your sequence", "搭建任务网络"], ["loom-reading-title", "Three different margins", "分清三种余量"], ["loom-experiments-title", "Three changes to try", "三个动手问题"], ["loom-connections-title", "Back to delivery", "回到交付"], ["loom-method-title", "Calculation and scope", "方法与使用范围"]],
   "sound-room": [["sound-context-title", "Start by listening", "从听见开始"], ["sound-lab-title", "Arrange four steps", "编排四段声音"], ["sound-listening-title", "Pitch, voicing and timing", "音高、转位与时间"], ["sound-experiments-title", "Three listening experiments", "三个试听实验"], ["sound-connections-title", "Keep making", "继续创作"], ["sound-method-title", "Sound and method", "声音与方法"]],
   "edition-atelier": [["edition-context-title", "From scene to view", "从画面到观看"], ["edition-lab-title", "Make an edition", "动手装帧"], ["edition-reading-title", "Format, framing and type", "尺寸、裁切与文字"], ["edition-briefs-title", "Three small briefs", "三个小命题"], ["edition-records-title", "Keep the making", "成图与底稿"], ["edition-sources-title", "Work and source", "画作与来源"]],
