@@ -1,6 +1,7 @@
 import type { Locale } from "@/lib/site";
 
 export const readingGuides = {
+  "bayes-lens": [["bayes-context-title","Find the denominator","先找到分母"],["bayes-lab-title","Explore the signal","试验提示参数"],["bayes-reading-title","Base, signal and action","发生率、提示与行动"],["bayes-experiments-title","Three repeatable experiments","三份可重复的实验"],["bayes-connections-title","Four connected domains","四个板块的联动"],["bayes-method-title","Calculation and assumptions","计算方式与假设"]],
   "orbit-studio": [["orbit-context-title","Begin with a point","从一个点开始"],["orbit-lab-title","Make an orbit","创作一幅轨迹"],["orbit-reading-title","Direction, reach and return","方向、伸展与闭合"],["orbit-experiments-title","Three small studies","三份动手练习"],["orbit-connections-title","Keep making","继续创造"],["orbit-method-title","Method and keeping the work","画法与保存方式"]],
   "project-loom": [["loom-context-title", "From list to network", "从清单到网络"], ["loom-lab-title", "Build your sequence", "搭建任务网络"], ["loom-reading-title", "Three different margins", "分清三种余量"], ["loom-experiments-title", "Three changes to try", "三个动手问题"], ["loom-connections-title", "Back to delivery", "回到交付"], ["loom-method-title", "Calculation and scope", "方法与使用范围"]],
   "sound-room": [["sound-context-title", "Start by listening", "从听见开始"], ["sound-lab-title", "Arrange four steps", "编排四段声音"], ["sound-listening-title", "Pitch, voicing and timing", "音高、转位与时间"], ["sound-experiments-title", "Three listening experiments", "三个试听实验"], ["sound-connections-title", "Keep making", "继续创作"], ["sound-method-title", "Sound and method", "声音与方法"]],
