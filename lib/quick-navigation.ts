@@ -10,6 +10,7 @@ export type NavigationEntry = { id: string; href: string; title: string; detail:
 export function navigationEntries(locale: Locale): NavigationEntry[] {
   const zh = locale === "zh", other = zh ? "en" : "zh", prefix = zh ? "/zh" : "";
   const entries: NavigationEntry[] = [
+    {id:"pulse-loom",href:`${prefix}/life/pulse-loom`,title:zh?"节奏织机":"Pulse Loom",detail:zh?"四轨鼓点、轻重音、摇摆、实时编排与 WAV 导出":"Four-track drum loops, accents, swing, live editing and WAV export",category:zh?"音乐创作":"Music making",keywords:"pulse loom drum rhythm swing WAV 节奏 鼓机 音乐 摇摆",featured:true},
     {id:"gravity-sling",href:`${prefix}/gaming/gravity-sling`,title:zh?"引力投递":"Gravity Sling",detail:zh?"探针发射、三处引力航场、轨迹比较和飞行回看":"Three gravity fields, probe launches, trajectory comparison and flight review",category:zh?"原创游戏":"Original game",keywords:"gravity sling physics trajectory 引力 投递 物理 轨迹",featured:true},
     {id:"race-vault",href:`${prefix}/formula-1/race-vault`,title:zh?"赛车回放室":"Race Vault",detail:zh?"六车回放、双圈对比、驾驶分析与好友挑战":"Six-car replay, lap comparison, driving analysis and friend challenges",category:zh?"赛车工具":"Racing tool",keywords:"replay telemetry lap challenge 回放 遥测 圈速 挑战",featured:true},
     {id:"apex-circuit",href:`${prefix}/formula-1/apex-circuit`,title:zh?"弯心竞速":"Apex Circuit",detail:zh?"房间码联机、三条赛道、四档 AI 与幽灵挑战":"Room-code multiplayer, three circuits, AI and solo ghosts",category:zh?"原创赛车":"Original racing game",keywords:"apex racing game multiplayer 赛车 游戏 竞速 双人 联机",featured:true},
