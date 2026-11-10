@@ -4,8 +4,10 @@ import {readFile} from 'node:fs/promises';
 import ts from 'typescript';
 const compile=s=>ts.transpileModule(s,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
 const model={};new Function('exports',compile(await readFile('lib/apex-circuit.ts','utf8')))(model);
-const room={};new Function('exports','require',compile(await readFile('server/apex-room-service.ts','utf8')))(room,()=>model);
-const client={};new Function('exports','require',compile(await readFile('lib/apex-room-client.ts','utf8')))(client,()=>model);
+const csv={};new Function('exports',compile(await readFile('lib/csv-row.ts','utf8')))(csv);
+const replay={};new Function('exports','require',compile(await readFile('lib/apex-replay.ts','utf8')))(replay,name=>name.includes('csv-row')?csv:model);
+const room={};new Function('exports','require',compile(await readFile('server/apex-room-service.ts','utf8')))(room,name=>name.includes('apex-replay')?replay:model);
+const client={};new Function('exports','require',compile(await readFile('lib/apex-room-client.ts','utf8')))(client,name=>name.includes('apex-replay')?replay:model);
 const {ApexRoomService,apexAgentHandler}=room,{defaultApex,apexAi,apexGeometry,validApexRace}=model;
 const code='ABCDEFGH',token=n=>n.toString(16).padStart(32,'0');
 function harness(){let now=100000,id=0;const service=new ApexRoomService(()=>now,()=>`id-${++id}`);const run=(n,action,extra={},roomCode=code)=>service.execute({v:2,code:roomCode,token:token(n),action,...extra});return {run,tick:ms=>now+=ms,now:()=>now,service};}
