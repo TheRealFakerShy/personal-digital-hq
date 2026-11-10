@@ -1,6 +1,7 @@
 import type { Locale } from "@/lib/site";
 
 export const readingGuides = {
+  "gravity-sling": [["sling-lab-title","Launch a probe","发射探针"],["sling-missions-title","Three deliveries","三处引力航场"],["sling-reading-title","Read the flight","读懂飞行轨迹"],["sling-studies-title","Three flight studies","三组飞行实验"],["sling-keep-title","Keep and share","保存与分享"],["sling-next-title","Another kind of motion","继续寻找节奏"]],
   "race-vault": [["vault-lab-title","Replay and compare","回放与比较"],["vault-reading-title","Read the rhythm","读出驾驶节奏"],["vault-drills-title","Three driving drills","三次驾驶练习"],["vault-challenge-title","Pass the challenge","分享好友挑战"],["vault-connections-title","Another racing lens","继续赛车探索"],["vault-keep-title","Keep the run","留下这次比赛"]],
   "apex-circuit": [["apex-play-title","Race now","开始比赛"],["apex-drive-title","Throttle and brakes","油门、刹车与能量"],["apex-circuits-title","Three circuits","三条原创赛道"],["apex-connect-title","Bring your grid","叫上朋友一起跑"],["apex-save-title","Local saves and ghosts","本机存档与幽灵车"],["apex-engine-title","Keep racing","继续赛车探索"]],
   "stint-studio": [["stint-context-title","From stop to stint","从进站到整段节奏"],["stint-lab-title","Compare two plans","比较两套方案"],["stint-reading-title","Three places to pause","三处值得暂停"],["stint-experiments-title","Three strategy studies","三个策略实验"],["stint-connections-title","Another race lens","换一种比赛视角"],["stint-method-title","Calculation and replay","计算、回放与前提"]],
