@@ -10,6 +10,7 @@ export type NavigationEntry = { id: string; href: string; title: string; detail:
 export function navigationEntries(locale: Locale): NavigationEntry[] {
   const zh = locale === "zh", other = zh ? "en" : "zh", prefix = zh ? "/zh" : "";
   const entries: NavigationEntry[] = [
+    {id:"race-vault",href:`${prefix}/formula-1/race-vault`,title:zh?"赛车回放室":"Race Vault",detail:zh?"六车回放、双圈对比、驾驶分析与好友挑战":"Six-car replay, lap comparison, driving analysis and friend challenges",category:zh?"赛车工具":"Racing tool",keywords:"replay telemetry lap challenge 回放 遥测 圈速 挑战",featured:true},
     {id:"apex-circuit",href:`${prefix}/formula-1/apex-circuit`,title:zh?"弯心竞速":"Apex Circuit",detail:zh?"房间码联机、三条赛道、四档 AI 与幽灵挑战":"Room-code multiplayer, three circuits, AI and solo ghosts",category:zh?"原创赛车":"Original racing game",keywords:"apex racing game multiplayer 赛车 游戏 竞速 双人 联机",featured:true},
     {id:"stint-studio",href:`${prefix}/formula-1/stint-studio`,title:zh?"轮胎节奏沙盘":"Stint Studio",detail:zh?"双车进站方案、逐圈节奏与同时钟回放":"Two stop plans, lap-by-lap timing and shared-clock replay",category:zh?"赛车实验":"Race experiment",keywords:"stint tyre pit strategy replay 轮胎 节奏 沙盘 进站 回放",featured:true},
     {id:"clockwork-trails",href:`${prefix}/gaming/clockwork-trails`,title:zh?"时序迷宫":"Clockwork Trails",detail:zh?"节拍门、标记、关卡编辑与最短耗时路线":"Phase gates, marks, layout editing and minimum-time routes",category:zh?"原创游戏":"Original game",keywords:"clockwork maze path game editor solve 迷宫 时序 游戏 关卡 节拍 寻路",featured:true},

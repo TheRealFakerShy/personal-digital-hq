@@ -2,6 +2,7 @@ import { lifeNotes } from "@/lib/life-notes";
 import { publishedContent } from "@/lib/published-content";
 
 export const discussionPaths = [...new Set([
+  "/formula-1/race-vault",
   "/formula-1/apex-circuit",
   "/formula-1/stint-studio",
   "/gaming/clockwork-trails",
