@@ -1,6 +1,7 @@
 import type { Locale } from "@/lib/site";
 
 export const readingGuides = {
+  "stint-studio": [["stint-context-title","From stop to stint","从进站到整段节奏"],["stint-lab-title","Compare two plans","比较两套方案"],["stint-reading-title","Three places to pause","三处值得暂停"],["stint-experiments-title","Three strategy studies","三个策略实验"],["stint-connections-title","Another race lens","换一种比赛视角"],["stint-method-title","Calculation and replay","计算、回放与前提"]],
   "clockwork-trails": [["trails-context-title","Position and time","位置与时间"],["trails-lab-title","Play and edit","游玩与编辑"],["trails-reading-title","Arrival, cost and order","到达、代价与次序"],["trails-experiments-title","Three layout studies","三份关卡练习"],["trails-connections-title","Keep playing","继续游玩与阅读"],["trails-method-title","Rules, search and records","规则、求解与记录"]],
   "bayes-lens": [["bayes-context-title","Find the denominator","先找到分母"],["bayes-lab-title","Explore the signal","试验提示参数"],["bayes-reading-title","Base, signal and action","发生率、提示与行动"],["bayes-experiments-title","Three repeatable experiments","三份可重复的实验"],["bayes-connections-title","Four connected domains","四个板块的联动"],["bayes-method-title","Calculation and assumptions","计算方式与假设"]],
   "orbit-studio": [["orbit-context-title","Begin with a point","从一个点开始"],["orbit-lab-title","Make an orbit","创作一幅轨迹"],["orbit-reading-title","Direction, reach and return","方向、伸展与闭合"],["orbit-experiments-title","Three small studies","三份动手练习"],["orbit-connections-title","Keep making","继续创造"],["orbit-method-title","Method and keeping the work","画法与保存方式"]],
