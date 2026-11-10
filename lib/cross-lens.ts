@@ -65,4 +65,15 @@ export const crossLensDecks = [
       ["/life/notes/the-walk-a-map-leaves-out", "生活 · 下一次散步", "从遮阴、过街等待和休息点中挑一项。先比较同一路段的两个时段，再决定要不要多走一条路。", "Life · The next walk", "Pick shade, crossing wait, or places to rest. Observe the same stretch at two times before adding a second route."],
     ],
   },
+  {
+    id:"signals",
+    zh:["一条提示，能改变多少判断？","先分清提示来自哪个分母，再把判断带回真实的工作与兴趣场景。"],
+    en:["How much should one signal change a judgement?","Identify the population behind a signal, then take the question into the work and interests around it."],
+    stops:[
+      ["/work/bayes-lens","工作 · 证据透镜","固定一组概率参数，比较出现与未出现提示时的判断，再试一次只改变代价的实验。","Work · Bayes Lens","Pin the probabilities, compare signal and no-signal groups, then change only error costs."],
+      ["/formula-1/telemetry","F1 · 可比较的信号","在比较两个单圈之前，先找相同条件下的区间，并检查缺失与覆盖。","F1 · Comparable signals","Before comparing two laps, find comparable intervals and inspect missingness and coverage."],
+      ["/gaming/raid-desk","游戏 · 呼叫与行动","选一条队伍呼叫，写清触发它的观察、下一步动作，以及漏掉或误触发的后果。","Gaming · Cue and action","Choose a group callout. Name its observable trigger, agreed action, and consequences of a miss or false cue."],
+      ["/life/city-observatory","生活 · 天气与所在地","查看实际天气的地点与时间戳，再想一想：同一条提示换到另一个时段，背景发生率是否相同？","Life · Weather in its place","Inspect the location and timestamp of actual weather. Ask whether a signal at another time has the same background rate."],
+    ],
+  },
 ] as const;
