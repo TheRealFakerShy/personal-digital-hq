@@ -47,3 +47,7 @@ New Life notes inherit comments and manual reading markers through `lifeNotes`. 
 ## Personal-site voice (owner direction, 25 October 2026)
 
 Remove generic position disclaimers, repeated “X is not Y” warnings and explanations addressed to an internal reviewer. State what a diagram, experiment or record shows in plain positive language. Keep source authorship, dates and meaningful “example / simulated / estimated” labels, preferably in one source or settings area; they prevent factual misrepresentation without interrupting the personal narrative. Actual account/storage availability and submission failures must remain clear.
+
+## Visitor-facing copy
+
+Keep the visible interface focused on the visitor's task: play, explore, choose, save or continue. Put implementation architecture, deployment constraints, validation commentary and reviewer explanations in development documentation and PRs. Explain a limitation in the interface only when it changes a concrete user choice or resolves an actual failure. Prefer short action labels and useful content over repeated contrastive disclaimers. Apply this rule to every future addition and edit.

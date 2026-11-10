@@ -6,5 +6,9 @@
       "statusCode": 301
     }
   ],
-  "nodeVersion": "24.18.0"
+  "nodeVersion": "24.18.0",
+  "agents": {
+    "dir": "agents",
+    "timeout": 30
+  }
 }

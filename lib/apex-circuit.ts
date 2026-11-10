@@ -8,8 +8,8 @@ export const apexTracks=[
   {id:"park",en:"Switchback Park",zh:"折返公园",points:[[150,180],[400,100],[830,120],[880,250],[600,280],[780,440],[640,530],[400,430],[200,520],[100,390],[300,300]]},
 ] as const;
 export type ApexTrackId=typeof apexTracks[number]["id"];
-export type ApexMode="solo"|"local"|"peer";
-export type ApexSetup={track:ApexTrackId;laps:3|5|8;difficulty:0|1|2|3;mode:ApexMode;name:string;second:string};
+export type ApexMode="solo"|"local"|"peer"|"online";
+export type ApexSetup={track:ApexTrackId;laps:3|5|8;difficulty:0|1|2|3;mode:ApexMode;humans?:number;name:string;second:string};
 export const defaultApex:ApexSetup={track:"marina",laps:3,difficulty:1,mode:"solo",name:"Racer",second:"Racer 2"};
 export type ApexInput={gas:boolean;brake:boolean;boost:boolean};
 export const noApexInput=():ApexInput=>({gas:false,brake:false,boost:false});
@@ -41,10 +41,10 @@ export function apexPosition(geometry:ApexGeometry,distance:number){
   const a=p[lo],b=p[(lo+1)%p.length],end=lo===p.length-1?geometry.length:b.distance,t=(d-a.distance)/(end-a.distance);
   return {x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,safe:a.safe+(b.safe-a.safe)*t,angle:Math.atan2(b.y-a.y,b.x-a.x)};
 }
-export function validApexSetup(s:unknown):s is ApexSetup {if(!s||typeof s!=="object")return false;const x=s as ApexSetup;return apexTracks.some(t=>t.id===x.track)&&[3,5,8].includes(x.laps)&&[0,1,2,3].includes(x.difficulty)&&["solo","local","peer"].includes(x.mode)&&[x.name,x.second].every(n=>typeof n==="string"&&n.length>0&&n.length<=20);}
+export function validApexSetup(s:unknown):s is ApexSetup {if(!s||typeof s!=="object")return false;const x=s as ApexSetup;return apexTracks.some(t=>t.id===x.track)&&[3,5,8].includes(x.laps)&&[0,1,2,3].includes(x.difficulty)&&["solo","local","peer","online"].includes(x.mode)&&(x.mode!=="online"||Number.isInteger(x.humans)&&x.humans!>=2&&x.humans!<=6)&&[x.name,x.second].every(n=>typeof n==="string"&&n.length>0&&n.length<=20);}
 export function createApex(setup:ApexSetup,seed=0):ApexRace {
   if(!validApexSetup(setup))throw Error("invalid-apex-setup");
-  const humans=setup.mode==="solo"?1:2,colours=apexColours.map((_,i)=>apexColours[(i+Math.abs(Math.trunc(seed))%6)%6]);
+  const humans=setup.mode==="online"?setup.humans!:setup.mode==="solo"?1:2,colours=apexColours.map((_,i)=>apexColours[(i+Math.abs(Math.trunc(seed))%6)%6]);
   return {v:1,setup:{...setup,name:apexName(setup.name),second:apexName(setup.second)},time:-3,phase:"countdown",cars:Array.from({length:6},(_,i)=>({id:`car-${i}`,name:i===0?apexName(setup.name):i===1&&humans===2?apexName(setup.second):`CPU ${i+1-humans}`,colour:colours[i],human:i<humans,distance:i===0?0:-i*9,speed:0,energy:100,recovery:0,incidents:0,finish:null,lapStart:0,lapTimes:[]}))};
 }
 export function apexAi(race:ApexRace,car:ApexCar):ApexInput {
@@ -81,7 +81,7 @@ export const apexOrder=(r:ApexRace)=>[...r.cars].sort((a,b)=>a.finish!==null&&b.
 export const apexTime=(n:number|null)=>n===null?"—":`${Math.floor(Math.max(0,n)/60)}:${(Math.max(0,n)%60).toFixed(2).padStart(5,"0")}`;
 export function validApexRace(value:unknown):value is ApexRace {
   if(!value||typeof value!=="object")return false;const r=value as ApexRace;
-  return r.v===1&&validApexSetup(r.setup)&&Number.isFinite(r.time)&&r.time>=-3&&r.time<=601&&["countdown","racing","finished"].includes(r.phase)&&Array.isArray(r.cars)&&r.cars.length===6&&r.cars.every((c,i)=>c&&c.id===`car-${i}`&&typeof c.name==="string"&&c.name.length<=20&&apexColours.includes(c.colour)&&c.human===(i<(r.setup.mode==="solo"?1:2))&&[c.distance,c.speed,c.energy,c.recovery,c.incidents,c.lapStart].every(Number.isFinite)&&c.distance>=-50&&c.distance<=apexGeometry(r.setup.track).length*r.setup.laps+1&&c.speed>=0&&c.speed<=104&&c.energy>=0&&c.energy<=100&&c.recovery>=0&&c.recovery<=10&&Number.isInteger(c.incidents)&&c.incidents>=0&&c.incidents<=10000&&(c.finish===null||Number.isFinite(c.finish)&&c.finish>=0&&c.finish<=601)&&Array.isArray(c.lapTimes)&&c.lapTimes.length<=r.setup.laps&&c.lapTimes.every(t=>Number.isFinite(t)&&t>=0&&t<=601));
+  return r.v===1&&validApexSetup(r.setup)&&Number.isFinite(r.time)&&r.time>=-3&&r.time<=601&&["countdown","racing","finished"].includes(r.phase)&&Array.isArray(r.cars)&&r.cars.length===6&&r.cars.every((c,i)=>c&&c.id===`car-${i}`&&typeof c.name==="string"&&c.name.length<=20&&apexColours.includes(c.colour)&&c.human===(i<(r.setup.mode==="online"?r.setup.humans!:r.setup.mode==="solo"?1:2))&&[c.distance,c.speed,c.energy,c.recovery,c.incidents,c.lapStart].every(Number.isFinite)&&c.distance>=-50&&c.distance<=apexGeometry(r.setup.track).length*r.setup.laps+1&&c.speed>=0&&c.speed<=104&&c.energy>=0&&c.energy<=100&&c.recovery>=0&&c.recovery<=10&&Number.isInteger(c.incidents)&&c.incidents>=0&&c.incidents<=10000&&(c.finish===null||Number.isFinite(c.finish)&&c.finish>=0&&c.finish<=601)&&Array.isArray(c.lapTimes)&&c.lapTimes.length<=r.setup.laps&&c.lapTimes.every(t=>Number.isFinite(t)&&t>=0&&t<=601));
 }
 export type ApexBest={track:ApexTrackId;laps:3|5|8;difficulty:0|1|2|3;time:number;name:string;trace:[number,number][]};
 export type ApexSave={v:1;setup:ApexSetup;best:ApexBest[];resume:ApexRace|null};
