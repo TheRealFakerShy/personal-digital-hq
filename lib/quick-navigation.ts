@@ -10,6 +10,7 @@ export type NavigationEntry = { id: string; href: string; title: string; detail:
 export function navigationEntries(locale: Locale): NavigationEntry[] {
   const zh = locale === "zh", other = zh ? "en" : "zh", prefix = zh ? "/zh" : "";
   const entries: NavigationEntry[] = [
+    {id:"clockwork-trails",href:`${prefix}/gaming/clockwork-trails`,title:zh?"时序迷宫":"Clockwork Trails",detail:zh?"节拍门、标记、关卡编辑与最短耗时路线":"Phase gates, marks, layout editing and minimum-time routes",category:zh?"原创游戏":"Original game",keywords:"clockwork maze path game editor solve 迷宫 时序 游戏 关卡 节拍 寻路",featured:true},
     {id:"bayes-lens",href:`${prefix}/work/bayes-lens`,title:zh?"证据透镜":"Bayes Lens",detail:zh?"基础发生率、误报、条件概率与响应代价":"Base rates, false alarms, conditional probability and response costs",category:zh?"决策实验":"Decision experiment",keywords:"bayes probability signal prior posterior 证据 概率 误报 条件 分母 响应",featured:true},
     {id:"orbit-studio",href:`${prefix}/life/orbit-studio`,title:zh?"轨迹绘图室":"Orbit Studio",detail:zh?"双臂旋转、动态走笔、作品对照与图片导出":"Rotating vectors, pen replay, artwork comparison and image exports",category:zh?"创作工具":"Creative tool",keywords:"orbit generative drawing SVG PNG vector 轨迹 绘图 旋转 向量 参数 创作",featured:true},
     {id:"project-loom",href:`${prefix}/work/project-loom`,title:zh?"项目编排台":"Project Loom",detail:zh?"自建任务、依赖、关键路径与进度导出":"Editable tasks, dependencies, critical paths and schedule exports",category:zh?"项目工具":"Project tool",keywords:"project loom schedule dependency critical path CPM float Gantt 项目 编排 依赖 关键路径 工期 总时差 甘特图",featured:true},
