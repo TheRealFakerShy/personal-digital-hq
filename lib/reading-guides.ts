@@ -1,6 +1,7 @@
 import type { Locale } from "@/lib/site";
 
 export const readingGuides = {
+  "mix-room": [["mix-lab-title","Make the parts meet","同步编排"],["mix-pieces-title","Three short pieces","三个原创片段"],["mix-listening-title","Rhythm, harmony and space","节奏、和声与空间"],["mix-studies-title","Three arranging studies","三组合奏实验"],["mix-keep-title","Keep the piece open","保存声音与工程"],["mix-next-title","Follow the sound","继续创作"]],
   "queue-studio": [["queue-lab-title","Compare configurations","比较服务配置"],["queue-scenarios-title","Four starting points","四种示例情景"],["queue-reading-title","Read the waiting","读懂等待"],["queue-studies-title","Three repeatable studies","三组可复现实验"],["queue-keep-title","Keep every job","保存设置与逐单数据"],["queue-next-title","Follow the work","继续追踪工作"]],
   "pulse-loom": [["pulse-lab-title","Make a loop","编排一圈节奏"],["pulse-patterns-title","Four original patterns","四种原创起点"],["pulse-listening-title","Weight and space","轻重与间隔"],["pulse-studies-title","Three listening studies","三组聆听实验"],["pulse-keep-title","Keep the loop","保存与分享"],["pulse-next-title","Keep making","继续创作"]],
   "gravity-sling": [["sling-lab-title","Launch a probe","发射探针"],["sling-missions-title","Three deliveries","三处引力航场"],["sling-reading-title","Read the flight","读懂飞行轨迹"],["sling-studies-title","Three flight studies","三组飞行实验"],["sling-keep-title","Keep and share","保存与分享"],["sling-next-title","Another kind of motion","继续寻找节奏"]],

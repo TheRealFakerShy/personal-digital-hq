@@ -24,6 +24,7 @@ import {ProjectFieldbook} from "@/components/work/project-fieldbook";
 import { ArtInvitation } from "@/components/gaming/art-invitation";
 import { EditionAtelierEntry } from "@/components/exhibition/edition-atelier-case";
 import {OrbitStudioEntry} from "@/components/life/orbit-studio-case";
+import {MixRoomEntry} from "@/components/life/mix-room-case";
 import {PulseLoomEntry} from "@/components/life/pulse-loom-case";
 import { SoundRoomEntry } from "@/components/life/sound-room-case";
 import {BayesLensEntry} from "@/components/work/bayes-lens-case";
@@ -60,7 +61,7 @@ export function PillarPage({ content }: { content: PillarContent }) {
     </header>
     <PillarReadingIndex topic={content.id} locale={locale}/>
     {content.id === "gaming" ? <GearLabEntry locale={locale}/> : null}
-    {content.id === "life" ? <><LifeJournal locale={locale} /><TimeBridgeInvitation locale={locale}/><EditionAtelierEntry locale={locale}/><SoundRoomEntry locale={locale}/><PulseLoomEntry locale={locale}/><OrbitStudioEntry locale={locale}/></> : <><section className="pillar-lenses" data-motion-scene="section" aria-labelledby={`${content.id}-lenses`}>
+    {content.id === "life" ? <><LifeJournal locale={locale} /><TimeBridgeInvitation locale={locale}/><EditionAtelierEntry locale={locale}/><SoundRoomEntry locale={locale}/><PulseLoomEntry locale={locale}/><MixRoomEntry locale={locale}/><OrbitStudioEntry locale={locale}/></> : <><section className="pillar-lenses" data-motion-scene="section" aria-labelledby={`${content.id}-lenses`}>
       <div className="pillar-section-heading"><p className="eyebrow">{content.ui.lensesOverline}</p><h2 id={`${content.id}-lenses`}>{content.lensesHeading}</h2></div>
       <ol>{content.lenses.map((lens, index) => <li key={lens.title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{lens.title}</h3><p>{lens.body}</p></li>)}</ol>
     </section>
