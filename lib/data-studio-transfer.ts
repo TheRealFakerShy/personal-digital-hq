@@ -3,7 +3,7 @@ import { dataStudioLimit } from "./data-studio";
 import type { CircuitReference } from "./circuit-workshop";
 
 const key = "ljl-data-studio-transfer-v1";
-const sources = ["queues", "stints", "replay", "circuit"] as const;
+const sources = ["queues", "stints", "replay", "circuit", "fishing"] as const;
 export type DataTransfer = { source: typeof sources[number]; name: string; csv: string; car?: number };
 
 export function writeDataTransfer(transfer: DataTransfer) {

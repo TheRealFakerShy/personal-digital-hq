@@ -1,6 +1,7 @@
 import demo from "@/data/apex-demo.json";
 import type { ApexReplay } from "@/lib/apex-replay";
 import { circuitPreset, circuitReference, inspectCircuit } from "@/lib/circuit-workshop";
+import { defaultWindowExperiment, windowComparisonCsv } from "@/lib/fishing-window-lab";
 import { queueCsv, queueExperiment, queuePresets } from "@/lib/queue-studio";
 import { defaultStint, stintCsv } from "@/lib/stint-studio";
 import type { Locale } from "@/lib/site";
@@ -31,6 +32,7 @@ const replaySpeed: DataTable = {
 };
 const reference = circuitReference(inspectCircuit(circuitPreset(0, "en").points).geometry);
 const circuit = tableFrom(circuitReferenceCsv(reference));
+const fishing = tableFrom(windowComparisonCsv(defaultWindowExperiment));
 
 export function dataStudioExamples(locale: Locale): DataExample[] {
   const zh = locale === "zh";
@@ -50,6 +52,11 @@ export function dataStudioExamples(locale: Locale): DataExample[] {
     {
       id: "circuit", name: zh ? "港湾环线的参考圈" : "Harbour Loop reference lap", source: "/formula-1/circuit-workshop", table: circuit,
       settings: { kind: "scatter", x: 0, y: 1, compare: -1, bins: 12, filter: null },
+    },
+    {
+      id: "fishing", name: zh ? "鱼皇窗口累计成功率" : "Fishing window cumulative success",
+      source: "/gaming/fishing-window-lab", table: fishing,
+      settings: { kind: "line", x: 0, y: 1, compare: 2, bins: 12, filter: null },
     },
   ];
 }
