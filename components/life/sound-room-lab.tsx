@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import {mixFromSound,mixHash} from "@/lib/mix-room";
 import { useEffect, useRef, useState } from "react";
 import { saveBrowserFile } from "@/lib/browser-download";
 import { useHydrated } from "@/lib/use-hydrated";
@@ -53,6 +54,7 @@ export function SoundRoomLab({ locale }: { locale: Locale }) {
     finally { if (token === exportToken.current) setExporting(false); }
   }
   return <div className={s.lab} data-testid="sound-lab">
+    <p><Link href={`${zh?"/zh":""}/life/mix-room${mixHash(mixFromSound(state))}`}>{zh?`把当前四段和弦带到合奏台 · ${state.bpm} BPM`:`Take these four chords to Mix Room · ${state.bpm} BPM`} ↗</Link></p>
     <div className={s.presets} role="group" aria-label={zh ? "声音示例" : "Sound examples"}>{soundPresets.map((preset, i) => <button type="button" key={i} disabled={!ready || exporting} onClick={() => update(preset)}><span>0{i + 1}</span>{(zh ? ["四段起步", "自然小调", "分解流动", "换一个低音"] : ["Four-step beginning", "Natural minor", "Arpeggiated motion", "Another bass note"])[i]}</button>)}</div>
     <fieldset className={s.settings} disabled={!ready || exporting}><legend>{zh ? "先定声音的底色" : "Set the starting colour"}</legend><div className={s.controlGrid}>
       <label>{zh ? "主音" : "Tonic"}<select aria-label={zh ? "主音" : "Tonic"} value={state.key} onChange={e => update({ ...state, key: Number(e.target.value) })}>{pitchNames.map((name, key) => <option key={key} value={key}>{name}</option>)}</select></label>

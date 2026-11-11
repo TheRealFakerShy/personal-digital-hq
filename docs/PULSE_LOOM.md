@@ -26,6 +26,8 @@ Versioned JSON and `#pulse=` links carry the complete pattern. Reads validate le
 
 The live tempo link opens Sound Room with a new four-chord starting point at the displayed BPM, clamped to Sound Room's supported 60–140 range. It carries tempo only. Existing chord synthesis and saved Sound Room projects are unchanged.
 
+The Mix Room link carries the complete current drum pattern into a four-bar stereo arrangement, with its displayed shared tempo. `PulseEditor` is shared by both tools; Pulse Loom continues to own its mono playback, versioned patterns, shelf and WAV exports. Mix Room adds editable chords, bus balance and aligned stereo stems. See `docs/MIX_ROOM.md` for its arrangement and audio contract.
+
 ## Validation
 
 Model checks cover all presets, swing arithmetic, velocities and mutes, spreading and rotation invariants, deterministic finite bounded synthesis, silent arrangements, tail wrap, actual WAV header/PCM identity, versioned imports/links and bounded shelves. Native Chrome tests use actual AudioContext, AudioBuffer and source nodes to verify playback PCM, edit replacement, source retirement and context disposal. Further browser coverage includes pending-start cancellation, hidden/reduced-motion states, keyboard editing, native score links, WAV/JSON downloads, imports and stale reads, shelf reload/removal, shared fragments, blocked operations, tempo bridging, responsive themes and no-script reading.
