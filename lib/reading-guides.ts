@@ -1,6 +1,7 @@
 import type { Locale } from "@/lib/site";
 
 export const readingGuides = {
+  "light-studio": [["light-lab-title","Draw with light","画出光路"],["light-pieces-title","Four original studies","四幅原创光路"],["light-turns-title","Read the turn","读懂折转"],["light-experiments-title","Change one thing","三次小实验"],["light-keep-title","Keep the drawing open","留下画与参数"],["light-next-title","Continue making","继续创作"]],
   "mix-room": [["mix-lab-title","Make the parts meet","同步编排"],["mix-pieces-title","Three short pieces","三个原创片段"],["mix-listening-title","Rhythm, harmony and space","节奏、和声与空间"],["mix-studies-title","Three arranging studies","三组合奏实验"],["mix-keep-title","Keep the piece open","保存声音与工程"],["mix-next-title","Follow the sound","继续创作"]],
   "queue-studio": [["queue-lab-title","Compare configurations","比较服务配置"],["queue-scenarios-title","Four starting points","四种示例情景"],["queue-reading-title","Read the waiting","读懂等待"],["queue-studies-title","Three repeatable studies","三组可复现实验"],["queue-keep-title","Keep every job","保存设置与逐单数据"],["queue-next-title","Follow the work","继续追踪工作"]],
   "pulse-loom": [["pulse-lab-title","Make a loop","编排一圈节奏"],["pulse-patterns-title","Four original patterns","四种原创起点"],["pulse-listening-title","Weight and space","轻重与间隔"],["pulse-studies-title","Three listening studies","三组聆听实验"],["pulse-keep-title","Keep the loop","保存与分享"],["pulse-next-title","Keep making","继续创作"]],

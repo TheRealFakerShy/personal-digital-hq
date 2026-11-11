@@ -10,6 +10,7 @@ export type NavigationEntry = { id: string; href: string; title: string; detail:
 export function navigationEntries(locale: Locale): NavigationEntry[] {
   const zh = locale === "zh", other = zh ? "en" : "zh", prefix = zh ? "/zh" : "";
   const entries: NavigationEntry[] = [
+    {id:"light-studio",href:`${prefix}/life/light-studio`,title:zh?"光路画室":"Light Studio",detail:zh?"三色光路、拖动玻璃、单束追踪与图片导出":"Three-colour paths, draggable glass, ray inspection and image exports",category:zh?"视觉创作":"Visual making",keywords:"light optics prism mirror refraction SVG PNG 光路 光学 棱镜 镜子 折射 画室",featured:true},
     {id:"mix-room",href:`${prefix}/life/mix-room`,title:zh?"合奏台":"Mix Room",detail:zh?"鼓点与四和弦同步编排、立体声与分轨导出":"Synchronised drums and chords, stereo balance and stem export",category:zh?"音乐创作":"Music making",keywords:"mix room drums chords stereo stems 合奏 鼓点 和弦 立体声 分轨",featured:true},
     {id:"queue-studio",href:`${prefix}/work/queue-studio`,title:zh?"排队实验室":"Queue Studio",detail:zh?"双配置同步回放、P95 等待与服务容量扫描":"Two-configuration replay, P95 waits and service capacity scans",category:zh?"工作实验":"Working experiment",keywords:"queue service capacity simulation 排队 服务 容量 模拟",featured:true},
     {id:"pulse-loom",href:`${prefix}/life/pulse-loom`,title:zh?"节奏织机":"Pulse Loom",detail:zh?"四轨鼓点、轻重音、摇摆、实时编排与 WAV 导出":"Four-track drum loops, accents, swing, live editing and WAV export",category:zh?"音乐创作":"Music making",keywords:"pulse loom drum rhythm swing WAV 节奏 鼓机 音乐 摇摆",featured:true},
