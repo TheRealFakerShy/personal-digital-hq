@@ -6,6 +6,7 @@ import { RelatedReading } from "@/components/related-reading";
 import Link from "next/link";
 import type { FishingContent } from "@/lib/fishing-content";
 import { SampleConfidence } from "@/components/gaming/sample-confidence";
+import { FishingWindowLabEntry } from "@/components/gaming/fishing-window-lab-case";
 import { FishingChain } from "@/components/gaming/fishing-chain";
 import { ProbabilityLab } from "@/components/gaming/probability-lab";
 
@@ -19,6 +20,7 @@ export function FishingArticle({ content }: { content: FishingContent }) {
     <ProbabilityLab locale={content.locale} />
     <FishingChain locale={content.locale} />
     <SampleConfidence locale={content.locale} />
+    <FishingWindowLabEntry locale={content.locale} />
     <section className="fishing-learning" data-motion-scene="section" aria-labelledby="fishing-learning-title"><h2 tabIndex={-1} data-reading-section="" id="fishing-learning-title">{content.learningHeading}</h2><ol>{content.learning.map(item => <li key={item.title}><h3>{item.title}</h3><p>{item.body}</p></li>)}</ol></section>
     <footer className="fishing-close"><h2>{content.closingHeading}</h2><p>{content.closing}</p><p className="fishing-disclosure">{content.disclosure}</p><Link href={`${prefix}/work`}>{content.workLink} ↗</Link><Link href={`${prefix}/gaming`}>← {content.back}</Link></footer>
     <ExploreFurther locale={content.locale} kind="gaming" />
