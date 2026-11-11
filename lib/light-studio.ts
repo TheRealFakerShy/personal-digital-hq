@@ -1,0 +1,46 @@
+export type LightPoint={x:number;y:number};
+export type LightState={shape:"circle"|"prism"|"none";sourceY:number;angle:number;fan:number;rays:21|41|61;x:number;y:number;size:number;turn:number;index:number;dispersion:number;mirrorA:boolean;mirrorAY:number;mirrorATurn:number;mirrorB:boolean;mirrorBY:number;mirrorBTurn:number;outlines:boolean;transparent:boolean};
+export type LightSegment={a:LightPoint;b:LightPoint};
+export type LightEvent={point:LightPoint;normal:LightPoint;kind:"enter"|"exit"|"mirror"|"total";incidence:number;outgoing:number;n1:number;n2:number};
+export type LightRay={channel:number;number:number;segments:LightSegment[];events:LightEvent[];limited:boolean};
+export const lightColours=["#ff927d","#a4edb8","#9cbcff"];
+export const defaultLight:LightState={shape:"circle",sourceY:300,angle:0,fan:28,rays:41,x:440,y:300,size:105,turn:0,index:150,dispersion:3,mirrorA:false,mirrorAY:160,mirrorATurn:30,mirrorB:false,mirrorBY:420,mirrorBTurn:150,outlines:true,transparent:false};
+export const lightPresets=[{en:"A curved meeting",zh:"弧线相遇",state:defaultLight},{en:"Three colours turn",zh:"三色折转",state:{...defaultLight,shape:"prism",x:500,size:120,sourceY:285,fan:8,index:152,dispersion:8}},{en:"A returning line",zh:"折返的光线",state:{...defaultLight,shape:"none",sourceY:300,angle:-15,fan:8,mirrorA:true,mirrorB:true}},{en:"Near the edge",zh:"掠过棱边",state:{...defaultLight,shape:"prism",x:520,sourceY:270,angle:10,fan:18,turn:20,index:180,dispersion:3}}] satisfies {en:string;zh:string;state:LightState}[];
+export function validLight(value:unknown):value is LightState{if(!value||typeof value!=="object")return false;const s=value as LightState;return ["circle","prism","none"].includes(s.shape)&&[21,41,61].includes(s.rays)&&[[s.sourceY,60,540],[s.angle,-55,55],[s.fan,0,40],[s.x,280,680],[s.y,150,450],[s.size,50,130],[s.turn,0,359],[s.index,105,190],[s.dispersion,0,8],[s.mirrorAY,80,520],[s.mirrorATurn,0,359],[s.mirrorBY,80,520],[s.mirrorBTurn,0,359]].every(([n,a,b])=>Number.isInteger(n)&&n>=a&&n<=b)&&[s.mirrorA,s.mirrorB,s.outlines,s.transparent].every(b=>typeof b==="boolean");}
+export const cloneLight=(s:LightState):LightState=>({shape:s.shape,sourceY:s.sourceY,angle:s.angle,fan:s.fan,rays:s.rays,x:s.x,y:s.y,size:s.size,turn:s.turn,index:s.index,dispersion:s.dispersion,mirrorA:s.mirrorA,mirrorAY:s.mirrorAY,mirrorATurn:s.mirrorATurn,mirrorB:s.mirrorB,mirrorBY:s.mirrorBY,mirrorBTurn:s.mirrorBTurn,outlines:s.outlines,transparent:s.transparent});
+const add=(a:LightPoint,b:LightPoint,k=1)=>({x:a.x+b.x*k,y:a.y+b.y*k}),sub=(a:LightPoint,b:LightPoint)=>({x:a.x-b.x,y:a.y-b.y}),dot=(a:LightPoint,b:LightPoint)=>a.x*b.x+a.y*b.y,cross=(a:LightPoint,b:LightPoint)=>a.x*b.y-a.y*b.x;
+export const lightUnit=(v:LightPoint)=>{const length=Math.hypot(v.x,v.y);if(length<1e-12)throw Error("zero-direction");return {x:v.x/length,y:v.y/length};};
+export function reflectLight(direction:LightPoint,normal:LightPoint){const d=lightUnit(direction),n=lightUnit(normal);return lightUnit(add(d,n,-2*dot(d,n)));}
+export function refractLight(direction:LightPoint,against:LightPoint,n1:number,n2:number):LightPoint|null{const d=lightUnit(direction),n=lightUnit(against),cosine=Math.max(0,Math.min(1,-dot(d,n))),ratio=n1/n2,k=1-ratio*ratio*(1-cosine*cosine);if(k<-1e-12)return null;return lightUnit({x:ratio*d.x+(ratio*cosine-Math.sqrt(Math.max(0,k)))*n.x,y:ratio*d.y+(ratio*cosine-Math.sqrt(Math.max(0,k)))*n.y});}
+export function lightPolygon(s:LightState){return Array.from({length:3},(_,i)=>{const a=(s.turn+i*120-90)*Math.PI/180;return {x:s.x+Math.cos(a)*s.size,y:s.y+Math.sin(a)*s.size};});}
+export function lightMirrors(s:LightState){return [{on:s.mirrorA,x:700,y:s.mirrorAY,angle:s.mirrorATurn},{on:s.mirrorB,x:820,y:s.mirrorBY,angle:s.mirrorBTurn}].filter(m=>m.on).map(m=>{const a=m.angle*Math.PI/180,d={x:Math.cos(a)*80,y:Math.sin(a)*80};return {a:{x:m.x-d.x,y:m.y-d.y},b:{x:m.x+d.x,y:m.y+d.y}};});}
+export function lightLineHit(origin:LightPoint,direction:LightPoint,a:LightPoint,b:LightPoint){const edge=sub(b,a),offset=sub(a,origin),den=cross(direction,edge);if(Math.abs(den)<1e-10)return null;const distance=cross(offset,edge)/den,u=cross(offset,direction)/den;return distance>1e-4&&u>=-1e-9&&u<=1+1e-9?{distance,point:add(origin,direction,distance),normal:lightUnit({x:edge.y,y:-edge.x})}:null;}
+export function lightCircleHit(origin:LightPoint,direction:LightPoint,centre:LightPoint,radius:number){const offset=sub(origin,centre),b=dot(offset,direction),c=dot(offset,offset)-radius*radius,discriminant=b*b-c;if(discriminant<1e-9)return null;const roots=[-b-Math.sqrt(discriminant),-b+Math.sqrt(discriminant)],distance=roots.find(t=>t>1e-4);if(distance===undefined)return null;const point=add(origin,direction,distance);return {distance,point,normal:lightUnit(sub(point,centre))};}
+function borderHit(p:LightPoint,d:LightPoint){const candidates=[d.x>1e-12?(960-p.x)/d.x:d.x< -1e-12?-p.x/d.x:Infinity,d.y>1e-12?(600-p.y)/d.y:d.y< -1e-12?-p.y/d.y:Infinity];return Math.max(0,Math.min(...candidates.filter(t=>t>=0)));}
+export function traceLight(s:LightState):LightRay[]{
+  if(!validLight(s))throw Error("invalid-light");const polygon=lightPolygon(s),mirrors=lightMirrors(s),rays:LightRay[]=[];
+  for(let channel=0;channel<3;channel++)for(let number=0;number<s.rays;number++){
+    const angle=(s.angle+(number/(s.rays-1)-.5)*s.fan)*Math.PI/180,index=s.index/100+(channel-1)*s.dispersion/200;let origin={x:70,y:s.sourceY},direction={x:Math.cos(angle),y:Math.sin(angle)},inside=false,limited=false;const segments:LightSegment[]=[],events:LightEvent[]=[];
+    for(let hop=0;hop<10;hop++){
+      const boundary=borderHit(origin,direction);let nearest:{distance:number;point:LightPoint;normal:LightPoint;mirror:boolean}|null=null;
+      const accept=(hit:ReturnType<typeof lightLineHit>,mirror:boolean)=>{if(hit&&hit.distance<boundary-1e-7&&(!nearest||hit.distance<nearest.distance))nearest={...hit,mirror};};
+      for(const mirror of mirrors)accept(lightLineHit(origin,direction,mirror.a,mirror.b),true);
+      if(s.shape==="circle")accept(lightCircleHit(origin,direction,{x:s.x,y:s.y},s.size),false);
+      if(s.shape==="prism")for(let i=0;i<3;i++)accept(lightLineHit(origin,direction,polygon[i],polygon[(i+1)%3]),false);
+      const hit=nearest as {distance:number;point:LightPoint;normal:LightPoint;mirror:boolean}|null;
+      if(!hit){segments.push({a:origin,b:add(origin,direction,boundary)});break;}
+      segments.push({a:origin,b:hit.point});const against=dot(direction,hit.normal)>0?{x:-hit.normal.x,y:-hit.normal.y}:hit.normal,incidence=Math.acos(Math.max(0,Math.min(1,-dot(direction,against))))*180/Math.PI,n1=inside?index:1,n2=inside?1:index;let next:LightPoint,kind:LightEvent["kind"],outgoing:number;
+      if(hit.mirror){next=reflectLight(direction,against);kind="mirror";outgoing=incidence;}else{const transmitted=refractLight(direction,against,n1,n2);if(transmitted){next=transmitted;kind=inside?"exit":"enter";inside=!inside;outgoing=Math.acos(Math.max(0,Math.min(1,-dot(next,against))))*180/Math.PI;}else{next=reflectLight(direction,against);kind="total";outgoing=incidence;}}
+      events.push({point:hit.point,normal:against,kind,incidence,outgoing,n1,n2:hit.mirror?n1:n2});origin=add(hit.point,next,1e-4);direction=next;if(hop===9)limited=true;
+    }
+    rays.push({channel,number,segments,events,limited});
+  }
+  return rays;
+}
+export const lightPath=(ray:LightRay)=>ray.segments.map(segment=>`M${segment.a.x.toFixed(3)},${segment.a.y.toFixed(3)}L${segment.b.x.toFixed(3)},${segment.b.y.toFixed(3)}`).join(" ");
+export function lightJson(s:LightState){return JSON.stringify({v:1,kind:"light-studio",state:cloneLight(s)});}
+export function readLight(raw:string):LightState|null{if(raw.length>5000)return null;try{const v=JSON.parse(raw);return v.v===1&&v.kind==="light-studio"&&validLight(v.state)?cloneLight(v.state):null;}catch{return null;}}
+export const lightHash=(s:LightState)=>"#light="+encodeURIComponent(lightJson(s));
+export function readLightHash(hash:string){if(hash.length>8000||!hash.startsWith("#light="))return null;try{return readLight(decodeURIComponent(hash.slice(7)));}catch{return null;}}
+export function lightSvg(s:LightState){const rays=traceLight(s),escape=(text:string)=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');return `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 960 600"><title>Light Studio</title><metadata>${escape(lightJson(s))}</metadata>${s.transparent?'':'<rect width="960" height="600" fill="#0a121d"/>'}<g fill="none" stroke-width="1.4" stroke-linecap="round" style="mix-blend-mode:screen">${rays.map(ray=>`<path stroke="${lightColours[ray.channel]}" opacity=".2" d="${lightPath(ray)}"/>`).join('')}</g>${s.outlines?(s.shape==='circle'?`<circle cx="${s.x}" cy="${s.y}" r="${s.size}" fill="#b9dcff" fill-opacity=".04" stroke="#c6d7ed" stroke-opacity=".6"/>`:s.shape==='prism'?`<polygon points="${lightPolygon(s).map(p=>`${p.x},${p.y}`).join(' ')}" fill="#b9dcff" fill-opacity=".04" stroke="#c6d7ed" stroke-opacity=".6"/>`:''):''}${lightMirrors(s).map(m=>`<path d="M${m.a.x} ${m.a.y}L${m.b.x} ${m.b.y}" stroke="#e6d4a0" stroke-width="4"/>`).join('')}<circle cx="70" cy="${s.sourceY}" r="5" fill="#f8efda"/></svg>`;}
+export const lightStorageKey="ljl-light-studio-v1";
