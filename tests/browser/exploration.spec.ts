@@ -66,9 +66,9 @@ test('Resource-card glint is a pointer enhancement and does not move the content
 
 test('No-JavaScript retains all atlas stories, fish resources, and sensitivity values',async({browser})=>{
   const context=await browser.newContext({javaScriptEnabled:false});const page=await context.newPage();
-  await page.goto('http://localhost:4173/explore');await expect(page.locator('.atlas-card')).toHaveCount(3);await expect(page.locator('.atlas-filters button').first()).toBeDisabled();
-  await page.goto('http://localhost:4173'+race);await expect(page.locator('.sensitivity-scroll button')).toHaveCount(42);await expect(page.locator('.sensitivity-scroll button').first()).toBeDisabled();
-  await page.goto('http://localhost:4173/gaming/windows-and-chance');await expect(page.locator('#fishing-story-title')).toContainText('Skyfrond');await expect(page.locator('.context-link')).toHaveCount(5);
+  await page.goto('http://127.0.0.1:4173/explore');await expect(page.locator('.atlas-card')).toHaveCount(3);await expect(page.locator('.atlas-filters button').first()).toBeDisabled();
+  await page.goto('http://127.0.0.1:4173'+race);await expect(page.locator('.sensitivity-scroll button')).toHaveCount(42);await expect(page.locator('.sensitivity-scroll button').first()).toBeDisabled();
+  await page.goto('http://127.0.0.1:4173/gaming/windows-and-chance');await expect(page.locator('#fishing-story-title')).toContainText('Skyfrond');await expect(page.locator('.context-link')).toHaveCount(5);
   await context.close();
 });
 

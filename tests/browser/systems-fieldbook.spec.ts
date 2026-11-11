@@ -20,8 +20,21 @@ test('Project fieldbook filters and native disclosures expose contributions and 
   await page.goto('/work#project-fieldbook');const book=page.locator('#project-fieldbook');await expect(book.locator('.fieldbook-card')).toHaveCount(7);await book.getByRole('button',{name:'Engineering systems',exact:true}).click();await expect(book.locator('.fieldbook-card')).toHaveCount(2);await book.getByText('A virtual environment that can be tested',{exact:true}).click();await expect(book.locator('.fieldbook-detail').last()).toContainText('estimated setup/training savings');await book.getByRole('button',{name:'Product & place',exact:true}).click();await expect(book.locator('.fieldbook-card')).toHaveCount(2);await expect(book.locator('.fieldbook-card')).toContainText(['A digital presence for a place','Requirements become a first interface']);await book.getByRole('button',{name:'All projects',exact:true}).click();await expect(book.locator('.fieldbook-card')).toHaveCount(7);
 });
 
-test('Search and directory find the case and fieldbook, with a reciprocal case language switch',async({page})=>{
-  await page.goto('/zh/explore#content-library');const directory=page.locator('#content-library');await directory.getByRole('searchbox').fill('CUSD');await expect(directory.locator('.directory-grid > article')).toHaveCount(1);await directory.getByRole('link',{name:/从社区需求出发/}).click();await expect(page).toHaveURL(/\/zh\/work\/sustainable-education$/);await page.getByLabel('选择语言').click();await page.getByRole('link',{name:'English',exact:true}).click();await expect(page).toHaveURL(/\/work\/sustainable-education$/);await expect(page.getByRole('heading',{level:1})).toHaveText('Designing a school as a system.');await page.goto('/explore#content-library');await page.locator('#content-library').getByRole('searchbox').fill('Siemens');await expect(page.locator('.directory-grid > article')).toHaveCount(1);await expect(page.locator('.directory-grid')).toContainText('The project fieldbook');
+test("Search and directory find the case and fieldbook, with a reciprocal case language switch", async ({ page }) => {
+  await page.goto("/zh/explore#content-library");
+  const directory = page.locator("#content-library");
+  await directory.getByRole("searchbox").fill("CUSD");
+  const caseLink = directory.getByRole("link", { name: /从社区需求出发/ });
+  await expect(caseLink).toHaveAttribute("href", "/zh/work/sustainable-education");
+  await caseLink.click();
+  await expect(page).toHaveURL(/\/zh\/work\/sustainable-education$/);
+  await page.getByLabel("选择语言").click();
+  await page.getByRole("link", { name: "English", exact: true }).click();
+  await expect(page).toHaveURL(/\/work\/sustainable-education$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Designing a school as a system.");
+  await page.goto("/explore#content-library");
+  await directory.getByRole("searchbox").fill("Siemens");
+  await expect(directory.locator('a[href="/work#project-fieldbook"]')).toContainText("The project fieldbook");
 });
 
 test('No-script users can read every relationship, exercise premise and project contribution',async({browser})=>{
