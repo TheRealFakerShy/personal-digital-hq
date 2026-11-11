@@ -7,6 +7,7 @@ export const discussionPaths = [...new Set([
   "/work/queue-studio",
   "/life/pulse-loom",
   "/gaming/gravity-sling",
+  "/formula-1/circuit-workshop",
   "/formula-1/race-vault",
   "/formula-1/apex-circuit",
   "/formula-1/stint-studio",

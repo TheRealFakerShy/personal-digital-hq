@@ -21,19 +21,44 @@ const clamp=(v:number,a:number,b:number)=>Math.max(a,Math.min(b,v));
 export const apexName=(s:string)=>s.replace(/[\u0000-\u001f\u007f]/g,"").trim().slice(0,20)||"Racer";
 export function apexGeometry(id:ApexTrackId):ApexGeometry {
   if(cache.has(id))return cache.get(id)!;
-  const control=apexTracks.find(t=>t.id===id)!.points,n=control.length,raw:ApexPoint[]=[];
-  for(let i=0;i<n;i++)for(let j=0;j<40;j++){
-    const t=j/40,p0=control[(i+n-1)%n],p1=control[i],p2=control[(i+1)%n],p3=control[(i+2)%n];
-    const axis=(a:0|1)=>.5*((2*p1[a])+(-p0[a]+p2[a])*t+(2*p0[a]-5*p1[a]+4*p2[a]-p3[a])*t*t+(-p0[a]+3*p1[a]-3*p2[a]+p3[a])*t*t*t);
-    raw.push({x:axis(0),y:axis(1)});
+  const geometry = buildApexGeometry(apexTracks.find(track => track.id === id)!.points);
+  cache.set(id, geometry);
+  return geometry;
+}
+export function buildApexGeometry(control: readonly (readonly [number, number])[]): ApexGeometry {
+  const count = control.length;
+  const samples: ApexPoint[] = [];
+  for (let segment = 0; segment < count; segment++) {
+    const before = control[(segment + count - 1) % count];
+    const start = control[segment];
+    const end = control[(segment + 1) % count];
+    const after = control[(segment + 2) % count];
+    for (let sample = 0; sample < 40; sample++) {
+      const t = sample / 40;
+      const axis = (i: 0 | 1) => .5 * (
+        2 * start[i] + (-before[i] + end[i]) * t +
+        (2 * before[i] - 5 * start[i] + 4 * end[i] - after[i]) * t * t +
+        (-before[i] + 3 * start[i] - 3 * end[i] + after[i]) * t * t * t
+      );
+      samples.push({ x: axis(0), y: axis(1) });
+    }
   }
-  let distance=0;
-  const points=raw.map((p,i)=>{
-    if(i)distance+=Math.hypot(p.x-raw[i-1].x,p.y-raw[i-1].y);
-    const prev=raw[(i+raw.length-2)%raw.length],next=raw[(i+2)%raw.length],a=Math.atan2(p.y-prev.y,p.x-prev.x),b=Math.atan2(next.y-p.y,next.x-p.x),turn=Math.abs(Math.atan2(Math.sin(b-a),Math.cos(b-a))),span=(Math.hypot(p.x-prev.x,p.y-prev.y)+Math.hypot(next.x-p.x,next.y-p.y))/2;
-    return {...p,distance,safe:clamp(Math.sqrt(36/Math.max(.001,turn/span)),31,88),angle:Math.atan2(next.y-prev.y,next.x-prev.x)};
+  let distance = 0;
+  const points = samples.map((point, i) => {
+    if (i) distance += Math.hypot(point.x - samples[i - 1].x, point.y - samples[i - 1].y);
+    const previous = samples[(i + samples.length - 2) % samples.length];
+    const next = samples[(i + 2) % samples.length];
+    const incoming = Math.atan2(point.y - previous.y, point.x - previous.x);
+    const outgoing = Math.atan2(next.y - point.y, next.x - point.x);
+    const turn = Math.abs(Math.atan2(Math.sin(outgoing - incoming), Math.cos(outgoing - incoming)));
+    const span = (Math.hypot(point.x - previous.x, point.y - previous.y) + Math.hypot(next.x - point.x, next.y - point.y)) / 2;
+    const safe = clamp(Math.sqrt(36 / Math.max(.001, turn / span)), 31, 88);
+    return { ...point, distance, safe, angle: Math.atan2(next.y - previous.y, next.x - previous.x) };
   });
-  const length=distance+Math.hypot(raw.at(-1)!.x-raw[0].x,raw.at(-1)!.y-raw[0].y),path="M"+raw.map(p=>`${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(" L")+" Z",geometry={points,length,path};cache.set(id,geometry);return geometry;
+  const last = samples.at(-1)!;
+  const length = distance + Math.hypot(last.x - samples[0].x, last.y - samples[0].y);
+  const path = "M" + samples.map(point => `${point.x.toFixed(2)},${point.y.toFixed(2)}`).join(" L") + " Z";
+  return { points, length, path };
 }
 export function apexPosition(geometry:ApexGeometry,distance:number){
   const d=((distance%geometry.length)+geometry.length)%geometry.length,p=geometry.points;
@@ -49,10 +74,21 @@ export function createApex(setup:ApexSetup,seed=0):ApexRace {
   if(setup.mode==="solo"&&(setup.grid||0)>0){const grid=setup.grid!;[race.cars[0].distance,race.cars[grid].distance]=[race.cars[grid].distance,race.cars[0].distance];}return race;
 }
 export function apexAi(race:ApexRace,car:ApexCar):ApexInput {
-  const geometry=apexGeometry(race.setup.track),level=race.setup.difficulty,margin=[.68,.79,.9,.98][level];let target=88*margin;
-  // Read future corners through the braking-distance equation instead of teleporting speed.
-  for(let ahead=0;ahead<=190;ahead+=10){const safe=apexPosition(geometry,car.distance+ahead).safe*margin;target=Math.min(target,Math.sqrt(safe*safe+2*29*Math.max(0,ahead-10)));}
-  return {gas:car.speed<target,brake:car.speed>target+1,boost:level>=2&&target>76&&car.speed>65&&car.energy>20};
+  return apexPaceInput(apexGeometry(race.setup.track), car, race.setup.difficulty);
+}
+export function apexPaceInput(geometry: ApexGeometry, car: ApexCar, level: ApexSetup["difficulty"]): ApexInput {
+  const margin = [.68, .79, .9, .98][level];
+  let target = 88 * margin;
+  // Limit the target to a speed the car can brake from before each upcoming corner.
+  for (let ahead = 0; ahead <= 190; ahead += 10) {
+    const safe = apexPosition(geometry, car.distance + ahead).safe * margin;
+    target = Math.min(target, Math.sqrt(safe * safe + 2 * 29 * Math.max(0, ahead - 10)));
+  }
+  return {
+    gas: car.speed < target,
+    brake: car.speed > target + 1,
+    boost: level >= 2 && target > 76 && car.speed > 65 && car.energy > 20,
+  };
 }
 export function stepApex(race:ApexRace,inputs:Record<string,ApexInput>,dt=APEX_STEP):ApexRace {
   if(race.phase==="finished")return race;
@@ -60,23 +96,46 @@ export function stepApex(race:ApexRace,inputs:Record<string,ApexInput>,dt=APEX_S
   const next={...race,time:race.time+dt,cars:race.cars.map(c=>({...c,lapTimes:[...c.lapTimes]}))};
   if(next.time<0)return next;
   next.phase="racing";
-  const active=dt-Math.max(0,-race.time),g=apexGeometry(race.setup.track),total=g.length*race.setup.laps;
+  const active=dt-Math.max(0,-race.time),g=apexGeometry(race.setup.track);
   for(const car of next.cars){
     if(car.finish!==null)continue;
     const input=car.human?(inputs[car.id]||noApexInput()):apexAi(race,car);
-    if(car.recovery>0){car.recovery=Math.max(0,car.recovery-active);continue;}
-    const safe=apexPosition(g,car.distance).safe,boost=input.boost&&input.gas&&!input.brake&&car.energy>0;
-    const acceleration=input.brake?-31:input.gas?17*(1-car.speed/112)+(boost?9:0):-3.8;
-    car.speed=clamp(car.speed+acceleration*active,0,boost?103:92);
-    car.energy=clamp(car.energy+(boost?-24:input.brake?16:3)*active,0,100);
-    if(car.speed>safe+7){car.recovery=.75+(car.speed-safe)*.025;car.speed=safe*.6;car.incidents++;continue;}
-    const before=car.distance,after=before+car.speed*active;car.distance=Math.min(after,total);
-    const oldLap=Math.max(0,Math.floor(before/g.length)),newLap=Math.min(race.setup.laps,Math.floor(car.distance/g.length));
-    if(newLap>oldLap){const crossing=next.time-(after-newLap*g.length)/Math.max(car.speed,.001);car.lapTimes.push(crossing-car.lapStart);car.lapStart=crossing;}
-    if(car.distance>=total)car.finish=next.time-(after-total)/Math.max(car.speed,.001);
+    advanceApexCar(car, input, g, race.setup.laps, next.time, active);
   }
   if(next.cars.every(c=>c.finish!==null)||next.time>=600)next.phase="finished";
   return next;
+}
+// Race and time trial callers pass their own copy of the car.
+export function advanceApexCar(car: ApexCar, input: ApexInput, geometry: ApexGeometry, laps: number, time: number, active: number) {
+  const total = geometry.length * laps;
+  if (car.recovery > 0) {
+    car.recovery = Math.max(0, car.recovery - active);
+    return;
+  }
+  const safe = apexPosition(geometry, car.distance).safe;
+  const boost = input.boost && input.gas && !input.brake && car.energy > 0;
+  let acceleration = -3.8;
+  if (input.brake) acceleration = -31;
+  else if (input.gas) acceleration = 17 * (1 - car.speed / 112) + (boost ? 9 : 0);
+  car.speed = clamp(car.speed + acceleration * active, 0, boost ? 103 : 92);
+  car.energy = clamp(car.energy + (boost ? -24 : input.brake ? 16 : 3) * active, 0, 100);
+  if (car.speed > safe + 7) {
+    car.recovery = .75 + (car.speed - safe) * .025;
+    car.speed = safe * .6;
+    car.incidents++;
+    return;
+  }
+  const before = car.distance;
+  const after = before + car.speed * active;
+  car.distance = Math.min(after, total);
+  const oldLap = Math.max(0, Math.floor(before / geometry.length));
+  const newLap = Math.min(laps, Math.floor(car.distance / geometry.length));
+  if (newLap > oldLap) {
+    const crossing = time - (after - newLap * geometry.length) / Math.max(car.speed, .001);
+    car.lapTimes.push(crossing - car.lapStart);
+    car.lapStart = crossing;
+  }
+  if (car.distance >= total) car.finish = time - (after - total) / Math.max(car.speed, .001);
 }
 export const apexOrder=(r:ApexRace)=>[...r.cars].sort((a,b)=>a.finish!==null&&b.finish!==null?a.finish-b.finish:a.finish!==null?-1:b.finish!==null?1:b.distance-a.distance);
 export const apexTime=(n:number|null)=>{if(n===null)return "—";const ticks=Math.round(Math.max(0,n)*100);return `${Math.floor(ticks/6000)}:${(ticks%6000/100).toFixed(2).padStart(5,"0")}`;};
