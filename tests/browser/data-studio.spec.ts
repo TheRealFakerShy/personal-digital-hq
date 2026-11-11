@@ -1,63 +1,136 @@
-import { expect, test } from './fixtures';
-import { decodeWatchlist, ET_HOUR, etHourLabel, fishingWindows, ownerFishing, royalFish, windowBasis, windowFish, type WindowRule } from '../../lib/fishing-windows';
-import { lapTime, raceAnalysis, sampleAt, telemetryCsv } from '../../lib/race-analysis';
+import type { Page, Download } from "@playwright/test";
+import { readDataTable } from "../../lib/data-studio";
+import { themeStorageKey } from "../../lib/theme";
+import { expect, test } from "./fixtures";
 
-test('Legendary catalogue covers six per expansion, exact owner targets, translated names and prerequisite counts', () => {
-  expect(royalFish).toHaveLength(36); expect(windowFish).toHaveLength(38);
-  for (const expansion of [2,3,4,5,6,7]) expect(royalFish.filter(fish => fish.expansion === expansion)).toHaveLength(6);
-  expect(new Set(windowFish.map(fish => fish.id)).size).toBe(38); expect(ownerFishing.remaining).toEqual([52008,52000,52007,49794]);
-  for (const fish of windowFish) { expect(fish.zh).toMatch(/\p{Script=Han}/u); expect(fish.spotZh).not.toBe(''); expect(fish.zoneZh).not.toBe(''); expect(fish.catchPath.length).toBeGreaterThan(0); }
-  const xehab = windowFish.find(fish => fish.id === 52008)!; expect(xehab.prerequisites).toEqual(expect.arrayContaining([expect.objectContaining({ id:43697,zh:'浮木鲶鱼',count:6 })]));
-  const namitaro = windowFish.find(fish => fish.id === 8775)!; expect(windowBasis(namitaro).prerequisite?.zh).toBe('大泷太郎');
-  expect(decodeWatchlist('[52008,52008,0,"52009",52009]')).toEqual([52008,52009]); expect(decodeWatchlist('{}')).toEqual([]); expect(decodeWatchlist('invalid')).toEqual([]);
-  expect(etHourLabel(5.5)).toBe('05:30'); expect(etHourLabel(24)).toBe('24:00');
+const path = "/explore/data-studio";
+
+async function open(page: Page, prefix = "") {
+  await page.goto(prefix + path);
+  const lab = page.getByTestId("data-studio");
+  await expect(lab.getByRole("button", { name: prefix ? "导出图表 PNG" : "Export chart PNG" })).toBeEnabled();
+  return lab;
+}
+
+async function bytes(download: Download) {
+  const chunks: Buffer[] = [];
+  for await (const part of (await download.createReadStream())!) chunks.push(Buffer.from(part));
+  return Buffer.concat(chunks);
+}
+
+test("site datasets produce charts, inspect samples and retain original row numbers", async ({ page }) => {
+  const lab = await open(page);
+  await expect(lab.getByTestId("data-row-count")).toHaveText("100 of 100 records");
+  await lab.getByRole("button", { name: "Harbour Loop reference lap" }).click();
+  await expect(lab.getByLabel("Chart type")).toHaveValue("scatter");
+  await expect(lab.getByLabel("X axis")).toHaveValue("0");
+  await lab.getByRole("button", { name: "Next page" }).click();
+  await expect(lab.locator("tbody tr").first()).toContainText("21");
+  const inspect = lab.getByRole("slider", { name: "Inspect point" });
+  await inspect.focus();
+  await page.keyboard.press("End");
+  const last = Number(await inspect.inputValue());
+  await expect(lab.locator("output").filter({ hasText: "Source row " + (last + 1) })).toBeVisible();
+  await lab.getByRole("button", { name: "Show this row in the table" }).click();
+  await expect(lab.locator('tbody tr[data-current="true"] th')).toHaveText(String(last + 1));
+  await lab.getByRole("button", { name: "Two pit strategies" }).click();
+  await lab.getByLabel("Chart type").selectOption("histogram");
+  await lab.getByLabel("Intervals").selectOption("6");
+  await expect(lab.getByRole("slider", { name: "Inspect interval" })).toHaveAttribute("max", "5");
 });
 
-test('Forecast preserves opening times across weather periods, midnight and half-hour ET intervals', () => {
-  const base: WindowRule = { previous:[],weather:[],rates:[[1,100]],startHour:6,endHour:10 };
-  const day = ET_HOUR * 24 * 100;
-  expect(fishingWindows(base, day + ET_HOUR * 9)[0]).toEqual({ start:day + ET_HOUR * 6,end:day + ET_HOUR * 10 });
-  expect(fishingWindows({ ...base,startHour:22,endHour:2 },day + ET_HOUR)[0]).toEqual({ start:day - ET_HOUR * 2,end:day + ET_HOUR * 2 });
-  expect(fishingWindows({ ...base,startHour:5.5,endHour:6.5 },day)[0]).toEqual({ start:day + ET_HOUR * 5.5,end:day + ET_HOUR * 6.5 });
-  expect(fishingWindows(base,day + ET_HOUR * 10)[0].start).toBe(day + ET_HOUR * 30);
+test("file and paste imports keep malformed replacements atomic and export only filtered rows", async ({ page }) => {
+  const lab = await open(page);
+  await lab.getByText("Import a table", { exact: true }).click();
+  const paste = lab.getByLabel("Paste data with a header row");
+  await paste.fill('id\tgroup\tvalue\n001\tA\t-2.50\n002\tB\t7\n003\tA\t\n004\tA\t=SUM(1)');
+  await lab.getByRole("button", { name: "Load table" }).click();
+  await expect(lab.getByTestId("data-row-count")).toHaveText("4 of 4 records");
+  await lab.getByLabel("Filter column").selectOption("1");
+  await lab.getByLabel("Filter value").selectOption({ label: "A" });
+  await expect(lab.getByTestId("data-row-count")).toHaveText("3 of 4 records");
+  const wait = page.waitForEvent("download");
+  await lab.getByRole("button", { name: "Export current CSV" }).click();
+  const exported = readDataTable((await bytes(await wait)).toString("utf8")).table;
+  expect(exported?.rows).toEqual([["001", "A", "-2.50"], ["003", "A", ""], ["004", "A", "'=SUM(1)"]]);
+  const file = lab.getByLabel("Upload CSV or TSV");
+  await file.setInputFiles({ name: "broken.csv", mimeType: "text/csv", buffer: Buffer.from('x,y\n1,"missing') });
+  await expect(lab.getByText(/Record 2\. Close quoted cells/)).toBeVisible();
+  await expect(lab.getByTestId("data-row-count")).toHaveText("3 of 4 records");
+  await file.setInputFiles({ name: "valid.csv", mimeType: "text/csv", buffer: Buffer.from("time,value\n0,1\n1,2") });
+  await expect(lab.getByTestId("data-row-count")).toHaveText("2 of 2 records");
 });
 
-test('Race snapshot joins unique identities, complete sectors and monotonic observed samples', () => {
-  expect(raceAnalysis.session).toBe(11388); expect(raceAnalysis.drivers).toHaveLength(23); expect(raceAnalysis.teams).toHaveLength(11); expect(raceAnalysis.results).toHaveLength(22);
-  expect(new Set(raceAnalysis.drivers.map(driver => driver.number)).size).toBe(23);
-  expect(raceAnalysis.drivers.find(driver => driver.number === 22)?.code).toBe('TSU');
-  expect(raceAnalysis.laps.map(lap => [lap.code,lap.lap,lap.duration])).toEqual([['VER',44,96.201],['LEC',41,95.202]]);
-  for (const lap of raceAnalysis.laps) {
-    expect(lap.sectors.reduce((a,b) => a+b,0)).toBeCloseTo(lap.duration,3);
-    expect(lap.samples.every((sample,i) => sample.length === 5 && sample.every(Number.isFinite) && sample[0] >= 0 && sample[0] <= lap.duration && (!i || sample[0] > lap.samples[i-1][0]))).toBe(true);
-    expect(sampleAt(lap,lap.samples[7][0])).toEqual(lap.samples[7]); expect(sampleAt(lap,-1)).toBeNull(); expect(sampleAt(lap,lap.duration + 1)).toBeNull();
-  }
-  expect(lapTime(96.201)).toBe('1:36.201'); expect(telemetryCsv().trim().split('\r\n')).toHaveLength(731);
-});
-
-for (const prefix of ['', '/zh']) test(`Race studio reveals results, switches tables and inspects observed telemetry ${prefix || 'en'}`, async ({ page }) => {
-  let requests = 0; page.on('request', request => { if (request.url().includes('api.openf1.org')) requests++; });
-  await page.goto(prefix + '/formula-1#race-data-studio');
-  const studio = page.locator('.race-data-studio'); await expect(studio.locator('.race-data-table table')).not.toBeVisible(); await studio.locator(':scope > details > summary').click();
-  await expect(studio.locator('.race-data-table tbody tr')).toHaveCount(23);
-  await studio.locator('.race-data-tabs').first().getByRole('button').nth(1).click(); await expect(studio.locator('.race-data-table tbody tr')).toHaveCount(11);
-  await studio.locator('.race-data-tabs').first().getByRole('button').nth(2).click(); await expect(studio.locator('.race-data-table tbody tr')).toHaveCount(22);
-  const slider = studio.locator('input[type="range"]'); await slider.focus(); await slider.press('ArrowRight'); await expect(studio.locator('.telemetry-scrub output')).toHaveText('31.0 s');
-  await studio.locator('.race-data-tabs').last().getByRole('button').nth(3).click(); await expect(studio.locator('.telemetry-readout strong').first()).toContainText(prefix ? '挡' : 'gear');
-  await studio.locator('svg').click({ position:{x:200,y:80} }); await expect(studio.locator('.telemetry-scrub output')).not.toHaveText('31.0 s');
-  const download = page.waitForEvent('download'); await studio.locator('.race-data-source button').click(); expect((await download).suggestedFilename()).toBe('singapore-2026-lap-telemetry.csv'); expect(requests).toBe(0);
-});
-
-for (const prefix of ['', '/zh']) for (const theme of ['light','dark']) test(`New instruments reflow at small widths, text zoom and reduced motion ${prefix || 'en'} ${theme}`, async ({ page }) => {
-  await page.emulateMedia({ reducedMotion:'reduce' }); await page.addInitScript(value => localStorage.setItem('ronaldo-theme',value),theme);
-  for (const width of [360,390,768,1440]) {
-    await page.setViewportSize({width,height:1000});
-    for (const path of ['/gaming/fish-watch','/formula-1#race-data-studio']) {
-      await page.goto(prefix + path);
-      if (path.includes('formula')) await page.locator('.race-data-reveal > summary').click();
-      expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
-      await expect(page.locator('[data-scene-enhanced]')).toHaveCount(0);
+test("the downloaded chart is a PNG with the declared dimensions and plotted pixels", async ({ page }) => {
+  const lab = await open(page);
+  await lab.getByLabel("Chart type").selectOption("histogram");
+  const wait = page.waitForEvent("download");
+  await lab.getByRole("button", { name: "Export chart PNG" }).click();
+  const buffer = await bytes(await wait);
+  expect(buffer.subarray(0, 8)).toEqual(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+  expect([buffer.readUInt32BE(16), buffer.readUInt32BE(20)]).toEqual([1600, 900]);
+  const hasSeriesColour = await page.evaluate(async base64 => {
+    const image = new Image();
+    image.src = "data:image/png;base64," + base64;
+    await image.decode();
+    const canvas = document.createElement("canvas");
+    canvas.width = image.width;
+    canvas.height = image.height;
+    const context = canvas.getContext("2d")!;
+    context.drawImage(image, 0, 0);
+    const pixels = context.getImageData(140, 150, 1300, 630).data;
+    for (let i = 0; i < pixels.length; i += 4) {
+      if (pixels[i + 1] > 140 && pixels[i + 2] > 140 && pixels[i] < 145) return true;
     }
-  }
-  await page.setViewportSize({width:720,height:1000}); await page.addStyleTag({content:'html{font-size:200%}'}); expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+    return false;
+  }, buffer.toString("base64"));
+  expect(hasSeriesColour).toBe(true);
 });
+
+for (const [source, chartTitle, column] of [
+  ["/work/queue-studio", "Current queue experiment", "A_wait_s"],
+  ["/formula-1/stint-studio", "Current tyre strategy", "A_minus_B_s"],
+  ["/formula-1/race-vault", "Current race telemetry", "speed_kmh"],
+  ["/formula-1/circuit-workshop", "Custom reference name", "speed_kmh"],
+] as const) {
+  test(`transfers the current data from ${source}`, async ({ page }) => {
+    await page.goto(source);
+    if (source.endsWith("race-vault")) await page.getByLabel("Observed driver", { exact: true }).selectOption("1");
+    if (source.endsWith("circuit-workshop")) {
+      await page.getByLabel("Circuit name").fill(chartTitle);
+      await page.getByRole("button", { name: "Generate reference lap" }).click();
+    }
+    await page.getByRole("button", { name: "Open in Data Studio", exact: true }).click();
+    await page.waitForURL(url => url.pathname === path && url.searchParams.has("transfer"));
+    const lab = page.getByTestId("data-studio");
+    await expect(lab.getByRole("img", { name: chartTitle, exact: true })).toBeVisible();
+    await expect(lab.getByRole("combobox", { name: "Value column", exact: true }).locator("option:checked")).toHaveText(column);
+    if (source.endsWith("queue-studio")) await expect(lab.getByTestId("data-row-count")).toHaveText("60 of 60 records");
+    if (source.endsWith("race-vault")) await expect(lab.getByLabel("Filter value").locator("option:checked")).toHaveText("2");
+  });
+}
+
+for (const [prefix, width, theme] of [["", 1440, "dark"], ["/zh", 390, "light"], ["/zh", 320, "dark"]] as const) {
+  test(`${prefix || "en"} ${width}px ${theme} fits at 125% text`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.addInitScript(({ key, theme }) => localStorage.setItem(key, theme), { key: themeStorageKey, theme });
+    const errors: string[] = [];
+    page.on("pageerror", error => errors.push(error.message));
+    const lab = await open(page, prefix);
+    await page.addStyleTag({ content: "html { font-size:125% !important }" });
+    await lab.getByText(prefix ? "导入自己的表格" : "Import a table", { exact: true }).click();
+    const layout = await page.evaluate(() => ({
+      viewport: innerWidth,
+      document: document.documentElement.scrollWidth,
+      wide: [...document.querySelectorAll("main *")].filter(element =>
+        element.getBoundingClientRect().right > innerWidth + 1 && !element.closest("table"))
+        .slice(0, 8).map(element => element.tagName + "." + String(element.className)),
+    }));
+    expect(layout.document, JSON.stringify(layout)).toBeLessThanOrEqual(layout.viewport + 1);
+    const map = lab.getByTestId("data-plot");
+    await map.scrollIntoViewIfNeeded();
+    expect(await map.evaluate(canvas => (canvas as HTMLCanvasElement).getContext("2d")!.getImageData(0, 0, 1, 1).data[3])).toBe(255);
+    await page.screenshot({ path: `data-studio-${width}.png` });
+    expect(errors).toEqual([]);
+  });
+}
