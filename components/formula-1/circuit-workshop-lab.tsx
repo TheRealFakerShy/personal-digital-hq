@@ -1,4 +1,7 @@
 "use client";
+import { SendToDataStudio } from "@/components/data-studio-transfer";
+import { circuitReferenceCsv } from "@/lib/data-studio-transfer";
+
 
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { APEX_STEP, apexPosition, apexTime, noApexInput, type ApexInput } from "@/lib/apex-circuit";
@@ -375,6 +378,7 @@ export function CircuitWorkshopLab({ locale }: { locale: Locale }) {
             <input type="range" min="0" max={reference.lap.car.finish ?? reference.lap.time} step="any" value={preview}
               aria-label={zh ? "回看参考圈" : "Scrub reference lap"} onChange={event => setPreview(Number(event.target.value))} />
           </label> : null}
+          {reference ? <SendToDataStudio locale={locale} dataset={() => ({ source: "circuit", name, csv: circuitReferenceCsv(reference) })} /> : null}
         </div>
       </div>}
     </div>
