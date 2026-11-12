@@ -4,7 +4,7 @@ import { SiteShell } from "@/components/site-shell";
 
 export const metadata: Metadata = {
   title: "街区日照台",
-  description: "在六座城市比较街区步道的日照与阴影，调整日期、建筑高度和步行路线，并排查看加建前后的日影图。",
+  description: "在六座城市对照加建前后的日影图，比较三条步道，寻找满足遮阴或日照目标的出发时段。",
   alternates: {
     canonical: "/zh/life/shade-studio",
     languages: { en: "/life/shade-studio", "zh-CN": "/zh/life/shade-studio" },

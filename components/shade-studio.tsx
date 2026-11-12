@@ -4,11 +4,13 @@ import { useMemo, useState, useSyncExternalStore, type CSSProperties } from "rea
 import { saveBrowserFile } from "@/lib/browser-download";
 import { minuteText, validMeetDate } from "@/lib/cross-city-time";
 import {
-  courtFootprint, courtSize, readShadeState, shadeBlocks, shadeCities, shadeCsv, shadeDay,
-  shadePlans, shadeRoutes, shadeSearch, shadeStudies, shadeTimes, type ShadeState,
+  courtFootprint, courtSize, readShadeState, shadeBlocks, shadeCities, shadeCsv, shadeRouteDays, type shadeDay,
+  shadePlans, shadeRoutes, shadeStudies, shadeTimes, type ShadeState,
 } from "@/lib/shade-studio";
 import { siteUrl, type Locale } from "@/lib/site";
+import { readDeparture, shadePlanSearch } from "@/lib/shade-planner";
 import { useHydrated } from "@/lib/use-hydrated";
+import { ShadeDeparturePlanner } from "./shade-departure-planner";
 import s from "./shade-studio.module.css";
 
 const changeEvent = "ljl-shade-studio";
@@ -71,7 +73,9 @@ export function ShadeStudio({ locale }: { locale: Locale }) {
   const search = useSyncExternalStore(subscribe, browserSearch, staticSearch);
   const state = useMemo(() => readShadeState(search), [search]);
   const { city, date, minute, route, plan, height } = state;
-  const day = useMemo(() => shadeDay({ city, date, minute: 0, route, plan, height }), [city, date, route, plan, height]);
+  const departure = useMemo(() => readDeparture(search), [search]);
+  const days = useMemo(() => shadeRouteDays({ city, date, plan, height }), [city, date, plan, height]);
+  const day = days.find(item => item.route.id === route)!.day;
   const frame = day[shadeTimes.indexOf(minute)];
   const best = day.filter(row => row.daylight).reduce<(typeof day)[number] | null>((top, row) =>
     !top || row.b.shaded - row.a.shaded > top.b.shaded - top.a.shaded ? row : top, null);
@@ -79,9 +83,9 @@ export function ShadeStudio({ locale }: { locale: Locale }) {
   const [status, setStatus] = useState("");
   const [fallback, setFallback] = useState("");
 
-  function update(patch: Partial<ShadeState>) {
+  function update(patch: Partial<ShadeState>, pref = readDeparture(location.search)) {
     const next = { ...readShadeState(location.search), ...patch };
-    window.history.replaceState(null, "", location.pathname + shadeSearch(next) + location.hash);
+    window.history.replaceState(null, "", location.pathname + shadePlanSearch(next, pref) + location.hash);
     window.dispatchEvent(new Event(changeEvent));
     setStatus("");
     setFallback("");
@@ -89,7 +93,7 @@ export function ShadeStudio({ locale }: { locale: Locale }) {
 
   async function share() {
     const searchAtClick = location.search;
-    const url = `${siteUrl}${zh ? "/zh" : ""}/life/shade-studio${shadeSearch(state)}#shade-controls`;
+    const url = `${siteUrl}${zh ? "/zh" : ""}/life/shade-studio${shadePlanSearch(state, departure)}#shade-controls`;
     try {
       await navigator.clipboard.writeText(url);
       if (location.search === searchAtClick) {
@@ -140,7 +144,7 @@ export function ShadeStudio({ locale }: { locale: Locale }) {
     </section>
     <section className={s.results} aria-labelledby="shade-maps">
       <div className={s.resultHead}>
-        <h2 id="shade-maps">{zh ? "两张日影图" : "Compare the shadows"}</h2>
+        <h2 id="shade-maps" tabIndex={-1}>{zh ? "两张日影图" : "Compare the shadows"}</h2>
         <p>{zh ? "步道" : "Walk"} {frame.a.length.toFixed(1)} m · {zh ? "太阳高度" : "Sun altitude"} {frame.altitude.toFixed(1)}°</p>
       </div>
       <label className={s.slider}><span>{zh ? "当地时间" : "Local time"} <output>{minuteText(minute)}</output></span>
@@ -185,5 +189,11 @@ export function ShadeStudio({ locale }: { locale: Locale }) {
       {status && <p role="status">{status}</p>}
       {fallback && <label>{zh ? "方案链接" : "Study link"}<input readOnly value={fallback} onFocus={e => e.currentTarget.select()} /></label>}
     </section>
+    <ShadeDeparturePlanner locale={locale} ready={ready} days={days} state={state} pref={departure}
+      onChange={pref => update({}, pref)}
+      onInspect={(walk, time) => {
+        update({ route: walk, minute: time });
+        document.getElementById("shade-maps")?.focus();
+      }} />
   </div>;
 }

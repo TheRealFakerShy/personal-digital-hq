@@ -15,13 +15,16 @@ async function load(name, modules = {}) {
   return exports;
 }
 
-const {
-  blockShadow, routeShade, readShadeState, shadeSearch, shadeDay, shadeCsv, shadeDefault, shadeStudies,
-} = await load("shade-studio", {
-  "./city-observatory": await load("city-observatory"),
+const shared = {
   "./cross-city-time": await load("cross-city-time"),
   "./csv-row": await load("csv-row"),
+};
+const studio = await load("shade-studio", {
+  ...shared,
+  "./city-observatory": await load("city-observatory"),
 });
+const { blockShadow, routeShade, readShadeState, shadeSearch, shadeDay, shadeCsv, shadeDefault, shadeStudies, shadeRouteDays } = studio;
+const { defaultDeparture, readDeparture, shadePlanSearch, departureWindows } = await load("shade-planner", { ...shared, "./shade-studio": studio });
 
 const box = (a, b, y0 = 0, y1 = 4) => [[a, y0], [b, y0], [b, y1], [a, y1]];
 
@@ -65,4 +68,33 @@ test("share settings round-trip, a day has 57 local samples, and night shade is 
   const localFrame = shadeDay(ithaca).find(row => row.minute === 1080);
   assert.deepEqual({ altitude: localFrame.altitude, azimuth: localFrame.azimuth },
     require("suncalc").getPosition(new Date("2026-06-21T22:00:00Z"), 42.44, -76.50));
+});
+
+test("departure windows include the closing sample, reject twilight and choose the best minimum coverage", () => {
+  const day = [
+    [660, true, .72], [675, true, .9], [690, true, .1],
+    [705, true, .78], [720, true, .77], [735, true, .76], [750, false, 0],
+  ].map(([minute, daylight, share]) => ({ minute, daylight, a: { share }, b: { share: .95 } }));
+  const pref = { ...defaultDeparture, cover: 70 };
+  const a = departureWindows(day, "a", pref);
+  assert.equal(a.windows.length, 4);
+  assert.equal(a.windows[0].meets, false);
+  assert.equal(a.count, 1);
+  assert.deepEqual([a.best.start, a.best.end, a.best.lowest], [705, 735, .76]);
+  assert.equal(departureWindows(day, "b", pref).count, 4);
+  assert.equal(departureWindows(day, "b", { ...pref, light: "sun" }).count, 0);
+  assert.equal(departureWindows(day.filter(sample => sample.minute !== 720), "a", pref).count, 0);
+  assert.equal(departureWindows(day, "a", { ...pref, band: "evening" }).best, null);
+});
+
+test("all routes share the same solar frames and existing study URLs preserve their defaults", () => {
+  const all = shadeRouteDays(shadeDefault);
+  assert.equal(all.length, 3);
+  assert.deepEqual(all.find(item => item.route.id === shadeDefault.route).day, shadeDay(shadeDefault));
+  const departure = { light: "sun", cover: 75, flex: 60, band: "morning" };
+  const url = shadePlanSearch(shadeDefault, departure);
+  assert.deepEqual(readShadeState(url), shadeDefault);
+  assert.deepEqual(readDeparture(url), departure);
+  assert.deepEqual(readDeparture(shadeSearch(shadeDefault)), defaultDeparture);
+  assert.deepEqual(readDeparture("?light=night&cover=101&flex=1&hours=other"), defaultDeparture);
 });
