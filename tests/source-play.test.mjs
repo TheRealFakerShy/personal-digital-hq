@@ -16,6 +16,7 @@ test('The urban notebook exhibits three real source figures with intrinsic dimen
  for(const prefix of ['', '/zh']){
   const html=await readFile('out'+prefix+'/work/urban-systems.html','utf8');assert.ok(html.includes('id="greenway-gallery-title"'));assert.ok(html.includes('data-reading-section=""'));
   for(const [id,width,height] of figures){const src='/work/greenway/'+id+'.webp';assert.ok(html.includes('href="'+src+'"'));assert.match(html,new RegExp('<img(?=[^>]*src="'+src+'")[^>]*width="'+width+'"[^>]*height="'+height+'"'));assert.ok((await stat('out'+src)).size>10000);}
-  assert.equal((html.match(/class="greenway-drawers"[^]*?<footer/)?.[0].match(/<details/g)||[]).length,2);assert.doesNotMatch(html,/15zPs09gRhmnJ|docs\.google\.com/);assert.match(html,/模拟|simulated/);assert.match(html,/原图|original/);
+  const drawers=html.match(/<\/section><div class="greenway-drawers">([^]*?)<\/div><footer>/)?.[1];
+  assert.equal((drawers?.match(/<details\b/g)||[]).length,2);assert.doesNotMatch(html,/15zPs09gRhmnJ|docs\.google\.com/);assert.match(html,/模拟|simulated/);assert.match(html,/原图|original/);
  }
 });
