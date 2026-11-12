@@ -4,7 +4,7 @@ import { SiteShell } from "@/components/site-shell";
 
 export const metadata: Metadata = {
   title: "Shade Studio",
-  description: "Explore six cities with a side-by-side block and walking route. Compare canopy and tower shadows by date and local time.",
+  description: "Compare canopy and tower shadows in six cities, and find departure windows that meet your shade or sunlight target.",
   alternates: {
     canonical: "/life/shade-studio",
     languages: { en: "/life/shade-studio", "zh-CN": "/zh/life/shade-studio" },

@@ -50,8 +50,44 @@ test("the Chinese editorial cards link back to the chosen date, city and route",
   await expect(desk.getByRole("slider", { name: "当地时间" })).toHaveAttribute("aria-valuetext", "18:00");
 });
 
+test("departure recommendations link back to the map and export every candidate", async ({ page }) => {
+  await page.goto(path);
+  const desk = page.getByTestId("shade-studio");
+  const planner = page.getByRole("region", { name: "Plan a departure window" });
+  await expect(planner.getByTestId("departure-count-cross-a")).toHaveText("0 qualifying starts");
+  await expect(planner.getByTestId("departure-count-cross-b")).toHaveText("11 qualifying starts");
+  await planner.getByRole("button", { name: "View Across the court, plan B, 11:00 on map" }).click();
+  await expect(desk.getByRole("heading", { name: "Compare the shadows" })).toBeFocused();
+  await expect(desk.getByRole("slider", { name: "Local time" })).toHaveAttribute("aria-valuetext", "11:00");
+  const pending = page.waitForEvent("download");
+  await planner.getByRole("button", { name: "Export departure windows CSV" }).click();
+  const downloaded = await pending;
+  const csv = readDataTable(await readFile((await downloaded.path())!, "utf8")).table;
+  expect(csv?.rows).toHaveLength(66);
+  expect(csv?.rows.filter(row => row[4] === "cross" && row[5] === "B" && row.at(-1) === "yes")).toHaveLength(11);
+  await planner.getByRole("slider", { name: "Minimum coverage" }).press("End");
+  await expect(planner.getByTestId("departure-count-cross-b")).toHaveText("0 qualifying starts");
+});
+
+test("a departure study restores sun, threshold, time range and flexibility after reload", async ({ page }) => {
+  await page.goto("/zh" + path);
+  const study = page.locator("article").filter({ has: page.getByRole("heading", { name: "给冬天留一点太阳" }) }).last();
+  await study.getByRole("link", { name: "载入出发条件" }).click();
+  const planner = page.getByRole("region", { name: "步行出发规划" });
+  const sun = planner.getByRole("button", { name: "晒太阳" });
+  await expect(sun).toHaveAttribute("aria-pressed", "true");
+  await expect(planner.getByRole("slider", { name: "最低覆盖率" })).toHaveValue("75");
+  await expect(planner.getByRole("combobox", { name: "出发时间弹性" })).toHaveValue("45");
+  await expect(planner.getByTestId("departure-count-north-a")).toHaveText("10 个达标起点");
+  await expect(planner.getByTestId("departure-count-north-b")).toHaveText("0 个达标起点");
+  await planner.getByRole("combobox", { name: "搜索时段" }).selectOption("morning");
+  await page.reload();
+  await expect(planner.getByRole("combobox", { name: "搜索时段" })).toHaveValue("morning");
+  await expect(sun).toHaveAttribute("aria-pressed", "true");
+});
+
 for (const [locale, width, theme] of [["en", 320, "dark"], ["zh", 320, "light"], ["en", 1440, "dark"]] as const) {
-  test(locale + " shade maps fit at " + width + "px with enlarged text", async ({ page }) => {
+  test(locale + " shade maps and planner fit at " + width + "px with enlarged text", async ({ page }, info) => {
     await page.setViewportSize({ width, height: 940 });
     await page.emulateMedia({ colorScheme: theme });
     await page.goto((locale === "zh" ? "/zh" : "") + path);
@@ -59,5 +95,7 @@ for (const [locale, width, theme] of [["en", 320, "dark"], ["zh", 320, "light"],
     const desk = page.getByTestId("shade-studio");
     await expect(desk.getByRole("slider", { name: locale === "zh" ? "当地时间" : "Local time" })).toBeEnabled();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 1);
+    await desk.getByRole("heading", { name: locale === "zh" ? "步行出发规划" : "Plan a departure window" }).scrollIntoViewIfNeeded();
+    await page.screenshot({ path: info.outputPath("planner.png") });
   });
 }

@@ -63,7 +63,7 @@ export function shadeSearch(state: ShadeState) {
   });
 }
 
-export function shadeBlocks(state: ShadeState) {
+export function shadeBlocks(state: Pick<ShadeState, "plan" | "height">) {
   const addition: Record<ShadeState["plan"], Omit<Block, "h">> = {
     arcade: { x: 41, y: 38, w: 35, d: 17, roof: true },
     tower: { x: 47, y: 66, w: 29, d: 16 },
@@ -148,9 +148,8 @@ export function routeShade(path: readonly Point[], polygons: readonly Point[][])
   return { length, shaded, share: length ? shaded / length : 0, segments };
 }
 
-export function shadeDay(state: ShadeState) {
+function shadowFrames(state: Pick<ShadeState, "city" | "date" | "plan" | "height">) {
   const city = shadeCities.find(item => item.id === state.city)!;
-  const route = shadeRoutes.find(item => item.id === state.route)!;
   const blocks = shadeBlocks(state);
   const midnight = Date.parse(state.date + "T00:00:00Z");
   return shadeTimes.map(minute => {
@@ -158,12 +157,28 @@ export function shadeDay(state: ShadeState) {
     const guess = wall - localParts(wall, city.timeZone).offset * 60000;
     const utc = wall - localParts(guess, city.timeZone).offset * 60000;
     const sun = getPosition(new Date(utc), city.latitude, city.longitude);
-    function evaluate(key: "a" | "b") {
-      const polygons = blocks[key].map(block => blockShadow(block, sun.altitude, sun.azimuth)).filter(shape => shape.length > 0);
-      return { polygons, ...routeShade(route.points, polygons) };
-    }
-    return { minute, ...sun, daylight: sun.altitude > 0, a: evaluate("a"), b: evaluate("b") };
+    const project = (key: "a" | "b") =>
+      blocks[key].map(block => blockShadow(block, sun.altitude, sun.azimuth)).filter(shape => shape.length > 0);
+    return { minute, ...sun, daylight: sun.altitude > 0, a: project("a"), b: project("b") };
   });
+}
+
+function measureWalk(frames: ReturnType<typeof shadowFrames>, path: readonly Point[]) {
+  return frames.map(({ a, b, ...sun }) => ({
+    ...sun,
+    a: { polygons: a, ...routeShade(path, a) },
+    b: { polygons: b, ...routeShade(path, b) },
+  }));
+}
+
+export function shadeDay(state: ShadeState) {
+  const route = shadeRoutes.find(item => item.id === state.route)!;
+  return measureWalk(shadowFrames(state), route.points);
+}
+
+export function shadeRouteDays(state: Pick<ShadeState, "city" | "date" | "plan" | "height">) {
+  const frames = shadowFrames(state);
+  return shadeRoutes.map(route => ({ route, day: measureWalk(frames, route.points) }));
 }
 
 export function shadeCsv(state: ShadeState, day: ReturnType<typeof shadeDay>) {
