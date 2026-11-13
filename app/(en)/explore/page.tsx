@@ -1,3 +1,4 @@
+import { LearningAtlasEntry } from "@/components/learning-atlas-case";
 import { ExplorationStudio } from "@/components/exploration-studio";
 import { TimeRoute } from "@/components/time-route";
 import { ThresholdMap } from "@/components/threshold-map";
@@ -12,4 +13,4 @@ import { ArticleAtlas } from "@/components/article-atlas";
 import { SiteShell } from "@/components/site-shell";
 
 export const metadata: Metadata = { title: "Explore · The Signal Atlas", description: "Explore Ronaldo Li’s cases through connected concepts, an original-work exhibition, guided cross-pillar routes, exportable workbooks and a local reading list.", alternates: { canonical: "/explore", languages: { en: "/explore", "zh-CN": "/zh/explore" } } };
-export default function Page() { return <SiteShell locale="en" alternateHref="/zh/explore"><ArticleAtlas locale="en" /><ExplorationStudio locale="en">{{"time-route": <TimeRoute locale="en" />, "decision-replay": <DecisionReplay locale="en" />, "threshold-map": <ThresholdMap locale="en" />, "cross-lens": <CrossLens locale="en" />}}</ExplorationStudio><div className="exhibition-directory-entry"><ExhibitionEntry locale="en"/></div><div className="exhibition-directory-entry"><DataStudioEntry locale="en" /></div><div className="exhibition-directory-entry"><FieldArchiveEntry locale="en" /></div><ContentDirectory locale="en" /></SiteShell>; }
+export default function Page() { return <SiteShell locale="en" alternateHref="/zh/explore"><ArticleAtlas locale="en" /><ExplorationStudio locale="en">{{"time-route": <TimeRoute locale="en" />, "decision-replay": <DecisionReplay locale="en" />, "threshold-map": <ThresholdMap locale="en" />, "cross-lens": <CrossLens locale="en" />}}</ExplorationStudio><div className="exhibition-directory-entry"><ExhibitionEntry locale="en"/></div><div className="exhibition-directory-entry"><DataStudioEntry locale="en" /></div><div className="exhibition-directory-entry"><FieldArchiveEntry locale="en" /></div><div className="exhibition-directory-entry"><LearningAtlasEntry locale="en" /></div><ContentDirectory locale="en" /></SiteShell>; }
