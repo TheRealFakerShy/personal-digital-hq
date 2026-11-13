@@ -1,5 +1,6 @@
 "use client";
 
+import { preserveRouteSearch } from "@/lib/route-builder";
 import { useMemo, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { saveBrowserFile } from "@/lib/browser-download";
 import { minuteText, validMeetDate } from "@/lib/cross-city-time";
@@ -85,7 +86,7 @@ export function ShadeStudio({ locale }: { locale: Locale }) {
 
   function update(patch: Partial<ShadeState>, pref = readDeparture(location.search)) {
     const next = { ...readShadeState(location.search), ...patch };
-    window.history.replaceState(null, "", location.pathname + shadePlanSearch(next, pref) + location.hash);
+    window.history.replaceState(null, "", location.pathname + preserveRouteSearch(shadePlanSearch(next, pref), location.search) + location.hash);
     window.dispatchEvent(new Event(changeEvent));
     setStatus("");
     setFallback("");

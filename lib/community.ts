@@ -4,6 +4,7 @@ import { publishedContent } from "@/lib/published-content";
 export const discussionPaths = [...new Set([
   "/explore/field-archive",
   "/explore/learning-atlas",
+  "/explore/route-builder",
   "/explore/data-studio",
   "/life/shade-studio",
   "/gaming/fishing-window-lab",

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSyncExternalStore, type MouseEvent } from "react";
 import { learningSelection, learningLenses, learningStops } from "@/lib/learning-atlas";
+import { preserveRouteSearch } from "@/lib/route-builder";
 import type { Locale } from "@/lib/site";
 import styles from "./learning-atlas.module.css";
 
@@ -31,7 +32,7 @@ export function LearningAtlas({ locale }: { locale: Locale }) {
     if (lens) params.set("lens", lens);
     if (place) params.set("city", place);
     const query = params.toString();
-    return prefix + "/explore/learning-atlas" + (query ? "?" + query : "");
+    return prefix + "/explore/learning-atlas" + preserveRouteSearch(query ? "?" + query : "", search);
   }
 
   function select(event: MouseEvent<HTMLAnchorElement>) {

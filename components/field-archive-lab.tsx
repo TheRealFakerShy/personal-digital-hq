@@ -9,6 +9,7 @@ import {
   filterArchive, readArchiveView, toggleArchiveCompare, type ArchiveRecord, type ArchiveView,
 } from "@/lib/field-archive";
 import { useReadingList } from "@/lib/reading-list";
+import { preserveRouteSearch } from "@/lib/route-builder";
 import { siteUrl, type Locale } from "@/lib/site";
 import { useHydrated } from "@/lib/use-hydrated";
 import s from "./field-archive.module.css";
@@ -34,7 +35,9 @@ export function ArchivePairLink({ href, children }: { href: string; children: Re
   return <Link href={href} onClick={event => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    window.history.pushState(null, "", href);
+    const url = new URL(href, location.href);
+    url.search = preserveRouteSearch(url.search, location.search);
+    window.history.pushState(null, "", url);
     window.dispatchEvent(new Event(changed));
     requestAnimationFrame(focusComparison);
   }}>{children}</Link>;
@@ -70,7 +73,7 @@ export function FieldArchiveLab({ locale, records, comparisons }: {
 
   function change(patch: Partial<ArchiveView>) {
     const next = { ...readArchiveView(location.search, records), ...patch };
-    const url = location.pathname + archiveSearch(next) + location.hash;
+    const url = location.pathname + preserveRouteSearch(archiveSearch(next), location.search) + location.hash;
     window.history.replaceState(null, "", url);
     window.dispatchEvent(new Event(changed));
     setMessage("");

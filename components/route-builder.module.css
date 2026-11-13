@@ -1,0 +1,74 @@
+.hero {
+  background: linear-gradient(115deg, #211d32 10%, #303053 65%, #4f3851);
+  border-block-end: .26rem solid #dfaa86;
+  color: #fbf5ee;
+  padding: clamp(2rem, 6vw, 5rem) clamp(1rem, 5vw, 5rem);
+}
+.hero > div, .editor { max-width: 81rem; margin-inline: auto; }
+.hero h1 { margin: .8rem 0; font-size: clamp(2.8rem, 7vw, 6.5rem); line-height: 1.05; letter-spacing: -.04em; }
+.hero p { max-width: 46rem; line-height: 1.65; }
+.hero a { color: #ffd3b4; text-underline-offset: .22em; }
+.hero nav, .actions { display: flex; flex-wrap: wrap; gap: .45rem .85rem; }
+.editor {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: .8rem;
+  padding: clamp(1rem, 4vw, 3.2rem);
+}
+.editor, .editor h2[id] { scroll-margin-top: clamp(9rem, 54vw, 13.5rem); }
+.catalogue, .sequence { padding: clamp(.75rem, 2.4vw, 1.4rem); border: 1px solid color-mix(in srgb, currentColor 30%, transparent); min-width: 0; }
+.catalogue { background: color-mix(in srgb, currentColor 4%, transparent); }
+.sequence { color: #faf3e7; background: #262538; border-color: #62617b; }
+.sequence a { color: #f8cbab; }
+.editor h2 { margin: 0 0 .65rem; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.18; }
+.sequence header { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
+.sequence header span { font-variant-numeric: tabular-nums; color: #e7c0ad; }
+.fields { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: .55rem; }
+.editor label { display: grid; gap: .3rem; font-size: .84rem; }
+.editor :is(button, select, input) {
+  font: inherit; font-size: .85rem; color: inherit; background: transparent;
+  border: 1px solid color-mix(in srgb, currentColor 46%, transparent);
+  border-radius: .3rem; padding: .45rem .6rem; min-height: 2.55rem; min-width: 0; max-width: 100%;
+}
+.editor select { background: Canvas; color: CanvasText; }
+.editor button { cursor: pointer; }
+.editor button:disabled { opacity: .6; cursor: default; }
+.editor button:hover:enabled { background: color-mix(in srgb, currentColor 10%, transparent); }
+.editor :is(a, button, input, select, h2):focus-visible { outline: 3px solid #b08059; outline-offset: 3px; }
+.results { list-style: none; padding: 0; margin: .75rem 0; }
+.results li {
+  display: flex; align-items: center; justify-content: space-between; gap: .65rem;
+  border-block-start: 1px solid color-mix(in srgb, currentColor 24%, transparent); padding-block: .55rem;
+}
+.results li span { display: block; font-size: .72rem; }
+.results li strong { font-size: .88rem; }
+.stops { list-style: none; margin: .25rem 0 .75rem; padding: 0; counter-reset: stop; }
+.stops li {
+  counter-increment: stop; display: grid; grid-template-columns: auto minmax(0, 1fr);
+  gap: .35rem .6rem; padding: .65rem .1rem; border-block-start: 1px solid #615d75;
+}
+.stops li::before { content: counter(stop, decimal-leading-zero); font-weight: 700; color: #edb897; }
+.stops li > .actions { grid-column: 2; }
+.stops a { font-weight: 650; }
+.stops p { margin: .3rem 0; font-size: .85rem; line-height: 1.55; }
+.stops .actions { gap: .35rem; }
+.presets { grid-column: 1 / -1; padding-block: 1.6rem; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; }
+.cards article, .entry { border: 1px solid color-mix(in srgb, currentColor 26%, transparent); padding: .8rem 1rem; }
+.cards article { display: flex; flex-direction: column; align-items: start; }
+.cards h3, .entry h2 { margin: .25rem 0; }
+.cards p, .entry p { line-height: 1.6; margin: .4rem 0; }
+.cards ol { padding-inline-start: 1.2rem; margin: .4rem 0 .8rem; font-size: .87rem; }
+.cards li { margin-block: .3rem; }
+.cards button { margin-block-start: auto; }
+.entry { margin-block: 1rem; }
+.continuity { margin: .6rem auto; max-width: 76rem; padding: .5rem .85rem; border-block: 1px solid color-mix(in srgb, currentColor 28%, transparent); }
+.continuity p { margin: .2rem 0; font-size: .86rem; }
+.continuity nav { display: flex; flex-wrap: wrap; gap: .35rem .9rem; font-size: .85rem; }
+@media (max-width: 760px) {
+  .editor { grid-template-columns: minmax(0, 1fr); }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 470px) {
+  .fields, .cards { grid-template-columns: minmax(0, 1fr); }
+}
