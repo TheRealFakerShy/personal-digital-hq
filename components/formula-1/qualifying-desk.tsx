@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { saveBrowserFile } from "@/lib/browser-download";
+import { weekendPath } from "@/lib/race-weekend-sim";
 import {
   bestRelease, lastRelease, prepDuration, prepModes, qualifyingCsv, qualifyingLap, qualifyingScenarios,
   qualifyingSearch, readQualifyingPlan, releaseOptions, rivalLap, type QualifyingScenario, type ReleasePlan,
@@ -152,6 +153,9 @@ export function QualifyingDesk({ locale }: { locale: Locale }) {
           </dl>
           {sector.yellow && <p className={s.flag}>{zh ? "黄旗覆盖本段" : "Yellow overlaps sector"}</p>}
         </div>)}</div>
+        <p><a className={s.raceLink} href={(zh ? "/zh" : "") + weekendPath + qualifyingSearch(scenario, plan) + "#weekend-console"}>
+          {zh ? `从 P${lap.position ?? 4} 开始正赛` : `Start the race from P${lap.position ?? 4}`} ↗
+        </a></p>
       </div>
     </section>
 
