@@ -5,6 +5,7 @@ export const discussionPaths = [...new Set([
   "/explore/field-archive",
   "/explore/learning-atlas",
   "/explore/route-builder",
+  "/explore/experiment-cards",
   "/explore/data-studio",
   "/life/shade-studio",
   "/gaming/fishing-window-lab",
