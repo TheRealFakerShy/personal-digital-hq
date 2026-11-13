@@ -1,0 +1,31 @@
+.hero { padding: clamp(2rem, 7vw, 5.4rem) clamp(1rem, 5vw, 4rem); color: #fff9ec; background: radial-gradient(ellipse at 83% 0%, #46592e, transparent 68%), #182d27; border-bottom: .24rem solid #dfbd78; }
+.hero > div, .deck { max-width: 80rem; margin-inline: auto; }
+.hero h1 { margin: .9rem 0; font-size: clamp(2.5rem, 7vw, 6rem); letter-spacing: -.04em; line-height: 1.08; }
+.hero p { max-width: 43rem; line-height: 1.65; }
+.hero a { color: #ffdc97; }
+.deck { padding: clamp(1rem, 4vw, 3.5rem); scroll-margin-top: clamp(9rem, 54vw, 13.5rem); }
+.toolbar, .filters, .score { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; }
+.toolbar { justify-content: space-between; margin-bottom: 1rem; }
+.score p { margin: 0; font-size: .87rem; font-variant-numeric: tabular-nums; }
+.deck button { min-height: 2.65rem; padding: .45rem .65rem; font: inherit; font-size: .88rem; text-align: start; color: inherit; background: transparent; border: 1px solid color-mix(in srgb, currentColor 38%, transparent); border-radius: .3rem; cursor: pointer; }
+.deck button:hover:enabled { background: color-mix(in srgb, currentColor 9%, transparent); }
+.deck button:focus-visible, .card a:focus-visible { outline: 3px solid #ad8957; outline-offset: 3px; }
+.deck button:disabled, .card button[aria-disabled="true"] { cursor: default; }
+.filters button[aria-pressed="true"] { background: #295b47; color: #fff8e6; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+.card, .entry { padding: clamp(.75rem, 2.4vw, 1.35rem); border: 1px solid color-mix(in srgb, currentColor 26%, transparent); }
+.card { min-width: 0; display: flex; flex-direction: column; border-top: .23rem solid #679b7c; background: color-mix(in srgb, currentColor 4%, transparent); }
+.card[data-theme="race"] { border-top-color: #cd7858; }
+.card[data-theme="chance"] { border-top-color: #668baa; }
+.card[data-theme="work"] { border-top-color: #a981b0; }
+.card header span { font-size: .8rem; font-weight: 650; }
+.card h2, .entry h2 { margin: .35rem 0; line-height: 1.18; }
+.card p, .entry p { line-height: 1.6; }
+.card fieldset { display: grid; gap: .4rem; min-width: 0; margin: 0 0 .8rem; padding: 0; border: 0; }
+.card button[data-result="correct"] { background: #225943; color: #fff; border-color: #6db498; }
+.card button[data-result="incorrect"] { background: #743c36; color: #fff; border-color: #c2857e; }
+.answer { padding: .65rem .75rem; margin-bottom: .7rem; border-inline-start: 2px solid #679b7c; }
+.answer p { margin: .25rem 0 0; font-size: .9rem; }
+.card a { align-self: start; margin-top: auto; }
+.entry { margin-block: 1.2rem; }
+@media (max-width: 670px) { .cards { grid-template-columns: minmax(0, 1fr); } }
