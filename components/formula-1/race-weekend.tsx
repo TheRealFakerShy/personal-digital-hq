@@ -1,5 +1,6 @@
 "use client";
 
+import { preserveRouteSearch } from "@/lib/route-builder";
 import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { saveBrowserFile } from "@/lib/browser-download";
@@ -57,7 +58,7 @@ export function RaceWeekend({ locale }: { locale: Locale }) {
   }, [active, current]);
 
   function replace(nextWeekend: Weekend) {
-    window.history.replaceState(null, "", location.pathname + weekendSearch(nextWeekend) + location.hash);
+    window.history.replaceState(null, "", location.pathname + preserveRouteSearch(weekendSearch(nextWeekend), location.search) + location.hash);
     window.dispatchEvent(new Event(changed));
     setInspect(null);
     setPlaying(false);

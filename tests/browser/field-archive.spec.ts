@@ -20,6 +20,7 @@ test("year, type and topic filters combine with bilingual multiword search", asy
   await lab.getByRole("combobox", { name: "Period", exact: true }).selectOption("2023");
   await expect(lab.getByTestId("archive-count")).toHaveText("2 records");
   await lab.getByRole("combobox", { name: "Topic", exact: true }).selectOption("places");
+  await expect(page).toHaveURL(/(?:\?|&)topic=places(?:&|$)/);
   await expect(lab.getByTestId("archive-count")).toHaveText("1 record");
   await expect(lab.getByTestId("archive-record-project-greenway")).toBeVisible();
   await search.fill("康奈尔 绿道");

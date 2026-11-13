@@ -1,5 +1,6 @@
 "use client";
 
+import { preserveRouteSearch } from "@/lib/route-builder";
 import { useEffect, useMemo, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { saveBrowserFile } from "@/lib/browser-download";
 import { weekendPath } from "@/lib/race-weekend-sim";
@@ -10,6 +11,21 @@ import {
 import { siteUrl, type Locale } from "@/lib/site";
 import { useHydrated } from "@/lib/use-hydrated";
 import s from "./qualifying-desk.module.css";
+
+function raceStartSearch(scenario: QualifyingScenario, plan: ReleasePlan, search: string) {
+  const qualifying = qualifyingSearch(scenario, plan);
+  const params = new URLSearchParams(search);
+  const route = params.get("customRoute");
+  const stop = params.get("routeStop");
+  if (!route || route.length > 1024 || stop === null || !/^[0-6]$/.test(stop)) return qualifying;
+  const index = Number(stop);
+  const ids = route.split(",");
+  if (ids[index] !== "qualifying-desk" || ids[index + 1] !== "race-weekend") return qualifying;
+  const next = new URLSearchParams(qualifying);
+  next.set("customRoute", route);
+  next.set("routeStop", String(index + 1));
+  return "?" + next;
+}
 
 const changeEvent = "ljl-qualifying-plan";
 function subscribe(notify: () => void) {
@@ -66,7 +82,7 @@ export function QualifyingDesk({ locale }: { locale: Locale }) {
   ].sort((a, b) => a.time - b.time);
 
   function update(nextScenario: QualifyingScenario, next: ReleasePlan) {
-    window.history.replaceState(null, "", location.pathname + qualifyingSearch(nextScenario, next) + location.hash);
+    window.history.replaceState(null, "", location.pathname + preserveRouteSearch(qualifyingSearch(nextScenario, next), location.search) + location.hash);
     window.dispatchEvent(new Event(changeEvent));
     setCursor(0);
     setPlaying(false);
@@ -153,7 +169,7 @@ export function QualifyingDesk({ locale }: { locale: Locale }) {
           </dl>
           {sector.yellow && <p className={s.flag}>{zh ? "黄旗覆盖本段" : "Yellow overlaps sector"}</p>}
         </div>)}</div>
-        <p><a className={s.raceLink} href={(zh ? "/zh" : "") + weekendPath + qualifyingSearch(scenario, plan) + "#weekend-console"}>
+        <p><a className={s.raceLink} href={(zh ? "/zh" : "") + weekendPath + raceStartSearch(scenario, plan, search) + "#weekend-console"}>
           {zh ? `从 P${lap.position ?? 4} 开始正赛` : `Start the race from P${lap.position ?? 4}`} ↗
         </a></p>
       </div>

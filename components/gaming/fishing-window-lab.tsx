@@ -1,5 +1,6 @@
 "use client";
 
+import { preserveRouteSearch } from "@/lib/route-builder";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { SendToDataStudio } from "@/components/data-studio-transfer";
 import { saveBrowserFile } from "@/lib/browser-download";
@@ -65,7 +66,7 @@ export function FishingWindowLab({ locale }: { locale: Locale }) {
 
   function change(patch: Partial<WindowExperiment>) {
     const next = { ...readWindowExperiment(location.search), ...patch };
-    window.history.replaceState(null, "", location.pathname + windowExperimentSearch(next) + location.hash);
+    window.history.replaceState(null, "", location.pathname + preserveRouteSearch(windowExperimentSearch(next), location.search) + location.hash);
     window.dispatchEvent(new Event(changed));
     setAction(1);
     setStatus("");
