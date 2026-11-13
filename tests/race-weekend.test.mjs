@@ -18,8 +18,32 @@ async function load(name) {
 await load("csv-row");
 const { qualifyingLap } = await load("qualifying-desk");
 const { defaultWeekend, readWeekend, raceTrace, weekendCsv, weekendSearch, weekendRaces } = await load("race-weekend-sim");
+const { readStrategyReview, stopAlternatives, strategyReviewCsv } = await load("race-strategy-review");
 const manage = { pace: "manage", pit: null };
 const wet = { pace: "manage", pit: "wet" };
+
+test("pit comparisons retain the grid, tyres and pace and only change the stop", () => {
+  const state = { ...defaultWeekend("metro"), tyre: "soft", calls: [{ pace: "attack", pit: null }, manage, wet, { pace: "save", pit: null }] };
+  const { plan, comparison } = readStrategyReview(weekendSearch(state) + "&comparison=10-wet");
+  assert.deepEqual(plan, state);
+  assert.equal(comparison, "10-wet");
+  const options = stopAlternatives(plan);
+  assert.equal(new Set(options.map(item => item.id)).size, 10);
+  for (const [index, item] of options.entries()) {
+    assert.equal(item.candidate.grid, state.grid);
+    assert.equal(item.candidate.tyre, state.tyre);
+    assert.deepEqual(item.candidate.calls.map(call => call.pace), state.calls.map(call => call.pace));
+    assert.deepEqual(item.rows.filter(row => row.pit).map(row => row.lap), item.lap ? [item.lap] : []);
+    assert.ok(index === 0 || item.time >= options[index - 1].time);
+  }
+  const original = raceTrace(plan);
+  assert.deepEqual(options.find(item => item.id === "7-wet").rows, original);
+  const late = options.find(item => item.id === comparison);
+  assert.ok(late.time > options.find(item => item.id === "7-wet").time);
+  const csv = strategyReviewCsv(plan, original, late.rows).split("\r\n");
+  assert.equal(csv.length, 13);
+  assert.deepEqual(csv[7].split(",").slice(6, 10), ['"wet"', '"soft"', '"wet"', '""']);
+});
 
 test("the grid follows qualifying and race shares preserve every decision", () => {
   for (const race of weekendRaces) {
