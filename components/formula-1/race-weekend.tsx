@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { saveBrowserFile } from "@/lib/browser-download";
 import { qualifyingSearch } from "@/lib/qualifying-desk";
+import { reviewPath } from "@/lib/race-strategy-review";
 import {
   defaultWeekend, paces, raceCondition, raceTrace, readWeekend, stintLaps, stints, tyres,
   weekendCsv, weekendPath, weekendRaces, weekendSearch, type Pace, type Tyre, type Weekend,
@@ -177,6 +178,7 @@ export function RaceWeekend({ locale }: { locale: Locale }) {
         <p>{zh ? "累计用时差（你的策略 − 参考）" : "Elapsed delta (your strategy − reference)"} <strong>{(player.time - reference.cars[reference.position - 1].time).toFixed(2)} s</strong></p>
       </> : <p>{zh ? "选好起步轮胎和节奏，发车后可逐圈检查四辆车的位置和差距。" : "Choose a starting tyre and pace to see four cars race, then inspect their positions and gaps lap by lap."}</p>}
       <div className={s.actions}>
+        {finished && <Link href={prefix + reviewPath + preserveRouteSearch(weekendSearch(weekend), search) + "#strategy-desk"}>{zh ? "对照进站策略" : "Compare pit strategies"} ↗</Link>}
         <button type="button" disabled={!ready} onClick={share}>{zh ? "复制比赛链接" : "Copy race link"}</button>
         <button type="button" disabled={!ready || !rows.length} onClick={() => {
           try {

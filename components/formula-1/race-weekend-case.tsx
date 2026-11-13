@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { reviewPath } from "@/lib/race-strategy-review";
 import { defaultWeekend, weekendPath, weekendRaces, weekendSearch } from "@/lib/race-weekend-sim";
 import type { Locale } from "@/lib/site";
 import { RaceWeekend } from "./race-weekend";
@@ -39,6 +40,7 @@ export function RaceWeekendCase({ locale }: { locale: Locale }) {
         <nav className={s.links} aria-label={zh ? "比赛周末导航" : "Race weekend navigation"}>
           <a href="#weekend-console">{zh ? "前往维修墙" : "Go to the pit wall"} ↓</a>
           <a href="#weekend-briefs">{zh ? "五份赛前简报" : "Five race briefings"} ↓</a>
+          <Link href={prefix + reviewPath}>{zh ? "进站策略对照" : "Pit Strategy Review"} ↗</Link>
         </nav>
       </div>
     </header>
