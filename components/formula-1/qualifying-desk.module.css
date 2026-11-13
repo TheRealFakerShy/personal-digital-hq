@@ -56,6 +56,7 @@
 .result { background: linear-gradient(140deg, #233039, #171c21 75%); }
 .resultHeader { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .65rem; }
 .resultHeader p { margin: 0; font-size: .86rem; color: var(--muted); }
+.raceLink { color: var(--amber); text-underline-offset: .2em; }
 .resultHeader strong { display: block; color: #fff8ed; font-size: clamp(2rem, 6vw, 4.5rem); line-height: 1.16; letter-spacing: -.04em; }
 .resultHeader > span { color: var(--signal); border: 1px solid var(--signal); border-radius: .25rem; padding: .35rem .65rem; font-size: .92rem; }
 .clocks { display: flex; flex-wrap: wrap; gap: .6rem 1.3rem; margin: .8rem 0 1.15rem; }
