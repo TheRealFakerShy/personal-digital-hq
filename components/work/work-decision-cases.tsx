@@ -6,6 +6,7 @@ import { saveBrowserFile } from "@/lib/browser-download";
 import { decisionCases, decisionCasesPath, decisionSource } from "@/lib/work-decision-cases";
 import type { Locale } from "@/lib/site";
 import { useHydrated } from "@/lib/use-hydrated";
+import { WorkDecisionLab } from "./work-decision-labs";
 import s from "./work-decision-cases.module.css";
 
 const storageKey = "ljl-work-decisions-v1";
@@ -53,7 +54,7 @@ export function WorkDecisionCases({ locale }: { locale: Locale }) {
       <div className={s.wrap}>
         <Link href={prefix + "/work"}>← {zh ? "项目与工作" : "Work"}</Link>
         <h1>{zh ? "项目决策演练" : "Project Decisions"}</h1>
-        <p>{zh ? "八个取自项目的模拟现场。先做决定，再看每个选项会漏掉什么，最后回到原案例核对。" : "Eight scenarios drawn from project work. Make the call, see what each choice leaves unresolved, then follow the case materials."}</p>
+        <p>{zh ? "八个取自项目的模拟现场。做完选择，再动手拆销量、测审批规则、查单车缺口和项目进度。" : "Eight scenarios drawn from project work. Make a call, then break down sales, test approval rules, and inspect bike shortages and project progress."}</p>
         <a href={nextHref}>{completed.length ? (next ? (zh ? "继续下一题" : "Continue") : (zh ? "回看八条检查方法" : "Review the takeaways")) : (zh ? "开始演练" : "Start a case")} ↓</a>
       </div>
     </header>
@@ -88,6 +89,7 @@ export function WorkDecisionCases({ locale }: { locale: Locale }) {
                 <p className={s.takeaway}>{item.takeaway[locale]}</p>
               </>}
             </div>
+            <WorkDecisionLab id={item.id} locale={locale} ready={ready} />
             {source && <footer>
               <span>{source[locale].context}</span>
               <Link href={prefix + source.steps[1].path}>{source.steps[1][locale][0]} ↗</Link>
@@ -121,7 +123,7 @@ export function WorkDecisionCases({ locale }: { locale: Locale }) {
 export function WorkDecisionCasesEntry({ locale }: { locale: Locale }) {
   return <section className={s.entry}>
     <h2>{locale === "zh" ? "项目决策演练" : "Project Decisions"}</h2>
-    <p>{locale === "zh" ? "从门店看板、审批边界到单车调度和谈判，八次选择，八份复盘。" : "Eight decisions across dashboards, business rules, bike relocation, negotiation and more."}</p>
+    <p>{locale === "zh" ? "八个项目情境，四个可调的验证实验。从门店看板与审批规则，到单车调度和项目预算。" : "Eight project decisions and four interactive labs across sales, approval rules, bike relocation and project budgets."}</p>
     <Link href={(locale === "zh" ? "/zh" : "") + decisionCasesPath}>{locale === "zh" ? "打开演练" : "Open the cases"} ↗</Link>
   </section>;
 }
