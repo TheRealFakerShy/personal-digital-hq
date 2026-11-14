@@ -4,6 +4,30 @@ import { expect, test } from "./fixtures";
 
 const path = "/formula-1/race-weekend";
 
+test("a mid-race forecast selects one pit call and leaves future windows playable", async ({ page }) => {
+  await page.goto(path);
+  await page.getByRole("link", { name: /Take over on lap 7 · Rain from lap 7/ }).click();
+  const desk = page.getByTestId("race-weekend");
+  await expect(desk.getByTestId("weekend-progress")).toContainText("6/12");
+  await desk.getByText("Forecast the next pit call", { exact: true }).click();
+  const forecast = desk.getByTestId("pit-forecast");
+  await expect(forecast).toContainText("16 plans");
+  await expect(forecast.getByRole("listitem")).toHaveCount(4);
+  const wet = forecast.getByRole("button", { name: "Select next call · Pit now · Wet" });
+  await wet.click();
+  await expect(wet).toHaveAttribute("aria-pressed", "true");
+  await expect(desk.getByTestId("weekend-progress")).toContainText("6/12");
+  await expect(desk.getByRole("combobox", { name: "Pit at the start of this stint" })).toHaveValue("wet");
+  await desk.getByRole("button", { name: "Run the next three laps" }).click();
+  await expect(desk.getByTestId("weekend-progress")).toContainText("9/12");
+  await expect(desk.getByTestId("weekend-tyre")).toContainText("Wet");
+  await expect(forecast).toContainText("4 plans");
+  await expect(desk.getByRole("combobox", { name: "Pit at the start of this stint" })).toHaveValue("");
+  await desk.getByRole("button", { name: "Run the next three laps" }).click();
+  await expect(desk.getByTestId("weekend-progress")).toContainText("12/12");
+  await expect(forecast).toHaveCount(0);
+});
+
 test("the qualifying result carries into a full race and the lap data downloads", async ({ page }) => {
   await page.goto("/formula-1/qualifying-desk?circuit=metro&release=0&prep=push");
   const launch = page.getByRole("link", { name: /Start the race from P\d/ });
@@ -51,3 +75,14 @@ for (const [locale, width, colorScheme] of [["zh", 320, "light"], ["en", 320, "d
     await page.screenshot({ path: info.outputPath("timing.png") });
   });
 }
+
+test("the open Chinese forecast fits a 320px viewport with enlarged text", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/zh" + path + "?circuit=granite&calls=attack.stay");
+  await page.evaluate(() => { document.documentElement.style.fontSize = "125%"; });
+  const desk = page.getByTestId("race-weekend");
+  await desk.getByText("推演下一次进站", { exact: true }).click();
+  await expect(desk.getByTestId("pit-forecast")).toContainText("64 套策略");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
+});

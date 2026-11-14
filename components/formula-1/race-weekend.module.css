@@ -35,7 +35,7 @@
 .console :is(select, button, input, a):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .console fieldset { padding: .65rem; margin: .8rem 0; min-width: 0; border: 1px solid var(--border); }
 .console legend { padding-inline: .35rem; color: var(--accent); font-weight: 700; }
-.console fieldset button { background: #225d54; border-color: #68a696; }
+.console fieldset > button { background: #225d54; border-color: #68a696; }
 .forecast { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .3rem; padding: 0; margin: .8rem 0; list-style: none; }
 .forecast li { min-width: 0; display: grid; gap: .15rem; padding: .24rem .25rem; background: #344340; border: 1px solid transparent; }
 .forecast li[data-condition="rain"] { background: #284b64; }
@@ -48,6 +48,7 @@
 .stats > div { padding: .45rem .55rem; border-top: 2px solid #799b9c; background: #213d46; }
 .stats span { display: block; font-size: .72rem; }
 .stats strong { display: block; margin-block-start: .2rem; font-size: .95rem; overflow-wrap: anywhere; }
+.tyreMeter { display: block; width: 100%; margin-block-start: .2rem; }
 .console input[type="range"] { width: 100%; accent-color: var(--accent); }
 .table { width: 100%; border-collapse: collapse; margin-block: .75rem; }
 .table :is(th, td) { text-align: start; padding: .3rem .32rem; border-block-end: 1px solid var(--border); }
@@ -58,6 +59,18 @@
 .replay button[aria-pressed="true"] { background: #2b5956; border-color: var(--accent); }
 .replay small { font-size: .66rem; }
 .actions { margin-block: .65rem; }
+.projection { margin-block: .85rem; border: 1px solid #527c80; background: #102128; }
+.projection summary { cursor: pointer; padding: .7rem .8rem; color: var(--accent); font-weight: 700; }
+.projectionBody { padding: 0 .8rem .8rem; }
+.projectionReference { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .7rem; padding-block: .55rem; border-block: 1px solid var(--border); }
+.projectionOptions { display: grid; gap: .45rem; margin: 0; padding: 0; list-style: none; }
+.projectionOptions li { min-width: 0; border: 1px solid var(--border); padding: .65rem; }
+.projectionOptions li[data-selected="true"] { background: #1d3b38; border-color: #68a696; }
+.projectionOptions p { margin: .3rem 0; }
+.projectionOptions button { margin-block-start: .25rem; }
+.projectionHeader { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .7rem; }
+.projectionHeader span { white-space: nowrap; color: var(--accent); }
+.projectionBest { color: var(--accent); }
 .calls { margin: .7rem 0 0; padding: 0; list-style: none; font-size: .82rem; }
 .calls li { display: flex; flex-wrap: wrap; gap: .35rem .7rem; padding-block: .35rem; border-block-start: 1px solid var(--border); }
 .calls strong { min-width: 2.4rem; color: var(--accent); }
