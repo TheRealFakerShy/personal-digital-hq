@@ -5,7 +5,7 @@ import { reviewPath } from "@/lib/race-strategy-review";
 
 export const metadata: Metadata = {
   title: "Pit Strategy Review",
-  description: "Compare ten pit strategies on the same grid slot and track the difference through each of twelve laps.",
+  description: "Compare 64 pit strategies from the same grid slot and jump to the laps with the biggest changes.",
   alternates: { canonical: reviewPath, languages: { en: reviewPath, "zh-CN": "/zh" + reviewPath } },
 };
 
