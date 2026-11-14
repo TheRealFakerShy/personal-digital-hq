@@ -81,4 +81,23 @@
 .actions button:disabled { opacity: .55; }
 .entry { margin-block: 1rem; padding: 1rem; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
 .entry h2, .entry p { margin: 0 0 .5rem; }
+.lab { min-width: 0; margin-block-start: .9rem; border: 1px solid #749080; background: #203329; }
+.lab summary { min-height: 2.25rem; box-sizing: border-box; padding: .55rem .65rem; cursor: pointer; color: #e1f7bc; }
+.labBody { padding: .1rem .65rem .65rem; }
+.lab .labControls { margin-block: .65rem; }
+.labControls label { display: grid; min-width: 0; gap: .3rem; }
+.labControls :is(input, select) { box-sizing: border-box; min-width: 0; max-width: 100%; width: 100%; accent-color: #c2e98d; }
+.labControls select { font: inherit; color: #f4f7ed; background: #263f32; border: 1px solid #749080; padding: .3rem; }
+.labMetrics { display: flex; flex-wrap: wrap; gap: .4rem; }
+.labMetrics div { flex: 1 1 6rem; border-block-start: 1px solid #749080; padding: .4rem .2rem; }
+.labMetrics dt { font-size: .85rem; }
+.labMetrics dd { margin: 0; color: #e1f7bc; font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.labTable { width: 100%; border-collapse: collapse; text-align: start; }
+.labTable :is(th, td) { text-align: start; padding: .35rem .15rem; border-block-start: 1px solid #749080; }
+.labBars { display: grid; gap: .35rem; }
+.labBars span { display: flex; flex-wrap: wrap; justify-content: space-between; }
+.labBars meter { display: block; width: 100%; }
+.labControls .labCheck { display: flex; align-items: center; gap: .45rem; min-height: 2rem; }
+.labControls input[type="checkbox"] { width: auto; }
+.labBody .labResult { margin: .55rem 0 0; }
 @media (max-width: 49rem) { .cards { grid-template-columns: minmax(0, 1fr); } }

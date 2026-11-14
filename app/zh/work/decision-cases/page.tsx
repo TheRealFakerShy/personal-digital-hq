@@ -5,7 +5,7 @@ import { decisionCasesPath } from "@/lib/work-decision-cases";
 
 export const metadata: Metadata = {
   title: "项目决策演练",
-  description: "亲自处理八个源于项目的决策情境，逐项复盘选择，再回到原案例。",
+  description: "处理八个项目决策情境，动手验证销量变化、审批边界、单车调度和预算偏差。",
   alternates: { canonical: "/zh" + decisionCasesPath, languages: { en: decisionCasesPath, "zh-CN": "/zh" + decisionCasesPath } },
 };
 
