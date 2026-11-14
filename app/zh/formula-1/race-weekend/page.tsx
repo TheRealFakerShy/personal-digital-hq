@@ -4,7 +4,7 @@ import { SiteShell } from "@/components/site-shell";
 
 export const metadata: Metadata = {
   title: "比赛周末",
-  description: "把排位成绩带入十二圈正赛，选择驾驶节奏和进站换胎，在五个原创场景逐圈对照参考策略。",
+  description: "把排位成绩带入十二圈正赛，赛中推演进站时机，或直接接手五个原创场景的关键圈。",
   alternates: {
     canonical: "/zh/formula-1/race-weekend",
     languages: { en: "/formula-1/race-weekend", "zh-CN": "/zh/formula-1/race-weekend" },

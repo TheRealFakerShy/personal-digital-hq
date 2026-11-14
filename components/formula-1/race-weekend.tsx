@@ -12,6 +12,7 @@ import {
 } from "@/lib/race-weekend-sim";
 import { siteUrl, type Locale } from "@/lib/site";
 import { useHydrated } from "@/lib/use-hydrated";
+import { RacePitForecast } from "./race-pit-forecast";
 import s from "./race-weekend.module.css";
 
 const changed = "ljl-race-weekend";
@@ -120,6 +121,7 @@ export function RaceWeekend({ locale }: { locale: Locale }) {
             {tyres.map(value => <option key={value} value={value}>{tyreName[value]}</option>)}
           </select>
         </label>
+        {calls.length > 0 && <RacePitForecast locale={locale} weekend={weekend} pace={pace} pit={pit} ready={ready} onPick={setPit} />}
         <button type="button" onClick={() => {
           const live = readWeekend(location.search);
           if (live.calls.length !== calls.length || live.calls.length === stints) return;
@@ -150,7 +152,10 @@ export function RaceWeekend({ locale }: { locale: Locale }) {
         <div className={s.stats}>
           <div><span>{zh ? `第 ${row.lap} 圈` : `Lap ${row.lap}`}</span><strong>P{row.position}</strong></div>
           <div><span>{zh ? "同起跑位参考策略" : "Reference strategy"}</span><strong>P{reference.position}</strong></div>
-          <div><span>{zh ? "轮胎 / 磨损" : "Tyre / wear"}</span><strong data-testid="weekend-tyre">{tyreName[player.tyre]} · {player.wear.toFixed(0)}%</strong></div>
+          <div><span>{zh ? "轮胎 / 磨损" : "Tyre / wear"}</span><strong data-testid="weekend-tyre">{tyreName[player.tyre]} · {player.wear.toFixed(0)}%</strong>
+            <meter className={s.tyreMeter} min={0} max={100} low={35} high={70} optimum={0} value={player.wear}
+              aria-label={zh ? "轮胎磨损" : "Tyre wear"} />
+          </div>
         </div>
         <label>{zh ? "回放圈数" : "Replay lap"} <output>{row.lap} · {conditions[row.condition]}{row.pit && ` · ${zh ? "进站换" : "Pitted for "}${tyreName[row.pit]}`}</output>
           <input type="range" min="1" max={rows.length} value={current} disabled={!ready}

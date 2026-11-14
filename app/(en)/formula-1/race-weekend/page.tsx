@@ -4,7 +4,7 @@ import { SiteShell } from "@/components/site-shell";
 
 export const metadata: Metadata = {
   title: "Race Weekend",
-  description: "Carry your qualifying result into a twelve-lap race. Call the pace and pit stops through five fictional race scenarios.",
+  description: "Carry qualifying into a twelve-lap race. Forecast pit stops and take over mid-race in five fictional scenarios.",
   alternates: {
     canonical: "/formula-1/race-weekend",
     languages: { en: "/formula-1/race-weekend", "zh-CN": "/zh/formula-1/race-weekend" },

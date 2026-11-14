@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { reviewPath } from "@/lib/race-strategy-review";
-import { defaultWeekend, weekendPath, weekendRaces, weekendSearch } from "@/lib/race-weekend-sim";
+import { defaultWeekend, stintLaps, weekendPath, weekendRaces, weekendSearch, type Pace, type Tyre } from "@/lib/race-weekend-sim";
 import type { Locale } from "@/lib/site";
 import { RaceWeekend } from "./race-weekend";
 import s from "./race-weekend.module.css";
@@ -28,6 +28,34 @@ const briefs = {
   },
 };
 
+const checkpoints = {
+  harbour: {
+    tyre: "soft", paces: ["attack"],
+    en: "Three hard laps on softs. Use the forecast to see which call gains a place by lap six and which is fastest over the full distance.",
+    zh: "软胎全力跑了三圈。看看哪条指令能在第六圈前抢到位置，哪条能最快完赛。",
+  },
+  granite: {
+    tyre: "medium", paces: ["attack", "attack"],
+    en: "Six laps of attack on mediums. At the safety car, compare a fresh set and track position before the restart.",
+    zh: "中性胎连续进攻六圈后，安全车出动。比较现在换新胎和继续守住赛道位置的结果。",
+  },
+  metro: {
+    tyre: "medium", paces: ["manage", "manage"],
+    en: "The rain starts on your next lap. If you stay out now, check when the forecast plans to fit wets and what waiting costs.",
+    zh: "下一圈开始下雨。如果现在留在赛道，看看推演会安排何时换雨胎，以及多等一段要付出多少时间。",
+  },
+  yellow: {
+    tyre: "medium", paces: ["manage", "save"],
+    en: "The safety car comes out on the next lap, with rain three laps later. Compare taking wets now with waiting for the rain.",
+    zh: "下一圈出安全车，三圈后下雨。比较现在换雨胎和等到下雨再进站的完赛差距。",
+  },
+  clock: {
+    tyre: "soft", paces: ["attack"],
+    en: "The safety car arrives at the first window. Change the next stint from balanced to attack and see how the forecast shifts.",
+    zh: "第一个进站窗口恰逢安全车。把下一段从均衡改为进攻，看推演结果怎样变化。",
+  },
+} satisfies Record<typeof weekendRaces[number]["id"], { tyre: Tyre; paces: Pace[]; en: string; zh: string }>;
+
 export function RaceWeekendCase({ locale }: { locale: Locale }) {
   const zh = locale === "zh";
   const prefix = zh ? "/zh" : "";
@@ -40,6 +68,7 @@ export function RaceWeekendCase({ locale }: { locale: Locale }) {
         <nav className={s.links} aria-label={zh ? "比赛周末导航" : "Race weekend navigation"}>
           <a href="#weekend-console">{zh ? "前往维修墙" : "Go to the pit wall"} ↓</a>
           <a href="#weekend-briefs">{zh ? "五份赛前简报" : "Five race briefings"} ↓</a>
+          <a href="#weekend-checkpoints">{zh ? "赛中挑战" : "Mid-race challenges"} ↓</a>
           <Link href={prefix + reviewPath}>{zh ? "进站策略对照" : "Pit Strategy Review"} ↗</Link>
         </nav>
       </div>
@@ -54,6 +83,24 @@ export function RaceWeekendCase({ locale }: { locale: Locale }) {
             {zh ? "载入赛况" : "Load scenario"} ↗<span className="sr-only"> {race[locale]}</span>
           </a>
         </article>)}</div>
+      </section>
+      <section className={s.briefings} aria-labelledby="weekend-checkpoints">
+        <h2 id="weekend-checkpoints">{zh ? "五场赛中挑战" : "Five mid-race challenges"}</h2>
+        <div className={s.cards}>{weekendRaces.map(race => {
+          const checkpoint = checkpoints[race.id];
+          const calls = checkpoint.paces.map(pace => ({ pace, pit: null }));
+          const lap = calls.length * stintLaps + 1;
+          const url = prefix + weekendPath + weekendSearch({ ...defaultWeekend(race.id), tyre: checkpoint.tyre, calls });
+          return <article key={race.id}>
+            <h3>{race[locale]}</h3>
+            <p>{checkpoint[locale]}</p>
+            <a href={url + "#weekend-console"} aria-label={zh
+              ? `接手第 ${lap} 圈 · ${race.zh}`
+              : `Take over on lap ${lap} · ${race.en}`}>
+              {zh ? `接手第 ${lap} 圈` : `Take over on lap ${lap}`} ↗
+            </a>
+          </article>;
+        })}</div>
       </section>
       <section className={s.rules} aria-labelledby="weekend-rules">
         <h2 id="weekend-rules">{zh ? "怎样复盘这十二圈" : "How to read the twelve laps"}</h2>

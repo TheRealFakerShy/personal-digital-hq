@@ -19,8 +19,34 @@ await load("csv-row");
 const { qualifyingLap } = await load("qualifying-desk");
 const { defaultWeekend, readWeekend, raceTrace, weekendCsv, weekendSearch, weekendRaces } = await load("race-weekend-sim");
 const { readStrategyReview, stopAlternatives, strategyReviewCsv } = await load("race-strategy-review");
+const { pitForecast } = await load("race-pit-forecast");
 const manage = { pace: "manage", pit: null };
 const wet = { pace: "manage", pit: "wet" };
+
+test("race forecasts rank each initial decision and preserve earlier stops", () => {
+  for (const race of weekendRaces) {
+    const start = defaultWeekend(race.id);
+    assert.equal(pitForecast(start, "attack"), null);
+    const history = [manage, { pace: "attack", pit: "soft" }, { pace: "save", pit: null }];
+    for (let length = 1; length <= history.length; length++) {
+      const calls = history.slice(0, length);
+      const current = { ...start, calls };
+      const forecast = pitForecast(current, "attack");
+      assert.equal(forecast.count, 4 ** (4 - length));
+      assert.equal(forecast.alternatives.length, 4);
+      assert.deepEqual(forecast.baseline.stops, []);
+      const actual = raceTrace({ ...current, calls: [...calls, { pace: "attack", pit: null }, manage, manage].slice(0, 4) }).at(-1);
+      assert.equal(forecast.baseline.time, actual.cars[actual.position - 1].time);
+      for (const [index, option] of forecast.alternatives.entries()) {
+        assert.ok(!index || option.time >= forecast.alternatives[index - 1].time);
+        const nextLap = length * 3 + 1;
+        assert.equal(option.stops.find(stop => stop.lap === nextLap)?.tyre ?? null, option.pit);
+        assert.ok(option.stops.every(stop => stop.lap >= nextLap));
+      }
+      assert.deepEqual(current.calls, history.slice(0, length));
+    }
+  }
+});
 
 test("pit comparisons retain the grid, tyres and pace and only change the stop", () => {
   const state = { ...defaultWeekend("metro"), tyre: "soft", calls: [{ pace: "attack", pit: null }, manage, wet, { pace: "save", pit: null }] };
