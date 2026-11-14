@@ -18,7 +18,7 @@ async function load(name) {
 await load("csv-row");
 const { qualifyingLap } = await load("qualifying-desk");
 const { defaultWeekend, readWeekend, raceTrace, weekendCsv, weekendSearch, weekendRaces } = await load("race-weekend-sim");
-const { readStrategyReview, stopAlternatives, strategyReviewCsv } = await load("race-strategy-review");
+const { readStrategyReview, stopAlternatives, strategyDeltas, strategyReviewCsv } = await load("race-strategy-review");
 const { pitForecast } = await load("race-pit-forecast");
 const manage = { pace: "manage", pit: null };
 const wet = { pace: "manage", pit: "wet" };
@@ -54,18 +54,22 @@ test("pit comparisons retain the grid, tyres and pace and only change the stop",
   assert.deepEqual(plan, state);
   assert.equal(comparison, "10-wet");
   const options = stopAlternatives(plan);
-  assert.equal(new Set(options.map(item => item.id)).size, 10);
+  assert.equal(new Set(options.map(item => item.id)).size, 64);
+  assert.deepEqual([0, 1, 2, 3].map(count => options.filter(item => item.stops.length === count).length), [1, 9, 27, 27]);
   for (const [index, item] of options.entries()) {
     assert.equal(item.candidate.grid, state.grid);
     assert.equal(item.candidate.tyre, state.tyre);
     assert.deepEqual(item.candidate.calls.map(call => call.pace), state.calls.map(call => call.pace));
-    assert.deepEqual(item.rows.filter(row => row.pit).map(row => row.lap), item.lap ? [item.lap] : []);
+    assert.deepEqual(item.rows.filter(row => row.pit).map(row => ({ lap: row.lap, tyre: row.pit })), item.stops);
     assert.ok(index === 0 || item.time >= options[index - 1].time);
   }
   const original = raceTrace(plan);
   assert.deepEqual(options.find(item => item.id === "7-wet").rows, original);
   const late = options.find(item => item.id === comparison);
   assert.ok(late.time > options.find(item => item.id === "7-wet").time);
+  const deltas = strategyDeltas(original, late.rows);
+  assert.deepEqual(deltas.slice(0, 6), Array(6).fill(0));
+  assert.equal(deltas.at(-1), late.time - options.find(item => item.id === "7-wet").time);
   const csv = strategyReviewCsv(plan, original, late.rows).split("\r\n");
   assert.equal(csv.length, 13);
   assert.deepEqual(csv[7].split(",").slice(6, 10), ['"wet"', '"soft"', '"wet"', '""']);

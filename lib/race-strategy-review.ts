@@ -2,8 +2,6 @@ import { csvRow } from "./csv-row";
 import { defaultWeekend, raceTrace, readWeekend, stints, stintLaps, tyres, type RaceRow, type Tyre, type Weekend } from "./race-weekend-sim";
 
 export const reviewPath = "/formula-1/strategy-review";
-export const stopLaps = [4, 7, 10] as const;
-
 export function completeWeekend(weekend: Weekend): Weekend {
   const calls = Array.from({ length: stints }, (_, index) => weekend.calls[index] ?? { pace: "manage" as const, pit: null });
   return { ...weekend, calls };
@@ -11,20 +9,26 @@ export function completeWeekend(weekend: Weekend): Weekend {
 
 export function stopAlternatives(weekend: Weekend) {
   const baseline = completeWeekend(weekend);
-  const evaluate = (lap: number | null, tyre: Tyre | null) => {
-    const candidate = {
-      ...baseline,
-      calls: baseline.calls.map((call, index) => ({
-        ...call, pit: lap === index * stintLaps + 1 ? tyre : null,
-      })),
-    };
+  const options = [null, ...tyres];
+  const evaluate = (pits: (Tyre | null)[]) => {
+    const stops = pits.flatMap((tyre, index) => tyre ? [{ lap: (index + 1) * stintLaps + 1, tyre }] : []);
+    const candidate = { ...baseline, calls: baseline.calls.map((call, index) => ({ ...call, pit: pits[index - 1] ?? null })) };
     const rows = raceTrace(candidate);
     const last = rows[rows.length - 1];
-    const time = last.cars[last.position - 1].time;
-    return { id: tyre ? `${lap}-${tyre}` : "stay", lap, tyre, candidate, rows, time, position: last.position };
+    return {
+      id: stops.map(stop => `${stop.lap}-${stop.tyre}`).join("_") || "stay",
+      stops, candidate, rows, time: last.cars[last.position - 1].time, position: last.position,
+    };
   };
-  return [evaluate(null, null), ...stopLaps.flatMap(lap => tyres.map(tyre => evaluate(lap, tyre)))]
-    .sort((a, b) => a.time - b.time);
+  return options.flatMap(first => options.flatMap(second => options.map(third => evaluate([first, second, third]))))
+    .sort((a, b) => a.time - b.time || a.stops.length - b.stops.length);
+}
+
+export function strategyDeltas(original: RaceRow[], comparison: RaceRow[]) {
+  return original.map((row, index) => {
+    const other = comparison[index];
+    return other.cars[other.position - 1].time - row.cars[row.position - 1].time;
+  });
 }
 
 export function readStrategyReview(search: string) {
@@ -45,3 +49,4 @@ export function strategyReviewCsv(plan: Weekend, original: RaceRow[], comparison
     }),
   ].join("\r\n");
 }
+

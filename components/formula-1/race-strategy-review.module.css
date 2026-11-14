@@ -34,7 +34,7 @@
 .desk strong { color: #f1f4f3; }
 .tools, .panel { padding: clamp(.85rem, 2.5vw, 1.7rem); }
 .tools { display: flex; flex-wrap: wrap; gap: .7rem 1.25rem; align-items: end; border-block-end: 1px solid var(--line); }
-.tools label { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; min-width: 0; max-width: 100%; }
+.tools label, .stopCount { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; min-width: 0; max-width: 100%; }
 .tools p, .panel p, .options, .lapDetails { font-size: .9rem; }
 .desk :is(select, button) {
   font: inherit;
@@ -53,7 +53,7 @@
 .panels { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
 .panel { min-width: 0; }
 .panel + .panel { border-inline-start: 1px solid var(--line); background: #192a35; }
-.options { display: grid; gap: .32rem; padding: 0; list-style: none; }
+.options { display: grid; gap: .32rem; padding: .2rem; list-style: none; max-height: 36rem; overflow-y: auto; }
 .options button {
   display: flex;
   align-items: center;
@@ -92,6 +92,10 @@
 .chart span { position: absolute; top: calc(100% + .25rem); width: 100%; text-align: center; font-size: .7rem; }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin-block-start: 1.05rem; font-size: .9rem; }
 .actions a { color: var(--gain); }
+.turns h3 { font-size: 1rem; margin: .85rem 0 .4rem; }
+.turns > div { display: flex; flex-wrap: wrap; gap: .35rem; }
+.turns button { font-size: .82rem; }
+.turns button[aria-pressed="true"] { border-color: var(--gain); }
 .cases { margin-block-start: clamp(2rem, 6vw, 4.5rem); }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .85rem; }
 .cards article { display: grid; align-content: start; gap: .5rem; border: 1px solid currentColor; padding: 1rem; }

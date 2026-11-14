@@ -4,6 +4,26 @@ import { expect, test } from "./fixtures";
 
 const review = "/formula-1/strategy-review";
 
+test("multi-stop plans preserve the inspected lap, reload and replay every stop", async ({ page }) => {
+  await page.goto(review + "?circuit=yellow&comparison=7-wet");
+  const desk = page.getByRole("region", { name: "Race strategy comparison" });
+  const slider = desk.getByRole("slider", { name: "Inspect lap" });
+  await slider.press("Home");
+  await expect(slider).toHaveValue("1");
+  await desk.getByRole("combobox", { name: "Pit stop count" }).selectOption("3");
+  await expect(slider).toHaveValue("1");
+  await desk.getByRole("button", { name: /^Lap 4 · Soft \/ Lap 7 · Medium \/ Lap 10 · Wet/ }).click();
+  const swings = desk.getByRole("heading", { name: "Largest lap swings" }).locator("..");
+  await swings.getByRole("button").first().click();
+  await expect(slider).not.toHaveValue("1");
+  await page.reload();
+  await expect(desk.getByRole("combobox", { name: "Pit stop count" })).toHaveValue("3");
+  await expect(desk.getByRole("button", { name: /^Lap 4 · Soft \/ Lap 7 · Medium \/ Lap 10 · Wet/ })).toHaveAttribute("aria-pressed", "true");
+  await desk.getByRole("link", { name: /Replay B/ }).click();
+  await expect(page.getByTestId("weekend-progress")).toContainText("12/12");
+  expect(new URL(page.url()).searchParams.get("calls")).toBe("manage.stay,manage.soft,manage.medium,manage.wet");
+});
+
 test("compare a finished race, inspect a rain lap, download and replay B", async ({ page }) => {
   await page.goto("/formula-1/race-weekend?circuit=metro&tyre=soft&calls=attack.stay,manage.stay,manage.wet,save.stay");
   await page.getByRole("link", { name: /Compare pit strategies/ }).click();

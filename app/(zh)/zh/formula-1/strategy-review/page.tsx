@@ -5,7 +5,7 @@ import { reviewPath } from "@/lib/race-strategy-review";
 
 export const metadata: Metadata = {
   title: "进站策略对照",
-  description: "用相同发车位比较十种进站策略，逐圈查看差距、胎种与名次。",
+  description: "从相同发车位比较 64 套进站策略，查看逐圈差距并找出变化最大的圈。",
   alternates: { canonical: "/zh" + reviewPath, languages: { en: reviewPath, "zh-CN": "/zh" + reviewPath } },
 };
 
