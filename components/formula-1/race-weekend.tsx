@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { saveBrowserFile } from "@/lib/browser-download";
 import { qualifyingSearch } from "@/lib/qualifying-desk";
+import { championshipPath, championshipSearch, preserveChampionship, readChampionship, recordChampionshipRound, saveChampionship, saveChampionshipDraft } from "@/lib/race-championship";
 import { reviewPath } from "@/lib/race-strategy-review";
 import {
   defaultWeekend, paces, raceCondition, raceTrace, readWeekend, stintLaps, stints, tyres,
@@ -33,6 +34,8 @@ export function RaceWeekend({ locale }: { locale: Locale }) {
   const ready = useHydrated();
   const search = useSyncExternalStore(subscribe, searchNow, searchStatic);
   const weekend = useMemo(() => readWeekend(search), [search]);
+  const season = useMemo(() => readChampionship(search), [search]);
+  const championshipRound = season?.calendar.rounds[season.runs.length];
   const { scenario, plan, grid, tyre, calls } = weekend;
   const rows = useMemo(() => raceTrace(weekend), [weekend]);
   const baseline = useMemo(() => raceTrace(weekend, true), [weekend]);
@@ -44,6 +47,7 @@ export function RaceWeekend({ locale }: { locale: Locale }) {
   const [fallback, setFallback] = useState("");
   const next = rows.length + 1;
   const finished = calls.length === stints;
+  const result = season && finished ? recordChampionshipRound(season, weekend) : null;
   const current = Math.min(inspect ?? rows.length, rows.length);
   const row = rows[current - 1];
   const reference = baseline[current - 1];
@@ -60,7 +64,8 @@ export function RaceWeekend({ locale }: { locale: Locale }) {
   }, [active, current]);
 
   function replace(nextWeekend: Weekend) {
-    window.history.replaceState(null, "", location.pathname + preserveRouteSearch(weekendSearch(nextWeekend), location.search) + location.hash);
+    window.history.replaceState(null, "", location.pathname + preserveChampionship(preserveRouteSearch(weekendSearch(nextWeekend), location.search), location.search) + location.hash);
+    if (season) saveChampionshipDraft(season, nextWeekend);
     window.dispatchEvent(new Event(changed));
     setInspect(null);
     setPlaying(false);
@@ -86,15 +91,18 @@ export function RaceWeekend({ locale }: { locale: Locale }) {
   return <div className={s.console} id="weekend-console" data-testid="race-weekend">
     <section className={s.control} aria-labelledby="weekend-call">
       <h2 id="weekend-call">{zh ? "维修墙指令" : "Make the call"}</h2>
+      {season && championshipRound === scenario.id && <p><Link href={prefix + championshipPath + championshipSearch(season) + "#season-board"}>
+        {season.calendar[locale]} · {zh ? `第 ${season.runs.length + 1} 站` : `Round ${season.runs.length + 1}`} ↗
+      </Link></p>}
       <label>{zh ? "比赛场景" : "Race scenario"}
-        <select value={scenario.id} disabled={!ready} onChange={event => {
+        <select value={scenario.id} disabled={!ready || championshipRound === scenario.id} onChange={event => {
           replace(defaultWeekend(event.target.value));
           setPace("manage");
         }}>
           {weekendRaces.map(race => <option key={race.id} value={race.id}>{race[locale]}</option>)}
         </select>
       </label>
-      <p>{zh ? "排位起跑位" : "Starting grid"} <strong data-testid="weekend-grid">P{grid}</strong> · <Link href={prefix + "/formula-1/qualifying-desk" + qualifyingSearch(scenario, plan)}>{zh ? "调整排位方案" : "Open qualifying plan"} ↗</Link></p>
+      <p>{zh ? "排位起跑位" : "Starting grid"} <strong data-testid="weekend-grid">P{grid}</strong> · <Link href={prefix + "/formula-1/qualifying-desk" + preserveChampionship(qualifyingSearch(scenario, plan), search)}>{zh ? "调整排位方案" : "Open qualifying plan"} ↗</Link></p>
       <ol className={s.forecast} aria-label={zh ? "逐圈天气与赛况" : "Lap forecast"}>
         {Array.from({ length: stints * stintLaps }, (_, index) => {
           const lap = index + 1;
@@ -183,6 +191,10 @@ export function RaceWeekend({ locale }: { locale: Locale }) {
         <p>{zh ? "累计用时差（你的策略 − 参考）" : "Elapsed delta (your strategy − reference)"} <strong>{(player.time - reference.cars[reference.position - 1].time).toFixed(2)} s</strong></p>
       </> : <p>{zh ? "选好起步轮胎和节奏，发车后可逐圈检查四辆车的位置和差距。" : "Choose a starting tyre and pace to see four cars race, then inspect their positions and gaps lap by lap."}</p>}
       <div className={s.actions}>
+        {result && <Link href={prefix + championshipPath + championshipSearch(result) + "#season-board"}
+          onClick={event => {
+            if (!event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) saveChampionship(result);
+          }}>{zh ? "记录本场积分" : "Record championship result"} ↗</Link>}
         {finished && <Link href={prefix + reviewPath + preserveRouteSearch(weekendSearch(weekend), search) + "#strategy-desk"}>{zh ? "对照进站策略" : "Compare pit strategies"} ↗</Link>}
         <button type="button" disabled={!ready} onClick={share}>{zh ? "复制比赛链接" : "Copy race link"}</button>
         <button type="button" disabled={!ready || !rows.length} onClick={() => {
