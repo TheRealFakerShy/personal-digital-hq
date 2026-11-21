@@ -12,6 +12,7 @@ export type Call = { pace: Pace; pit: Tyre | null };
 export const weekendDrivers = ["19", "07", "27", "62"] as const;
 export type Driver = typeof weekendDrivers[number];
 type Weather = "dry" | "rain" | "safety";
+export type RaceWeather = { rain: number; safety: number };
 type RaceCar = { id: Driver; tyre: Tyre; wear: number; time: number };
 export type RaceRow = { lap: number; condition: Weather; cars: RaceCar[]; position: number; pit: Tyre | null };
 export type Weekend = ReturnType<typeof readWeekend>;
@@ -59,9 +60,12 @@ export function defaultWeekend(id: string) {
 }
 
 export function raceCondition(id: string, lap: number): Weather {
-  const race = scenarioFor(id);
-  if (race.safety && lap >= race.safety && lap < race.safety + 2) return "safety";
-  return race.rain && lap >= race.rain ? "rain" : "dry";
+  return conditionAt(scenarioFor(id), lap);
+}
+
+function conditionAt(weather: RaceWeather, lap: number): Weather {
+  if (weather.safety && lap >= weather.safety && lap < weather.safety + 2) return "safety";
+  return weather.rain && lap >= weather.rain ? "rain" : "dry";
 }
 
 const dryPace = { soft: -.95, medium: 0, wet: 4.2 };
@@ -77,7 +81,7 @@ function rivalCall(car: Driver, lap: number, condition: Weather): Call {
   return { pace: car === "07" ? "attack" : car === "27" ? "manage" : "save", pit: lap === stop ? "medium" : null };
 }
 
-export function raceTrace(weekend: Weekend, reference = false) {
+export function raceTrace(weekend: Weekend, reference = false, weather?: RaceWeather) {
   const race = scenarioFor(weekend.scenario.id);
   const base = weekend.scenario.base.reduce((total, sector) => total + sector, 0);
   const rivals = [...weekend.scenario.rivals].sort((a, b) => rivalLap(a) - rivalLap(b));
@@ -89,7 +93,7 @@ export function raceTrace(weekend: Weekend, reference = false) {
   }));
   const rows: RaceRow[] = [];
   for (let lap = 1; lap <= weekend.calls.length * stintLaps; lap++) {
-    const condition = raceCondition(race.id, lap);
+    const condition = conditionAt(weather ?? race, lap);
     const first = (lap - 1) % stintLaps === 0;
     const chosen = weekend.calls[Math.floor((lap - 1) / stintLaps)];
     const safety = condition === "safety";

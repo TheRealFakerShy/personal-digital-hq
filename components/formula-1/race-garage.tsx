@@ -7,6 +7,7 @@ import { preserveChampionship, readChampionship } from "@/lib/race-championship"
 import { garageBaseline, garageBriefs, garageCataloguePath, garageCsv, garagePath, garagePlans, garageSettings } from "@/lib/race-garage";
 import { preserveRouteSearch } from "@/lib/route-builder";
 import { reviewPath, strategyDeltas } from "@/lib/race-strategy-review";
+import { weatherLabPath } from "@/lib/race-weather-lab";
 import { defaultWeekend, paces, raceTrace, tyres, weekendPath, weekendRaces, weekendSearch } from "@/lib/race-weekend-sim";
 import type { Locale } from "@/lib/site";
 import { useHydrated } from "@/lib/use-hydrated";
@@ -194,6 +195,9 @@ export function RaceGarage({ locale }: { locale: Locale }) {
           </a>
         </article>)}</div>
         <div className={s.actions}>
+          <Link href={prefix + weatherLabPath + baselineKey + "&budget=" + stops + "&plan=" + encodeURIComponent(chosen.id) + "#weather-console"}>
+            {zh ? "测试降雨与安全车变化" : "Stress-test rain and safety-car timing"} ↗
+          </Link>
           <Link href={prefix + reviewPath + baselineKey}>{zh ? "进站策略对照" : "Pit Strategy Review"} ↗</Link>
           <a href={garageCataloguePath}>{zh ? "任务目录 JSON" : "Brief catalogue JSON"} ↗</a>
         </div>
