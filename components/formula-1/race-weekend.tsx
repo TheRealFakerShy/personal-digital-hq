@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { saveBrowserFile } from "@/lib/browser-download";
 import { qualifyingSearch } from "@/lib/qualifying-desk";
+import { garagePath } from "@/lib/race-garage";
 import { championshipPath, championshipSearch, preserveChampionship, readChampionship, recordChampionshipRound, saveChampionship, saveChampionshipDraft } from "@/lib/race-championship";
 import { reviewPath } from "@/lib/race-strategy-review";
 import {
@@ -191,6 +192,7 @@ export function RaceWeekend({ locale }: { locale: Locale }) {
         <p>{zh ? "累计用时差（你的策略 − 参考）" : "Elapsed delta (your strategy − reference)"} <strong>{(player.time - reference.cars[reference.position - 1].time).toFixed(2)} s</strong></p>
       </> : <p>{zh ? "选好起步轮胎和节奏，发车后可逐圈检查四辆车的位置和差距。" : "Choose a starting tyre and pace to see four cars race, then inspect their positions and gaps lap by lap."}</p>}
       <div className={s.actions}>
+        {finished && <Link href={prefix + garagePath + preserveChampionship(preserveRouteSearch(weekendSearch(weekend), search), search) + "#garage-console"}>{zh ? "在策略车库比较" : "Compare in Strategy Garage"} ↗</Link>}
         {result && <Link href={prefix + championshipPath + championshipSearch(result) + "#season-board"}
           onClick={event => {
             if (!event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) saveChampionship(result);
