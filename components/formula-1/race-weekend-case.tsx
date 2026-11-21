@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { championshipPath } from "@/lib/race-championship";
+import { garagePath } from "@/lib/race-garage";
 import { reviewPath } from "@/lib/race-strategy-review";
 import { defaultWeekend, stintLaps, weekendPath, weekendRaces, weekendSearch, type Pace, type Tyre } from "@/lib/race-weekend-sim";
 import type { Locale } from "@/lib/site";
@@ -70,6 +71,7 @@ export function RaceWeekendCase({ locale }: { locale: Locale }) {
           <a href="#weekend-console">{zh ? "前往维修墙" : "Go to the pit wall"} ↓</a>
           <a href="#weekend-briefs">{zh ? "五份赛前简报" : "Five race briefings"} ↓</a>
           <Link href={prefix + championshipPath}>{zh ? "19 号冠军赛" : "Car 19 Championship"} ↗</Link>
+          <Link href={prefix + garagePath}>{zh ? "19 号策略车库" : "Car 19 Strategy Garage"} ↗</Link>
           <a href="#weekend-checkpoints">{zh ? "赛中挑战" : "Mid-race challenges"} ↓</a>
           <Link href={prefix + reviewPath}>{zh ? "进站策略对照" : "Pit Strategy Review"} ↗</Link>
         </nav>
