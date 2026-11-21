@@ -3,6 +3,7 @@
 import { preserveRouteSearch } from "@/lib/route-builder";
 import { useEffect, useMemo, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { saveBrowserFile } from "@/lib/browser-download";
+import { championshipPath, championshipSearch, preserveChampionship, readChampionship } from "@/lib/race-championship";
 import { weekendPath } from "@/lib/race-weekend-sim";
 import {
   bestRelease, lastRelease, prepDuration, prepModes, qualifyingCsv, qualifyingLap, qualifyingScenarios,
@@ -13,7 +14,7 @@ import { useHydrated } from "@/lib/use-hydrated";
 import s from "./qualifying-desk.module.css";
 
 function raceStartSearch(scenario: QualifyingScenario, plan: ReleasePlan, search: string) {
-  const qualifying = qualifyingSearch(scenario, plan);
+  const qualifying = preserveChampionship(qualifyingSearch(scenario, plan), search);
   const params = new URLSearchParams(search);
   const route = params.get("customRoute");
   const stop = params.get("routeStop");
@@ -49,6 +50,8 @@ export function QualifyingDesk({ locale }: { locale: Locale }) {
   const zh = locale === "zh";
   const ready = useHydrated();
   const search = useSyncExternalStore(subscribe, browserSearch, staticSearch);
+  const season = useMemo(() => readChampionship(search), [search]);
+  const seasonRound = season?.calendar.rounds[season.runs.length];
   const { scenario, plan } = useMemo(() => readQualifyingPlan(search), [search]);
   const lap = useMemo(() => qualifyingLap(scenario, plan), [scenario, plan]);
   const options = useMemo(() => prepModes.map(prep => releaseOptions(scenario, prep)), [scenario]);
@@ -82,7 +85,7 @@ export function QualifyingDesk({ locale }: { locale: Locale }) {
   ].sort((a, b) => a.time - b.time);
 
   function update(nextScenario: QualifyingScenario, next: ReleasePlan) {
-    window.history.replaceState(null, "", location.pathname + preserveRouteSearch(qualifyingSearch(nextScenario, next), location.search) + location.hash);
+    window.history.replaceState(null, "", location.pathname + preserveChampionship(preserveRouteSearch(qualifyingSearch(nextScenario, next), location.search), location.search) + location.hash);
     window.dispatchEvent(new Event(changeEvent));
     setCursor(0);
     setPlaying(false);
@@ -121,9 +124,12 @@ export function QualifyingDesk({ locale }: { locale: Locale }) {
     <section className={s.console} aria-labelledby="qualifying-controls">
       <div className={s.controls}>
         <h2 id="qualifying-controls" tabIndex={-1}>{zh ? "发车指令" : "Release control"}</h2>
+        {season && seasonRound === scenario.id && <p><a href={(zh ? "/zh" : "") + championshipPath + championshipSearch(season) + "#season-board"}>
+          {season.calendar[locale]} · {zh ? `第 ${season.runs.length + 1} 站` : `Round ${season.runs.length + 1}`} ↗
+        </a></p>}
         <label className={s.control}>
           {zh ? "场景" : "Scenario"}
-          <select disabled={!ready} value={scenario.id} onChange={event => {
+          <select disabled={!ready || seasonRound === scenario.id} value={scenario.id} onChange={event => {
             const next = qualifyingScenarios.find(item => item.id === event.target.value);
             if (next) update(next, next.opening);
           }}>

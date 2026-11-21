@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { championshipPath } from "@/lib/race-championship";
 import { reviewPath } from "@/lib/race-strategy-review";
 import { defaultWeekend, stintLaps, weekendPath, weekendRaces, weekendSearch, type Pace, type Tyre } from "@/lib/race-weekend-sim";
 import type { Locale } from "@/lib/site";
@@ -68,6 +69,7 @@ export function RaceWeekendCase({ locale }: { locale: Locale }) {
         <nav className={s.links} aria-label={zh ? "比赛周末导航" : "Race weekend navigation"}>
           <a href="#weekend-console">{zh ? "前往维修墙" : "Go to the pit wall"} ↓</a>
           <a href="#weekend-briefs">{zh ? "五份赛前简报" : "Five race briefings"} ↓</a>
+          <Link href={prefix + championshipPath}>{zh ? "19 号冠军赛" : "Car 19 Championship"} ↗</Link>
           <a href="#weekend-checkpoints">{zh ? "赛中挑战" : "Mid-race challenges"} ↓</a>
           <Link href={prefix + reviewPath}>{zh ? "进站策略对照" : "Pit Strategy Review"} ↗</Link>
         </nav>
@@ -120,6 +122,9 @@ export function RaceWeekendEntry({ locale }: { locale: Locale }) {
   return <section className={s.entry} aria-labelledby="race-weekend-entry">
     <h2 id="race-weekend-entry">{zh ? "比赛周末" : "Race Weekend"}</h2>
     <p>{zh ? "排位定起跑位，正赛每三圈作一次决定。用 19 号车跑完十二圈，再逐圈复盘换胎、降雨和安全车。" : "Take a qualifying result into a twelve-lap race. Call the strategy for Car 19, then replay the pit stops, rain and restarts."}</p>
-    <Link href={(zh ? "/zh" : "") + weekendPath}>{zh ? "开始比赛周末" : "Start a race weekend"} ↗</Link>
+    <nav className={s.links} aria-label={zh ? "选择赛车模式" : "Choose a racing mode"}>
+      <Link href={(zh ? "/zh" : "") + weekendPath}>{zh ? "开始比赛周末" : "Start a race weekend"} ↗</Link>
+      <Link href={(zh ? "/zh" : "") + championshipPath}>{zh ? "参加 19 号冠军赛" : "Enter Car 19 Championship"} ↗</Link>
+    </nav>
   </section>;
 }
