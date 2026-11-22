@@ -20,8 +20,33 @@ const { qualifyingLap } = await load("qualifying-desk");
 const { defaultWeekend, readWeekend, raceTrace, weekendCsv, weekendSearch, weekendRaces } = await load("race-weekend-sim");
 const { readStrategyReview, stopAlternatives, strategyDeltas, strategyReviewCsv } = await load("race-strategy-review");
 const { pitForecast } = await load("race-pit-forecast");
+await load("race-championship");
+await load("race-garage");
+const { weatherResults, weatherScenarios, rankWeatherPlans, weatherRun, weatherCsv } = await load("race-weather-lab");
 const manage = { pace: "manage", pit: null };
 const wet = { pace: "manage", pit: "wet" };
+
+test("weather comparisons use the same candidate and the fastest eligible plan in each condition", () => {
+  const weekend = defaultWeekend("yellow");
+  const plans = weatherResults(weekend);
+  assert.equal(plans.length, 576);
+  assert.ok(plans.every(plan => plan.candidate.grid === weekend.grid && plan.outcomes.length === 6));
+  const ids = ["late", "crossover"];
+  const ranked = rankWeatherPlans(plans, ids, 1, "regret");
+  assert.equal(ranked.length, 90);
+  assert.ok(ranked.every((row, index) => !index || row.regret >= ranked[index - 1].regret));
+  for (let index = 0; index < ids.length; index++) {
+    assert.equal(Math.min(...ranked.map(row => row.outcomes[index].regret)), 0);
+    const candidate = ranked[0];
+    const scenario = weatherScenarios.find(item => item.id === ids[index]);
+    const trace = weatherRun(candidate.plan.candidate, scenario);
+    assert.equal(trace[6].condition, index === 1 ? "safety" : "dry");
+    assert.equal(trace[9].condition, "rain");
+    assert.equal(candidate.outcomes[index].position, trace.at(-1).position);
+  }
+  assert.equal(weatherCsv(ranked, ids).split("\r\n").length, 181);
+  assert.deepEqual(weatherRun(ranked[0].plan.candidate, weatherScenarios[5]), raceTrace(ranked[0].plan.candidate));
+});
 
 test("race forecasts rank each initial decision and preserve earlier stops", () => {
   for (const race of weekendRaces) {

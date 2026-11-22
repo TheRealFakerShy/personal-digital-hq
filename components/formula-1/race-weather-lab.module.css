@@ -1,0 +1,62 @@
+.page { min-width: 0; }
+.wrap { width: min(100%, 86rem); box-sizing: border-box; margin-inline: auto; padding: clamp(1rem, 4vw, 3rem); }
+.hero { color: #f3f8ff; background: radial-gradient(ellipse at 90% 0%, #335171, transparent 62%), #152332; border-block-end: .24rem solid #a6d4ff; }
+.hero nav, .actions { display: flex; flex-wrap: wrap; gap: .55rem 1rem; align-items: center; }
+.hero a, .console a { color: #b6e0ff; }
+.hero h1 { font-size: clamp(2.5rem, 7.5vw, 6rem); line-height: 1.04; letter-spacing: -.045em; text-wrap: balance; margin: .8rem 0; }
+.hero p { max-width: 46rem; line-height: 1.6; }
+.console {
+  --line: #6e879c;
+  --ice: #b4ddff;
+  background: #172937;
+  color: #f3f8ff;
+  border: 1px solid var(--line);
+  color-scheme: dark;
+  font-variant-numeric: tabular-nums;
+  scroll-margin-block-start: clamp(9rem, 47vw, 13rem);
+}
+.settings, .scenarios { display: grid; gap: .45rem .75rem; min-width: 0; margin: .75rem; padding: .65rem; border: 1px solid var(--line); }
+.settings { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.scenarios { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.console legend { padding-inline: .3rem; font-weight: 700; color: var(--ice); }
+.settings label, .range { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; }
+.scenarios label { display: flex; gap: .45rem; align-items: center; font-size: .91rem; min-height: 2.1rem; }
+.console input { accent-color: var(--ice); }
+.console :is(button, select) { font: inherit; color: inherit; background: #263e52; border: 1px solid #829bb0; border-radius: .25rem; min-height: 2.65rem; min-width: 0; max-width: 100%; padding: .4rem .55rem; }
+.console select, .range input { width: 100%; box-sizing: border-box; }
+.console button:enabled { cursor: pointer; }
+.console button:hover:enabled { background: #314f66; }
+.console button[aria-pressed="true"] { background: #294c61; border-color: #d3eaff; }
+.console :focus-visible { outline: 2px solid var(--ice); outline-offset: 2px; }
+.grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+.grid > section { min-width: 0; padding: clamp(.8rem, 2.4vw, 1.5rem); }
+.grid h2 { font-size: clamp(1.25rem, 3.5vw, 2rem); line-height: 1.16; margin: 0 0 .55rem; }
+.grid p { line-height: 1.5; }
+.list ol { display: grid; gap: .4rem; padding: 0; list-style: none; }
+.list button { display: grid; width: 100%; gap: .25rem; text-align: start; }
+.console small, .note { color: #cbddec; font-size: .82rem; }
+.compare { background: #203445; border-inline-start: 1px solid var(--line); }
+.outcomes, .compareRows { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: .35rem; }
+.outcomes button, .compareRows > div { display: grid; gap: .2rem; text-align: start; }
+.outcomes span { font-size: .85rem; }
+.compareRows > div { border: 1px solid var(--line); padding: .55rem; }
+.strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .3rem; margin-block: .65rem; }
+.strip button { padding: .3rem .1rem; }
+.strip [data-condition="rain"] { border-block-start: .25rem solid #a6d4ff; }
+.strip [data-condition="safety"] { border-block-start: .25rem solid #ffcf88; }
+.strip [aria-pressed="true"] { color: #152332; background: #b4ddff; }
+.actions { margin-block: .7rem; }
+.share { color: inherit; background: #172937; border: 1px solid var(--line); padding: .35rem; font: inherit; }
+.drills { margin-block-start: 2rem; }
+.drills > div:first-of-type { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .65rem; }
+.drills article { border: 1px solid currentColor; padding: .9rem; min-width: 0; }
+.drills article h3 { margin-block-start: 0; }
+.drills article p { line-height: 1.5; }
+@media (max-width: 48rem) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .compare { border-inline-start: 0; border-block-start: 1px solid var(--line); }
+  .settings, .scenarios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .outcomes button, .strip button { transition: background-color .16s ease, border-color .16s ease; }
+}
