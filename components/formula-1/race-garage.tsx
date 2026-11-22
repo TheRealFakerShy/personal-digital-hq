@@ -8,6 +8,7 @@ import { garageBaseline, garageBriefs, garageCataloguePath, garageCsv, garagePat
 import { preserveRouteSearch } from "@/lib/route-builder";
 import { reviewPath, strategyDeltas } from "@/lib/race-strategy-review";
 import { weatherLabPath } from "@/lib/race-weather-lab";
+import { liveRacePath, liveRaceStart } from "@/lib/race-live";
 import { defaultWeekend, paces, raceTrace, tyres, weekendPath, weekendRaces, weekendSearch } from "@/lib/race-weekend-sim";
 import type { Locale } from "@/lib/site";
 import { useHydrated } from "@/lib/use-hydrated";
@@ -195,6 +196,9 @@ export function RaceGarage({ locale }: { locale: Locale }) {
           </a>
         </article>)}</div>
         <div className={s.actions}>
+          <Link href={prefix + liveRacePath + liveRaceStart(chosen.candidate, stops) + "#live-console"}>
+            {zh ? "用这套预案参加临场挑战" : "Challenge this plan in Live Strategy"} ↗
+          </Link>
           <Link href={prefix + weatherLabPath + baselineKey + "&budget=" + stops + "&plan=" + encodeURIComponent(chosen.id) + "#weather-console"}>
             {zh ? "测试降雨与安全车变化" : "Stress-test rain and safety-car timing"} ↗
           </Link>
