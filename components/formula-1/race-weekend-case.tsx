@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { championshipPath } from "@/lib/race-championship";
+import { stewardsPath } from "@/lib/stewards-room";
 import { garagePath } from "@/lib/race-garage";
 import { reviewPath } from "@/lib/race-strategy-review";
 import { defaultWeekend, stintLaps, weekendPath, weekendRaces, weekendSearch, type Pace, type Tyre } from "@/lib/race-weekend-sim";
@@ -127,6 +128,7 @@ export function RaceWeekendEntry({ locale }: { locale: Locale }) {
     <nav className={s.links} aria-label={zh ? "选择赛车模式" : "Choose a racing mode"}>
       <Link href={(zh ? "/zh" : "") + weekendPath}>{zh ? "开始比赛周末" : "Start a race weekend"} ↗</Link>
       <Link href={(zh ? "/zh" : "") + championshipPath}>{zh ? "参加 19 号冠军赛" : "Enter Car 19 Championship"} ↗</Link>
+      <Link href={(zh ? "/zh" : "") + stewardsPath}>{zh ? "打开赛会调查室" : "Open Stewards’ Room"} ↗</Link>
     </nav>
   </section>;
 }
