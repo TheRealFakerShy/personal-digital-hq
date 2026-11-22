@@ -6,6 +6,7 @@ import { LanguageLink } from "@/components/language-preference";
 import { saveBrowserFile } from "@/lib/browser-download";
 import { pointsByPlace } from "@/lib/race-championship";
 import { garagePath } from "@/lib/race-garage";
+import { stewardsPath } from "@/lib/stewards-room";
 import { liveRaceApi, liveRaceCsv, liveRaceLaps, liveRacePath, liveRacePitLaps, liveRaceSearch, readLiveRace, type LiveRace } from "@/lib/race-live";
 import { weatherLabPath, weatherRun } from "@/lib/race-weather-lab";
 import { conditionAt, liveRaceTrace, paces, tyres, weekendSearch, type Pace, type Tyre } from "@/lib/race-weekend-sim";
@@ -178,6 +179,7 @@ export function RaceLive({ locale }: { locale: Locale }) {
             document.getElementById("live-console")?.scrollIntoView();
           }}>{zh ? "抽取新赛况" : "Draw a new race"}</button>
           <a href={liveRaceApi}>{zh ? "挑战规则 JSON" : "Challenge rules JSON"} ↗</a>
+          <Link href={prefix + stewardsPath}>{zh ? "到赛会调查室查判罚" : "Review an incident in Stewards’ Room"} ↗</Link>
         </div>
         <p>{zh ? "第 4、7、10 圈开放进站。刷新页面会恢复当前指令，分享链接从发车开始。" : "Pit windows open on laps 4, 7 and 10. Refresh to resume your run. Shared links start on the grid."}</p>
       </section>
