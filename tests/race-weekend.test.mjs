@@ -17,14 +17,30 @@ async function load(name) {
 
 await load("csv-row");
 const { qualifyingLap } = await load("qualifying-desk");
-const { defaultWeekend, readWeekend, raceTrace, weekendCsv, weekendSearch, weekendRaces } = await load("race-weekend-sim");
+const { defaultWeekend, readWeekend, liveRaceTrace, raceTrace, weekendCsv, weekendSearch, weekendRaces } = await load("race-weekend-sim");
 const { readStrategyReview, stopAlternatives, strategyDeltas, strategyReviewCsv } = await load("race-strategy-review");
 const { pitForecast } = await load("race-pit-forecast");
 await load("race-championship");
 await load("race-garage");
 const { weatherResults, weatherScenarios, rankWeatherPlans, weatherRun, weatherCsv } = await load("race-weather-lab");
+const { readLiveRace, liveRaceSearch, liveRaceStart, liveRaceRules } = await load("race-live");
 const manage = { pace: "manage", pit: null };
 const wet = { pace: "manage", pit: "wet" };
+
+test("live strategy carries the same lap physics and rejects impossible pit instructions", () => {
+  const baseline = { ...defaultWeekend("yellow"), calls: [manage, wet, manage, manage] };
+  const start = liveRaceStart(baseline, 1);
+  assert.deepEqual(readLiveRace(start).baseline, baseline);
+  const state = readLiveRace(start + "&run=manage.stay,manage.stay,manage.stay,manage.wet,manage.stay,manage.stay,manage.medium");
+  assert.equal(state.calls.length, 6);
+  assert.equal(state.stops, 1);
+  assert.equal(readLiveRace(start + "&run=manage.wet").calls.length, 0);
+  assert.deepEqual(readLiveRace(liveRaceSearch(state)), state);
+  assert.equal(liveRaceRules.scenarioCount, 12);
+  assert.equal(new Set(Array.from({ length: 200 }, (_, index) => readLiveRace("?seed=sample-" + index).weather.id)).size, 12);
+  const perLap = baseline.calls.flatMap(call => [call, { ...call, pit: null }, { ...call, pit: null }]);
+  for (const weather of weatherScenarios) assert.deepEqual(liveRaceTrace(baseline, perLap, weather), raceTrace(baseline, false, weather));
+});
 
 test("weather comparisons use the same candidate and the fastest eligible plan in each condition", () => {
   const weekend = defaultWeekend("yellow");

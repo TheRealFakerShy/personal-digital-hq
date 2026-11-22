@@ -1,0 +1,62 @@
+.page { min-width: 0; }
+.wrap { width: min(100%, 84rem); box-sizing: border-box; margin-inline: auto; padding: clamp(1rem, 4vw, 3rem); }
+.hero { color: #fff6eb; background: radial-gradient(ellipse at 85% 0%, #703c2a, transparent 65%), #1a2630; border-block-end: .24rem solid #ffc58f; }
+.hero h1 { font-size: clamp(2.5rem, 7.5vw, 6rem); line-height: 1.03; letter-spacing: -.05em; text-wrap: balance; margin: .8rem 0; }
+.hero p, .drills p { max-width: 47rem; line-height: 1.6; }
+.hero a, .console a { color: #ffd4ac; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; margin-block: .7rem; }
+.console {
+  --line: #6c8290;
+  --accent: #ffc58f;
+  background: #182a37;
+  color: #f3f8ff;
+  border: 1px solid var(--line);
+  color-scheme: dark;
+  font-variant-numeric: tabular-nums;
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  scroll-margin-block-start: clamp(8rem, 45vw, 13rem);
+}
+.control, .timing { min-width: 0; padding: clamp(.85rem, 2.5vw, 1.5rem); }
+.timing { background: #213646; border-inline-start: 1px solid var(--line); }
+.console h2 { font-size: clamp(1.35rem, 3.7vw, 2.1rem); line-height: 1.16; margin: 0 0 .65rem; }
+.console p { line-height: 1.5; }
+.signal { display: grid; gap: .2rem; padding: .7rem; border: 1px solid currentColor; color: #ffe0b2; background: linear-gradient(110deg, #472e24, #2d3541); }
+.signal[data-condition="rain"] { color: #bde3ff; background: linear-gradient(110deg, #204466, #29394b); }
+.signal[data-condition="safety"] { color: #ffe3a2; background: linear-gradient(110deg, #594324, #393c3f); }
+.signal strong { font-size: clamp(1.25rem, 3.6vw, 1.85rem); }
+.control label { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; margin-block: .45rem; }
+.control fieldset { border: 1px solid var(--line); min-width: 0; margin: 0; padding: .65rem; }
+.control legend { padding-inline: .3rem; color: var(--accent); font-weight: 700; }
+.page button, .console :is(select, input) { font: inherit; color: inherit; background: #2a4356; border: 1px solid #8ba4b7; border-radius: .25rem; min-height: 2.65rem; min-width: 0; max-width: 100%; padding: .4rem .55rem; }
+.console :is(select, input) { box-sizing: border-box; width: 100%; }
+.console .primary { margin-block-start: .4rem; background: #ffd0a7; color: #34261f; font-weight: 700; }
+.page button:enabled { cursor: pointer; }
+.page button:disabled { opacity: .7; }
+.page :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.laps { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .3rem; }
+.laps button { display: grid; gap: .16rem; justify-items: center; padding: .3rem .1rem; }
+.laps [aria-pressed="true"] { background: #ffd0a7; color: #34261f; }
+.laps [data-condition="rain"] { border-block-start: .24rem solid #9edcff; }
+.laps [data-condition="safety"] { border-block-start: .24rem solid #ffca75; }
+.table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.table :is(td, th) { border-block-end: 1px solid var(--line); text-align: start; padding: .4rem .18rem; overflow-wrap: anywhere; }
+.table [data-player="true"] { color: var(--accent); }
+.finish { display: flex; flex-wrap: wrap; gap: .4rem; }
+.finish > div { flex: 1 1 6rem; padding: .55rem; border: 1px solid var(--line); }
+.finish dt { font-size: .83rem; }
+.finish dd { margin: .3rem 0 0; font-size: 1.15rem; font-weight: 700; }
+.drills { margin-block-start: 2rem; }
+.drills > div:first-of-type { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .65rem; }
+.drills article { border: 1px solid currentColor; padding: .85rem; }
+.drills h3 { margin-block-start: 0; }
+.drills button { background: transparent; border-color: currentColor; }
+@media (max-width: 49rem) {
+  .console { grid-template-columns: minmax(0, 1fr); }
+  .timing { border-inline-start: 0; border-block-start: 1px solid var(--line); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .signal { animation: reveal .25s ease-out; }
+  .laps button { transition: background-color .16s ease; }
+  @keyframes reveal { from { transform: translateY(.25rem); opacity: .5; } }
+}

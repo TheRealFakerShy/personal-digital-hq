@@ -63,7 +63,7 @@ export function raceCondition(id: string, lap: number): Weather {
   return conditionAt(scenarioFor(id), lap);
 }
 
-function conditionAt(weather: RaceWeather, lap: number): Weather {
+export function conditionAt(weather: RaceWeather, lap: number): Weather {
   if (weather.safety && lap >= weather.safety && lap < weather.safety + 2) return "safety";
   return weather.rain && lap >= weather.rain ? "rain" : "dry";
 }
@@ -82,6 +82,17 @@ function rivalCall(car: Driver, lap: number, condition: Weather): Call {
 }
 
 export function raceTrace(weekend: Weekend, reference = false, weather?: RaceWeather) {
+  const lapCalls = weekend.calls.flatMap(call => Array.from({ length: stintLaps }, (_, index) => ({
+    pace: call.pace, pit: index === 0 ? call.pit : null,
+  })));
+  return simulateRace(weekend, lapCalls, reference, weather);
+}
+
+export function liveRaceTrace(weekend: Weekend, calls: readonly Call[], weather: RaceWeather) {
+  return simulateRace(weekend, calls, false, weather);
+}
+
+function simulateRace(weekend: Weekend, calls: readonly Call[], reference: boolean, weather?: RaceWeather) {
   const race = scenarioFor(weekend.scenario.id);
   const base = weekend.scenario.base.reduce((total, sector) => total + sector, 0);
   const rivals = [...weekend.scenario.rivals].sort((a, b) => rivalLap(a) - rivalLap(b));
@@ -92,10 +103,10 @@ export function raceTrace(weekend: Weekend, reference = false, weather?: RaceWea
     wear: 0, time: index * .8,
   }));
   const rows: RaceRow[] = [];
-  for (let lap = 1; lap <= weekend.calls.length * stintLaps; lap++) {
+  for (let lap = 1; lap <= calls.length; lap++) {
     const condition = conditionAt(weather ?? race, lap);
     const first = (lap - 1) % stintLaps === 0;
-    const chosen = weekend.calls[Math.floor((lap - 1) / stintLaps)];
+    const chosen = calls[lap - 1];
     const safety = condition === "safety";
     let playerPit: Tyre | null = null;
     const nextCars = cars.map(car => {
@@ -104,7 +115,7 @@ export function raceTrace(weekend: Weekend, reference = false, weather?: RaceWea
       if (driver === "19") {
         call = reference
           ? { pace: "manage", pit: first && lap > 1 ? (condition === "rain" ? (car.tyre === "wet" ? null : "wet") : lap === 7 ? "medium" : null) : null }
-          : { pace: chosen.pace, pit: first && lap > 1 ? chosen.pit : null };
+          : { pace: chosen.pace, pit: lap > 1 ? chosen.pit : null };
       }
       const pit = driver === "19" ? call.pit : (condition === "rain" && car.tyre === "wet" ? null : call.pit);
       const tyre = pit ?? car.tyre;

@@ -5,6 +5,7 @@ import { useMemo, useState, useSyncExternalStore } from "react";
 import { LanguageLink } from "@/components/language-preference";
 import { saveBrowserFile } from "@/lib/browser-download";
 import { garagePath, garageSettings } from "@/lib/race-garage";
+import { liveRacePath, liveRaceStart } from "@/lib/race-live";
 import { readWeatherSettings, rankWeatherPlans, weatherCsv, weatherLabApi, weatherLabPath, weatherResults, weatherRun, weatherScenarios, type ScenarioId } from "@/lib/race-weather-lab";
 import { qualifyingScenarios } from "@/lib/qualifying-desk";
 import { defaultWeekend, stintLaps, stints, weekendPath, weekendSearch } from "@/lib/race-weekend-sim";
@@ -192,6 +193,9 @@ export function RaceWeatherLab({ locale }: { locale: Locale }) {
           </article>)}
         </div>
         <div className={s.actions}>
+          <Link href={prefix + liveRacePath + liveRaceStart(selection.plan.candidate, settings.budget) + "#live-console"}>
+            {zh ? "带预案进入临场挑战" : "Take this plan into Live Strategy"} ↗
+          </Link>
           <Link href={prefix + weekendPath + weekendSearch(selection.plan.candidate) + "#weekend-console"}>{zh ? "用赛道默认赛况回放预案" : "Replay plan in the circuit’s default conditions"} ↗</Link>
           <a href={weatherLabApi}>{zh ? "赛况和规则 JSON" : "Conditions and scoring JSON"} ↗</a>
         </div>
