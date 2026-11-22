@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "./fixtures";
 
-test("a case supports evidence seeking, verdict reveal and a shareable clean replay", async ({ page }) => {
+test("a case supports evidence seeking, verdict reveal and a shareable clean replay", async ({ page, context }) => {
   await page.route(/^https?:\/\/(?!127\.0\.0\.1:4173(?:\/|$))/, route => route.abort());
   await page.goto("/formula-1");
   await page.getByRole("link", { name: /Open Stewards/ }).click();
@@ -24,11 +24,13 @@ test("a case supports evidence seeking, verdict reveal and a shareable clean rep
   await expect(desk.getByText("Your decision matches.")).toBeVisible();
   await desk.getByRole("button", { name: "Share this case" }).click();
   const link = await desk.getByRole("textbox", { name: "Copy case link" }).inputValue();
-  await page.goto(link);
-  await expect(desk.getByRole("slider", { name: "Scrub frames" })).toHaveValue("0");
-  await expect(desk.getByRole("heading", { name: /Training decision/ })).toHaveCount(0);
-  await desk.getByRole("button", { name: "Play", exact: true }).click();
-  await expect(desk.getByRole("slider", { name: "Scrub frames" })).toHaveValue("4");
+  const sharedPage = await context.newPage();
+  await sharedPage.goto(link);
+  const sharedCase = sharedPage.getByRole("region", { name: "The pass beyond the line" });
+  await expect(sharedCase.getByRole("slider", { name: "Scrub frames" })).toHaveValue("0");
+  await expect(sharedCase.getByRole("heading", { name: /Training decision/ })).toHaveCount(0);
+  await sharedCase.getByRole("button", { name: "Play", exact: true }).click();
+  await expect(sharedCase.getByRole("slider", { name: "Scrub frames" })).toHaveValue("4");
 });
 
 test("Chinese reconstructed frames are marked and the room fits a small screen", async ({ page }) => {
