@@ -13,6 +13,7 @@ export const discussionPaths = [...new Set([
   "/life/light-studio",
   "/life/mix-room",
   "/work/queue-studio",
+  "/work/microgrid",
   "/life/pulse-loom",
   "/gaming/gravity-sling",
   "/formula-1/stewards-room",
