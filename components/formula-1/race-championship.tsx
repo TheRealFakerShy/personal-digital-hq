@@ -60,9 +60,9 @@ export function RaceChampionship({ locale }: { locale: Locale }) {
       <p>{zh ? "原创单人冠军赛。从排位放车到正赛换胎，带着积分跑完一整个赛历。" : "An original solo championship. Call the qualifying release, pit and pace decisions, then carry the points to the next round."}</p>
       <a href="#cups">{zh ? "选择杯赛" : "Choose a cup"} ↓</a>
     </div></header>
-    <div className={s.wrap}>
+    <div className={s.wrap} id="season-board">
       {params.has("cup") && !season && <p role="status">{zh ? "赛季链接无法读取。可以从下方开启一项杯赛。" : "This season link could not be read. Choose a cup below."}</p>}
-      {season && status && <section className={s.board} id="season-board" aria-labelledby="season-title">
+      {season && status && <section className={s.board} aria-labelledby="season-title">
         <header>
           <h2 id="season-title">{season.calendar[locale]}</h2>
           <p>{zh ? "已完赛" : "Finished rounds"} <strong>{season.runs.length} / {season.calendar.rounds.length}</strong></p>

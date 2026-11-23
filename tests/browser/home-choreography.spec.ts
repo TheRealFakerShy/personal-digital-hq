@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "./fixtures";
+import { currentSnapshots } from "../../lib/current-snapshot";
 
 const viewports = [
   { width: 1440, height: 900 },
@@ -230,19 +231,17 @@ test("lower-homepage regions progress through the C2 enhancement arc", async ({
 test("threads stay semantic and Now keeps one localized ISO date", async ({
   page,
 }) => {
-  for (const [route, date] of [
-    ["/", "Reviewed 27 October 2026"],
-    ["/zh", "复核于 2026 年 10 月 27 日"],
-  ]) {
-    await page.goto(route);
+  for (const locale of ["en", "zh"] as const) {
+    const snapshot = currentSnapshots[locale];
+    await page.goto(locale === "en" ? "/" : "/zh");
     const threads = page.locator("[data-c2-thread]");
     await expect(threads).toHaveCount(3);
     for (let index = 0; index < 3; index += 1) {
       await expect(threads.nth(index)).toHaveAttribute("href", /.+/);
     }
     const time = page.locator(".now time");
-    await expect(time).toHaveAttribute("datetime", "2026-10-27");
-    await expect(time).toHaveText(date);
+    await expect(time).toHaveAttribute("datetime", snapshot.updatedAt);
+    await expect(time).toHaveText(snapshot.displayDate);
   }
 });
 

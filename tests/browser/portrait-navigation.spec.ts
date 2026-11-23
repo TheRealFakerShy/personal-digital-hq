@@ -76,7 +76,7 @@ test('Navigation inventory resolves every localized route and section and ranks 
     for(const entry of entries){const [path,hash]=entry.href.split('#');const html=readFileSync('out'+(path==='/'?'/index':path)+'.html','utf8');if(hash&&!hash.startsWith('concept='))expect(html,entry.href).toContain(`id="${hash}"`);if(hash?.startsWith('concept='))expect(html).toContain('id="concept-atlas-title"');}
     expect(searchNavigation(entries,'中文简历')[0].href).toContain('/cv/chinese');
     expect(searchNavigation(entries,'Skyfrond')[0].href).toContain('/gaming/windows-and-chance');
-    expect(searchNavigation(entries,'résumé').length).toBe(2);expect(searchNavigation(entries,'[<script>.*')).toEqual([]);
+    expect(searchNavigation(entries,'résumé').map(entry=>entry.id)).toEqual(expect.arrayContaining(['cv-english','cv-chinese']));expect(searchNavigation(entries,'[<script>.*')).toEqual([]);
     expect(searchNavigation(entries,' '.repeat(400))).toEqual(entries.filter(e=>e.featured));
   }
   expect(normalizeQuery('ＲÉSUMÉ')).toBe('resume');

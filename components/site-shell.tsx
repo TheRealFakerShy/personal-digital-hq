@@ -12,6 +12,7 @@ import type { Locale, RouteKey } from "@/lib/site";
 export function SiteShell({ children, locale, route, alternateHref }: { children: ReactNode; locale: Locale; route?: RouteKey; alternateHref?: string }) {
   return <>
     <a className="skip-link" href="#main-content">{locale === "en" ? "Skip to content" : "跳至主要内容"}</a>
+    <span id="site-start" aria-hidden="true" />
     <SiteHeader locale={locale} route={route} alternateHref={alternateHref} />
     <main id="main-content" tabIndex={-1}><SceneMotion /><Suspense fallback={null}><FieldTrailContinuity locale={locale} /><CustomRouteContinuity locale={locale} /></Suspense><div data-reading-root="">{children}</div><ReadingPositionControl locale={locale} /><PageDiscussion locale={locale} /><Suspense fallback={null}><TourContinuity locale={locale} /></Suspense></main>
     <SiteFooter locale={locale} />

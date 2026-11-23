@@ -3,6 +3,9 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import {motionPreference} from "@/lib/motion-preference";
+import { displayEvent } from "@/lib/display-preferences";
+
+const surfaces = ".context-link,.atlas-card,[data-surface-motion]";
 
 /** Event-driven choreography. Reading and controls never depend on animation. */
 export function SceneMotion() {
@@ -11,14 +14,23 @@ export function SceneMotion() {
     const root = document.getElementById("main-content");
     if (!root) return;
     const scenes = Array.from(root.querySelectorAll<HTMLElement>("[data-motion-scene]"));
-    if (!scenes.length) return;
     const reduced = motionPreference();
     const userReduced=()=>document.documentElement.dataset.motionChoice==="reduced";
     const pointer = matchMedia("(hover: hover) and (pointer: fine)");
     const visible = new Set<HTMLElement>();
     let frame = 0;
+    let pointerFrame = 0;
+    let focused: HTMLElement | undefined;
     let observer: IntersectionObserver | undefined;
+    const clearSurface = () => {
+      cancelAnimationFrame(pointerFrame);
+      pointerFrame = 0;
+      if (!focused) return;
+      for (const name of ["--glint-x", "--glint-y", "--surface-x", "--surface-y"]) focused.style.removeProperty(name);
+      focused = undefined;
+    };
     const clear = () => {
+      clearSurface();
       observer?.disconnect(); visible.clear(); cancelAnimationFrame(frame); frame = 0;
       scenes.forEach(scene => { scene.removeAttribute("data-scene-enhanced"); scene.removeAttribute("data-scene-entered"); scene.style.removeProperty("--scene-progress"); });
     };
@@ -34,7 +46,7 @@ export function SceneMotion() {
     const schedule = () => { if (!frame && !(reduced.matches || userReduced()) && !document.hidden) frame = requestAnimationFrame(measure); };
     const configure = () => {
       clear();
-      if ((reduced.matches || userReduced()) || !("IntersectionObserver" in window)) return;
+      if (!scenes.length || (reduced.matches || userReduced()) || !("IntersectionObserver" in window)) return;
       observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           const scene = entry.target as HTMLElement;
@@ -46,24 +58,39 @@ export function SceneMotion() {
       schedule();
     };
     const onPointer = (event: PointerEvent) => {
-      if ((reduced.matches || userReduced()) || !pointer.matches) return;
-      const link = (event.target as Element).closest<HTMLElement>(".context-link,.atlas-card");
+      if ((reduced.matches || userReduced()) || !pointer.matches || event.pointerType !== "mouse") return;
+      const link = event.target instanceof Element ? event.target.closest<HTMLElement>(surfaces) : null;
+      if (link !== focused) clearSurface();
       if (!link || !root.contains(link)) return;
-      const rect = link.getBoundingClientRect();
-      link.style.setProperty("--glint-x", `${(event.clientX - rect.left) / rect.width * 100}%`);
-      link.style.setProperty("--glint-y", `${(event.clientY - rect.top) / rect.height * 100}%`);
+      focused = link;
+      if (pointerFrame) return;
+      pointerFrame = requestAnimationFrame(() => {
+        pointerFrame = 0;
+        const bounds = link.getBoundingClientRect();
+        if (!bounds.width || !bounds.height) return;
+        const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+        const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
+        link.style.setProperty("--glint-x", `${x * 100}%`);
+        link.style.setProperty("--glint-y", `${y * 100}%`);
+        link.style.setProperty("--surface-x", `${(y - .5) * -7}deg`);
+        link.style.setProperty("--surface-y", `${(x - .5) * 7}deg`);
+      });
     };
-    const resize = new ResizeObserver(schedule); resize.observe(root);
+    const resize = scenes.length && "ResizeObserver" in window ? new ResizeObserver(schedule) : undefined;
+    resize?.observe(root);
     configure();
-    window.addEventListener("ljl-display-change",configure);
+    window.addEventListener(displayEvent,configure);
     window.addEventListener("scroll", schedule, { passive: true }); window.addEventListener("resize", schedule);
     document.addEventListener("visibilitychange", schedule); reduced.addEventListener("change", configure);
     root.addEventListener("pointermove", onPointer, { passive: true });
+    root.addEventListener("pointerleave", clearSurface);
+    pointer.addEventListener("change", clearSurface);
     return () => {
-      clear(); resize.disconnect();window.removeEventListener("ljl-display-change",configure);
+      clear(); resize?.disconnect();window.removeEventListener(displayEvent,configure);
       window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule);
       document.removeEventListener("visibilitychange", schedule); reduced.removeEventListener("change", configure); root.removeEventListener("pointermove", onPointer);
-      root.querySelectorAll<HTMLElement>(".context-link,.atlas-card").forEach(link => { link.style.removeProperty("--glint-x"); link.style.removeProperty("--glint-y"); });
+      root.removeEventListener("pointerleave", clearSurface);
+      pointer.removeEventListener("change", clearSurface);
     };
   }, [pathname]);
   return null;

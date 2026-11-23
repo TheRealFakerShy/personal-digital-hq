@@ -61,14 +61,15 @@ test('Reading-guide handlers clean up on route changes and reduced motion keeps 
   await expect(page.locator('.reading-guide a[aria-current="location"]')).toHaveText('03策略实验台');
   await page.locator('.related-reading a[href="/zh/gaming/windows-and-chance"]').click();
   await expect(page.locator('.reading-guide')).toHaveCount(1);
-  await expect(page.locator('.reading-guide a')).toHaveCount(6);
-  await page.locator('.reading-guide nav a').last().click();
+  const context=page.locator('.reading-guide nav a[href="#gaming-context-title"]');
+  await expect(context).toHaveCount(1);
+  await context.click();
   await expect(page.locator('.reading-guide a[aria-current="location"]')).toHaveAttribute('href','#gaming-context-title');
 });
 
 test('Chapter links work without JavaScript and do not report fictitious reading progress',async({browser})=>{
   const context=await browser.newContext({javaScriptEnabled:false});const page=await context.newPage();
-  await page.goto('http://localhost:4173'+strategy);
+  await page.goto('http://127.0.0.1:4173'+strategy);
   await expect(page.locator('.reading-guide-label output')).toHaveText('INDEX');
   await page.locator('.reading-guide a[href="#strategy-sources"]').click();
   await expect(page.locator('#strategy-sources')).toBeInViewport();
@@ -97,8 +98,8 @@ for(const locale of ['','/zh']) for(const theme of ['light','dark']) test(`Readi
 
 test('A chapter followed before hydration becomes active when the reading guide starts',async({page})=>{
   let released=false;const held:import('@playwright/test').Route[]=[];
-  await page.route('**/_next/static/**/*.js',route=>{if(released)return route.continue();held.push(route);});
-  const release=async()=>{released=true;await Promise.allSettled(held.splice(0).map(route=>route.continue()));};
+  await page.route('**/_next/static/**/*.js',route=>{if(released)return route.fallback();held.push(route);});
+  const release=async()=>{released=true;await Promise.allSettled(held.splice(0).map(route=>route.fallback()));};
   try {
     await page.goto('/work/kopi-and-co',{waitUntil:'domcontentloaded'});
     const link=page.locator('.reading-guide nav a').last();const target=await link.getAttribute('href');

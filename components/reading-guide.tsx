@@ -60,7 +60,7 @@ export function ReadingGuide({ locale, kind }: { locale: Locale; kind: ReadingGu
   return <aside ref={guide} className="reading-guide" data-enhanced={position.enhanced || undefined} data-signal={kind} style={{ "--reading-progress": position.percent / 100 } as CSSProperties} aria-label={locale === "zh" ? "文章阅读导航" : "Article reading guide"}>
     <div className="reading-guide-label"><span>{locale === "zh" ? "本文导航" : "ON THIS PAGE"}</span><output aria-label={locale === "zh" ? "页面阅读位置" : "Page scroll position"}>{position.enhanced ? `${position.percent}%` : locale === "zh" ? "目录" : "INDEX"}</output></div>
     <nav aria-label={locale === "zh" ? "文章章节" : "Article sections"}><ol>{sections.map((section, index) => <li key={section.id}><a href={`#${section.id}`} aria-current={position.enhanced && position.active === section.id ? "location" : undefined}><span aria-hidden="true">0{index + 1}</span>{section.label}</a></li>)}</ol></nav>
-    <a className="reading-guide-top" href={`#${kind}-article`} aria-label={locale === "zh" ? "回到文章开头" : "Back to article start"}>↑</a>
+    <a className="reading-guide-top" href="#main-content" aria-label={locale === "zh" ? "回到文章开头" : "Back to article start"}>↑</a>
     <span className="reading-guide-track" aria-hidden="true"><i /></span>
   </aside>;
 }
