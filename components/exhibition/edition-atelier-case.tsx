@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { ContourEntry } from "@/components/life/contour-entry";
 import type { Locale } from "@/lib/site";
 import { SaveReading } from "@/components/reading-list";
 import { ReadingGuide } from "@/components/reading-guide";
@@ -29,6 +30,7 @@ export function EditionAtelierCase({ locale }: { locale: Locale }) {
         ["/exhibition", zh ? "原作展览" : "The original-work exhibition", zh ? "从角色画作，继续看原型界面和工程模型。" : "Continue from character scenes to prototype interfaces and engineering figures."],
         ["/life/notes/giving-an-idea-a-shape", zh ? "给一个想法足够具体的形状" : "Give an idea enough shape", zh ? "继续读想法如何走进原型、图像与日常制作。" : "Follow an idea into prototypes, images and everyday making."],
       ].map(([path, title, body]) => <Link key={path} href={prefix + path}><h3>{title} ↗</h3><p>{body}</p></Link>)}</nav></section>
+      <ContourEntry locale={locale} />
     </div></ReadingSurface>
   </article>;
 }
