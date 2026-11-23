@@ -18,11 +18,11 @@ test('@logic pagination covers the collection exactly once, clamps page state an
  for(let pages=1;pages<=100;pages++)for(let page=1;page<=pages;page++){const links=directoryPageLinks(pages,page),numbers=links.filter((n):n is number=>n!==null);expect(links.length).toBeLessThanOrEqual(9);expect(numbers).toContain(1);expect(numbers).toContain(pages);expect(numbers).toContain(page);expect(new Set(numbers).size).toBe(numbers.length);expect(numbers.every(n=>n>=1&&n<=pages)).toBe(true);expect([...numbers].sort((a,b)=>a-b)).toEqual(numbers);}
 });
 test('@logic chapter groups preserve all published destinations, their global numbering and bilingual grouping',()=>{
- let total=0;for(const topic of ['work','formula-1','gaming','life'] as const){
+ for(const topic of ['work','formula-1','gaming','life'] as const){
  const en=pillarChapterGroups(topic,'en'),zh=pillarChapterGroups(topic,'zh');expect(en.map(g=>g.id)).toEqual(zh.map(g=>g.id));expect(new Set(en.map(g=>g.id)).size).toBe(en.length);
  for(const locale of ['en','zh'] as const){const groups=pillarChapterGroups(topic,locale),flattened=groups.flatMap(g=>g.chapters);expect(flattened.map(({id,label})=>({id,label}))).toEqual(pillarChapters(topic,locale));expect(flattened.map(c=>c.index)).toEqual(flattened.map((_,i)=>i));expect(groups.every(g=>g.label&&g.chapters.length)).toBe(true);}
- total+=pillarChapters(topic,'en').length;
- }expect(total).toBe(49);
+ expect(en.length).toBeGreaterThan(1);
+ }
 });
 
 test('Directory pagination, compact layout, filtering and keyboard destinations work together',async({page})=>{

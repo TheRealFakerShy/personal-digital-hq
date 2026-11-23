@@ -12,6 +12,7 @@ import { JourneyTimeline } from "@/components/home/journey-timeline";
 import { MotionController } from "@/components/home/motion-controller";
 import { NowSnapshot } from "@/components/home/now-snapshot";
 import { SelectedThreads } from "@/components/home/selected-threads";
+import { StudioShelf } from "@/components/home/studio-shelf";
 import { SignalStoryEngine } from "@/components/home/signal-story-engine";
 import { homeContent } from "@/lib/home-content";
 import type { Locale } from "@/lib/site";
@@ -24,6 +25,7 @@ export function Home({ locale }: { locale: Locale }) {
       <MotionController />
       <Hero content={content.hero} locale={locale} />
       <IdentityAndThesis identity={content.identity} thesis={content.thesis} />
+      <StudioShelf locale={locale} />
       <SignalStoryEngine content={content.signalEngine} locale={locale} />
       <CinematicChapters locale={locale}/>
       <SelectedThreads content={content.selectedThreads} locale={locale} />

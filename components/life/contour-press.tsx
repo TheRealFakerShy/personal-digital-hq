@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, ViewTransition } from "react";
 import { LanguageLink } from "@/components/language-preference";
 import { saveBrowserFile } from "@/lib/browser-download";
 import { terrainWash, printMap, printPoster, posterCaption } from "@/lib/contour-render";
@@ -40,7 +40,8 @@ export function ContourPress({ locale }: { locale: Locale }) {
   const search = useSyncExternalStore(subscribe, readSearch, staticSearch);
   const recipe = useMemo(() => readContour(search), [search]);
   return <article className={s.page}>
-    <header className={s.hero}><div className={s.wrap}>
+    <header className={s.hero}><div className={`${s.wrap} ${s.heroGrid}`} data-motion-scene="hero">
+      <div>
       <nav className={s.actions} aria-label={zh ? "页面导航" : "Page navigation"}>
         <Link href={prefix + "/life"}>{zh ? "生活" : "Life"}</Link>
         <LanguageLink href={(zh ? "" : "/zh") + contourPath + contourQuery(recipe) + "#contour-desk"} zh={zh} />
@@ -48,6 +49,10 @@ export function ContourPress({ locale }: { locale: Locale }) {
       <h1>{zh ? "等高线印刷室" : "Contour Press"}</h1>
       <p>{zh ? "抬高水位，看陆地断成群岛。改地势、换油墨，再把你画出来的地形印成一张海报。"
         : "Raise the waterline and watch the land split into islands. Shape the relief, change the ink, then print the landscape you made."}</p>
+      </div>
+      <ViewTransition name="featured-contour-print" default="none" share={{ default: "none", "contour-print": "contour-shared" }}>
+        <div className={s.heroPrint}><Image src="/contour/tidal-fold.webp" alt="" width={480} height={346} unoptimized /></div>
+      </ViewTransition>
     </div></header>
     <div className={s.wrap}>
       <nav className={s.folio} aria-label={zh ? "地形图册" : "Terrain folio"}>

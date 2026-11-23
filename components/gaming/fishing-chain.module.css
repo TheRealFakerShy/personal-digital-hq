@@ -7,6 +7,7 @@
 .scenarios button[aria-pressed="true"] { border-color: currentColor; font-weight: 700; box-shadow: inset 0 -2px currentColor; }
 .controls,.context,.gates { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: .75rem; }
 .controls label { display: grid; gap: .3rem; min-inline-size: 0; }
+.controls select { width: 100%; min-inline-size: 0; }
 .controls input { min-height: 2.75rem; width: 100%; margin: 0; accent-color: var(--gaming,currentColor); }
 .gates { list-style: none; padding: 0; }
 .gates li,.context > div { padding: .9rem; border: 1px solid var(--line); border-radius: .55rem; min-inline-size: 0; }

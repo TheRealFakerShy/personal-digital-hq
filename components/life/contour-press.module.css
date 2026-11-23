@@ -4,6 +4,9 @@
 .hero h1 { margin: .65rem 0 1rem; font-size: clamp(2.45rem, 8vw, 6.2rem); letter-spacing: -.055em; line-height: 1; text-wrap: balance; }
 .hero p { line-height: 1.6; max-inline-size: 43rem; }
 .hero a { color: #f6d782; }
+.heroGrid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, .55fr); align-items: center; gap: clamp(1rem, 4vw, 4rem); }
+.heroPrint { border: .45rem solid #cee4cf; box-shadow: 0 1rem 2.5rem #060f0c99; }
+.heroPrint img { display: block; width: 100%; height: auto; aspect-ratio: 480 / 346; }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .9rem; margin-block: .45rem; }
 .actions a { display: inline-flex; align-items: center; min-block-size: 2.55rem; }
 .folio { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .55rem; margin-block-end: 1.2rem; }
@@ -72,6 +75,8 @@
 .invitation a:any-link { color: #f6d782; }
 @media (max-width: 62rem) { .folio { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 46rem) {
+  .heroGrid { grid-template-columns: minmax(0, 1fr); }
+  .heroPrint { max-width: 22rem; }
   .main { grid-template-columns: minmax(0, 1fr); }
   .controls { gap: .48rem; }
 }
