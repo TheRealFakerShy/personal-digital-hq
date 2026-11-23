@@ -1,6 +1,7 @@
 import { ChapterEntry } from "@/components/chapter-entry";
 import { NoteAnthology } from "@/components/life/note-anthology";
 import { NoteSubscription } from "@/components/life/note-subscription";
+import { TransitInvitation } from "@/components/life/transit-invitation";
 import { JournalBrowser } from "./journal-browser";
 import { CityInvitation } from "@/components/city-observatory/invitation";
 import { ArtInvitation } from "@/components/gaming/art-invitation";
@@ -19,6 +20,7 @@ export function LifeJournal({ locale }: { locale: Locale }) {
       <JournalBrowser locale={locale}/>
     </section>
     <NoteAnthology locale={locale}/><NoteSubscription locale={locale}/><CityInvitation locale={locale} />
+    <TransitInvitation locale={locale} />
     <ArtInvitation locale={locale} />
     <section className="play-invitation" data-motion-scene="section" aria-labelledby="play-invitation-title"><div><p className="eyebrow">PLAY / ONE MORE LAYER</p><h2 id="play-invitation-title">{zh ? "读到这里，动手搭一座。" : "Now build something."}</h2><p>{zh ? "搭一座八层小塔，或解开一组信号回路。一款练对齐与余量，一款琢磨动作之间的连锁变化；都可以慢慢来。" : "Build an eight-layer tower or untangle a signal circuit. Explore alignment and room for error, then try a puzzle of connected moves. Both offer room to think."}</p><Link className="journal-cta" href={`${prefix}/life/play`}>{zh ? "选择一款小游戏" : "Choose a game"}<span aria-hidden="true">↗</span></Link></div><div className="invitation-tower" aria-hidden="true">{[0,1,2,3,4,5].map(i => <i key={i} style={{ "--layer":i } as CSSProperties} />)}</div></section>
   </div>;
