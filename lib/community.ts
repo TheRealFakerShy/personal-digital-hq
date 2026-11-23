@@ -8,6 +8,7 @@ export const discussionPaths = [...new Set([
   "/explore/experiment-cards",
   "/explore/data-studio",
   "/life/shade-studio",
+  "/life/transit-lab",
   "/gaming/fishing-window-lab",
   "/life/light-studio",
   "/life/mix-room",
