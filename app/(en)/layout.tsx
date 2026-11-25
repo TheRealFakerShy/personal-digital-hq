@@ -55,6 +55,7 @@ import { languageInit } from "@/lib/language-preference";
 import "@/styles/immersive-design.css";
 import "@/styles/upclose.css";
 import "@/styles/site-finish.css";
+import "@/styles/editorial-cover.css";
 import { displayInit } from "@/lib/display-preferences";
 import { themeInit } from "@/lib/theme";
 
@@ -73,4 +74,3 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
     </html>
   );
 }
-

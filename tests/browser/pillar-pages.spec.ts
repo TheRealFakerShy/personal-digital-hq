@@ -26,7 +26,7 @@ for (const locale of ["", "/zh"]) for (const viewport of viewports) test(`Pillar
     await expect(page.locator(".pillar-introduction")).toBeVisible();
     if (pillar === "life") await expect(page.locator(".journal-card")).toHaveCount(lifeNotes.length);
     else await expect(page.locator(".pillar-lenses li")).toHaveCount(3);
-    if (pillar !== "life") await expect(page.locator(".pillar-thread")).toBeVisible();
+    if (pillar !== "life") await expect(page.locator(`.pillar-thread[aria-labelledby="${pillar}-thread"]`)).toBeVisible();
     await expect(page.locator(".pillar-related li")).toHaveCount(4);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     expect(await page.locator(".pillar").getAttribute("data-pillar-variant")).toBe(pillar);
@@ -40,13 +40,14 @@ test("pillar content is complete without JavaScript and under reduced motion", a
   for (const locale of ["", "/zh"]) for (const pillar of pillars) {
     await staticPage.goto(`http://127.0.0.1:4173${locale}/${pillar}`);
     await expect(staticPage.locator("h1")).toBeVisible();
-    if(pillar === "life") await expect(staticPage.locator(".journal-card")).toHaveCount(lifeNotes.length); else {await expect(staticPage.locator(".pillar-lenses li")).toHaveCount(3);await expect(staticPage.locator(".pillar-thread aside")).toBeVisible();}
+    if(pillar === "life") await expect(staticPage.locator(".journal-card")).toHaveCount(lifeNotes.length); else {await expect(staticPage.locator(".pillar-lenses li")).toHaveCount(3);await expect(staticPage.locator(`.pillar-thread[aria-labelledby="${pillar}-thread"] aside`)).toBeVisible();}
   }
   await noJs.close();
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const pillar of pillars) {
     await page.goto(`/${pillar}`);
-    await expect(page.locator(".pillar-signal")).toBeVisible();
+    await expect(page.locator(".pillar-cover-art")).toBeVisible();
+    await expect(page.locator(".pillar-cover-links a")).toHaveCount(3);
     await expect(page.locator(".pillar-related")).toBeVisible();
   }
 });
@@ -71,9 +72,10 @@ test("language switching, cross-pillar paths, skip link, and focus remain functi
 
 test("homepage links and Phase C route-scroll restoration do not regress", async ({ page }) => {
   await page.goto("/");
-  for (const pillar of pillars) await expect(page.locator(`a[href="/${pillar}"]`).first()).toBeVisible();
+  for (const pillar of pillars) await expect(page.getByRole("navigation", { name: "Footer chapters" }).locator(`a[href="/${pillar}"]`)).toBeVisible();
   await page.evaluate(() => scrollTo(0, 6000));
-  await page.getByRole("navigation").getByRole("link", { name: "Work", exact: true }).click();
+  await page.locator('details[data-mega="work"] > summary').click();
+  await page.locator('details[data-mega="work"] .mega-overview').click();
   await expect(page).toHaveURL(/\/work$/);
   expect(await page.evaluate(() => scrollY)).toBeLessThanOrEqual(2);
   await page.locator(".brand").click();
@@ -82,4 +84,3 @@ test("homepage links and Phase C route-scroll restoration do not regress", async
   expect(await page.evaluate(() => scrollY)).toBeLessThanOrEqual(2);
   await expect(page.locator("html")).toHaveAttribute("data-motion", "enhanced");
 });
-
