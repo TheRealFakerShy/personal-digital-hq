@@ -50,20 +50,25 @@ import { RaceDataStudio } from "@/components/formula-1/race-data-studio";
 import { RaceWeekend } from "@/components/race-weekend";
 import { WorkflowNotebook } from "@/components/workflow-notebook";
 import { LearningNetwork } from "@/components/learning-network";
+import { CoverArtwork } from "@/components/cover-artwork";
+import { coverStories } from "@/lib/cover-stories";
 import type { PillarContent } from "@/lib/pillar-content";
 import { hrefFor, navigation } from "@/lib/site";
 
-function SignalField({ label, variant }: { label: string; variant: PillarContent["variant"] }) {
-  return <div className={`pillar-signal pillar-signal--${variant}`} aria-hidden="true"><i /><i /><i /><span>{label}</span></div>;
-}
-
 export function PillarPage({ content }: { content: PillarContent }) {
   const locale = content.locale;
+  const zh = locale === "zh";
+  const story = coverStories.find(item => item.id === content.id)!;
   return <article className={`pillar pillar--${content.variant}`} lang={locale === "zh" ? "zh-CN" : "en"} data-pillar-variant={content.variant}>
     <header className="pillar-hero" data-motion-scene="hero">
       <div className="pillar-hero__copy"><p className="eyebrow">{content.overline}</p><h1>{content.title}</h1><p className="pillar-thesis">{content.thesis}</p></div>
-      <SignalField label={content.ui.instrumentation} variant={content.variant} />
+      <div className="pillar-cover-art"><CoverArtwork story={story} eager /></div>
       <div className="pillar-introduction">{content.introduction.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+      <nav className="pillar-cover-links" aria-label={zh ? "频道精选" : "Featured in this chapter"}>
+        {story.links.map((path, index) => <Link key={path} href={(zh ? "/zh" : "") + path} data-surface-motion="true">
+          <span>{story.labels[locale][index]}</span><span aria-hidden="true">↗</span>
+        </Link>)}
+      </nav>
     </header>
     <PillarReadingIndex topic={content.id} locale={locale}/>
     {content.id === "gaming" ? <GearLabEntry locale={locale}/> : null}
@@ -83,5 +88,3 @@ export function PillarPage({ content }: { content: PillarContent }) {
     </nav>
   </article>;
 }
-
-

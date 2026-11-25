@@ -158,10 +158,10 @@ test("essential styles preserve visible content and reduced motion", async () =>
   assert.match(css, /prefers-reduced-motion/);
 });
 
-test("both homepages contain the complete Phase B module sequence and core copy", async () => {
+test("both homepages retain the core content sequence beneath the editorial cover", async () => {
   const english = await rendered("en", "");
   const chinese = await rendered("zh", "");
-  const modules = ["hero", "identity-strip", "thesis", "signal-engine", "threads", "field-notes", "now", "journey", "contact-closing"];
+  const modules = ["hero", "thesis", "signal-engine", "threads", "field-notes", "now", "journey", "contact-closing"];
   for (const html of [english, chinese]) {
     let position = -1;
     for (const moduleName of modules) {
@@ -170,7 +170,7 @@ test("both homepages contain the complete Phase B module sequence and core copy"
       position = next;
     }
     assert.match(html, /Ronaldo Li/);
-    assert.match(html, /Jinglin Li \/ 李京霖/);
+    assert.match(html, /cover-gallery/);
     assert.match(html, /TheFakerShy/);
     assert.match(html, /www.ronaldoli\.com/);
     for (const signal of ["signal-work", "signal-formula-1", "signal-gaming", "signal-life"]) assert.match(html, new RegExp(signal));
@@ -287,16 +287,10 @@ test("Phase D1 pillar metadata, language switches, and sitemap remain route-matc
   }
 });
 
-test("Phase D1 localization is explicit and supplies localized UI instrumentation", async () => {
+test("Pillar localization is explicit and includes featured content links", async () => {
   const labels = {
     en: { lenses: "Editorial lenses", related: "Related paths", evidence: "Evidence and disclosure note" },
     zh: { lenses: "我关注的事", related: "相关路径", evidence: "项目说明" },
-  };
-  const instrumentation = {
-    work: "INPUT / CHOICE",
-    "formula-1": "S1 / S2 / S3",
-    gaming: "PULL / LEARN / REPEAT",
-    life: "NOTICE / KEEP",
   };
   for (const locale of ["en", "zh"]) {
     for (const pillar of ["work", "formula-1", "gaming", "life"]) {
@@ -304,7 +298,8 @@ test("Phase D1 localization is explicit and supplies localized UI instrumentatio
       if(pillar !== "life") assert.match(html, new RegExp(`>${labels[locale].lenses}<`));
       assert.match(html, new RegExp(`>${labels[locale].related}<`));
       if(pillar !== "life") assert.match(html, new RegExp(`aria-label="${labels[locale].evidence}"`));
-      assert.match(html, new RegExp(`>${instrumentation[pillar].replaceAll("/", "\\/")}<`));
+      assert.match(html, /class="pillar-cover-art"/);
+      assert.match(html, /class="pillar-cover-links"/);
     }
   }
 
@@ -315,4 +310,3 @@ test("Phase D1 localization is explicit and supplies localized UI instrumentatio
   assert.equal((contentSource.match(/satisfies Record<PillarId, PillarContent>/g) ?? []).length, 2);
   assert.doesNotMatch(componentSource, /Editorial lenses|编辑视角|Evidence and disclosure note|证据与说明|Related paths|相关路径/);
 });
-

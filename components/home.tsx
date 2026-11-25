@@ -7,7 +7,7 @@ import { PortraitInvitation } from "@/components/portrait-invitation";
 import { ContactClosing } from "@/components/home/contact-closing";
 import { FieldNotes } from "@/components/home/field-notes";
 import { Hero } from "@/components/home/hero";
-import { IdentityAndThesis } from "@/components/home/identity-thesis";
+import { HomeThesis } from "@/components/home/identity-thesis";
 import { JourneyTimeline } from "@/components/home/journey-timeline";
 import { MotionController } from "@/components/home/motion-controller";
 import { NowSnapshot } from "@/components/home/now-snapshot";
@@ -24,7 +24,7 @@ export function Home({ locale }: { locale: Locale }) {
     <div className="home" lang={content.lang}>
       <MotionController />
       <Hero content={content.hero} locale={locale} />
-      <IdentityAndThesis identity={content.identity} thesis={content.thesis} />
+      <HomeThesis thesis={content.thesis} />
       <StudioShelf locale={locale} />
       <SignalStoryEngine content={content.signalEngine} locale={locale} />
       <CinematicChapters locale={locale}/>
@@ -41,4 +41,3 @@ export function Home({ locale }: { locale: Locale }) {
     </div>
   );
 }
-

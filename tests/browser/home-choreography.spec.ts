@@ -25,7 +25,8 @@ test("required viewports have complete content and no runtime or overflow errors
   for (const viewport of viewports) {
     await page.setViewportSize(viewport);
     await page.goto("/");
-    await expect(page.locator("h1")).toContainText("One mind. Four signals.");
+    await expect(page.locator("h1")).toHaveText("Ronaldo Li");
+    await expect(page.locator(".cover-headline")).toHaveText("One mind. Four signals.");
     await expect(page.locator(".signal-story")).toHaveCount(4);
     await expect(page.locator(".contact-closing")).toBeVisible();
     const overflow = await page.evaluate(
@@ -115,7 +116,7 @@ test("reduced motion neutralizes movement and keeps the story complete", async (
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.locator(".hero-copy")).toHaveCSS("transform", "none");
-  await expect(page.locator(".hero .signal-core")).toHaveCSS(
+  await expect(page.locator(".hero .cover-photo img")).toHaveCSS(
     "transform",
     "none",
   );
@@ -284,4 +285,3 @@ test("deep-route teardown removes all C2 controller-owned state", async ({ page 
     })),
   ).toEqual({ c2: false, inView: 0, progress: 0, resolved: 0 });
 });
-

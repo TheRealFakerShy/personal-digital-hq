@@ -21,12 +21,21 @@ export function ReadingGuide({ locale, kind }: { locale: Locale; kind: ReadingGu
     });
     let frame = 0;
     let lastActive = "";
+    let pendingAnchor = location.hash;
     function measure() {
       frame = 0;
       const top = header!.getBoundingClientRect().bottom + 8;
       rail!.style.setProperty("--reader-top", `${top}px`);
       const offset = top + rail!.offsetHeight + 20;
       article!.style.setProperty("--reading-offset", `${offset}px`);
+      if (pendingAnchor) {
+        const anchor = targets.find(target => pendingAnchor === "#" + target.id);
+        pendingAnchor = "";
+        if (anchor) {
+          const anchorTop = anchor.getBoundingClientRect().top + window.scrollY;
+          window.scrollTo({ top: Math.max(0, anchorTop - offset), behavior: "instant" });
+        }
+      }
       const bounds = article!.getBoundingClientRect();
       const start = Math.max(0, bounds.top + window.scrollY - offset);
       const end = bounds.bottom + window.scrollY - window.innerHeight;
@@ -44,15 +53,19 @@ export function ReadingGuide({ locale, kind }: { locale: Locale; kind: ReadingGu
       }
     }
     const schedule = () => { if (!frame) frame = requestAnimationFrame(measure); };
+    function alignAnchor() {
+      pendingAnchor = location.hash;
+      schedule();
+    }
     const observer = new ResizeObserver(schedule);
     observer.observe(article); observer.observe(header); observer.observe(rail);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
-    window.addEventListener("hashchange", schedule);
+    window.addEventListener("hashchange", alignAnchor);
     schedule();
     return () => {
       observer.disconnect(); cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); window.removeEventListener("hashchange", schedule);
+      window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); window.removeEventListener("hashchange", alignAnchor);
       article.style.removeProperty("--reading-offset"); rail.style.removeProperty("--reader-top");
     };
   }, [kind, locale]);

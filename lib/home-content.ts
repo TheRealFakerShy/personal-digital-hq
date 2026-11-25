@@ -25,7 +25,6 @@ export type HomeContent = {
     primary: string;
     secondary: string;
   };
-  identity: { accessibleLabel: string; items: readonly string[] };
   thesis: { label: string; title: string; body: string };
   signalEngine: {
     label: string;
@@ -66,15 +65,6 @@ export const homeContent: Record<Locale, HomeContent> = {
         "Systems, strategy, and stories—four ways of paying closer attention to how things work.",
       primary: "Explore the signals",
       secondary: "About Ronaldo",
-    },
-    identity: {
-      accessibleLabel: "Identity markers",
-      items: [
-        "Jinglin Li / 李京霖",
-        "Systems / Strategy / Stories",
-        "ronaldoli.com",
-        "TheFakerShy",
-      ],
     },
     thesis: {
       label: "Connecting thesis",
@@ -201,15 +191,6 @@ export const homeContent: Record<Locale, HomeContent> = {
       primary: "从兴趣开始",
       secondary: "认识 Ronaldo",
     },
-    identity: {
-      accessibleLabel: "身份信息",
-      items: [
-        "Jinglin Li / 李京霖",
-        "系统 / 策略 / 故事",
-        "ronaldoli.com",
-        "TheFakerShy",
-      ],
-    },
     thesis: {
       label: "贯穿其中的好奇心",
       title: "领域不同，好奇心相通。",
@@ -318,4 +299,3 @@ export const homeContent: Record<Locale, HomeContent> = {
     },
   },
 };
-
