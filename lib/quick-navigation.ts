@@ -1,3 +1,4 @@
+import {windTunnelPath, windTunnelTitle} from "@/lib/decision-wind-tunnel";
 import { fieldReadingTrails } from "@/lib/field-reading-trails";
 import { companionTerms } from "@/lib/reading-companion";
 import {projectFieldbook} from "@/lib/project-fieldbook";
@@ -21,6 +22,7 @@ export function navigationEntries(locale: Locale): NavigationEntry[] {
     {id:"field-archive",href:`${prefix}/explore/field-archive`,title:zh?"作品与经历档案":"Work & Notes Archive",detail:zh?"按年份、类型和主题查找项目、随笔与工具":"Find projects, notes and tools by year, type and topic",category:zh?"作品档案":"Archive",keywords:"archive portfolio projects notes comparison 档案 作品 经历 项目 随笔 对照",featured:true},
     {id:"fishing-window-lab",href:`${prefix}/gaming/fishing-window-lab`,title:zh?"鱼皇窗口实验台":"Fishing Window Lab",detail:zh?"比较出钓方案、逐步回放与累计成功率":"Compare fishing plans, replay attempts and plot cumulative success",category:zh?"游戏":"Gaming",keywords:"FFXIV fishing Intuition probability 鱼皇 捕鱼 前置 鱼识 脱钩 概率",featured:true},
     {id:"data-studio",href:`${prefix}/explore/data-studio`,title:zh?"数据画室":"Data Studio",detail:zh?"导入表格、画图、筛选与导出":"Import a table, plot, filter and export",category:zh?"数据工具":"Data tool",keywords:"CSV TSV chart histogram scatter 数据画室 表格 图表 直方图 散点",featured:true},
+    {id:"decision-wind-tunnel",href:prefix+windTunnelPath,title:windTunnelTitle[locale],detail:zh?"三轴权重、方案排行、评分和临界点":"Three priority weights, editable ratings and exact lead changes",category:zh?"决策实验":"Decision experiment",keywords:"Pareto tradeoff weighting transport threshold ranking 帕累托 权重 优先级 取舍 决策 风洞",featured:true},
     {id:"concept-compass",href:`${prefix}/explore/concept-routes`,title:zh?"问题罗盘":"Question Compass",detail:zh?"八条路线，三十二个动手任务":"Eight routes and 32 things to try",category:zh?"探索":"Explore",keywords:"compass question routes timing 问题 罗盘 时机 导览 路线"},
     {id:"decision-cases",href:`${prefix}/work/decision-cases`,title:zh?"项目决策演练":"Project Decisions",detail:zh?"八个项目情境，选择并复盘":"Make and review decisions in eight project scenarios",category:zh?"工作与学习":"Work & Learning",keywords:"project decision case evidence 仿真 决策 项目 演练"},
     {id:"stewards-room",href:`${prefix}/formula-1/stewards-room`,title:zh?"赛会调查室":"Stewards’ Room",detail:zh?"六宗原创案件的逐帧证据和判定":"Frame-by-frame evidence and decisions in six fictional cases",category:"F1",keywords:"stewards evidence penalty 赛车 判罚 赛会 事故 调查"},
