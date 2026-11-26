@@ -1,3 +1,4 @@
+import { parallelPath, parallelTitle } from "@/lib/parallel-stories";
 import { windTunnelPath, windTunnelTitle } from "@/lib/decision-wind-tunnel";
 import {DecisionTheatreEntry} from "@/components/decision-theatre-entry";
 import {CinematicChapters} from "@/components/home/cinematic-chapters";
@@ -27,7 +28,7 @@ export function Home({ locale }: { locale: Locale }) {
       <Hero content={content.hero} locale={locale} />
       <HomeThesis thesis={content.thesis} />
       <StudioShelf locale={locale} />
-      <div className="tour-invitation"><p>{locale === "zh" ? "六个情境，三个优先级，哪一个选择能赢？" : "Which of four options wins when you set the priorities?"}</p><Link href={(locale === "zh" ? "/zh" : "") + windTunnelPath}>{windTunnelTitle[locale]}</Link></div>
+      <nav className="tour-invitation" aria-label={locale === "zh" ? "精选互动" : "Featured interactive stories"}><Link href={(locale === "zh" ? "/zh" : "") + parallelPath}>{parallelTitle[locale]}</Link><Link href={(locale === "zh" ? "/zh" : "") + windTunnelPath}>{windTunnelTitle[locale]}</Link></nav>
       <SignalStoryEngine content={content.signalEngine} locale={locale} />
       <CinematicChapters locale={locale}/>
       <SelectedThreads content={content.selectedThreads} locale={locale} />
