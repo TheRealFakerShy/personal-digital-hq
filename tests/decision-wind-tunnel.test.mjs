@@ -1,7 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFile } from "node:fs/promises";
-import { balanced, decodeWindSetup, encodeWindSetup, rankedOptions, switchToward, weightsAt, windStudies } from "../lib/decision-wind-tunnel.ts";
+import ts from "typescript";
+
+const source = await readFile("lib/decision-wind-tunnel.ts", "utf8");
+const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } });
+const model = {};
+new Function("exports", compiled.outputText)(model);
+const { balanced, decodeWindSetup, encodeWindSetup, rankedOptions, switchToward, weightsAt, windStudies } = model;
 
 test("priority geometry reaches each vertex and partitions every sample into 100 points", () => {
   assert.deepEqual(weightsAt(.5, 0), [100, 0, 0]);
