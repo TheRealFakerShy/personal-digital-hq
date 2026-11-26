@@ -1,4 +1,5 @@
 import {windTunnelDescription, windTunnelPath, windTunnelTitle} from "@/lib/decision-wind-tunnel";
+import { relayDescription, relayPath, relayTitle } from "@/lib/flow-relay";
 import {fieldReadingTrails} from "@/lib/field-reading-trails";
 import {lifeNotes} from "@/lib/life-notes";
 import type {Locale} from "@/lib/site";
@@ -6,6 +7,7 @@ export type DirectoryCategory="all"|"work"|"race"|"gaming"|"life"|"creative"|"to
 export type DirectoryItem={id:string;category:Exclude<DirectoryCategory,"all">;href:string;kind:Record<Locale,string>;en:readonly[string,string];zh:readonly[string,string];keywords:string};
 const kind=(en:string,zh:string)=>({en,zh});
 export const directoryItems:DirectoryItem[]=[
+  {id:"flow-relay",category:"tools",href:relayPath,kind:kind("Four workflow simulations","四组流程模拟"),en:[relayTitle.en,relayDescription.en],zh:[relayTitle.zh,relayDescription.zh],keywords:"workflow handoff blocking bottleneck buffer pit lane raid transport 流程 交接 堵塞 瓶颈 候队 出站 开组 换乘"},
   {id:"decision-wind-tunnel",category:"tools",href:windTunnelPath,kind:kind("Six decision scenarios","六组决策情境"),en:[windTunnelTitle.en,windTunnelDescription.en],zh:[windTunnelTitle.zh,windTunnelDescription.zh],keywords:"priority Pareto sensitivity weighted trade-off decision ranking transport F1 wind tunnel 帕累托 优先级 敏感性 加权 取舍 决策 排名 赛车 网点 换乘"},
   {id:"concept-compass",category:"tools",href:"/explore/concept-routes",kind:kind("Eight cross-topic routes","八条跨栏目路线"),en:["Question Compass","Choose a question and try four related tasks across the site."],zh:["问题罗盘","选一个问题，沿四站路线探索，并亲手验证每一站的想法。"],keywords:"question compass timing thresholds bottlenecks evidence routes 导览 路线 问题 门槛 证据 瓶颈"},
   {id:"experiment-cards",category:"tools",href:"/explore/experiment-cards",kind:kind("Eight playable challenges","八个可动手验证的挑战"),en:["Experiment Deck","Predict what happens in a race, a shadow model, a fishing window or a project, then test your answer."],zh:["八个动手挑战","先判断赛车、日影、捕鱼窗口或项目交付的结果，再打开实验验证。"],keywords:"quiz challenge experiment racing cities fishing project 挑战 实验 问答 赛车 城市 鱼皇 项目"},

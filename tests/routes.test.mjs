@@ -119,7 +119,7 @@ test("Phase D2 current facts, contact boundary, localization, and discovery stay
     const home = await rendered(locale, "");
     const contact = await rendered(locale, "contact");
     assert.ok(now.includes(`<time dateTime="${snapshotDate}">`));
-    for (const fact of locale === "zh" ? ["新加坡国立大学管理学", "这个网站", "一级方程式", "最终幻想 XIV"] : ["Management at NUS", "This Personal Digital HQ", "Formula 1", "Final Fantasy XIV"]) { assert.match(now, new RegExp(fact)); assert.match(home, new RegExp(fact)); }
+    for (const fact of locale === "zh" ? ["在 NUS 的课程告一段落", "这个网站", "一级方程式", "最终幻想 XIV"] : ["Wrapping up my NUS chapter", "This Personal Digital HQ", "Formula 1", "Final Fantasy XIV"]) { assert.match(now, new RegExp(fact)); assert.match(home, new RegExp(fact)); }
     assert.match(contact, /href="https:\/\/github\.com\/TheRealFakerShy"/);
     assert.match(contact, /mailto:ronaldoli3721@gmail\.com/);
     assert.doesNotMatch(contact, /tel:|response within|回复时间[^。]*承诺/);
@@ -176,11 +176,11 @@ test("both homepages retain the core content sequence beneath the editorial cove
     for (const signal of ["signal-work", "signal-formula-1", "signal-gaming", "signal-life"]) assert.match(html, new RegExp(signal));
   }
   assert.match(english, /Three outlets\. One Monday decision\./);
-  assert.match(english, /Management at NUS/);
-  assert.ok(english.includes(`<time dateTime="${snapshotDate}">Reviewed `));
+  assert.match(english, /Wrapping up my NUS chapter/);
+  assert.ok(english.includes(`<time dateTime="${snapshotDate}">Updated `));
   assert.match(chinese, /三家门店，一个周一决策。/);
-  assert.match(chinese, /新加坡国立大学管理学/);
-  assert.ok(chinese.includes(`<time dateTime="${snapshotDate}">复核于 `));
+  assert.match(chinese, /在 NUS 的课程告一段落/);
+  assert.ok(chinese.includes(`<time dateTime="${snapshotDate}">更新于 `));
 });
 
 test("homepage language switching is route-matched and content is server-rendered", async () => {

@@ -1,5 +1,6 @@
 import { ArticleAtlas } from "@/components/article-atlas";
 import { ExploreMasthead } from "@/components/explore-masthead";
+import { FlowRelayEntry } from "@/components/flow-relay/flow-relay-entry";
 import { ConceptCompassEntry } from "@/components/concept-compass-entry";
 import { ContentDirectory } from "@/components/content-directory";
 import { CrossLens } from "@/components/cross-lens";
@@ -19,6 +20,8 @@ import type { Locale } from "@/lib/site";
 export function ExplorePage({ locale }: { locale: Locale }) {
   return <>
     <ExploreMasthead locale={locale} />
+    <FlowRelayEntry locale={locale} />
+    <ContentDirectory locale={locale} />
     <ArticleAtlas locale={locale} />
     <ExplorationStudio locale={locale}>{{
       "time-route": <TimeRoute locale={locale} />,
@@ -26,7 +29,6 @@ export function ExplorePage({ locale }: { locale: Locale }) {
       "threshold-map": <ThresholdMap locale={locale} />,
       "cross-lens": <CrossLens locale={locale} />,
     }}</ExplorationStudio>
-    <ContentDirectory locale={locale} />
     <div className="exhibition-directory-entry"><DecisionTheatreEntry locale={locale} /></div>
     <div className="exhibition-directory-entry"><ConceptCompassEntry locale={locale} /></div>
     <div className="exhibition-directory-entry"><ExhibitionEntry locale={locale} /></div>
