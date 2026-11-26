@@ -1,3 +1,4 @@
+import {windTunnelDescription, windTunnelPath, windTunnelTitle} from "@/lib/decision-wind-tunnel";
 import {fieldReadingTrails} from "@/lib/field-reading-trails";
 import {lifeNotes} from "@/lib/life-notes";
 import type {Locale} from "@/lib/site";
@@ -5,6 +6,7 @@ export type DirectoryCategory="all"|"work"|"race"|"gaming"|"life"|"creative"|"to
 export type DirectoryItem={id:string;category:Exclude<DirectoryCategory,"all">;href:string;kind:Record<Locale,string>;en:readonly[string,string];zh:readonly[string,string];keywords:string};
 const kind=(en:string,zh:string)=>({en,zh});
 export const directoryItems:DirectoryItem[]=[
+  {id:"decision-wind-tunnel",category:"tools",href:windTunnelPath,kind:kind("Six decision scenarios","六组决策情境"),en:[windTunnelTitle.en,windTunnelDescription.en],zh:[windTunnelTitle.zh,windTunnelDescription.zh],keywords:"priority Pareto sensitivity weighted trade-off decision ranking transport F1 wind tunnel 帕累托 优先级 敏感性 加权 取舍 决策 排名 赛车 网点 换乘"},
   {id:"concept-compass",category:"tools",href:"/explore/concept-routes",kind:kind("Eight cross-topic routes","八条跨栏目路线"),en:["Question Compass","Choose a question and try four related tasks across the site."],zh:["问题罗盘","选一个问题，沿四站路线探索，并亲手验证每一站的想法。"],keywords:"question compass timing thresholds bottlenecks evidence routes 导览 路线 问题 门槛 证据 瓶颈"},
   {id:"experiment-cards",category:"tools",href:"/explore/experiment-cards",kind:kind("Eight playable challenges","八个可动手验证的挑战"),en:["Experiment Deck","Predict what happens in a race, a shadow model, a fishing window or a project, then test your answer."],zh:["八个动手挑战","先判断赛车、日影、捕鱼窗口或项目交付的结果，再打开实验验证。"],keywords:"quiz challenge experiment racing cities fishing project 挑战 实验 问答 赛车 城市 鱼皇 项目"},
   {id:"route-builder",category:"tools",href:"/explore/route-builder",kind:kind("Custom routes and six starting points","自选路线与六套示例"),en:["Route Builder","Choose and reorder up to eight stops from the site catalogue. Follow the route or export it."],zh:["路线编辑器","从站内目录选最多八站，调整顺序、逐站探索或导出。"],keywords:"route builder reading guide share markdown 路线 编辑 导读 分享 收藏"},
@@ -82,4 +84,3 @@ export const directoryItems:DirectoryItem[]=[
 ];
 export const directoryLabels:Record<Locale,Record<DirectoryCategory,string>>={en:{all:"Everything",work:"Work & learning",race:"Formula 1",gaming:"Gaming",life:"Life & notes",creative:"Creative",tools:"Play & tools"},zh:{all:"全部内容",work:"工作与学习",race:"一级方程式",gaming:"游戏",life:"生活与随笔",creative:"创作",tools:"互动与工具"}};
 export function filterDirectory(category:DirectoryCategory,query:string){const terms=query.normalize("NFKC").toLocaleLowerCase().trim().slice(0,160).split(/\s+/).filter(Boolean);return directoryItems.filter(item=>(category==="all"||item.category===category)&&terms.every(term=>`${item.en.join(" ")} ${item.zh.join(" ")} ${item.keywords}`.normalize("NFKC").toLocaleLowerCase().includes(term)));}
-
