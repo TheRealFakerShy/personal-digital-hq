@@ -1,3 +1,4 @@
+import { ResilienceChapterLink } from "@/components/resilience/resilience-feature";
 import Link from "next/link";
 import { qualifyingScenarios, qualifyingSearch } from "@/lib/qualifying-desk";
 import type { Locale } from "@/lib/site";
@@ -55,6 +56,7 @@ export function QualifyingCase({ locale }: { locale: Locale }) {
           </a>
         </article>)}</div>
       </section>
+      <ResilienceChapterLink locale={locale} topic="formula-1"/>
       <section className={s.rules} aria-labelledby="qualifying-rules">
         <h2 id="qualifying-rules">{zh ? "读懂发车台上的时间" : "Read the timing screen"}</h2>
         <p>{zh ? "五场排位均为原创模拟。开圈时刻等于出站时刻加出场圈用时。踩线开圈依然有效。黄旗与对应计时段重叠时，该圈作废。" : "All five sessions are fictional simulations. The flying lap starts after the out-lap. Starting exactly at the cutoff is legal. A yellow flag overlapping its timed sector invalidates the lap."}</p>

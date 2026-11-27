@@ -1,3 +1,4 @@
+import { ResilienceChapterLink } from "@/components/resilience/resilience-feature";
 import {ServiceFlowInvitation} from "@/components/work/service-flow-invitation";
 import Link from "next/link";
 import {ReadingGuide} from "@/components/reading-guide";
@@ -36,6 +37,7 @@ export function OcbcCase({locale}:{locale:Locale}) {
         </div>
         <p className={s.sourceLine}>{zh?"团队整体影响与治理安排见第 16—18 页。本节概述原稿的方案机制，未重新推算其他组员的模型。":"The combined impact and governance appear on slides 16–18. This overview follows the proposed mechanisms without recalculating teammates’ models."}</p>
       </section>
+      <ResilienceChapterLink locale={locale} topic="work"/>
       <section aria-labelledby="ocbc-service-title"><p className="eyebrow">03 / {zh?"第一项方案细读":"A CLOSER READING OF INITIATIVE 1"}</p><h2 id="ocbc-service-title" tabIndex={-1} data-reading-section="">{zh?"请求怎样完成，决定费用怎样变化。":"The request has to reach a resolution."}</h2>
         <div className={s.split}><div className={s.prose}><p>{zh?"两站点试点从站点筛选开始。原稿列出五项检查：自有物业、每个有人值守工时的到访量较低、附近服务容量、客户价值，以及年长客户和需要协助者能否继续获得服务。两个具体候选站点仍需要识别。":"The two-site pilot begins with site selection. The deck lists five tests: owned property, low visits per staffed hour, nearby service capacity, customer value, and continued access for senior customers and those needing assistance. Two specific eligible sites still need to be identified."}</p>
         <p>{zh?"筛选之后，流程还有三步。首先准备完整材料：AI 提醒缺失项，敏感情况由人员核实。然后由有资格、有容量的接收团队负责完成请求。最后才由财务确认可以避免的费用，人力团队另行说明人员调配。岗位转移到别处之后，工资和接收成本仍然需要计算。":"Three operating steps follow. Prepare a complete case: AI flags missing items and staff verify sensitive cases. A qualified receiving team with capacity then owns the request. Finance verifies avoidable expenses, while HR accounts for redeployment separately. Moving work or staff elsewhere still leaves salaries and receiving-team costs to examine."}</p>

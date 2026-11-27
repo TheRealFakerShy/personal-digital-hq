@@ -20,8 +20,8 @@ import type { Locale } from "@/lib/site";
 export function ExplorePage({ locale }: { locale: Locale }) {
   return <>
     <ExploreMasthead locale={locale} />
-    <FlowRelayEntry locale={locale} />
     <ContentDirectory locale={locale} />
+    <FlowRelayEntry locale={locale} />
     <ArticleAtlas locale={locale} />
     <ExplorationStudio locale={locale}>{{
       "time-route": <TimeRoute locale={locale} />,
