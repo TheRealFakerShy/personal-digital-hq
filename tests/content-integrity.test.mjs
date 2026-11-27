@@ -3,6 +3,34 @@ import assert from 'node:assert/strict';
 import {readdir,readFile,stat} from 'node:fs/promises';
 import path from 'node:path';
 
+const recipeKeys = new Map([
+  ['/formula-1/apex-circuit', 'challenge'],
+  ['/formula-1/season-run-in', 'runin'],
+  ['/formula-1/stint-studio', 'stint'],
+  ['/gaming/clockwork-trails', 'trail'],
+  ['/life/edition-atelier', 'edition'],
+  ['/life/light-studio', 'light'],
+  ['/life/mix-room', 'mix'],
+  ['/life/orbit-studio', 'orbit'],
+  ['/life/pulse-loom', 'pulse'],
+  ['/life/sound-room', 'sound'],
+  ['/work/bayes-lens', 'bayes'],
+  ['/work/project-loom', 'loom'],
+]);
+
+// Shareable recipes are interpreted by their destination rather than by native anchor scrolling.
+function isRecipeFragment(pathname, id) {
+  const route = pathname.replace(/^\/zh(?=\/)/, '');
+  if (route === '/explore/flow-relay') return /^relay=v1:(orders|pit-lane|raid|transfer):[1-4]:[0-3]:(-1|[0-2]):[01]$/.test(id);
+  const key = recipeKeys.get(route);
+  if (!key || !id.startsWith(key + '=')) return false;
+  try {
+    return JSON.parse(id.slice(key.length + 1))?.v === 1;
+  } catch {
+    return false;
+  }
+}
+
 async function htmlFiles(dir){const items=await readdir(dir,{withFileTypes:true});return (await Promise.all(items.map(item=>item.isDirectory()?htmlFiles(path.join(dir,item.name)):item.name.endsWith('.html')?[path.join(dir,item.name)]:[]))).flat();}
 test('All exported page links resolve to a file and all native section links resolve to an actual heading or section',async()=>{
   const files=await htmlFiles('out'),documents=new Map(await Promise.all(files.map(async file=>[file,await readFile(file,'utf8')]))),errors=[];
@@ -16,7 +44,7 @@ test('All exported page links resolve to a file and all native section links res
       let exists=documents.has(target);if(!exists){try{exists=(await stat(target)).isFile();}catch{}}
       if(!exists){errors.push(`${file}: ${href} → missing ${target}`);continue;}
       if(!url.hash||!documents.has(target))continue;
-      const id=decodeURIComponent(url.hash.slice(1));if(custom.test(id))continue;
+      const id=decodeURIComponent(url.hash.slice(1));if(custom.test(id)||isRecipeFragment(pathname,id))continue;
       if(pathname.endsWith("/formula-1/the-cost-of-a-stop")&&/^lab=v[12]&/.test(id))continue;
       const ids=new Set([...documents.get(target).matchAll(/\bid="([^"]+)"/g)].map(item=>item[1]));
       const exhibit=/^piece=([a-z-]+)(?:&with=([a-z-]+)&view=(single|compare))?(?:&detail=([a-z-]+))?$/.exec(id);
