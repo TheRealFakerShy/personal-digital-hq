@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { DistrictArtwork } from "@/components/district/district-feature";
+import { ExperimentArt } from "@/components/experiment-desk/experiment-desk-feature";
+import { deskPath, deskTitle } from "@/lib/experiment-record";
 import { districtPath, districtTitle } from "@/lib/district-route";
 import { resiliencePath, resilienceTitle } from "@/lib/resilience-route";
 import { relayPath, relayTitle } from "@/lib/flow-relay";
@@ -9,6 +10,7 @@ import type { Locale } from "@/lib/site";
 import styles from "./explore-masthead.module.css";
 
 const features = [
+  { path: districtPath, art: "/covers/district-workshop-small.webp", width: 672, height: 448, en: [districtTitle.en, "Redraw a district and test walking routes in the rain."], zh: [districtTitle.zh, "亲手改一张街区地图，再试走暴雨路线。"] },
   { path: "/explore/field-archive", art: "/work/greenway/cost-performance.webp", width: 1194, height: 1212, en: ["Open the project archive", "Compare the original work, figures and decisions across projects."], zh: ["翻开项目档案", "并排看不同时期的作品、原图和项目决策。"] },
   { path: "/formula-1/championship", art: "/covers/race-day-small.webp", width: 760, height: 507, en: ["Race a championship", "Qualify, race and score points across three calendars."], zh: ["跑一季赛车冠军赛", "从排位到正赛，用三套赛历争积分。"] },
   { path: "/life/singapore", art: "/covers/singapore-blue-hour-small.webp", width: 760, height: 428, en: ["Read the Singapore chapter", "Walk through streets, meals and the places between classes."], zh: ["读新加坡篇", "从上课路、街巷和吃饭的地方开始读。"] },
@@ -34,12 +36,12 @@ export function ExploreMasthead({ locale }: { locale: Locale }) {
       </nav>
     </div>
     <div className={styles.gallery}>
-      <Link href={prefix + districtPath} className={styles.lead} data-surface-motion="true">
-        <div className={styles.artwork}><DistrictArtwork/></div>
+      <Link href={prefix + deskPath} className={styles.lead} data-surface-motion="true">
+        <div className={styles.artwork}><ExperimentArt/></div>
         <div>
-          <h2>{districtTitle[locale]}</h2>
-          <p>{zh ? "亲手铺路、加树荫和连廊，再看暴雨和烈日下谁还走得通。" : "Place paths, shade and shelter, then see who can get through in the heat and in a downpour."}</p>
-          <span>{zh ? "开始设计街区" : "Design a district"}</span>
+          <h2>{deskTitle[locale]}</h2>
+          <p>{zh ? "把两次实验并排，看到差多少，再回到原工具复跑。" : "Put two runs side by side, check what changed, and reopen either run at the original settings."}</p>
+          <span>{zh ? "开始对照实验" : "Compare two experiments"}</span>
         </div>
       </Link>
       <div className={styles.features}>

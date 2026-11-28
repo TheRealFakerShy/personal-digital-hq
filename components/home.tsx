@@ -1,4 +1,5 @@
 import { windTunnelPath, windTunnelTitle } from "@/lib/decision-wind-tunnel";
+import { ExperimentFeature } from "@/components/experiment-desk/experiment-desk-feature";
 import { DistrictFeature } from "@/components/district/district-feature";
 import { ResilienceFeature } from "@/components/resilience/resilience-feature";
 import { FlowRelayEntry } from "@/components/flow-relay/flow-relay-entry";
@@ -28,8 +29,9 @@ export function Home({ locale }: { locale: Locale }) {
     <div className="home" lang={content.lang}>
       <MotionController />
       <Hero content={content.hero} locale={locale} />
-      <DistrictFeature locale={locale} />
+      <ExperimentFeature locale={locale} />
       <HomeThesis thesis={content.thesis} />
+      <DistrictFeature locale={locale} />
       <StudioShelf locale={locale} />
       <ResilienceFeature locale={locale} />
       <FlowRelayEntry locale={locale} />

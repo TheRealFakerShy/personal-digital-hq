@@ -2,6 +2,7 @@ import { feedHref } from "@/lib/note-feeds";
 import Link from "next/link";
 import { VisitorObservatory } from "@/components/visitor-observatory";
 import { BrandMark } from "@/components/brand-mark";
+import { deskPath, deskTitle } from "@/lib/experiment-record";
 import { hrefFor, navigation, type Locale } from "@/lib/site";
 
 export function SiteFooter({ locale }: { locale: Locale }) {
@@ -16,6 +17,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
       {(["work", "formula-1", "gaming", "life"] as const).map(route => <Link key={route} href={hrefFor(locale, route)}>{navigation[locale][route]}</Link>)}
     </nav>
     <nav className="footer-navigation" aria-label={zh ? "页尾导航" : "Footer navigation"}>
+      <Link href={prefix + deskPath}>{deskTitle[locale]}</Link>
       <Link className="footer-atlas" href={prefix + "/explore"}>{zh ? "探索全部内容" : "Explore the signal atlas"}</Link>
       <Link href={prefix + "/contact"}>{zh ? "联系" : "Contact"}</Link>
       <a className="footer-feed" href={feedHref(locale)}>{zh ? "札记订阅 RSS" : "Notes RSS"}</a>

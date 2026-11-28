@@ -1,5 +1,7 @@
 "use client";
 
+import { CaptureExperiment } from "@/components/experiment-desk/capture-experiment";
+
 import { useEffect, useMemo, useState } from "react";
 import { saveBrowserFile } from "@/lib/browser-download";
 import { budgets, comparePlans, initialSetup, inspectRequirements, planCost, planCsv, readSetup, runStudy, setupCode, studies, studySetup, type Setup } from "@/lib/resilience";
@@ -157,6 +159,7 @@ export function ResilienceLab({ locale }: { locale: Locale }) {
     </details>
     <div className={styles.tools}>
       <button type="button" disabled={!hydrated} onClick={share}>{t("Share this setup", "分享当前配置")}</button>
+      <CaptureExperiment locale={locale} ready={hydrated} setup={{ tool: "resilience", code: setupCode(setup) }}/>
       <button type="button" disabled={!hydrated} onClick={() => {
         try {
           saveBrowserFile(planCsv(study, budget), `resilience-${study.id}.csv`, "text/csv;charset=utf-8");

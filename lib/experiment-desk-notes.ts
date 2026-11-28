@@ -1,0 +1,83 @@
+import type { LifeNote } from "@/lib/life-notes";
+import { deskAnchor, deskPath } from "@/lib/experiment-record";
+
+export const deskNotes: readonly LifeNote[] = [
+  {
+    slug: "keep-the-setting-together-with-the-result",
+    date: "2026-11-29",
+    publishedAt: "2026-11-29",
+    motif: "interface",
+    href: "/life/notes/keep-the-setting-together-with-the-result",
+    nextPath: deskPath + "?example=lunch#" + deskAnchor,
+    keywords: "reproduce experiment setup comparison staffing workflow Kopi & Co 复跑 结果 参数 对照 流程 备餐",
+    en: {
+      category: "Systems / Experiments",
+      title: "Keep the setting with the result",
+      deck: "Two snapshots of the same lunch rush, with the interruption held in the same place.",
+      facts: ["Kopi & Co-inspired simulation", "One variable changed", "29 November 2026"],
+      paragraphs: [
+        "A screenshot of a finished run gives me a number I can quote. When I return to it later, I also want the setting that produced that number. Which scenario was open? Where was the interruption? If I adjusted more than one control, which change actually mattered?",
+        "The lunch-rush comparison starts with the same simulated interruption and the same batch of orders on both sides. I keep the waiting capacity and release gap fixed. The second run puts extra hands at preparation, where incoming orders already have work to do.",
+        "The last order finishes at tick 36 in the original setup and tick 24 with the extra preparation capacity. I can sit those numbers beside on-time orders, outside waiting and blocked handoffs. Each one describes a different part of the same run.",
+        "The comparison has a return path. Opening the saved setting in Flow Relay brings the same scenario back with the corresponding knobs in place. I can inspect the timeline and see when a queue begins to shorten, then capture another run if the first change raises a better question.",
+        "I like keeping the test small enough to explain in one line. The next person can replay both versions and check where the two timelines separate. That makes the record easier to pick up, even if they have never seen the experiment before.",
+      ],
+      takeaway: "Save the input that produced the result so someone else can take the next step.",
+      nextLabel: "Compare the lunch-rush runs",
+    },
+    zh: {
+      category: "系统观察 / 实验",
+      title: "把配置和结果一起留下",
+      deck: "同一场午市，同一处中断。只给备餐台加人，再看两次结果差多少。",
+      facts: ["以 Kopi & Co 为灵感的模拟", "单变量对照", "2026 年 11 月 29 日"],
+      paragraphs: [
+        "一次实验跑完，截图能留下一串数字。过几天再翻出来，我还想知道当初用的是什么设置。选的是哪场情境？哪道工序中断了？如果一口气动了好几个开关，到底是哪一个改动带来了变化？",
+        "午市这一组对照，用的是同一次模拟中断、同一批订单。候队位和放行间隔照旧，第二次只给备餐台加人。这时到台面的订单已经堆着，后续工序还在等它们往下走。",
+        "在原配置里，最后一单第 36 拍完成。给备餐台增援以后，最后一单在第 24 拍完成。把这个时间放到按时单数、场外等候和交接受阻旁边，才看得出同一场午市里，各处发生了什么变化。",
+        "每份记录还留了一条回去的路。打开流程接力，现场会按当时的设定恢复。我可以看看队伍从哪一拍开始缩短。要是这次调整带出来一个更好的问题，就再改一个开关，留下一份新结果。",
+        "我喜欢把这种小实验留成一句话能说明白的样子。下一个看到的人，可以把两版都跑一遍，去找两条时间线从哪里分开。第一次来到这页，也能接着做下去。",
+      ],
+      takeaway: "留下当时的输入，下一次才接得上这份结果。",
+      nextLabel: "并排看两次午市实验",
+    },
+  },
+  {
+    slug: "the-pit-call-and-the-weight",
+    date: "2026-11-29",
+    publishedAt: "2026-11-29",
+    motif: "race",
+    href: "/life/notes/the-pit-call-and-the-weight",
+    nextPath: deskPath + "?example=pit#" + deskAnchor,
+    keywords: "F1 pit stop weights pace track position sensitivity undercut strategy 进站 速度 赛道位置 权重 决策风洞",
+    en: {
+      category: "Formula 1 / Decisions",
+      title: "The pit call and the weight",
+      deck: "The rating table stays fixed. The recommended pit call changes with the priority.",
+      facts: ["Illustrative F1 decision", "Three priorities", "29 November 2026"],
+      paragraphs: [
+        "The most interesting question in a pit-stop argument is often the first one: what are we trying to protect? One person may be thinking about the next lap on fresh tyres. Someone else may be thinking about coming out in traffic or keeping a window open for a safety car.",
+        "The wind-tunnel exercise starts with the same ratings for four choices. In the first record, pace, track position and flexibility carry similar weight. In the second record, pace takes the whole weight. That leaves the rating table intact and gives the two decisions a clear point of comparison.",
+        "In the balanced record, keeping both windows open leads. With pace alone, the undercut leads. Both records keep their original priorities beside their results, and either one can be reopened in the wind tunnel at the same point.",
+        "The difference is easy to miss if the conversation opens with a single winning label. I would rather keep the two justifications visible. It helps me say which race condition would have to change before I would change the call.",
+        "The comparison desk keeps the fictional ratings as part of the input. The next step can be a different exercise, such as a race simulation with lap intervals and traffic. That lets me test a plausible reason for the call before carrying the result into another setting.",
+      ],
+      takeaway: "Record the priority behind the pit call before comparing the answers.",
+      nextLabel: "Compare the two pit calls",
+    },
+    zh: {
+      category: "一级方程式 / 策略取舍",
+      title: "权重一变，进站决定就变了",
+      deck: "四套方案的评分始终一样。只调权重，首选进站方案就会换人。",
+      facts: ["虚构 F1 决策情境", "速度、位置、应变", "2026 年 11 月 29 日"],
+      paragraphs: [
+        "讨论什么时候进站，我最想先弄清的是这次要保住什么。有人盯着换新胎后下一圈的速度，有人怕出站掉进车阵，也有人想给安全车留一个窗口。大家看的可能都是同一场比赛，手里那道题却差了一截。",
+        "决策风洞给四套方案各留了一组评分。第一份记录给速度、赛道位置和应变空间接近的权重。第二份把权重全部给速度。评分表放在原处，只动一处，就能看清是哪种取舍让答案变了。",
+        "权重均衡时，保留两个进站窗口排第一。只看速度时，提前进站抢位排第一。两份记录都把当初的权重放在结果边上，也都可以从那里回到风洞，按原样继续调。",
+        "如果讨论一开口只给一个胜出的名字，这层区别很容易被略过。我更愿意把两套理由都摆在桌面上。下一句就能讲清楚，得出现哪种赛道变化，我才会改口。",
+        "对照台会把虚构的评分也保存下来。接着可以换一道题，在比赛周末的逐圈模拟里核对车距和车流。先把一条能说得通的进站理由拿出来试，才知道它能不能带到另一个场景。",
+      ],
+      takeaway: "比较进站结论之前，先把背后的优先级留下来。",
+      nextLabel: "对照两次进站决定",
+    },
+  },
+];
