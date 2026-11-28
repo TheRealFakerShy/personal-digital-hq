@@ -1,3 +1,4 @@
+import { districtNotes } from "@/lib/district-notes";
 import { walkabilityNote } from "@/lib/walkability-note";
 import { resilienceNote } from "@/lib/resilience-note";
 import { waitingMovesNote } from "@/lib/waiting-moves-note";
@@ -8,6 +9,7 @@ type NoteCopy = { category: string; title: string; deck: string; facts: readonly
 export type LifeNote = { slug: string; date: string; publishedAt?: string; keywords?: string; nextPath?: string; motif: "conversation" | "questions" | "market" | "walk" | "kitchen" | "tower" | "interface" | "air" | "tools" | "race" | "practice" | "handoff" | "cities" | "brief"; href: string; en: NoteCopy; zh: NoteCopy };
 
 const notes: readonly LifeNote[] = [
+...districtNotes,
 resilienceNote,
 waitingMovesNote,
 walkabilityNote,

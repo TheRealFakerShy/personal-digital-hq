@@ -1,4 +1,5 @@
 import {windTunnelDescription, windTunnelPath, windTunnelTitle} from "@/lib/decision-wind-tunnel";
+import { districtDescription, districtPath, districtTitle } from "@/lib/district-route";
 import { resilienceDescription, resiliencePath, resilienceTitle } from "@/lib/resilience-route";
 import { relayDescription, relayPath, relayTitle } from "@/lib/flow-relay";
 import {fieldReadingTrails} from "@/lib/field-reading-trails";
@@ -8,6 +9,7 @@ export type DirectoryCategory="all"|"work"|"race"|"gaming"|"life"|"creative"|"to
 export type DirectoryItem={id:string;category:Exclude<DirectoryCategory,"all">;href:string;kind:Record<Locale,string>;en:readonly[string,string];zh:readonly[string,string];keywords:string};
 const kind=(en:string,zh:string)=>({en,zh});
 export const directoryItems:DirectoryItem[]=[
+  {id:"district-workshop",category:"tools",href:districtPath,kind:kind("Editable city plans","可编辑的街区沙盘"),en:[districtTitle.en,districtDescription.en],zh:[districtTitle.zh,districtDescription.zh],keywords:"district plans architecture walkability accessibility shade shelter downpour campus Singapore 街区 城市 设计 步行 无台阶 无障碍 绿道 连廊 树荫 暴雨 新加坡"},
   {id:"resilience-lab",category:"tools",href:resiliencePath,kind:kind("Four disruption drills","四组故障演练"),en:[resilienceTitle.en,resilienceDescription.en],zh:[resilienceTitle.zh,resilienceDescription.zh],keywords:"outage fallback fault dependency systems resilience redundancy 故障 中断 备用 依赖 韧性 冗余"},
   {id:"flow-relay",category:"tools",href:relayPath,kind:kind("Four workflow simulations","四组流程模拟"),en:[relayTitle.en,relayDescription.en],zh:[relayTitle.zh,relayDescription.zh],keywords:"workflow handoff blocking bottleneck buffer pit lane raid transport 流程 交接 堵塞 瓶颈 候队 出站 开组 换乘"},
   {id:"decision-wind-tunnel",category:"tools",href:windTunnelPath,kind:kind("Six decision scenarios","六组决策情境"),en:[windTunnelTitle.en,windTunnelDescription.en],zh:[windTunnelTitle.zh,windTunnelDescription.zh],keywords:"priority Pareto sensitivity weighted trade-off decision ranking transport F1 wind tunnel 帕累托 优先级 敏感性 加权 取舍 决策 排名 赛车 网点 换乘"},

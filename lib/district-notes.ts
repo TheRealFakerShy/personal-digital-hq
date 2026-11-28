@@ -1,0 +1,83 @@
+import type { LifeNote } from "@/lib/life-notes";
+import { districtDesk, districtPath, districtPreset } from "@/lib/district-route";
+
+export const districtNotes: readonly LifeNote[] = [
+  {
+    slug: "the-rain-route-to-the-market",
+    date: "2026-11-28",
+    publishedAt: "2026-11-28",
+    motif: "walk",
+    href: "/life/notes/the-rain-route-to-the-market",
+    nextPath: `${districtPath}?${districtPreset}=station#${districtDesk}`,
+    keywords: "walkability downpour rain route accessibility Singapore covered walkway market 暴雨 步行 无台阶 市集 新加坡 连廊",
+    en: {
+      category: "Singapore / Systems",
+      title: "The rain route to the market",
+      deck: "A small fictional block puts the route from a station to a market and a clinic on the same map.",
+      facts: ["Singapore-inspired design", "Workshop simulation", "28 November 2026"],
+      paragraphs: [
+        "In the Singapore chapter I keep coming back to the parts of a walk between the places we usually name. A station and a market sound close when they sit next to each other on a list. The route becomes much more concrete when I have to say where a person crosses, where they can stay under cover and which way they would go in a downpour.",
+        "I gave the workshop’s first map one low crossing that links the arrival side to the rest of the block. On a clear day a path leads across it. In a downpour the map closes that cell. The market and the clinic then both lose their route from the station, even though most of the pavement is still there.",
+        "I put covered walks at row two, columns two, three and five, then reserved a rain garden on row one, column one. The design uses 14 of 16 credits. The market run costs 14 walk units with three exposed cells. The clinic takes 20 units with six exposed cells. Both meet the brief because the first stretch of the trip is shared.",
+        "The figures are model units. Their value is in the comparison. Cover on a shared stretch can improve two walks. A good patch of cover near the market may help only one. The rain garden uses its own space on the plan, alongside the routes people actually need to walk.",
+        "I would keep two maps on a desk: an ordinary-day map and a map for the day when something changes. A route can be clear on the first map and missing on the second. Seeing both makes it easier to ask where a small intervention changes the whole walk.",
+      ],
+      takeaway: "Draw the path people can actually follow when the weather changes.",
+      nextLabel: "Redraw the route in District Workshop",
+    },
+    zh: {
+      category: "新加坡 / 城市观察",
+      title: "暴雨天，怎么从车站走到市集？",
+      deck: "把车站、市集和诊所放进同一张虚构地图，再看一场雨会改变哪条路。",
+      facts: ["以新加坡为灵感", "街区模拟", "2026 年 11 月 28 日"],
+      paragraphs: [
+        "整理新加坡篇时，我总会回到地点之间那段没有名字的路。车站和市集在列表里挨在一起，看起来很近。真正走起来，先在哪儿过街、途中有没有遮蔽、雨下大了要往哪边绕，这些才决定那段路是什么样。",
+        "我给设计台的第一张地图留了一段低洼通道，把车站这一侧接到街区里面。晴天可以过。暴雨一来，模型关闭这一格，市集和诊所从车站都走不到了。剩下的大部分路面其实还在原位。",
+        "我在第二行的第 2、3、5 列各加了一格有盖连廊，再把第一行第 1 列留给下凹绿地，花了 16 点预算里的 14 点。去市集要 14 个步行单位，经过 3 格无遮蔽路段。去诊所要 20 个单位，经过 6 格。两条路线都达标，靠的是前半程走同一段。",
+        "这里的数字是模型单位，适合拿来对照方案。把遮蔽加在共用的一段路上，两趟行程都能受益。把同样的钱花在市集门口，可能只方便其中一趟。给雨水留的地块，也和人实际要走的路线一起画在纸上。",
+        "我会在桌上留两张图。一张画平常怎么走，另一张画条件变了以后怎么走。第一张上明明有路，第二张上可能已经断了。两张一起看，更容易发现哪一处小小的改动能改变整趟行程。",
+      ],
+      takeaway: "把天气变了以后，人还能走通的路画出来。",
+      nextLabel: "去街区设计台改一段路",
+    },
+  },
+  {
+    slug: "who-gets-to-take-the-shortcut",
+    date: "2026-11-28",
+    publishedAt: "2026-11-28",
+    motif: "questions",
+    href: "/life/notes/who-gets-to-take-the-shortcut",
+    nextPath: `${districtPath}?${districtPreset}=campus#${districtDesk}`,
+    keywords: "campus steps step-free mobility public design greenway Cornell accessibility 校园 无障碍 无台阶 康奈尔 绿道 步行",
+    en: {
+      category: "Systems / Design",
+      title: "Who gets to take the shortcut?",
+      deck: "The campus plan starts with a short route. Changing one walking requirement changes whom the route serves.",
+      facts: ["Fictional campus plan", "Step-free route comparison", "28 November 2026"],
+      paragraphs: [
+        "I like starting a design comparison with a very ordinary request: get from the gate to the library. It is specific enough that two people can try it and disagree about what counts as a good walk. A route may feel pleasantly direct for one visitor and disappear entirely for another.",
+        "The workshop’s campus map makes the difference explicit. On a clear day, allowing steps gives the shortest path to the library a cost of 13 walk units. Switch on step-free walking and that original route stops being usable. The model removes the stairs from the search, so the result changes before there is any comparison of shade.",
+        "One exercise is to redraw the three cells on row three, columns three through five, using tree-shaded paths, then set aside a rain garden on row one, column one. The redesign uses 11 of 14 credits. On the hot-day checks the library has a 14-unit route with three exposed cells. The design studio has a 16-unit route with four exposed cells.",
+        "In the Cornell greenway work, choosing a measure was part of the design problem. Optimising the route then depends on what the measure values. I wanted this small map to keep reach, walking cost and exposure separately visible, so a good number in one column cannot stand in for the trip as a whole.",
+        "That is also why the workshop keeps a reference copy. I can pin a route that solves the access problem, then experiment with shade. With both plans on the same settings, it is easier to see which change gave someone a route and which change made that route a nicer place to walk.",
+      ],
+      takeaway: "Make the access requirement explicit before comparing the quality of the routes.",
+      nextLabel: "Test the campus plan in District Workshop",
+    },
+    zh: {
+      category: "系统观察 / 设计",
+      title: "谁能走这条近路？",
+      deck: "校园地图上原本有一条很短的路。改一个通行条件，就能看到谁走得了这条近路。",
+      facts: ["虚构校园地图", "无台阶路线对照", "2026 年 11 月 28 日"],
+      paragraphs: [
+        "我喜欢用一个很日常的要求开始比较设计方案：从大门走到图书馆。它具体到两个人可以各走一遍，也具体到两个人可能会对什么叫「好走」有不同答案。对一位访客很顺手的近路，换个人走，也许根本走不通。",
+        "设计台的校园地图把这个差别摆在眼前。普通晴天允许走台阶时，到图书馆的最短路线花 13 个步行单位。切换到全程无台阶，原来的地图就走不通了。模型先把台阶从可走地块里排除，这时还没有开始比较树荫。",
+        "可以在第三行第 3 至第 5 列铺树荫步道，再把第一行第 1 列留给下凹绿地。14 点预算用掉 11 点。晴热午后的验收里，去图书馆要 14 个步行单位、经过 3 格无遮蔽路段。去工作室要 16 个单位、经过 4 格。",
+        "做康奈尔的绿道课题时，指标也是设计要回答的一部分。选什么指标，路线优化就跟着重视什么。我想在这张小地图上把能否到达、步行代价和沿路遮蔽放在一起，让读图的人自己看到一项改善落在了哪里。",
+        "所以设计台留了一份可以固定的对照图。可以先把解决通行问题的方案留着，再试树荫怎么排。两张图用同一套天气和通行设置，就容易看出哪次改动让人终于有路可走，哪次改动让这条路走起来更舒服。",
+      ],
+      takeaway: "先把谁需要走通说清楚，再比较路线好不好走。",
+      nextLabel: "去街区设计台试走校园",
+    },
+  },
+];
