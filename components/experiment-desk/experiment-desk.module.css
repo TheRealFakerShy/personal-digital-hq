@@ -105,7 +105,8 @@
   gap: .75rem;
 }
 .pickers { margin-block: 1rem .5rem; }
-.pickers > div { display: grid; gap: .25rem; min-width: 0; }
+.pickers > div { display: grid; grid-template-columns: minmax(0,1fr); gap: .25rem; min-width: 0; }
+.pickers select { width: 100%; min-inline-size: 0; }
 .record {
   --signal: #eec081;
   min-width: 0;
@@ -194,7 +195,7 @@
 }
 @media (max-width: 495px) {
   .hero::before { background: linear-gradient(0deg,#0a1230fa,#0a1230c9 55%,#0a123032); }
-  .pair, .pickers { grid-template-columns: 1fr; }
+  .pair, .pickers { grid-template-columns: minmax(0,1fr); }
   .diff :is(th,td) { padding-inline: .23rem; }
 }
 @media (max-width: 370px) {
