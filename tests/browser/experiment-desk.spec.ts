@@ -52,16 +52,20 @@ test("a local note survives import, while the share URL carries only the snapsho
   }
 });
 
-test("enlarged Chinese layouts fit 320 px and mixed-model comparisons show each studio's units", async ({ page }) => {
+test("both editions fit at 320 px and mixed-model comparisons retain each studio's units", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto("/zh" + path);
   await page.evaluate(() => { document.documentElement.style.fontSize = "125%"; });
   await page.getByRole("combobox", { name: "方案 B" }).selectOption({ label: "决策风洞 · 速度优先" });
   await expect(page.getByRole("table")).toHaveCount(0);
   await expect(page.locator('article[data-source="wind"]')).toContainText("96.00 分");
-  for (const colorScheme of ["light", "dark"] as const) {
-    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  for (const url of ["/zh" + path, path]) {
+    await page.goto(url);
+    await page.evaluate(() => { document.documentElement.style.fontSize = "125%"; });
+    for (const colorScheme of ["light", "dark"] as const) {
+      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    }
   }
 });
 
