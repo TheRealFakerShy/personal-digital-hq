@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ResilienceArtwork } from "@/components/resilience/resilience-feature";
+import { DistrictArtwork } from "@/components/district/district-feature";
+import { districtPath, districtTitle } from "@/lib/district-route";
 import { resiliencePath, resilienceTitle } from "@/lib/resilience-route";
 import { relayPath, relayTitle } from "@/lib/flow-relay";
 import { windTunnelPath, windTunnelTitle } from "@/lib/decision-wind-tunnel";
@@ -27,17 +28,18 @@ export function ExploreMasthead({ locale }: { locale: Locale }) {
         <a href="#atlas-catalogue-title">{zh ? "读专题" : "Read the features"}</a>
         <a href="#exploration-studio">{zh ? "挑一个实验" : "Try an experiment"}</a>
         <a href="#reading-list">{zh ? "稍后阅读" : "Reading list"}</a>
+        <Link href={prefix + resiliencePath}>{resilienceTitle[locale]}</Link>
         <Link href={prefix + windTunnelPath}>{windTunnelTitle[locale]}</Link>
         <Link href={prefix + relayPath}>{relayTitle[locale]}</Link>
       </nav>
     </div>
     <div className={styles.gallery}>
-      <Link href={prefix + resiliencePath} className={styles.lead} data-surface-motion="true">
-        <div className={styles.artwork}><ResilienceArtwork/></div>
+      <Link href={prefix + districtPath} className={styles.lead} data-surface-motion="true">
+        <div className={styles.artwork}><DistrictArtwork/></div>
         <div>
-          <h2>{resilienceTitle[locale]}</h2>
-          <p>{zh ? "断开一条线路，追踪四种情境中的连锁故障，再用手里的预算拼出备用方案。" : "Follow the fallout across four dependency maps, then build a backup plan within budget."}</p>
-          <span>{zh ? "开始故障演练" : "Run a disruption drill"}</span>
+          <h2>{districtTitle[locale]}</h2>
+          <p>{zh ? "亲手铺路、加树荫和连廊，再看暴雨和烈日下谁还走得通。" : "Place paths, shade and shelter, then see who can get through in the heat and in a downpour."}</p>
+          <span>{zh ? "开始设计街区" : "Design a district"}</span>
         </div>
       </Link>
       <div className={styles.features}>

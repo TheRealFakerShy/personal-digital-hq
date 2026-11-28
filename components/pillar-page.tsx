@@ -1,4 +1,5 @@
 import { RaceWeekendEntry } from "@/components/formula-1/race-weekend-case";
+import { DistrictEntry } from "@/components/district/district-feature";
 import { ResilienceChapterLink } from "@/components/resilience/resilience-feature";
 import { FlowRelayEntry } from "@/components/flow-relay/flow-relay-entry";
 import {TimeBridgeInvitation} from "@/components/life/time-bridge-invitation";
@@ -73,6 +74,7 @@ export function PillarPage({ content }: { content: PillarContent }) {
       </nav>
     </header>
     <ResilienceChapterLink locale={locale} topic={content.id}/>
+    {content.id === "life" || content.id === "work" ? <DistrictEntry locale={locale} id={content.id === "life" ? "station" : "campus"}/> : null}
     <PillarReadingIndex topic={content.id} locale={locale}/>
     {content.id === "gaming" ? <GearLabEntry locale={locale}/> : null}
     {content.id === "life" ? <><LifeJournal locale={locale} /><TimeBridgeInvitation locale={locale}/><EditionAtelierEntry locale={locale}/><SoundRoomEntry locale={locale}/><PulseLoomEntry locale={locale}/><LightStudioEntry locale={locale}/><MixRoomEntry locale={locale}/><OrbitStudioEntry locale={locale}/></> : <><section className="pillar-lenses" data-motion-scene="section" aria-labelledby={`${content.id}-lenses`}>

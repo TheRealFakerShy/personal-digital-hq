@@ -1,4 +1,5 @@
 import { windTunnelPath, windTunnelTitle } from "@/lib/decision-wind-tunnel";
+import { DistrictFeature } from "@/components/district/district-feature";
 import { ResilienceFeature } from "@/components/resilience/resilience-feature";
 import { FlowRelayEntry } from "@/components/flow-relay/flow-relay-entry";
 import {DecisionTheatreEntry} from "@/components/decision-theatre-entry";
@@ -27,9 +28,10 @@ export function Home({ locale }: { locale: Locale }) {
     <div className="home" lang={content.lang}>
       <MotionController />
       <Hero content={content.hero} locale={locale} />
-      <ResilienceFeature locale={locale} />
+      <DistrictFeature locale={locale} />
       <HomeThesis thesis={content.thesis} />
       <StudioShelf locale={locale} />
+      <ResilienceFeature locale={locale} />
       <FlowRelayEntry locale={locale} />
       <div className="tour-invitation"><p>{locale === "zh" ? "六个情境，三个优先级，哪一个选择能赢？" : "Which of four options wins when you set the priorities?"}</p><Link href={(locale === "zh" ? "/zh" : "") + windTunnelPath}>{windTunnelTitle[locale]}</Link></div>
       <SignalStoryEngine content={content.signalEngine} locale={locale} />
