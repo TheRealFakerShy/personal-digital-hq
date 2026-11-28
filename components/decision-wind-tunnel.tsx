@@ -1,5 +1,7 @@
 "use client";
 
+import { CaptureExperiment } from "@/components/experiment-desk/capture-experiment";
+
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import Link from "next/link";
 import { balanced, decodeWindSetup, encodeWindSetup, rankedOptions, switchToward, weightsAt, windStudies, type WindSetup } from "@/lib/decision-wind-tunnel";
@@ -221,6 +223,7 @@ export function DecisionWindTunnel({ locale }: { locale: Locale }) {
     </details>
     <div className={styles.share}>
       <button type="button" disabled={!ready} onClick={share}>{zh ? "分享这组设定" : "Share this setup"}</button>
+      <CaptureExperiment locale={locale} ready={ready} setup={{ tool: "wind", code: encodeWindSetup(setup) }}/>
       {sharing && <label>{copied ? (zh ? "链接已复制" : "Link copied") : (zh ? "复制分享链接" : "Copy the share link")}<input readOnly value={sharing} onFocus={event => event.currentTarget.select()} /></label>}
     </div>
     <aside className={styles.source}><p>{study.takeaway[locale]}</p><Link href={prefix + study.source}>{study.sourceTitle[locale]}</Link></aside>

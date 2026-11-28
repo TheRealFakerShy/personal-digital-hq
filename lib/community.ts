@@ -1,4 +1,5 @@
 import { windTunnelPath } from "@/lib/decision-wind-tunnel";
+import { deskPath } from "@/lib/experiment-record";
 import { districtPath } from "@/lib/district-route";
 import { resiliencePath } from "@/lib/resilience-route";
 import { relayPath } from "@/lib/flow-relay";
@@ -10,6 +11,7 @@ export const discussionPaths = [...new Set([
   relayPath,
   resiliencePath,
   districtPath,
+  deskPath,
   "/explore/field-archive",
   "/explore/learning-atlas",
   "/explore/route-builder",

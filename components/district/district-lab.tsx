@@ -1,5 +1,7 @@
 "use client";
 
+import { CaptureExperiment } from "@/components/experiment-desk/capture-experiment";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import { brushLabel, brushes, checkBrief, conditionLabel, conditions, defaultDistrict, districtCode, districts, editTile, findRoute, readDistrict, stressTest, tiles, type Brush, type Destination, type Setup } from "@/lib/district";
 import { districtDesk, districtPreset, districtQuery } from "@/lib/district-route";
@@ -238,6 +240,7 @@ export function DistrictLab({ locale }: { locale: Locale }) {
         <button type="button" disabled={!ready} onClick={openSaved}>{t("Open saved plan", "打开已保存方案")}</button>
         <button type="button" disabled={!ready} onClick={share}>{t("Share plan", "分享方案")}</button>
         <button type="button" disabled={!ready} onClick={download}>{t("Export plan (JSON)", "导出方案（JSON）")}</button>
+      <CaptureExperiment locale={locale} ready={ready} setup={{ tool: "district", code: districtCode(setup) }}/>
       </div>
       {link && <input readOnly value={link} aria-label={t("Share link", "分享链接")} onFocus={event => event.target.select()}/>}
       <p role="status">{notice}</p>

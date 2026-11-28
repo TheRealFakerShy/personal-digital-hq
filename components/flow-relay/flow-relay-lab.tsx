@@ -1,5 +1,7 @@
 "use client";
 
+import { CaptureExperiment } from "@/components/experiment-desk/capture-experiment";
+
 import { useEffect, useMemo, useState } from "react";
 import {
   baseline, decodeRelay, initialSetup, relayAssist, relayBuffer, relayCsv, relayHash, relaySpacing,
@@ -273,6 +275,7 @@ export function FlowRelayLab({ locale }: { locale: Locale }) {
     <div className={styles.export}>
       <button type="button" disabled={!hydrated} onClick={() => void share()}>{t("Share this setup", "分享实验设置")}</button>
       <button type="button" disabled={!hydrated} onClick={download}>{t("Download job records (CSV)", "下载逐项记录（CSV）")}</button>
+      <CaptureExperiment locale={locale} ready={hydrated} setup={{ tool: "relay", code: relayHash(setup) }}/>
       <p role="status" hidden={!notice}>{notice}</p>
       {shareUrl && <label>{t("Setup link", "设置链接")}<input value={shareUrl} readOnly onFocus={event => event.target.select()}/></label>}
     </div>
