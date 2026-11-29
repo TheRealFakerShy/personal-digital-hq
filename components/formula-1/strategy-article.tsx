@@ -15,7 +15,7 @@ export function StrategyArticle({ locale }: { locale: Locale }) {
   return <article id="formula-1-article" tabIndex={-1} className="strategy-article" lang={locale === "zh" ? "zh-CN" : "en"}>
     <header className="strategy-hero" data-motion-scene="hero">
       <Link href={`${locale === "zh" ? "/zh" : ""}/formula-1`}>← {t.back}</Link>
-      <div className="strategy-hero-grid"><div><p className="eyebrow">{t.label}</p><h1>{t.title}</h1><p className="strategy-thesis">{t.thesis}</p><p>{t.intro}</p><a className="strategy-jump" href="#strategy-desk">{t.jump} <span aria-hidden="true">↓</span></a></div>
+      <div className="strategy-hero-grid"><div><p className="eyebrow">{t.label}</p><h1>{t.title}</h1><p className="strategy-thesis">{t.thesis}</p><p>{t.intro}</p><a className="strategy-jump" href="#strategy-desk">{t.jump} <span aria-hidden="true">↓</span></a><Link className="race-film-crosslink" href={((locale === "zh" ? "/zh" : "") + "/formula-1/race-film?film=1.hungary-2019.48.44.33.gap#film-console")}>{locale === "zh" ? "回放实测第 48 圈" : "Replay the observed lap 48"} ↗</Link></div>
         <div className="strategy-orbit" aria-hidden="true"><div className="strategy-orbit-rings"><i /><i /><i /></div><span>POSITION<br />↕<br />PACE</span><strong>48<span>→</span>67</strong><small>HUNGARY / 2019</small></div>
       </div>
     </header>

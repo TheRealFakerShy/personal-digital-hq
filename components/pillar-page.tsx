@@ -1,3 +1,4 @@
+import { FilmEntry } from "@/components/race-film/race-film-page";
 import { FrameStudioFeature } from "@/components/frame-studio/frame-studio-feature";
 import { RaceWeekendEntry } from "@/components/formula-1/race-weekend-case";
 import { DistrictEntry } from "@/components/district/district-feature";
@@ -74,6 +75,7 @@ export function PillarPage({ content }: { content: PillarContent }) {
         </Link>)}
       </nav>
     </header>
+    {content.id === "formula-1" ? <FilmEntry locale={locale} /> : null}
     <ResilienceChapterLink locale={locale} topic={content.id}/>
     {content.id === "life" || content.id === "work" ? <DistrictEntry locale={locale} id={content.id === "life" ? "station" : "campus"}/> : null}
     <PillarReadingIndex topic={content.id} locale={locale}/>

@@ -122,7 +122,7 @@ export function RaceWeekendCase({ locale }: { locale: Locale }) {
 
 export function RaceWeekendEntry({ locale }: { locale: Locale }) {
   const zh = locale === "zh";
-  return <section className={s.entry} aria-labelledby="race-weekend-entry">
+  return <section className={s.entry} data-race-entry="" aria-labelledby="race-weekend-entry">
     <h2 id="race-weekend-entry">{zh ? "比赛周末" : "Race Weekend"}</h2>
     <p>{zh ? "排位定起跑位，正赛每三圈作一次决定。用 19 号车跑完十二圈，再逐圈复盘换胎、降雨和安全车。" : "Take a qualifying result into a twelve-lap race. Call the strategy for Car 19, then replay the pit stops, rain and restarts."}</p>
     <nav className={s.links} aria-label={zh ? "选择赛车模式" : "Choose a racing mode"}>

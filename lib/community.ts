@@ -1,3 +1,4 @@
+import { filmPath } from "@/lib/race-film-entry";
 import { framePath } from "@/lib/frame-studio";
 import { lastSignalPath } from "@/lib/last-signal";
 import { windTunnelPath } from "@/lib/decision-wind-tunnel";
@@ -16,6 +17,7 @@ export const discussionPaths = [...new Set([
   deskPath,
   lastSignalPath,
   framePath,
+  filmPath,
   "/explore/field-archive",
   "/explore/learning-atlas",
   "/explore/route-builder",

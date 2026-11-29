@@ -127,3 +127,61 @@ html[data-layout="wide"] {
   .note-hero { display: block; }
   .life-note { max-inline-size: none; padding-block-start: 0; }
 }
+
+/* Keep the Formula 1 reading rail consistent with the chapter cover. */
+.pillar--formula-1 > [data-race-entry],
+.pillar--formula-1 > :is(.pit-wall-entry, .pillar-lenses, .pillar-thread, .race-weekend, .race-data-studio) {
+  width: min(calc(100% - 2 * var(--gutter)), calc(var(--editorial-wide) - 2 * var(--gutter)));
+  max-width: var(--editorial-wide);
+  margin-inline: auto;
+  min-width: 0;
+}
+.pillar--formula-1 > [data-race-entry]:not(a, #race-film-feature) { padding-inline: clamp(.8rem, 3.5vw, 3rem); }
+.pillar--formula-1 > :is(.pillar-lenses, .pillar-thread) { padding-inline: 0; }
+.pillar--formula-1 > :is(.race-weekend, .race-data-studio) { padding-inline: 0; }
+.pillar--formula-1 > [data-race-entry] :is(nav, h2, p) { min-width: 0; }
+.pillar--formula-1 > [data-race-entry] p:not(.eyebrow) { max-width: 60ch; }
+
+main[data-site-section="formula-1"] > [data-reading-root] > article:not(.pillar, .race-explorer, .strategy-article, .pit-wall, [data-film-page]) > header:has(h1) {
+  width: min(calc(100% - 2 * var(--gutter)), var(--editorial-wide));
+  margin: clamp(.65rem, 2vw, 1.55rem) auto 0;
+  border-radius: .6rem;
+}
+main[data-site-section="formula-1"] [data-race-hero] { padding-block: clamp(1.65rem, 4vw, 3.7rem); }
+.pillar--formula-1 > [data-race-entry] :is(nav, div) > a,
+.pillar--formula-1 > [data-race-entry] > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+main[data-site-section="formula-1"] > [data-reading-root] > article:not(.pillar, .race-explorer, .strategy-article, .pit-wall, [data-film-page]) > header:has(h1) h1 {
+  font-size: clamp(2.3rem, 5.6vw, 5.65rem);
+  overflow-wrap: anywhere;
+}
+main[data-site-section="formula-1"] .race-explorer { max-width: var(--editorial-wide); padding-block-start: clamp(1.4rem, 4vw, 3.7rem); }
+main[data-site-section="formula-1"] .race-explorer .race-explorer-hero { margin-block-end: clamp(1.5rem, 4vw, 3.4rem); }
+main[data-site-section="formula-1"] .race-explorer .race-explorer-hero h1 { font-size: clamp(2.55rem, 6.2vw, 6rem); line-height: 1.02; }
+main[data-site-section="formula-1"] .explorer-saved button { padding: clamp(.85rem, 2.5vw, 1.7rem); }
+main[data-site-section="formula-1"] .pit-wall { max-width: var(--editorial-wide); }
+main[data-site-section="formula-1"] .pit-wall-hero { padding-block: clamp(1.75rem, 4.4vw, 4.1rem); }
+main[data-site-section="formula-1"] .pit-wall-hero h1 { font-size: clamp(2.75rem, 6.2vw, 6.25rem); }
+main[data-site-section="formula-1"] .strategy-article { max-width: var(--editorial-wide); }
+main[data-site-section="formula-1"] .strategy-hero { padding-block: clamp(1.75rem, 4.3vw, 4.2rem); }
+main[data-site-section="formula-1"] .strategy-hero-grid { margin-block-start: clamp(1rem, 2.5vw, 2rem); }
+main[data-site-section="formula-1"] .strategy-hero h1 { font-size: clamp(2.5rem, 6.2vw, 6rem); }
+@media (min-width: 68rem) {
+  main[data-site-section="formula-1"] .race-explorer .explorer-result { padding-inline: clamp(.9rem, 2.2vw, 2.3rem); }
+}
+@media (max-width: 36rem) {
+  .pillar--formula-1 > :is(.pillar-lenses, .pillar-thread, .race-weekend, .race-data-studio) {
+    width: calc(100% - 2 * var(--gutter));
+  }
+}
+main[data-site-section="formula-1"] .race-explorer-hero .race-film-crosslink,
+main[data-site-section="formula-1"] .strategy-hero .race-film-crosslink {
+  display: inline-block;
+  margin-inline: .75rem 0;
+  color: var(--formula-1);
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
