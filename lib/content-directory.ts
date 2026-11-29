@@ -1,3 +1,4 @@
+import { shiftGridDescription, shiftGridPath, shiftGridTitle } from "@/lib/shift-grid";
 import { filmDeck, filmPath, filmTitle } from "@/lib/race-film-entry";
 import { frameDeck, framePath, frameTitle } from "@/lib/frame-studio";
 import { lastSignalPath, signalDescription, signalTitle } from "@/lib/last-signal";
@@ -13,6 +14,7 @@ export type DirectoryCategory="all"|"work"|"race"|"gaming"|"life"|"creative"|"to
 export type DirectoryItem={id:string;category:Exclude<DirectoryCategory,"all">;href:string;kind:Record<Locale,string>;en:readonly[string,string];zh:readonly[string,string];keywords:string};
 const kind=(en:string,zh:string)=>({en,zh});
 export const directoryItems:DirectoryItem[]=[
+  {id:"shift-grid",category:"gaming",href:shiftGridPath,kind:kind("Eight scheduling puzzles","八道排程关卡"),en:[shiftGridTitle.en,shiftGridDescription.en],zh:[shiftGridTitle.zh,shiftGridDescription.zh],keywords:"schedule shift dispatch puzzle dependencies constraint handoff pit ferry 排程 调度 交班 交接 解谜 资源 工位 约束 时间轴"},
   {id:"race-film",category:"race",href:filmPath,kind:kind("Historical lap replay","历史逐圈回放"),en:[filmTitle.en,filmDeck.en],zh:[filmTitle.zh,filmDeck.zh],keywords:"f1 historical race replay lap pace gap pit stops formula one 剪辑 回放 逐圈 名次 圈速 时间差 进站 赛况 匈牙利 新加坡 英国"},
   {id:"frame-studio",category:"creative",href:framePath,kind:kind("Interactive composition and colour","互动构图与调色"),en:[frameTitle.en,frameDeck.en],zh:[frameTitle.zh,frameDeck.zh],keywords:"photography cropping crop editing framing composition gallery city photo colour PNG 照片 取景 裁切 构图 调色 双联图 画幅 摄影 城市"},
   {id:"last-signal",category:"creative",href:lastSignalPath,kind:kind("Original interactive fiction","原创互动小说"),en:[signalTitle.en,signalDescription.en],zh:[signalTitle.zh,signalDescription.zh],keywords:"original fiction novella interactive branching choices narrative harbour ferry endings 原创 互动小说 分支 叙事 渡轮 港口 游戏 结局 末班 夜班"},
