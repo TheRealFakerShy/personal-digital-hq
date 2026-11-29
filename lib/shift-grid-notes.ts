@@ -1,0 +1,81 @@
+import type { LifeNote } from "@/lib/life-notes";
+import { shiftGridPath } from "@/lib/shift-grid";
+
+export const shiftGridNotes: readonly LifeNote[] = [
+  {
+    slug: "an-empty-slot-is-a-choice",
+    href: "/life/notes/an-empty-slot-is-a-choice",
+    nextPath: shiftGridPath + "#shift-console",
+    date: "2026-11-29",
+    motif: "handoff",
+    keywords: "schedule dispatch capacity dependencies optimal sequence 工位 调度 排程 交接 容量 排队",
+    en: {
+      category: "Scheduling notes / Capacity",
+      title: "An empty slot is a choice.",
+      deck: "What I look at when a station is free, but the next task can still block two others.",
+      facts: ["Shift Grid / Original scheduling puzzles", "A shared station and a closed interval", "Earliest finish under fixed constraints"],
+      paragraphs: [
+        "On the surface, scheduling looks like a job of filling white space. In the pit puzzle, the tyre bay is open at the start and there are two jobs ready soon after. The first choice also determines which car is ready when the lane closes for inspection.",
+        "I wanted a decision to have a different cost from the time printed on its card. Two minutes in a lane can carry a car out of the garage. Two minutes in the wrong gap might leave somebody waiting until a closure ends. You see that cost in the empty space that appears elsewhere on the board.",
+        "The finish time can move even when every job keeps its own duration. One task hands work to a second. Another shares a person or a station. When those connections meet, the choice about which one goes first can shape the rest of the shift.",
+        "The solver in the puzzle keeps your existing choices in their slots. It tries the shortest complete schedule it can find around them. If it can finish later than the board’s overall best, that difference belongs to the commitments already on the board.",
+        "A physical shift still comes with interruptions that a little puzzle can leave out. What I like keeping from the board is a habit of looking two handoffs ahead. Before filling an open slot, ask what needs it next and which work will be waiting for your result.",
+      ],
+      takeaway: "Look at the next use of a free slot before you commit to the first one.",
+      nextLabel: "Try a schedule that leaves a gap",
+    },
+    zh: {
+      category: "调度札记 / 人手与工位",
+      title: "空档也是一种选择。",
+      deck: "一个工位现在空着，填进去的任务却可能让后面两组一起等。",
+      facts: ["交接调度台 / 原创排程关卡", "共用工位与封闭时段", "固定条件下的最早完工"],
+      paragraphs: [
+        "排程看起来像是在填空格。维修通道这一关，轮胎位从开头就是空的，两项工作也都很快能做。先排哪一辆，会影响通道封闭检查时，哪辆车已经能走，哪辆还只能等。",
+        "我想把任务卡上写的用时，和它造成的等待分开来看。维修通道里的两格，够一辆车出去。把同样两格塞到不合适的位置，另一辆就可能只能等检查结束。这笔账在自己那张卡上看不见，得看表里别处多出来的空白。",
+        "每项任务的时长都可以保持一样，交付时间仍会变。一项工作把结果交给下一项，另一项和别人共用工位。等这两种关系撞在一起，眼下谁先做，就有可能决定后面的人要等多久。",
+        "关卡给提示时，会先把你已经放好的任务留在原处，再试着给剩下的任务找最早能做完的安排。如果整关本来能更早完成，这中间多出的时间，就是今天这张表已有安排带来的代价。",
+        "现实值班还有临时插进来的事，区区一张调度表装不下。我想带走的是往后再看两次交接的习惯。下一个会用这处空档的是谁？现在做的事，完成后又会交给谁？",
+      ],
+      takeaway: "填一处空档之前，先看下一个会用到它的人。",
+      nextLabel: "试着排一张主动留空的表",
+    },
+  },
+  {
+    slug: "what-the-next-shift-can-read",
+    href: "/life/notes/what-the-next-shift-can-read",
+    nextPath: shiftGridPath + "#shift-cases",
+    date: "2026-11-29",
+    motif: "tools",
+    keywords: "handoff shift playback constraint schedule review 交班 约束 回放 调度 截止",
+    en: {
+      category: "Scheduling notes / Handoff",
+      title: "What the next shift can read.",
+      deck: "Use the same timeline to ask when a team can start and what it has in hand.",
+      facts: ["Shift Grid / Handoff notes", "Ferry, shop and platform studies", "A shared timeline and a cutoff"],
+      paragraphs: [
+        "I find a short handoff easier to understand when I can put a finger on the point where the next person takes over. In the ferry board, the radio may be ready while the ramp is still closed. A green light in one lane is only a piece of what the skipper needs to hear.",
+        "On a complete schedule I like running the board from the beginning. The same time marker moves through all three lanes. It lets me read which jobs really overlap and which one is still taking up space when the next one is ready. That can be hard to see in a list sorted simply by when people began.",
+        "I also like keeping the record of a shorter and a longer answer to a puzzle. They can both meet the cutoff. Usually one relied on starting something sooner, or left a station available a little longer. Put the two versions together and the extra assumption shows up.",
+        "Some practices survive the move from a ferry to a print room. Say who opens the gate, who gets the proof, and what has to be ready before either can be sent on. Those details give the next shift a way to verify the plan without asking the person who made it to stay.",
+        "When I share a board, the interesting part is often the task still waiting to be placed. The other person can try what comes naturally, see which dependency objects, and send their version back. It gives us something specific to discuss about the work.",
+      ],
+      takeaway: "A handoff is easier to act on when the next person can see both the time and the condition.",
+      nextLabel: "Find a handoff scenario",
+    },
+    zh: {
+      category: "调度札记 / 交班",
+      title: "下一班能从这张表读出什么？",
+      deck: "把开始的时间和手里应该具备的条件，放在同一条时间轴上。",
+      facts: ["交接调度台 / 交班手记", "渡轮、印相与站台关卡", "共用时间轴和截止时刻"],
+      paragraphs: [
+        "如果能在一张表上指出下一班从哪里接手，短短几句交代就容易听懂。在渡轮关卡里，备用电台可能已经试通，登船坡道还没有开放。一条线上亮灯，只能回答船长要问的其中一件事。",
+        "一张表排好以后，我喜欢从开头放一遍。时间标记同时走过三个工位，哪些任务真能并行，哪些人已经准备好、却还得等前一项让出位置，这才看得清楚。只按谁先动手写一个清单，中间的等待很容易被读过去。",
+        "同一道关卡，我也会留一张快一点的表和一张慢一点的表。两张都可能赶得上截止时间。快的那张往往是更早动了某一项，或者多留了一会儿空工位。并排看，才知道自己多依赖了什么条件。",
+        "从渡轮换到印相间，有些做法还用得上。谁开门，谁收样，什么时候才能把东西交给下一个人？把这些写清楚，接班的人就有办法自己核对，也不用把上一班的人继续留在这里。",
+        "如果要把一张表分享出去，我有时会故意剩最后一项没排。对方可以凭直觉先试，看看是哪次交接挡住了那一步，再把他的排法发回来。讨论就能落到具体工作上。",
+      ],
+      takeaway: "交接时把时间和前提一并留下，接手的人才知道下一步何时能做。",
+      nextLabel: "从几种交班情境里挑一个",
+    },
+  },
+];

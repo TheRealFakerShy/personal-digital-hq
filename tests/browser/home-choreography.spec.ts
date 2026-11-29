@@ -178,9 +178,14 @@ test("both locales avoid horizontal overflow on desktop and mobile", async ({
     for (const viewport of [
       { width: 1440, height: 900 },
       { width: 390, height: 844 },
+      { width: 320, height: 850 },
     ]) {
       await page.setViewportSize(viewport);
       await page.goto(route);
+      if (viewport.width === 320) {
+        await page.evaluate(() => { document.documentElement.style.fontSize = "125%"; });
+        await expect(page.locator("html")).toHaveAttribute("data-motion", "enhanced");
+      }
       expect(
         await page.evaluate(
           () => document.documentElement.scrollWidth - window.innerWidth,

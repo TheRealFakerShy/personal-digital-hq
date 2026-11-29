@@ -1,3 +1,4 @@
+import { ShiftGridEntry } from "@/components/shift-grid/shift-grid-page";
 import { FrameStudioFeature } from "@/components/frame-studio/frame-studio-feature";
 import { LastSignalFeature } from "@/components/last-signal/last-signal-feature";
 import { windTunnelPath, windTunnelTitle } from "@/lib/decision-wind-tunnel";
@@ -31,6 +32,7 @@ export function Home({ locale }: { locale: Locale }) {
     <div className="home" lang={content.lang}>
       <MotionController />
       <Hero content={content.hero} locale={locale} />
+      <ShiftGridEntry locale={locale} />
       <FrameStudioFeature locale={locale} />
       <LastSignalFeature locale={locale} />
       <ExperimentFeature locale={locale} />
