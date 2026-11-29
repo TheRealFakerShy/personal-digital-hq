@@ -50,7 +50,7 @@ export function CircuitWorkshopCase({ locale }: { locale: Locale }) {
     ["/formula-1/stint-studio", zh ? "轮胎节奏沙盘" : "Stint Studio", zh ? "从单圈继续看长距离、轮胎与进站。" : "Take the next step into tyres, stints and pit stops."],
   ];
   return <article id="circuit-workshop-article" className={s.page}>
-    <header className={s.hero}>
+    <header className={s.hero} data-race-hero="">
       <div className={s.heroInner}>
         <Link href={`${prefix}/formula-1`}>← {zh ? "赛车与策略" : "Racing and strategy"}</Link>
         <h1>{zh ? "自己画赛道，自己跑一圈。" : "Draw the circuit. Drive the lap."}</h1>
@@ -98,7 +98,7 @@ export function CircuitWorkshopCase({ locale }: { locale: Locale }) {
 
 export function CircuitWorkshopEntry({ locale }: { locale: Locale }) {
   const zh = locale === "zh";
-  return <section className={s.entry} aria-labelledby="circuit-workshop-entry-title">
+  return <section className={s.entry} data-race-entry="" aria-labelledby="circuit-workshop-entry-title">
     <h2 id="circuit-workshop-entry-title">{zh ? "赛道工坊" : "Circuit Workshop"}</h2>
     <p>{zh ? "自己重画弯道、设定发车线，再开上这条赛道跑计时圈。四条原创布局可编辑，可和参考车对比分段成绩。" : "Reshape corners, place the start line and drive your own timed lap. Edit four original layouts and compare your sectors with a reference car."}</p>
     <Link href={`${zh ? "/zh" : ""}/formula-1/circuit-workshop`}>{zh ? "设计一条赛道" : "Design a circuit"} ↗</Link>

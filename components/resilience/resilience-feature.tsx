@@ -41,7 +41,7 @@ export function ResilienceFeature({ locale }: { locale: Locale }) {
 export function ResilienceChapterLink({ locale, topic }: { locale: Locale; topic: Topic }) {
   const study = studies.find(item => item.topic === topic);
   if (!study) return null;
-  return <Link className={styles.chapter} href={drillLink(locale, study)}>
+  return <Link className={styles.chapter} data-race-entry={topic === "formula-1" ? "" : undefined} href={drillLink(locale, study)}>
     <p><strong>{study.title[locale]}</strong>{study.question[locale]}</p>
     <span>{locale === "zh" ? "开始演练" : "Run the drill"}</span>
   </Link>;

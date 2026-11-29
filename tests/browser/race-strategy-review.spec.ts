@@ -8,6 +8,7 @@ test("multi-stop plans preserve the inspected lap, reload and replay every stop"
   await page.goto(review + "?circuit=yellow&comparison=7-wet");
   const desk = page.getByRole("region", { name: "Race strategy comparison" });
   const slider = desk.getByRole("slider", { name: "Inspect lap" });
+  await expect(slider).toBeEnabled();
   await slider.press("Home");
   await expect(slider).toHaveValue("1");
   await desk.getByRole("combobox", { name: "Pit stop count" }).selectOption("3");
@@ -36,6 +37,7 @@ test("compare a finished race, inspect a rain lap, download and replay B", async
   await page.reload();
   await expect(desk.getByRole("button", { name: /^Lap 10 · Wet/ })).toHaveAttribute("aria-pressed", "true");
   const slider = desk.getByRole("slider", { name: "Inspect lap" });
+  await expect(slider).toBeEnabled();
   await slider.press("Home");
   for (let count = 0; count < 6; count++) await slider.press("ArrowRight");
   await expect(desk.getByTestId("review-lap")).toContainText("Lap 7 · Rain");

@@ -4,7 +4,9 @@ import { expect, test } from "./fixtures";
 test("garage handoff, six-condition scoring, lap seek, CSV and bilingual restore work without external requests", async ({ page }) => {
   await page.route(/^https?:\/\/(?!127\.0\.0\.1:4173(?:\/|$))/, route => route.abort());
   await page.goto("/formula-1/race-garage?circuit=yellow&budget=1");
-  await page.getByRole("link", { name: /Stress-test rain and safety-car timing/ }).click();
+  const handoff = page.getByRole("link", { name: /Stress-test rain and safety-car timing/ });
+  await expect(handoff).toHaveAttribute("href", /[?&]budget=1&/);
+  await handoff.click();
   const desk = page.getByRole("region", { name: "Weather test console" });
   await expect(desk).toContainText("90 plans × 6 conditions");
   await desk.getByRole("combobox", { name: "Ranking objective" }).selectOption("regret");

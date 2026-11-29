@@ -72,7 +72,7 @@ export function QualifyingCase({ locale }: { locale: Locale }) {
 
 export function QualifyingEntry({ locale }: { locale: Locale }) {
   const zh = locale === "zh";
-  return <section className={s.entry} aria-labelledby="qualifying-entry">
+  return <section className={s.entry} data-race-entry="" aria-labelledby="qualifying-entry">
     <h2 id="qualifying-entry">{zh ? "排位发车台" : "Qualifying Desk"}</h2>
     <p>{zh ? "排位只剩一个出场圈。你要等路面再快一点，还是抢在慢车前面开圈？五个场景，按秒放车。" : "One out-lap left. Wait for more grip or get out ahead of traffic? Call the release in five timed scenarios."}</p>
     <Link href={`${zh ? "/zh" : ""}/formula-1/qualifying-desk`}>{zh ? "进入排位发车台" : "Open Qualifying Desk"} ↗</Link>
