@@ -100,6 +100,9 @@ test("the F1 editorial rail keeps tool cards, header and embedded graphs within 
     expect(Math.max(...widths)).toBeLessThanOrEqual(1312);
     await page.goto(prefix + "/formula-1/weather-lab");
     expect((await page.locator("main header").first().boundingBox())!.width).toBeLessThanOrEqual(1312);
+    await page.goto(prefix + "/formula-1/strategy-review");
+    await expect(page.locator("html")).toHaveAttribute("lang", prefix ? "zh-CN" : "en");
+    expect((await page.locator("main header").first().boundingBox())!.width).toBeLessThanOrEqual(1312);
     await page.setViewportSize({ width: 320, height: 870 });
     for (const suffix of ["", "/embed"]) {
       await page.goto(prefix + path + suffix + "?film=1.hungary-2019.48.44.33.rank");
