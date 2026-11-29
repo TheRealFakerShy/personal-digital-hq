@@ -1,0 +1,129 @@
+:root {
+  --editorial-wide: 82rem;
+  --editorial-medium: 74rem;
+  --editorial-intro: 60ch;
+}
+html[data-layout="wide"] {
+  --editorial-wide: 94rem;
+  --editorial-medium: 82rem;
+}
+
+.home .hero.editorial-cover,
+.pillar > .pillar-hero,
+.studio-shelf,
+.content-directory {
+  max-inline-size: var(--editorial-wide);
+}
+.editorial-cover .cover-panel {
+  min-block-size: clamp(22rem, 32vw, 34rem);
+}
+.home .tour-invitation {
+  width: min(calc(100% - 2 * var(--gutter)), var(--editorial-medium));
+  margin-inline: auto;
+  margin-block: clamp(.75rem, 2vw, 1.8rem) clamp(1.8rem, 4vw, 4rem);
+  padding-block: clamp(.8rem, 2vw, 1.4rem);
+}
+.home .tour-invitation > p { max-inline-size: var(--editorial-intro); }
+.pillar > .pillar-hero {
+  padding-block-start: clamp(1.8rem, 3.5vw, 4rem);
+  column-gap: clamp(1.15rem, 4vw, 3.6rem);
+}
+.pillar .pillar-hero h1 {
+  font-size: clamp(2.55rem, 5.6vw, 6.3rem);
+  line-height: .99;
+}
+.pillar-cover-art { min-height: 0; }
+.pillar > .pillar-chapter-index {
+  width: min(calc(100% - 2 * var(--gutter)), calc(var(--editorial-wide) - 2 * var(--gutter)));
+}
+.content-directory .journal-heading > p:not(.eyebrow) { max-inline-size: var(--editorial-intro); }
+.content-directory .directory-grid:not([data-view="compact"]) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+.editorial-footer.site-footer { max-inline-size: var(--editorial-wide); }
+
+.profile {
+  padding-block-start: clamp(2rem, 5.2vw, 5.15rem);
+}
+.profile-hero {
+  column-gap: clamp(1.15rem, 4.25vw, 3.6rem);
+  padding-block: clamp(1rem, 2.4vw, 2rem) clamp(1.5rem, 3.75vw, 3.6rem);
+}
+.profile-hero h1 {
+  font-size: clamp(3.15rem, 8.5vw, 7.45rem);
+  line-height: .94;
+  margin-block-start: .65rem;
+}
+.profile-hero > div:nth-child(2) { max-inline-size: 52ch; min-inline-size: 0; }
+.profile-hero > div:nth-child(2) p:not(.profile-thesis) { max-inline-size: 52ch; }
+.profile-hero .profile-thesis { margin-block-end: .85rem; }
+
+.life-note {
+  max-inline-size: var(--editorial-wide);
+  padding-block-start: clamp(1.35rem, 4vw, 3.8rem);
+}
+.note-hero > a { margin-block-end: clamp(.55rem, 2vw, 1.5rem); }
+.note-hero > h1 {
+  font-size: clamp(2.25rem, 5.55vw, 5.1rem);
+  letter-spacing: -.045em;
+  line-height: 1.1;
+  max-inline-size: 22ch;
+  margin-block: .4rem .65rem;
+}
+.note-hero > p:last-of-type {
+  max-inline-size: 56ch;
+  line-height: 1.7;
+  margin-block: 0;
+}
+.note-hero-art { margin-block: clamp(.8rem, 2vw, 1.7rem); }
+.note-hero-art .note-art { max-height: 14rem; }
+.note-hero-art ul { padding: .75rem 1rem; }
+.note-hero-art li { padding: .55rem 0; font: .91rem/1.55 var(--font-sans); }
+@media (min-width: 60rem) {
+  .note-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, .75fr);
+    grid-template-rows: repeat(5, auto);
+    gap: .35rem clamp(1.3rem, 4vw, 4.15rem);
+    align-items: start;
+    margin-block-end: clamp(1rem, 3vw, 2.7rem);
+  }
+  .note-hero > :not(.note-hero-art) { grid-column: 1; min-width: 0; justify-self: start; }
+  .note-hero > a { grid-row: 1; }
+  .note-hero > .eyebrow { grid-row: 2; margin: 0; }
+  .note-hero > h1 { grid-row: 3; }
+  .note-hero > .note-publication { grid-row: 4; margin-block: 0 .4rem; }
+  .note-hero > p:last-of-type { grid-row: 5; }
+  .note-hero-art {
+    grid-column: 2;
+    grid-row: 1 / 6;
+    grid-template-columns: minmax(0, 1fr);
+    align-self: end;
+    margin-block: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: .5rem;
+  }
+  .note-hero-art ul { border-inline-start: 0; border-block-start: 1px solid var(--line); }
+}
+@media (min-width: 82rem) {
+  .site-header .mega-navigation > ul { column-gap: .2rem; }
+  .site-header .mega-navigation > ul > li > a,
+  .site-header .mega-navigation .mega-disclosure > summary {
+    gap: .36rem;
+    padding-inline: clamp(.3rem, .44vw, .57rem);
+    font-size: .94rem;
+  }
+}
+@media (max-width: 58rem) {
+  .editorial-cover .cover-panel { min-block-size: clamp(17rem, 54vw, 25rem); }
+  .pillar-cover-art { min-block-size: clamp(12rem, 44vw, 23rem); }
+}
+@media (max-width: 39rem) {
+  .note-hero-art .note-art { max-height: 9rem; }
+  .note-hero-art ul { padding-block: .6rem; }
+  .profile-hero { row-gap: 1rem; }
+}
+@media print {
+  .note-hero { display: block; }
+  .life-note { max-inline-size: none; padding-block-start: 0; }
+}

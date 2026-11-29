@@ -1,3 +1,4 @@
+import { frameDeck, framePath, frameTitle } from "@/lib/frame-studio";
 import { lastSignalPath, signalDescription, signalTitle } from "@/lib/last-signal";
 import {windTunnelDescription, windTunnelPath, windTunnelTitle} from "@/lib/decision-wind-tunnel";
 import { deskDescription, deskPath, deskTitle } from "@/lib/experiment-record";
@@ -11,6 +12,7 @@ export type DirectoryCategory="all"|"work"|"race"|"gaming"|"life"|"creative"|"to
 export type DirectoryItem={id:string;category:Exclude<DirectoryCategory,"all">;href:string;kind:Record<Locale,string>;en:readonly[string,string];zh:readonly[string,string];keywords:string};
 const kind=(en:string,zh:string)=>({en,zh});
 export const directoryItems:DirectoryItem[]=[
+  {id:"frame-studio",category:"creative",href:framePath,kind:kind("Interactive composition and colour","互动构图与调色"),en:[frameTitle.en,frameDeck.en],zh:[frameTitle.zh,frameDeck.zh],keywords:"photography cropping crop editing framing composition gallery city photo colour PNG 照片 取景 裁切 构图 调色 双联图 画幅 摄影 城市"},
   {id:"last-signal",category:"creative",href:lastSignalPath,kind:kind("Original interactive fiction","原创互动小说"),en:[signalTitle.en,signalDescription.en],zh:[signalTitle.zh,signalDescription.zh],keywords:"original fiction novella interactive branching choices narrative harbour ferry endings 原创 互动小说 分支 叙事 渡轮 港口 游戏 结局 末班 夜班"},
   {id:"experiment-desk",category:"tools",href:deskPath,kind:kind("Portable experiment comparisons","可复跑的实验对照"),en:[deskTitle.en,deskDescription.en],zh:[deskTitle.zh,deskDescription.zh],keywords:"experiment notebook save compare reproducibility settings snapshots local export 对照 实验 设置 复跑 档案 配置 留存 笔记 比较 导出"},
   {id:"district-workshop",category:"tools",href:districtPath,kind:kind("Editable city plans","可编辑的街区沙盘"),en:[districtTitle.en,districtDescription.en],zh:[districtTitle.zh,districtDescription.zh],keywords:"district plans architecture walkability accessibility shade shelter downpour campus Singapore 街区 城市 设计 步行 无台阶 无障碍 绿道 连廊 树荫 暴雨 新加坡"},

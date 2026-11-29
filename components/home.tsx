@@ -1,3 +1,4 @@
+import { FrameStudioFeature } from "@/components/frame-studio/frame-studio-feature";
 import { LastSignalFeature } from "@/components/last-signal/last-signal-feature";
 import { windTunnelPath, windTunnelTitle } from "@/lib/decision-wind-tunnel";
 import { ExperimentFeature } from "@/components/experiment-desk/experiment-desk-feature";
@@ -30,6 +31,7 @@ export function Home({ locale }: { locale: Locale }) {
     <div className="home" lang={content.lang}>
       <MotionController />
       <Hero content={content.hero} locale={locale} />
+      <FrameStudioFeature locale={locale} />
       <LastSignalFeature locale={locale} />
       <ExperimentFeature locale={locale} />
       <HomeThesis thesis={content.thesis} />
