@@ -1,3 +1,4 @@
+import { LastSignalFeature } from "@/components/last-signal/last-signal-feature";
 import { ArticleAtlas } from "@/components/article-atlas";
 import { ExploreMasthead } from "@/components/explore-masthead";
 import { FlowRelayEntry } from "@/components/flow-relay/flow-relay-entry";
@@ -20,6 +21,7 @@ import type { Locale } from "@/lib/site";
 export function ExplorePage({ locale }: { locale: Locale }) {
   return <>
     <ExploreMasthead locale={locale} />
+    <LastSignalFeature locale={locale} />
     <ContentDirectory locale={locale} />
     <FlowRelayEntry locale={locale} />
     <ArticleAtlas locale={locale} />

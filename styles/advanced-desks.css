@@ -6,3 +6,8 @@
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.pit-plan-choices button,.delivery-gantt>button{transition:background-color .2s,border-color .2s,transform .2s}.pit-plan-choices button:hover{transform:translateY(-3px)}.delivery-track i{transition:left .45s,width .45s}.pit-wall-entry>div:last-child span{transition:transform .4s}.pit-wall-entry:hover>div:last-child span:nth-child(2){transform:translateX(.65rem)}}
 @media(max-width:780px){.pit-plan-choices,.fish-field-guide ol{grid-template-columns:1fr}.pit-wall-entry{grid-template-columns:1fr}.pit-wall-entry>div:last-child{display:flex;flex-wrap:wrap;border-left:0;border-top:1px solid var(--line);padding:1rem 0 0}.delivery-gantt>button{grid-template-columns:minmax(7rem,1.2fr) minmax(4rem,2fr) 3rem;gap:.5rem;padding:.85rem .6rem}.delivery-gantt>button>span:first-child{font-size:.9375rem;line-height:1.6}.delivery-track i{font-size:.875rem}.desk-metrics{grid-template-columns:1fr}.desk-metrics>div+div{border-left:0;border-top:1px solid var(--line)}.desk-metrics>div{display:flex;justify-content:space-between;align-items:center;gap:1rem}.desk-input-grid{grid-template-columns:1fr}.fish-review-bars>div{grid-template-columns:minmax(6.5rem,1.2fr) minmax(3rem,1.5fr) 2rem;gap:.4rem}.pit-wall-orbit{font-size:.9375rem;gap:.6rem}}
 @media(prefers-reduced-motion:reduce){.advanced-desk *,.pit-wall-entry *{transition:none!important;animation:none!important}.pit-plan-choices button:hover{transform:none}}
+
+@media (max-width: 480px) {
+  .delivery-gantt > button { grid-template-columns: minmax(0, 1fr) auto; }
+  .delivery-gantt > button > span:first-child { grid-column: 1 / -1; overflow-wrap: anywhere; }
+}
