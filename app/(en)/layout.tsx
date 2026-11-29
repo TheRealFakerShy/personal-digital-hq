@@ -56,6 +56,7 @@ import "@/styles/immersive-design.css";
 import "@/styles/upclose.css";
 import "@/styles/site-finish.css";
 import "@/styles/editorial-cover.css";
+import "@/styles/editorial-measures.css";
 import { displayInit } from "@/lib/display-preferences";
 import { themeInit } from "@/lib/theme";
 

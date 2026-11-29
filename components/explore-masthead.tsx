@@ -1,3 +1,4 @@
+import { framePath, frameScenes, frameTitle } from "@/lib/frame-studio";
 import Image from "next/image";
 import Link from "next/link";
 import { ExperimentArt } from "@/components/experiment-desk/experiment-desk-feature";
@@ -10,8 +11,8 @@ import type { Locale } from "@/lib/site";
 import styles from "./explore-masthead.module.css";
 
 const features = [
+  { path: framePath, art: frameScenes.crossing.thumb, width: 320, height: 213, en: [frameTitle.en, "Reframe a scene and compare two edits."], zh: [frameTitle.zh, "换个画框，看看同一幅图还能怎样讲。"] },
   { path: districtPath, art: "/covers/district-workshop-small.webp", width: 672, height: 448, en: [districtTitle.en, "Redraw a district and test walking routes in the rain."], zh: [districtTitle.zh, "亲手改一张街区地图，再试走暴雨路线。"] },
-  { path: "/explore/field-archive", art: "/work/greenway/cost-performance.webp", width: 1194, height: 1212, en: ["Open the project archive", "Compare the original work, figures and decisions across projects."], zh: ["翻开项目档案", "并排看不同时期的作品、原图和项目决策。"] },
   { path: "/formula-1/championship", art: "/covers/race-day-small.webp", width: 760, height: 507, en: ["Race a championship", "Qualify, race and score points across three calendars."], zh: ["跑一季赛车冠军赛", "从排位到正赛，用三套赛历争积分。"] },
   { path: "/life/singapore", art: "/covers/singapore-blue-hour-small.webp", width: 760, height: 428, en: ["Read the Singapore chapter", "Walk through streets, meals and the places between classes."], zh: ["读新加坡篇", "从上课路、街巷和吃饭的地方开始读。"] },
 ];
@@ -30,6 +31,7 @@ export function ExploreMasthead({ locale }: { locale: Locale }) {
         <a href="#atlas-catalogue-title">{zh ? "读专题" : "Read the features"}</a>
         <a href="#exploration-studio">{zh ? "挑一个实验" : "Try an experiment"}</a>
         <a href="#reading-list">{zh ? "稍后阅读" : "Reading list"}</a>
+        <Link href={prefix + "/explore/field-archive"}>{zh ? "作品档案" : "Project archive"}</Link>
         <Link href={prefix + resiliencePath}>{resilienceTitle[locale]}</Link>
         <Link href={prefix + windTunnelPath}>{windTunnelTitle[locale]}</Link>
         <Link href={prefix + relayPath}>{relayTitle[locale]}</Link>

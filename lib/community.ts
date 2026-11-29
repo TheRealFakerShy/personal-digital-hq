@@ -1,3 +1,4 @@
+import { framePath } from "@/lib/frame-studio";
 import { lastSignalPath } from "@/lib/last-signal";
 import { windTunnelPath } from "@/lib/decision-wind-tunnel";
 import { deskPath } from "@/lib/experiment-record";
@@ -14,6 +15,7 @@ export const discussionPaths = [...new Set([
   districtPath,
   deskPath,
   lastSignalPath,
+  framePath,
   "/explore/field-archive",
   "/explore/learning-atlas",
   "/explore/route-builder",

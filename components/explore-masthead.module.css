@@ -1,6 +1,6 @@
 .masthead:global(.atlas-hero) {
   display: block;
-  max-width: var(--wide);
+  max-width: var(--editorial-wide, var(--wide));
   min-height: 0;
   margin-inline: auto;
   padding: clamp(1.9rem, 4.6vw, 4.8rem) var(--gutter) clamp(1.5rem, 4vw, 3.3rem);
