@@ -76,3 +76,16 @@ for (const prefix of ['', '/zh']) test(`Interval edits preserve applied results,
   const downloaded = page.waitForEvent('download'); await desk.locator('.telemetry-window-export').click(); expect((await downloaded).suggestedFilename()).toBe('lap-interval-audit.csv');
   await page.locator('.explorer-saved button').last().click(); await expect(desk.locator('.telemetry-window-applied')).toContainText('0—100%');
 });
+
+test('sector results stay within the viewport at 320px and remain keyboard reachable in both languages', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 840 });
+  for (const prefix of ['', '/zh']) {
+    await page.goto(prefix + '/formula-1/telemetry');
+    await page.evaluate(() => { document.documentElement.style.fontSize = '125%'; });
+    const table = page.getByRole('region', { name: prefix ? '分段用时对照' : 'Sector time comparison' });
+    await table.focus();
+    await expect(table).toBeFocused();
+    await expect(table.getByRole('columnheader', { name: 'A−B' })).toBeAttached();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  }
+});

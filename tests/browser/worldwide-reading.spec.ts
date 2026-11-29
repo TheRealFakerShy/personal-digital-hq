@@ -59,8 +59,33 @@ test('Denied language storage still allows an explicit English home choice',asyn
  const context=await browser.newContext({locale:'zh-CN'});await mockEnvironment(context);await context.addInitScript(()=>{Object.defineProperty(window,'localStorage',{get(){throw Error('denied');}});});const page=await context.newPage();await page.goto('http://127.0.0.1:4173/zh');await page.getByLabel('选择语言').click();await page.getByRole('link',{name:'English',exact:true}).click();await expect(page).toHaveURL('http://127.0.0.1:4173/?lang=en');await expect(page.locator('html')).toHaveAttribute('lang','en');await context.close();
 });
 
-test('Field notes, project entries and whole trails save across routes while existing legacy saves remain',async({page})=>{
- await page.addInitScript(()=>{if(!localStorage.getItem('seeded-reading')){localStorage.setItem('ronaldo-reading-list-v1','["work"]');localStorage.setItem('seeded-reading','yes');}});await page.goto('/zh/life/notes/singapore-on-foot');await page.getByRole('button',{name:/^稍后阅读: 走着走着/}).click();await page.goto('/zh/work#project-fieldbook');const entry=page.locator('#project-zhonghuan');await entry.locator('summary').focus();await page.keyboard.press('Enter');await entry.getByRole('button',{name:/^稍后阅读:/}).click();await page.goto('/zh/explore#reading-list');await expect(page.getByLabel('已收藏数量')).toHaveText('03');await expect(page.locator('#reading-list')).toContainText('把运营问题');await page.locator('.field-reading-trails').getByRole('button',{name:'收藏这条路线',exact:true}).first().click();await expect(page.locator('.field-trail-feedback')).toContainText('新增收藏 2 项');await expect(page.getByLabel('已收藏数量')).toHaveText('05');await page.getByRole('button',{name:`展开全部 ${readingCatalogue.length} 项内容`}).click();await expect(page.locator('#reading-list > ul > li')).toHaveCount(readingCatalogue.length);await page.reload();await expect(page.getByLabel('已收藏数量')).toHaveText('05');
+test('Field notes, project entries and whole trails save across routes while existing legacy saves remain', async ({ page }) => {
+  await page.addInitScript(() => {
+    if (localStorage.getItem('seeded-reading')) return;
+    localStorage.setItem('ronaldo-reading-list-v1', '["work"]');
+    localStorage.setItem('seeded-reading', 'yes');
+  });
+  await page.goto('/zh/life/notes/singapore-on-foot');
+  await page.getByRole('button', { name: /^稍后阅读: 走着走着/ }).click();
+  await page.goto('/zh/work#project-fieldbook');
+  const entry = page.locator('#project-zhonghuan');
+  await entry.locator('summary').focus();
+  await page.keyboard.press('Enter');
+  await entry.getByRole('button', { name: /^稍后阅读:/ }).click();
+  await page.goto('/zh/explore#reading-list');
+  const savedCount = page.getByLabel('已收藏数量');
+  await expect(savedCount).toHaveText('03');
+  await expect(page.locator('#reading-list')).toContainText('把运营问题');
+
+  const trail = page.locator('#field-trail-participation');
+  await trail.locator('summary').click();
+  await trail.getByRole('button', { name: /收藏三站/ }).click();
+  await expect(page.locator('.field-trail-feedback')).toContainText('新增收藏 2 项');
+  await expect(savedCount).toHaveText('05');
+  await page.getByRole('button', { name: `展开全部 ${readingCatalogue.length} 项内容` }).click();
+  await expect(page.locator('#reading-list > ul > li')).toHaveCount(readingCatalogue.length);
+  await page.reload();
+  await expect(savedCount).toHaveText('05');
 });
 
 test('A project search reveals a filtered-out entry, including repeated jumps to the same fragment',async({page})=>{

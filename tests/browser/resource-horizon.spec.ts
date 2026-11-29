@@ -68,3 +68,15 @@ test('@logic horizon scan reproduces every point calculation and retains exact t
 test('Resource schedule shares and restores complete settings and saves a separate journal kind',async({page})=>{
   await page.goto('/zh/work/service-planning');const lab=page.locator('.crew-lab');await lab.getByRole('button',{name:'试一例：操作说明要写九天',exact:true}).click();await expect(lab.locator('.crew-metrics')).toContainText('17');await lab.getByRole('button',{name:'采用最短工期的顺序',exact:true}).click();await expect(lab.locator('.crew-metrics>div').nth(1)).toContainText('15');await lab.locator('.decision-recorder textarea').fill('先保证交接材料');await lab.getByRole('button',{name:'保存当前设置与理由',exact:true}).click();await page.goto('/zh/account#decision-journal');await expect(page.locator('.decision-records')).toContainText('交付资源排班');await page.locator('.journal-record-actions a').first().click();await expect(page.locator('.crew-metrics>div').nth(1)).toContainText('15');await expect(page.locator('#crew-lab-title')).toBeFocused();await page.locator('.crew-controls select').selectOption('1');await expect(page.locator('.crew-metrics>div').nth(1)).toContainText('24');await page.evaluate(()=>window.dispatchEvent(new PopStateEvent('popstate')));await expect(page.locator('.crew-metrics>div').nth(1)).toContainText('15');
 });
+
+test('delivery bars remain selectable at 320px with enlarged text in both languages', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 840 });
+  for (const prefix of ['', '/zh']) {
+    await page.goto(prefix + '/work/service-planning');
+    await page.evaluate(() => { document.documentElement.style.fontSize = '125%'; });
+    const chosen = page.locator('.delivery-gantt').getByRole('button').first();
+    await chosen.click();
+    await expect(chosen).toHaveAttribute('aria-pressed', 'true');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  }
+});
