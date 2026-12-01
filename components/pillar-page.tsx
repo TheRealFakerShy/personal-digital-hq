@@ -1,3 +1,4 @@
+import { GardenEntry } from "@/components/signal-garden/garden-page";
 import { WeaveEntry } from "@/components/network-weave/weave-page";
 import { ShiftGridEntry } from "@/components/shift-grid/shift-grid-page";
 import { FilmEntry } from "@/components/race-film/race-film-page";
@@ -77,6 +78,7 @@ export function PillarPage({ content }: { content: PillarContent }) {
         </Link>)}
       </nav>
     </header>
+    {content.id === "life" || content.id === "gaming" ? <GardenEntry locale={locale}/> : null}
     {content.id === "formula-1" ? <><FilmEntry locale={locale} /><ShiftGridEntry locale={locale} puzzle="pit" /></> : null}
     <ResilienceChapterLink locale={locale} topic={content.id}/>
     {content.id === "life" || content.id === "work" ? <DistrictEntry locale={locale} id={content.id === "life" ? "station" : "campus"}/> : null}

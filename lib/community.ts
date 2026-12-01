@@ -1,3 +1,4 @@
+import { gardenPath } from "@/lib/signal-garden";
 import { weavePath } from "@/lib/network-weave";
 import { filmPath } from "@/lib/race-film-entry";
 import { framePath } from "@/lib/frame-studio";
@@ -11,6 +12,7 @@ import { lifeNotes } from "@/lib/life-notes";
 import { publishedContent } from "@/lib/published-content";
 
 export const discussionPaths = [...new Set([
+  gardenPath,
   windTunnelPath,
   relayPath,
   resiliencePath,
