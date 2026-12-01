@@ -1,3 +1,4 @@
+import { WeaveEntry } from "@/components/network-weave/weave-page";
 import { ShiftGridEntry } from "@/components/shift-grid/shift-grid-page";
 import { LastSignalFeature } from "@/components/last-signal/last-signal-feature";
 import { ArticleAtlas } from "@/components/article-atlas";
@@ -22,6 +23,7 @@ import type { Locale } from "@/lib/site";
 export function ExplorePage({ locale }: { locale: Locale }) {
   return <>
     <ExploreMasthead locale={locale} />
+    <WeaveEntry locale={locale} />
     <ShiftGridEntry locale={locale} />
     <LastSignalFeature locale={locale} />
     <ContentDirectory locale={locale} />

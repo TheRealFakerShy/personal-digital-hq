@@ -1,3 +1,4 @@
+import { weavePath } from "@/lib/network-weave";
 import { filmPath } from "@/lib/race-film-entry";
 import { framePath } from "@/lib/frame-studio";
 import { lastSignalPath } from "@/lib/last-signal";
@@ -18,6 +19,7 @@ export const discussionPaths = [...new Set([
   lastSignalPath,
   framePath,
   filmPath,
+  weavePath,
   "/explore/field-archive",
   "/explore/learning-atlas",
   "/explore/route-builder",

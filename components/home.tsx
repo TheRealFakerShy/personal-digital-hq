@@ -1,3 +1,4 @@
+import { WeaveEntry } from "@/components/network-weave/weave-page";
 import { ShiftGridEntry } from "@/components/shift-grid/shift-grid-page";
 import { FrameStudioFeature } from "@/components/frame-studio/frame-studio-feature";
 import { LastSignalFeature } from "@/components/last-signal/last-signal-feature";
@@ -32,7 +33,8 @@ export function Home({ locale }: { locale: Locale }) {
     <div className="home" lang={content.lang}>
       <MotionController />
       <Hero content={content.hero} locale={locale} />
-      <ShiftGridEntry locale={locale} />
+      <WeaveEntry locale={locale} />
+    <ShiftGridEntry locale={locale} />
       <FrameStudioFeature locale={locale} />
       <LastSignalFeature locale={locale} />
       <ExperimentFeature locale={locale} />
