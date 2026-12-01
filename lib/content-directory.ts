@@ -1,3 +1,4 @@
+import { gardenDescription, gardenPath, gardenTitle } from "@/lib/signal-garden";
 import { weavePath, weaveTitle, weaveDescription } from "@/lib/network-weave";
 import { shiftGridDescription, shiftGridPath, shiftGridTitle } from "@/lib/shift-grid";
 import { filmDeck, filmPath, filmTitle } from "@/lib/race-film-entry";
@@ -15,6 +16,7 @@ export type DirectoryCategory="all"|"work"|"race"|"gaming"|"life"|"creative"|"to
 export type DirectoryItem={id:string;category:Exclude<DirectoryCategory,"all">;href:string;kind:Record<Locale,string>;en:readonly[string,string];zh:readonly[string,string];keywords:string};
 const kind=(en:string,zh:string)=>({en,zh});
 export const directoryItems:DirectoryItem[]=[
+  {id:"signal-garden",category:"creative",href:gardenPath,kind:kind("Living patterns and generative art","图案演化与生成艺术"),en:[gardenTitle.en,gardenDescription.en],zh:[gardenTitle.zh,gardenDescription.zh],keywords:"garden cellular automata life Conway Brian seeds draw SVG RLE rules 花园 元胞 自动机 生命 游戏 康威 生长 绘制 规则 图案 脉冲"},
   {id:"network-weave",category:"tools",href:weavePath,kind:kind("Six network experiments","六组网络实验"),en:[weaveTitle.en,weaveDescription.en],zh:[weaveTitle.zh,weaveDescription.zh],keywords:"network flow min cut capacity routing throughput graph 网络 最大流 最小割 路由 容量 吞吐 瓶颈"},
   {id:"shift-grid",category:"gaming",href:shiftGridPath,kind:kind("Eight scheduling puzzles","八道排程关卡"),en:[shiftGridTitle.en,shiftGridDescription.en],zh:[shiftGridTitle.zh,shiftGridDescription.zh],keywords:"schedule shift dispatch puzzle dependencies constraint handoff pit ferry 排程 调度 交班 交接 解谜 资源 工位 约束 时间轴"},
   {id:"race-film",category:"race",href:filmPath,kind:kind("Historical lap replay","历史逐圈回放"),en:[filmTitle.en,filmDeck.en],zh:[filmTitle.zh,filmDeck.zh],keywords:"f1 historical race replay lap pace gap pit stops formula one 剪辑 回放 逐圈 名次 圈速 时间差 进站 赛况 匈牙利 新加坡 英国"},

@@ -1,5 +1,14 @@
 # Roadmap
 
+### Signal Garden — 2 December 2026
+
+- [x] A bilingual cellular-automaton drawing studio: six seed arrangements, four rules and editable birth/survival conditions.
+- [x] A/B evolution, first-divergence navigation, 256-generation timelines, branching, undo/redo and named local seed collections.
+- [x] PNG/SVG artwork, RLE import/export, CSV histories, cross-language experiment sharing and a same-origin seed dataset.
+- [x] Original generative cover, localized social cards, Home/Explore/Life/Gaming entrances and complete reading/search discovery.
+- [x] Model, export, responsive and browser validation. See [Signal Garden](SIGNAL_GARDEN.md) for review routes and results.
+
+
 ## Current batch — original-image detail atlas / 25 October 2026
 
 PR #66 is confirmed in production at `b69080c043e5`. The HQ status endpoint now returns HTTP 200 with `online:false`; the earlier 545 was not reproduced after the compatibility release. The owner’s KV application is still under review, and no cloud persistence is activated. This batch deepens six existing public originals with eighteen bilingual image-region readings, context-preserving enlargement, complete TXT guides, precise share links and language continuity. It adds entrances from the exhibition, paired project reading and Kopi case without another overview chapter or external service. See `ORIGINAL_DETAIL_ATLAS.md`.
