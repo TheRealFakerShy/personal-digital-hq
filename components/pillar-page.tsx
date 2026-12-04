@@ -1,3 +1,4 @@
+import { EchoEntry } from "@/components/echo-atlas/echo-page";
 import { GardenEntry } from "@/components/signal-garden/garden-page";
 import { WeaveEntry } from "@/components/network-weave/weave-page";
 import { ShiftGridEntry } from "@/components/shift-grid/shift-grid-page";
@@ -78,6 +79,7 @@ export function PillarPage({ content }: { content: PillarContent }) {
         </Link>)}
       </nav>
     </header>
+    {content.id === "life" || content.id === "gaming" ? <EchoEntry locale={locale}/> : null}
     {content.id === "life" || content.id === "gaming" ? <GardenEntry locale={locale}/> : null}
     {content.id === "formula-1" ? <><FilmEntry locale={locale} /><ShiftGridEntry locale={locale} puzzle="pit" /></> : null}
     <ResilienceChapterLink locale={locale} topic={content.id}/>

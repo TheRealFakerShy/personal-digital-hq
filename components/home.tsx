@@ -1,3 +1,4 @@
+import { EchoEntry } from "@/components/echo-atlas/echo-page";
 import { GardenEntry } from "@/components/signal-garden/garden-page";
 import { WeaveEntry } from "@/components/network-weave/weave-page";
 import { ShiftGridEntry } from "@/components/shift-grid/shift-grid-page";
@@ -34,6 +35,7 @@ export function Home({ locale }: { locale: Locale }) {
     <div className="home" lang={content.lang}>
       <MotionController />
       <Hero content={content.hero} locale={locale} />
+      <EchoEntry locale={locale} />
       <GardenEntry locale={locale} />
       <WeaveEntry locale={locale} />
     <ShiftGridEntry locale={locale} />

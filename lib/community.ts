@@ -1,3 +1,4 @@
+import { echoPath } from "@/lib/echo-atlas";
 import { gardenPath } from "@/lib/signal-garden";
 import { weavePath } from "@/lib/network-weave";
 import { filmPath } from "@/lib/race-film-entry";
@@ -12,6 +13,7 @@ import { lifeNotes } from "@/lib/life-notes";
 import { publishedContent } from "@/lib/published-content";
 
 export const discussionPaths = [...new Set([
+  echoPath,
   gardenPath,
   windTunnelPath,
   relayPath,

@@ -1,4 +1,5 @@
 import { expect, test } from "./fixtures";
+import { currentSnapshots } from "../../lib/current-snapshot";
 
 const routes = ["about", "now", "contact"] as const;
 const viewports = [{ width: 1440, height: 900 }, { width: 1024, height: 1366 }, { width: 768, height: 1024 }, { width: 390, height: 844 }, { width: 375, height: 812 }];
@@ -26,7 +27,7 @@ test("D2 pages retain complete semantic output without JavaScript", async ({ bro
 
 test("Now is dated, Contact is bounded, and language switches preserve routes", async ({ page }) => {
   await page.goto("/now");
-  await expect(page.locator('.now-date time[datetime="2026-11-27"]')).toBeVisible();
+  await expect(page.locator(`.now-date time[datetime="${currentSnapshots.en.updatedAt}"]`)).toBeVisible();
   await expect(page.locator(".language-link")).toHaveAttribute("href", "/zh/now");
   await page.goto("/contact");
   await expect(page.locator('main a[href="https://github.com/TheRealFakerShy"]')).toBeVisible();
