@@ -1,5 +1,13 @@
 # Roadmap
 
+### Form Foundry — 4 December 2026
+
+- [x] An original bilingual 3D workbench with six parametric surfaces, shared-scale A/B comparison, lighting, projection, wire overlay and sections.
+- [x] Geometry undo/redo, local named collections, cross-language settings links and PNG/SVG/OBJ/STL/JSON exports.
+- [x] Genuine shared-vertex meshes, oriented edge auditing, measured area/volume and a same-origin recipe dataset.
+- [x] Six authored shape readings, an original bilingual design note, reproducible mesh artwork and complete site discovery.
+- [x] Native Home/Explore studio choices, WebGL fallback/restoration, keyboard controls and responsive validation. See [Form Foundry](FORM_FOUNDRY.md).
+
 ### Echo Atlas — 4 December 2026
 
 - [x] An original bilingual exploration game with six expeditions, UTC daily charts and reproducible custom seeds.
