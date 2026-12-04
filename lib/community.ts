@@ -1,3 +1,4 @@
+import { wavePath } from "@/lib/wave-observatory";
 import { foundryPath } from "@/lib/form-foundry";
 import { echoPath } from "@/lib/echo-atlas";
 import { gardenPath } from "@/lib/signal-garden";
@@ -14,6 +15,7 @@ import { lifeNotes } from "@/lib/life-notes";
 import { publishedContent } from "@/lib/published-content";
 
 export const discussionPaths = [...new Set([
+  wavePath,
   foundryPath,
   echoPath,
   gardenPath,

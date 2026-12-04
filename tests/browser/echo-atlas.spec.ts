@@ -98,10 +98,10 @@ test("all expeditions fit both languages at five viewport sizes with enlarged ph
       await page.evaluate(size => { document.documentElement.style.fontSize = size; }, width < 400 ? "125%" : "100%");
       for (const expedition of echoExpeditions) {
         await page.getByLabel(prefix ? "六次航行" : "Six expeditions", { exact: true }).selectOption(expedition.seed);
-        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+        await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       }
       await page.getByText(prefix ? "生成自己的海图，或恢复航程" : "Generate a chart or restore a voyage", { exact: true }).click();
-      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     }
   }
   expect(errors).toEqual([]);

@@ -1,3 +1,4 @@
+import { wavePath, waveTitle } from "@/lib/wave-observatory";
 import { foundryPath, foundryTitle } from "@/lib/form-foundry";
 import { echoPath, echoTitle } from "@/lib/echo-atlas";
 import { gardenPath, gardenTitle } from "@/lib/signal-garden";
@@ -30,6 +31,7 @@ export const megaPanels: Record<MegaId, Panel> = {
     {en:"Follow a window",zh:"等一个窗口",links:[entry("/gaming/fish-watch",["Legendary fish watch","Windows, a watchlist and session plans"],["鱼皇时钟","窗口、关注清单与行程规划"]),entry("/gaming/windows-and-chance",["The Skyfrond story","Preparation meets a little luck"],["碧空之心的故事","准备之后，还要等一口"]),entry("/gaming#game-cabinet",["Beyond Eorzea","Other games and progress records"],["艾欧泽亚之外","其他游戏与进度记录"])]},
   ],feature:entry("/gaming/art-notebook",["Let a character become a scene.","Enter the gallery, then choose a detail beside the original."],["让角色，走进另一个画面。","先看完整作品，再点选局部，对照画面慢慢读。"] )},
   life: {en:["A city, a classroom, an ordinary day.","Singapore notes, small experiments and the details worth returning to."],zh:["一座城，一间教室，一天的日常。","在新加坡读书、生活，也把那些值得记下的小事留下来。"],groups:[
+    {en:"Follow a wave",zh:"跟随一阵波",links:[entry(wavePath,[waveTitle.en,"Barriers, interference, two probes and replay"],[waveTitle.zh,"屏障、干涉、两枚探针与回放"])]},
     {en:"Shape a form",zh:"塑造一个形体",links:[entry(foundryPath,[foundryTitle.en,"Six 3D forms, sections and model exports"],[foundryTitle.zh,"六种三维形体、剖切与模型导出"])]},
     {en:"Grow a small world",zh:"种一片微小世界",links:[entry(gardenPath,[gardenTitle.en,"Draw cells, evolve rules and keep a living pattern"],[gardenTitle.zh,"绘制种子、比较规则，把这一帧带走"])]},
     {en:"Singapore, 2026",zh:"新加坡 · 2026",links:[entry("/life/singapore",["A Singapore chapter","A year across classrooms and streets"],["在新加坡的这一年","从课堂，走到街头"]),entry("/life/notes/bugis-beyond-the-price",["From S$25 to S$20","A real negotiation in Bugis"],["从 25 新币，谈到 20 新币","Bugis 的一次真实谈判"]),entry("/life",["All field notes","Browse, search and make a reading edition"],["全部生活札记","翻阅、检索与自选阅读集"])]},

@@ -1,5 +1,13 @@
 # Roadmap
 
+### Wave Observatory — 5 December 2026
+
+- [x] An original bilingual wave workbench with six illustrated studies, reflecting barriers, coherent sources and a slower medium.
+- [x] Pointer/keyboard editing, timed pulses, two complete probe histories, deterministic replay and bounded undo/redo.
+- [x] Smooth field preview, signed/squared display, explicit playback and PNG/SVG/CSV/field JSON/settings exports.
+- [x] Local named experiments, cross-language links, a genuine same-origin dataset and an original bilingual design note.
+- [x] Independent numerical validation, responsive reading and integration with all recent studios. See [Wave Observatory](WAVE_OBSERVATORY.md).
+
 ### Form Foundry — 4 December 2026
 
 - [x] An original bilingual 3D workbench with six parametric surfaces, shared-scale A/B comparison, lighting, projection, wire overlay and sections.
