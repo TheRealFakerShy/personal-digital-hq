@@ -1,5 +1,13 @@
 # Roadmap
 
+### Echo Atlas — 4 December 2026
+
+- [x] An original bilingual exploration game with six expeditions, UTC daily charts and reproducible custom seeds.
+- [x] Sonar, resource management, surveyed-route autopilot, rescues, exact post-voyage references and a compact fullscreen bridge.
+- [x] Historical-information replay, branching, local progress/bests, cross-language sharing and JSON/CSV/SVG/PNG exports.
+- [x] An original bilingual design note, updated Now snapshot, authored expedition reading, social cards and integrated site discovery.
+- [x] Independent model-oracle validation, production export and representative browser regression. See [Echo Atlas](ECHO_ATLAS.md).
+
 ### Signal Garden — 2 December 2026
 
 - [x] A bilingual cellular-automaton drawing studio: six seed arrangements, four rules and editable birth/survival conditions.

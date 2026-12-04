@@ -1,3 +1,4 @@
+import { echoAtlasNote } from "@/lib/echo-atlas-note";
 import { shiftGridNotes } from "@/lib/shift-grid-notes";
 import { raceFilmNote } from "@/lib/race-film-note";
 import { frameStudioNotes } from "@/lib/frame-studio-notes";
@@ -14,6 +15,7 @@ type NoteCopy = { category: string; title: string; deck: string; facts: readonly
 export type LifeNote = { slug: string; date: string; publishedAt?: string; keywords?: string; nextPath?: string; motif: "conversation" | "questions" | "market" | "walk" | "kitchen" | "tower" | "interface" | "air" | "tools" | "race" | "practice" | "handoff" | "cities" | "brief"; href: string; en: NoteCopy; zh: NoteCopy };
 
 const notes: readonly LifeNote[] = [
+echoAtlasNote,
 ...shiftGridNotes,
 raceFilmNote,
 ...frameStudioNotes,

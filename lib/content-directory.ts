@@ -1,3 +1,4 @@
+import { echoDescription, echoPath, echoTitle } from "@/lib/echo-atlas";
 import { gardenDescription, gardenPath, gardenTitle } from "@/lib/signal-garden";
 import { weavePath, weaveTitle, weaveDescription } from "@/lib/network-weave";
 import { shiftGridDescription, shiftGridPath, shiftGridTitle } from "@/lib/shift-grid";
@@ -16,6 +17,7 @@ export type DirectoryCategory="all"|"work"|"race"|"gaming"|"life"|"creative"|"to
 export type DirectoryItem={id:string;category:Exclude<DirectoryCategory,"all">;href:string;kind:Record<Locale,string>;en:readonly[string,string];zh:readonly[string,string];keywords:string};
 const kind=(en:string,zh:string)=>({en,zh});
 export const directoryItems:DirectoryItem[]=[
+  {id:"echo-atlas",category:"gaming",href:echoPath,kind:kind("Original exploration game","原创探索游戏"),en:[echoTitle.en,echoDescription.en],zh:[echoTitle.zh,echoDescription.zh],keywords:"echo atlas voyage sonar fog expedition daily seed sailing chart replay 回声 航图 海图 探索 声呐 航行 远航 每日 种子 回放"},
   {id:"signal-garden",category:"creative",href:gardenPath,kind:kind("Living patterns and generative art","图案演化与生成艺术"),en:[gardenTitle.en,gardenDescription.en],zh:[gardenTitle.zh,gardenDescription.zh],keywords:"garden cellular automata life Conway Brian seeds draw SVG RLE rules 花园 元胞 自动机 生命 游戏 康威 生长 绘制 规则 图案 脉冲"},
   {id:"network-weave",category:"tools",href:weavePath,kind:kind("Six network experiments","六组网络实验"),en:[weaveTitle.en,weaveDescription.en],zh:[weaveTitle.zh,weaveDescription.zh],keywords:"network flow min cut capacity routing throughput graph 网络 最大流 最小割 路由 容量 吞吐 瓶颈"},
   {id:"shift-grid",category:"gaming",href:shiftGridPath,kind:kind("Eight scheduling puzzles","八道排程关卡"),en:[shiftGridTitle.en,shiftGridDescription.en],zh:[shiftGridTitle.zh,shiftGridDescription.zh],keywords:"schedule shift dispatch puzzle dependencies constraint handoff pit ferry 排程 调度 交班 交接 解谜 资源 工位 约束 时间轴"},

@@ -1,0 +1,10 @@
+import { mkdir, writeFile } from "node:fs/promises";
+import sharp from "sharp";
+
+await mkdir("public/images/og", { recursive: true });
+for (const locale of ["en", "zh"]) {
+  const title = locale === "en" ? '<text x="65" y="270" font-size="88">Echo</text><text x="65" y="365" font-size="88">Atlas</text>' : '<text x="65" y="310" font-size="88">回声航图</text>';
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><defs><radialGradient id="bg"><stop stop-color="#2a596c"/><stop offset="1" stop-color="#081b29"/></radialGradient></defs><rect width="1200" height="630" fill="url(#bg)"/><rect x="20" y="20" width="1160" height="590" rx="24" fill="none" stroke="#a7dee646"/><g fill="none" stroke="#a7dee6"><circle cx="880" cy="315" r="80" opacity=".6"/><circle cx="880" cy="315" r="145" opacity=".35"/><circle cx="880" cy="315" r="210" opacity=".18"/><path d="M680 465H790V380H880V315H1020V180" stroke="#ffd394" stroke-width="3" stroke-dasharray="8 8"/></g><g fill="#8a7960" stroke="#c5af8e" stroke-width="2"><path d="M660 195 708 175 738 210 716 252 670 254 644 225Z"/><path d="M1005 402 1060 385 1090 430 1072 467 1020 475 990 445Z"/></g><g fill="#ffd394"><path d="m790 367 13 13-13 13-13-13Z"/><path d="m1020 167 13 13-13 13-13-13Z"/><path d="m680 452 13 13-13 13-13-13Z"/></g><path d="m880 293 16 37-16-7-16 7Z" fill="#f4fff8" stroke="#12313f" stroke-width="3"/><g font-family="Segoe UI,Microsoft YaHei,sans-serif" fill="#ecf4ef" font-weight="600"><text x="65" y="86" fill="#a7dee6" font-size="24">LJL / RONALDO LI</text>${title}<text x="65" y="436" font-size="25" fill="#c0d9df">${locale === "en" ? "SURVEY · RECOVER · RETURN" : "测绘未知海域 · 找回三个信号"}</text><text x="65" y="565" font-size="21">ronaldoli.com</text><text x="900" y="565" font-size="21" fill="#ffd394">ECHO / 19</text></g></svg>`;
+  await writeFile(`public/images/og/echo-atlas-${locale}.png`, await sharp(Buffer.from(svg)).png().toBuffer());
+}
+console.log("Wrote bilingual Echo Atlas share cards (1200 × 630).");

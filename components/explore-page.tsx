@@ -1,3 +1,4 @@
+import { EchoEntry } from "@/components/echo-atlas/echo-page";
 import { GardenEntry } from "@/components/signal-garden/garden-page";
 import { WeaveEntry } from "@/components/network-weave/weave-page";
 import { ShiftGridEntry } from "@/components/shift-grid/shift-grid-page";
@@ -24,6 +25,7 @@ import type { Locale } from "@/lib/site";
 export function ExplorePage({ locale }: { locale: Locale }) {
   return <>
     <ExploreMasthead locale={locale} />
+    <EchoEntry locale={locale} />
     <GardenEntry locale={locale} />
     <WeaveEntry locale={locale} />
     <ShiftGridEntry locale={locale} />
