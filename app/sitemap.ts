@@ -1,3 +1,4 @@
+import { foundryPath } from "@/lib/form-foundry";
 import { echoPath } from "@/lib/echo-atlas";
 import { gardenPath } from "@/lib/signal-garden";
 import { weavePath } from "@/lib/network-weave";
@@ -23,5 +24,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const notes = [weavePath, shiftGridPath, filmPath, framePath, lastSignalPath, deskPath, districtPath, resiliencePath, relayPath, ...lifeNotes.map(note => note.href), "/life/start-sequence", "/life/play", "/life/city-observatory"].flatMap(path => ["", "/zh"].map(prefix => ({url:`${siteUrl}${prefix}${path}`,changeFrequency:"monthly" as const,priority:0.8})));
   const gardens = [gardenPath, "/zh" + gardenPath].map(path => ({ url: `${siteUrl}${path}`, changeFrequency: "monthly" as const, priority: 0.8 }));
   const echoes = [echoPath, "/zh" + echoPath].map(path => ({ url: `${siteUrl}${path}`, changeFrequency: "monthly" as const, priority: 0.8 }));
-  return [...sectionPages, ...caseStudies, ...notes, ...gardens, ...echoes];
+  const forms = [foundryPath, "/zh" + foundryPath].map(path => ({ url: `${siteUrl}${path}`, changeFrequency: "monthly" as const, priority: 0.8 }));
+  return [...sectionPages, ...caseStudies, ...notes, ...gardens, ...echoes, ...forms];
 }

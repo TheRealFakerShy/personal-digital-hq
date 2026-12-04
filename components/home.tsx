@@ -1,5 +1,4 @@
-import { EchoEntry } from "@/components/echo-atlas/echo-page";
-import { GardenEntry } from "@/components/signal-garden/garden-page";
+import { RecentStudios } from "@/components/recent-studios";
 import { WeaveEntry } from "@/components/network-weave/weave-page";
 import { ShiftGridEntry } from "@/components/shift-grid/shift-grid-page";
 import { FrameStudioFeature } from "@/components/frame-studio/frame-studio-feature";
@@ -35,8 +34,7 @@ export function Home({ locale }: { locale: Locale }) {
     <div className="home" lang={content.lang}>
       <MotionController />
       <Hero content={content.hero} locale={locale} />
-      <EchoEntry locale={locale} />
-      <GardenEntry locale={locale} />
+      <RecentStudios locale={locale} />
       <WeaveEntry locale={locale} />
     <ShiftGridEntry locale={locale} />
       <FrameStudioFeature locale={locale} />

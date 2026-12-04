@@ -1,3 +1,4 @@
+import { foundryDescription, foundryPath, foundryTitle } from "@/lib/form-foundry";
 import { echoDescription, echoPath, echoTitle } from "@/lib/echo-atlas";
 import { gardenDescription, gardenPath, gardenTitle } from "@/lib/signal-garden";
 import {windTunnelPath, windTunnelTitle} from "@/lib/decision-wind-tunnel";
@@ -14,6 +15,7 @@ export type NavigationEntry = { id: string; href: string; title: string; detail:
 export function navigationEntries(locale: Locale): NavigationEntry[] {
   const zh = locale === "zh", other = zh ? "en" : "zh", prefix = zh ? "/zh" : "";
   const entries: NavigationEntry[] = [
+    {id:"form-foundry",href:prefix+foundryPath,title:foundryTitle[locale],detail:foundryDescription[locale],category:zh?"三维创作":"3D making",keywords:"3d mesh OBJ STL surface shape 三维 形态 铸造 网格 模型 剖切",featured:true},
     {id:"echo-atlas",href:prefix+echoPath,title:echoTitle[locale],detail:echoDescription[locale],category:zh?"原创探索":"Original exploration",keywords:"echo sonar chart voyage daily 回声 航图 海图 声呐 探索 航行 每日",featured:true},
     {id:"signal-garden",href:prefix+gardenPath,title:gardenTitle[locale],detail:gardenDescription[locale],category:zh?"生成艺术":"Generative art",keywords:"cellular automata Conway life seed garden RLE SVG 花园 元胞 自动机 生命 生长 绘制 脉冲",featured:true},
     {id:"light-studio",href:`${prefix}/life/light-studio`,title:zh?"光路画室":"Light Studio",detail:zh?"三色光路、拖动玻璃、单束追踪与图片导出":"Three-colour paths, draggable glass, ray inspection and image exports",category:zh?"视觉创作":"Visual making",keywords:"light optics prism mirror refraction SVG PNG 光路 光学 棱镜 镜子 折射 画室",featured:true},
