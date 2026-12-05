@@ -1,5 +1,13 @@
 # Roadmap
 
+### Fractal Voyage — 6 December 2026
+
+- [x] Two linked bilingual Mandelbrot/filled Julia planes with eight original illustrated waypoints.
+- [x] Worker-based cancellable rendering and cooperative fallback, zoom/pan/picking, precise coordinates and edit history.
+- [x] An actual 32-step orbit notebook, explicit playback, reduced motion and raw numerical records.
+- [x] Five export formats, cross-language scene links, six named local versions and a same-origin computed dataset.
+- [x] Two original bilingual Life notes, updated Now snapshot and six native recent-studio choices. See [Fractal Voyage](FRACTAL_VOYAGE.md).
+
 ### Photon Relay — 5 December 2026
 
 - [x] An original bilingual eight-room mirror puzzle game with split beams, simultaneous targets and loop-aware tracing.

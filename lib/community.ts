@@ -1,3 +1,4 @@
+import { fractalPath } from "@/lib/fractal-voyage";
 import { photonPath } from "@/lib/photon-relay";
 import { wavePath } from "@/lib/wave-observatory";
 import { foundryPath } from "@/lib/form-foundry";
@@ -16,6 +17,7 @@ import { lifeNotes } from "@/lib/life-notes";
 import { publishedContent } from "@/lib/published-content";
 
 export const discussionPaths = [...new Set([
+  fractalPath,
   photonPath,
   wavePath,
   foundryPath,

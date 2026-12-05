@@ -138,17 +138,17 @@ test("all six forms and the comparison table fit both languages and five screen 
 test("native recent-studio choices keep all entrances usable with and without JavaScript", async ({ page, browser }) => {
   for (const route of ["/", "/zh", "/explore", "/zh/explore"]) {
     await page.goto(route);
-    const choices = page.locator('details[name="recent-studios"]'); await expect(choices).toHaveCount(5);
+    const choices = page.locator('details[name="recent-studios"]'); await expect(choices).toHaveCount(6);
     await expect(choices.nth(0)).toHaveAttribute("open", "");
-    await choices.nth(3).locator("summary").press("Enter");
+    await choices.nth(4).locator("summary").press("Enter");
     await expect(page.locator("#echo-atlas-feature a")).toBeVisible();
     await expect(choices.nth(0)).not.toHaveAttribute("open", "");
-    await choices.nth(4).locator("summary").click(); await expect(page.locator("#signal-garden-feature a")).toBeVisible();
+    await choices.nth(5).locator("summary").click(); await expect(page.locator("#signal-garden-feature a")).toBeVisible();
   }
   const context = await browser.newContext({ javaScriptEnabled: false });
   try {
     const other = await context.newPage(); await other.goto("http://127.0.0.1:4173/zh");
-    await other.locator('details[name="recent-studios"]').nth(3).locator("summary").click();
+    await other.locator('details[name="recent-studios"]').nth(4).locator("summary").click();
     await expect(other.locator("#echo-atlas-feature a")).toBeVisible();
     await other.goto("http://127.0.0.1:4173/zh" + path);
     await expect(other.getByLabel("形体", { exact: true })).toBeDisabled();
