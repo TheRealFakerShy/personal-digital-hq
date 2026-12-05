@@ -125,6 +125,6 @@ test("all entrances and the complete puzzle book work with JavaScript disabled",
   try {
     const other = await context.newPage(); await other.goto("http://127.0.0.1:4173/zh" + path); await expect(other.getByRole("heading", { name: "光子接力", exact: true })).toBeVisible(); await expect(other.getByLabel("八道关卡", { exact: true })).toBeDisabled(); await expect(other.locator("#photon-chapters article")).toHaveCount(8);
     await expect(other.getByRole("link", { name: "八道关卡与最少步数参考（JSON）" })).toHaveAttribute("href", "/api/photon-relay.json");
-    await other.goto("http://127.0.0.1:4173/zh"); const choices = other.locator('details[name="recent-studios"]'); await expect(choices).toHaveCount(6); await choices.nth(1).locator("summary").click(); await expect(other.locator("#photon-relay-feature a")).toBeVisible(); await choices.nth(2).locator("summary").click(); await expect(other.locator("#wave-observatory-feature a")).toBeVisible();
+    await other.goto("http://127.0.0.1:4173/zh"); const choices = other.locator('details[name="recent-studios"]'); await expect(choices).toHaveCount(7); await choices.nth(2).locator("summary").click(); await expect(other.locator("#photon-relay-feature a")).toBeVisible(); await choices.nth(3).locator("summary").click(); await expect(other.locator("#wave-observatory-feature a")).toBeVisible();
   } finally { await context.close(); }
 });

@@ -1,5 +1,13 @@
 # Roadmap
 
+### Rhythm Loom — 6 December 2026
+
+- [x] A bilingual three-loop rhythm editor with six original studies, pulse generation, accents and independent loop lengths.
+- [x] Original procedural voices, explicit audio-clock playback, swing, a timing strip and an actual onset record.
+- [x] Keyboard editing, undo/redo, six saved local scores, full-window listening records and cross-language links.
+- [x] WAV/MIDI/PNG/SVG/CSV/JSON exports, a genuine computed dataset and reproducible rhythm artwork.
+- [x] Four readings, two original bilingual Life notes and seven native recent-studio choices. See [Rhythm Loom](RHYTHM_LOOM.md).
+
 ### Fractal Voyage — 6 December 2026
 
 - [x] Two linked bilingual Mandelbrot/filled Julia planes with eight original illustrated waypoints.
