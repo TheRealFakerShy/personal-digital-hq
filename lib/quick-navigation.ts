@@ -1,3 +1,4 @@
+import { photonDescription, photonPath, photonTitle } from "@/lib/photon-relay";
 import { waveDescription, wavePath, waveTitle } from "@/lib/wave-observatory";
 import { foundryDescription, foundryPath, foundryTitle } from "@/lib/form-foundry";
 import { echoDescription, echoPath, echoTitle } from "@/lib/echo-atlas";
@@ -16,6 +17,7 @@ export type NavigationEntry = { id: string; href: string; title: string; detail:
 export function navigationEntries(locale: Locale): NavigationEntry[] {
   const zh = locale === "zh", other = zh ? "en" : "zh", prefix = zh ? "/zh" : "";
   const entries: NavigationEntry[] = [
+    {id:"photon-relay",href:prefix+photonPath,title:photonTitle[locale],detail:photonDescription[locale],category:zh?"原创解谜":"Original puzzle",keywords:"photon relay mirror splitter daily puzzle 光子 接力 反射 分束 解谜 每日",featured:true},
     {id:"wave-observatory",href:prefix+wavePath,title:waveTitle[locale],detail:waveDescription[locale],category:zh?"波场实验":"Wave experiments",keywords:"wave field interference reflection probe 波场 干涉 反射 探针 脉冲",featured:true},
     {id:"form-foundry",href:prefix+foundryPath,title:foundryTitle[locale],detail:foundryDescription[locale],category:zh?"三维创作":"3D making",keywords:"3d mesh OBJ STL surface shape 三维 形态 铸造 网格 模型 剖切",featured:true},
     {id:"echo-atlas",href:prefix+echoPath,title:echoTitle[locale],detail:echoDescription[locale],category:zh?"原创探索":"Original exploration",keywords:"echo sonar chart voyage daily 回声 航图 海图 声呐 探索 航行 每日",featured:true},

@@ -1,3 +1,4 @@
+import { photonPath } from "@/lib/photon-relay";
 import { wavePath } from "@/lib/wave-observatory";
 import { foundryPath } from "@/lib/form-foundry";
 import { echoPath } from "@/lib/echo-atlas";
@@ -26,5 +27,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const gardens = [gardenPath, "/zh" + gardenPath].map(path => ({ url: `${siteUrl}${path}`, changeFrequency: "monthly" as const, priority: 0.8 }));
   const echoes = [echoPath, "/zh" + echoPath].map(path => ({ url: `${siteUrl}${path}`, changeFrequency: "monthly" as const, priority: 0.8 }));
   const forms = [foundryPath, "/zh" + foundryPath].map(path => ({ url: `${siteUrl}${path}`, changeFrequency: "monthly" as const, priority: 0.8 }));
-  return [...sectionPages, ...caseStudies, ...notes, ...gardens, ...echoes, ...forms, ...[wavePath, "/zh" + wavePath].map(path => ({ url: `${siteUrl}${path}`, changeFrequency: "monthly" as const, priority: 0.8 }))];
+  return [...sectionPages, ...caseStudies, ...notes, ...gardens, ...echoes, ...forms, ...[photonPath, "/zh" + photonPath, wavePath, "/zh" + wavePath].map(path => ({ url: `${siteUrl}${path}`, changeFrequency: "monthly" as const, priority: 0.8 }))];
 }

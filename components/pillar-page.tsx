@@ -1,3 +1,4 @@
+import { PhotonEntry } from "@/components/photon-relay/photon-page";
 import { WaveEntry } from "@/components/wave-observatory/wave-page";
 import { FoundryEntry } from "@/components/form-foundry/foundry-page";
 import { EchoEntry } from "@/components/echo-atlas/echo-page";
@@ -81,7 +82,7 @@ export function PillarPage({ content }: { content: PillarContent }) {
         </Link>)}
       </nav>
     </header>
-    {content.id === "life" || content.id === "gaming" ? <><WaveEntry locale={locale}/><FoundryEntry locale={locale}/></> : null}
+    {content.id === "life" || content.id === "gaming" ? <><PhotonEntry locale={locale}/><WaveEntry locale={locale}/><FoundryEntry locale={locale}/></> : null}
     {content.id === "life" || content.id === "gaming" ? <EchoEntry locale={locale}/> : null}
     {content.id === "life" || content.id === "gaming" ? <GardenEntry locale={locale}/> : null}
     {content.id === "formula-1" ? <><FilmEntry locale={locale} /><ShiftGridEntry locale={locale} puzzle="pit" /></> : null}

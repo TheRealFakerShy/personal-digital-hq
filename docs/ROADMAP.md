@@ -1,5 +1,13 @@
 # Roadmap
 
+### Photon Relay — 5 December 2026
+
+- [x] An original bilingual eight-room mirror puzzle game with split beams, simultaneous targets and loop-aware tracing.
+- [x] Exact minimum-turn hints, daily/custom seeded challenges, an editable layout and 200-turn branching replay.
+- [x] Keyboard and native fullscreen play, separate personal guided/unguided records and six saved local replays.
+- [x] PNG/SVG/CSV/JSON exports, genuine same-origin references, original illustrated readings and a bilingual design note.
+- [x] Updated Now snapshot and five native recent-studio choices, retaining all earlier experiences. See [Photon Relay](PHOTON_RELAY.md).
+
 ### Wave Observatory — 5 December 2026
 
 - [x] An original bilingual wave workbench with six illustrated studies, reflecting barriers, coherent sources and a slower medium.

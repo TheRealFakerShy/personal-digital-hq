@@ -1,3 +1,4 @@
+import { photonDescription, photonPath, photonTitle } from "@/lib/photon-relay";
 import { waveDescription, wavePath, waveTitle } from "@/lib/wave-observatory";
 import { foundryDescription, foundryPath, foundryTitle } from "@/lib/form-foundry";
 import { echoDescription, echoPath, echoTitle } from "@/lib/echo-atlas";
@@ -19,6 +20,7 @@ export type DirectoryCategory="all"|"work"|"race"|"gaming"|"life"|"creative"|"to
 export type DirectoryItem={id:string;category:Exclude<DirectoryCategory,"all">;href:string;kind:Record<Locale,string>;en:readonly[string,string];zh:readonly[string,string];keywords:string};
 const kind=(en:string,zh:string)=>({en,zh});
 export const directoryItems:DirectoryItem[]=[
+  {id:"photon-relay",category:"gaming",href:photonPath,kind:kind("Original mirror puzzles and layout editor","原创光路解谜与布局编辑"),en:[photonTitle.en,photonDescription.en],zh:[photonTitle.zh,photonDescription.zh],keywords:"photon relay mirror splitter puzzle daily solver replay 光子 接力 反射镜 分束 解谜 每日 提示 回放 布局"},
   {id:"wave-observatory",category:"creative",href:wavePath,kind:kind("Interactive wave experiments","波场与探针实验"),en:[waveTitle.en,waveDescription.en],zh:[waveTitle.zh,waveDescription.zh],keywords:"wave interference reflection diffraction probe barrier numerical 波场 干涉 反射 衍射 探针 屏障 传播 脉冲"},
   {id:"form-foundry",category:"creative",href:foundryPath,kind:kind("Interactive 3D forms and mesh exports","三维形态与网格导出"),en:[foundryTitle.en,foundryDescription.en],zh:[foundryTitle.zh,foundryDescription.zh],keywords:"3d form mesh torus sphere knot geometry OBJ STL wireframe section 三维 形态 铸造 网格 圆环 球 三叶结 几何 模型 线框 剖切"},
   {id:"echo-atlas",category:"gaming",href:echoPath,kind:kind("Original exploration game","原创探索游戏"),en:[echoTitle.en,echoDescription.en],zh:[echoTitle.zh,echoDescription.zh],keywords:"echo atlas voyage sonar fog expedition daily seed sailing chart replay 回声 航图 海图 探索 声呐 航行 远航 每日 种子 回放"},
