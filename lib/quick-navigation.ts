@@ -1,3 +1,4 @@
+import { cellDescription, cellPath, cellTitle } from "@/lib/cell-studio";
 import { routeDescription, routePath, routeTitle } from "@/lib/route-weaver";
 import { linkageDescription, linkagePath, linkageTitle } from "@/lib/linkage-atelier";
 import { rhythmDescription, rhythmPath, rhythmTitle } from "@/lib/rhythm-loom";
@@ -21,6 +22,7 @@ export type NavigationEntry = { id: string; href: string; title: string; detail:
 export function navigationEntries(locale: Locale): NavigationEntry[] {
   const zh = locale === "zh", other = zh ? "en" : "zh", prefix = zh ? "/zh" : "";
   const entries: NavigationEntry[] = [
+    {id:"cell-studio",href:prefix+cellPath,title:cellTitle[locale],detail:cellDescription[locale],category:zh?"几何镶嵌":"Geometric mosaics",keywords:"cell Voronoi power diagram centroid STL 分区 画室 质心 镶嵌 种子 切片",featured:true},
     {id:"route-weaver",href:prefix+routePath,title:routeTitle[locale],detail:routeDescription[locale],category:zh?"巡回路线":"Tour optimisation",keywords:"tour TSP 2-opt exact route 巡回 工坊 换边 最短 站点",featured:true},
     {id:"linkage-atelier",href:prefix+linkagePath,title:linkageTitle[locale],detail:linkageDescription[locale],category:zh?"机构绘图":"Mechanism drawing",keywords:"linkage four bar coupler CAD DXF 连杆 画坊 四杆 机构 轨迹 描点",featured:true},
     {id:"rhythm-loom",href:prefix+rhythmPath,title:rhythmTitle[locale],detail:rhythmDescription[locale],category:zh?"音乐编排":"Music making",keywords:"rhythm loom beat loop Euclidean MIDI WAV 节奏 织机 音乐 循环 重音 摇摆",featured:true},

@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Add Cell Studio / 分区画室: nearest/power mosaics, editable seeds and weights, centroid previews, frozen references, inset geometry and real STL/DXF exports, eight illustrated bilingual studies and two original notes. Pair the two newest homepage entrances. See docs/CELL_STUDIO.md.
+
 - [x] Add Tour Workshop / 巡回工坊: editable closed tours, nearest-next / 2-opt / bounded exact comparison, actual exchange replay, pinned versions, five export actions, eight illustrated bilingual studies and two original notes. See docs/TOUR_WORKSHOP.md.
 
 ### Linkage Atelier — 6 December 2026

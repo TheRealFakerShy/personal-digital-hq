@@ -1,3 +1,4 @@
+import { cellPath } from "@/lib/cell-studio";
 import { routePath } from "@/lib/route-weaver";
 import { linkagePath } from "@/lib/linkage-atelier";
 import { rhythmPath } from "@/lib/rhythm-loom";
@@ -31,5 +32,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const gardens = [gardenPath, "/zh" + gardenPath].map(path => ({ url: `${siteUrl}${path}`, changeFrequency: "monthly" as const, priority: 0.8 }));
   const echoes = [echoPath, "/zh" + echoPath].map(path => ({ url: `${siteUrl}${path}`, changeFrequency: "monthly" as const, priority: 0.8 }));
   const forms = [foundryPath, "/zh" + foundryPath].map(path => ({ url: `${siteUrl}${path}`, changeFrequency: "monthly" as const, priority: 0.8 }));
-  return [...sectionPages, ...caseStudies, ...notes, ...gardens, ...echoes, ...forms, ...[routePath, "/zh" + routePath, linkagePath, "/zh" + linkagePath, rhythmPath, "/zh" + rhythmPath, fractalPath, "/zh" + fractalPath, photonPath, "/zh" + photonPath, wavePath, "/zh" + wavePath].map(path => ({ url: `${siteUrl}${path}`, changeFrequency: "monthly" as const, priority: 0.8 }))];
+  return [...sectionPages, ...caseStudies, ...notes, ...gardens, ...echoes, ...forms, ...[cellPath, "/zh" + cellPath, routePath, "/zh" + routePath, linkagePath, "/zh" + linkagePath, rhythmPath, "/zh" + rhythmPath, fractalPath, "/zh" + fractalPath, photonPath, "/zh" + photonPath, wavePath, "/zh" + wavePath].map(path => ({ url: `${siteUrl}${path}`, changeFrequency: "monthly" as const, priority: 0.8 }))];
 }

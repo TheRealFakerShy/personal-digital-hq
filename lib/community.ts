@@ -1,3 +1,4 @@
+import { cellPath } from "@/lib/cell-studio";
 import { routePath } from "@/lib/route-weaver";
 import { linkagePath } from "@/lib/linkage-atelier";
 import { rhythmPath } from "@/lib/rhythm-loom";
@@ -20,6 +21,7 @@ import { lifeNotes } from "@/lib/life-notes";
 import { publishedContent } from "@/lib/published-content";
 
 export const discussionPaths = [...new Set([
+  cellPath,
   routePath,
   linkagePath,
   rhythmPath,
