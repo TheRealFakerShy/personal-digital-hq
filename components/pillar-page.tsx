@@ -1,3 +1,4 @@
+import { TourEntry } from "@/components/route-weaver/tour-page";
 import { LinkageEntry } from "@/components/linkage-atelier/linkage-page";
 import { RhythmEntry } from "@/components/rhythm-loom/rhythm-page";
 import { FractalEntry } from "@/components/fractal-voyage/fractal-page";
@@ -85,7 +86,7 @@ export function PillarPage({ content }: { content: PillarContent }) {
         </Link>)}
       </nav>
     </header>
-    {content.id === "life" || content.id === "gaming" ? <><LinkageEntry locale={locale}/><RhythmEntry locale={locale}/><FractalEntry locale={locale}/><PhotonEntry locale={locale}/><WaveEntry locale={locale}/><FoundryEntry locale={locale}/></> : null}
+    {content.id === "life" || content.id === "gaming" ? <><TourEntry locale={locale}/><LinkageEntry locale={locale}/><RhythmEntry locale={locale}/><FractalEntry locale={locale}/><PhotonEntry locale={locale}/><WaveEntry locale={locale}/><FoundryEntry locale={locale}/></> : null}
     {content.id === "life" || content.id === "gaming" ? <EchoEntry locale={locale}/> : null}
     {content.id === "life" || content.id === "gaming" ? <GardenEntry locale={locale}/> : null}
     {content.id === "formula-1" ? <><FilmEntry locale={locale} /><ShiftGridEntry locale={locale} puzzle="pit" /></> : null}

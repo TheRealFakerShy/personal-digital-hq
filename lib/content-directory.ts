@@ -1,3 +1,4 @@
+import { routeDescription, routePath, routeTitle } from "@/lib/route-weaver";
 import { linkageDescription, linkagePath, linkageTitle } from "@/lib/linkage-atelier";
 import { rhythmDescription, rhythmPath, rhythmTitle } from "@/lib/rhythm-loom";
 import { fractalDescription, fractalPath, fractalTitle } from "@/lib/fractal-voyage";
@@ -23,6 +24,7 @@ export type DirectoryCategory="all"|"work"|"race"|"gaming"|"life"|"creative"|"to
 export type DirectoryItem={id:string;category:Exclude<DirectoryCategory,"all">;href:string;kind:Record<Locale,string>;en:readonly[string,string];zh:readonly[string,string];keywords:string};
 const kind=(en:string,zh:string)=>({en,zh});
 export const directoryItems:DirectoryItem[]=[
+  {id:"route-weaver",category:"creative",href:routePath,kind:kind("Editable tours and optimisation replay","可编辑巡回路线与改进回放"),en:[routeTitle.en,routeDescription.en],zh:[routeTitle.zh,routeDescription.zh],keywords:"tour traveling salesman TSP 2-opt exact Held Karp route 巡回 工坊 站点 顺序 换边 精确 最短 路线"},
   {id:"linkage-atelier",category:"creative",href:linkagePath,kind:kind("Four-bar geometry and coupler drawings","四杆机构与描点绘图"),en:[linkageTitle.en,linkageDescription.en],zh:[linkageTitle.zh,linkageDescription.zh],keywords:"linkage four bar mechanism coupler kinematics CAD DXF SVG 连杆 画坊 四杆 机构 描点 几何 可达 轨迹"},
   {id:"rhythm-loom",category:"creative",href:rhythmPath,kind:kind("Independent loops and original synthetic voices","独立循环与原创合成音色"),en:[rhythmTitle.en,rhythmDescription.en],zh:[rhythmTitle.zh,rhythmDescription.zh],keywords:"rhythm loom music beat loop Euclidean swing drum MIDI WAV 节奏 织机 音乐 落点 循环 重音 摇摆 鼓 音频"},
   {id:"fractal-voyage",category:"creative",href:fractalPath,kind:kind("Linked fractal planes and orbit records","关联分形平面与轨道记录"),en:[fractalTitle.en,fractalDescription.en],zh:[fractalTitle.zh,fractalDescription.zh],keywords:"fractal Mandelbrot Julia complex orbit zoom iterations 分形 远航 复数 轨道 参数 起点 放大 迭代"},
