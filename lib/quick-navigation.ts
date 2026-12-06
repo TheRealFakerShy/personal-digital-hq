@@ -1,3 +1,4 @@
+import { rhythmDescription, rhythmPath, rhythmTitle } from "@/lib/rhythm-loom";
 import { fractalDescription, fractalPath, fractalTitle } from "@/lib/fractal-voyage";
 import { photonDescription, photonPath, photonTitle } from "@/lib/photon-relay";
 import { waveDescription, wavePath, waveTitle } from "@/lib/wave-observatory";
@@ -18,6 +19,7 @@ export type NavigationEntry = { id: string; href: string; title: string; detail:
 export function navigationEntries(locale: Locale): NavigationEntry[] {
   const zh = locale === "zh", other = zh ? "en" : "zh", prefix = zh ? "/zh" : "";
   const entries: NavigationEntry[] = [
+    {id:"rhythm-loom",href:prefix+rhythmPath,title:rhythmTitle[locale],detail:rhythmDescription[locale],category:zh?"音乐编排":"Music making",keywords:"rhythm loom beat loop Euclidean MIDI WAV 节奏 织机 音乐 循环 重音 摇摆",featured:true},
     {id:"fractal-voyage",href:prefix+fractalPath,title:fractalTitle[locale],detail:fractalDescription[locale],category:zh?"分形绘图":"Fractal making",keywords:"fractal Mandelbrot Julia orbit zoom 分形 远航 轨道 参数 复数 放大",featured:true},
     {id:"photon-relay",href:prefix+photonPath,title:photonTitle[locale],detail:photonDescription[locale],category:zh?"原创解谜":"Original puzzle",keywords:"photon relay mirror splitter daily puzzle 光子 接力 反射 分束 解谜 每日",featured:true},
     {id:"wave-observatory",href:prefix+wavePath,title:waveTitle[locale],detail:waveDescription[locale],category:zh?"波场实验":"Wave experiments",keywords:"wave field interference reflection probe 波场 干涉 反射 探针 脉冲",featured:true},

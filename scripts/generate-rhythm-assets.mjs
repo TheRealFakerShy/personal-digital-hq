@@ -1,0 +1,12 @@
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import sharp from "sharp";
+import ts from "typescript";
+const model = {};
+new Function("exports", ts.transpileModule(await readFile("lib/rhythm-loom.ts", "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText)(model);
+await mkdir("public/images/rhythm-loom", { recursive: true }); await mkdir("public/images/og", { recursive: true });
+const portrait = scene => model.rhythmSVG(scene).replace(new RegExp('<text x="32" y="42"[^>]*>[^<]*</text>'), "");
+for (let i = 0; i < model.rhythmStudies.length; i++) { const svg = portrait(model.rhythmPreset(i)); await writeFile(`public/images/rhythm-loom/${model.rhythmStudies[i].id}.webp`, await sharp(Buffer.from(svg)).extract({ left: 0, top: 0, width: 560, height: 560 }).webp({ quality: 94 }).toBuffer()); }
+const cover = await sharp(Buffer.from(portrait({ ...model.rhythmPreset(2), palette: 0 }))).extract({ left: 0, top: 0, width: 560, height: 560 }).webp({ quality: 96 }).toBuffer(); await writeFile("public/images/rhythm-loom/cover.webp", cover);
+const image = await sharp(cover).resize(500, 500).png().toBuffer();
+for (const locale of ["en", "zh"]) { const title = locale === "en" ? '<text x="65" y="275" font-size="88">Rhythm</text><text x="65" y="372" font-size="88">Loom</text>' : '<text x="65" y="324" font-size="88">节奏织机</text>'; const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><defs><radialGradient id="glow"><stop stop-color="#4b2b43"/><stop offset="1" stop-color="#1c1627"/></radialGradient></defs><rect width="1200" height="630" fill="url(#glow)"/><rect x="20" y="20" width="1160" height="590" rx="24" fill="none" stroke="#b995b366"/><image x="660" y="65" width="500" height="500" href="data:image/png;base64,${image.toString("base64")}"/><g font-family="Segoe UI,Microsoft YaHei,sans-serif" font-weight="600" fill="#f2e6da"><text x="65" y="86" fill="#eb87a6" font-size="24">LJL / RONALDO LI</text>${title}<text x="65" y="446" font-size="24" fill="#ecd4df">${locale === "en" ? "PLACE A PULSE. TURN A LOOP." : "落下一记声音，让循环交错。"}</text><text x="65" y="565" font-size="21">ronaldoli.com</text><text x="970" y="588" font-size="18" fill="#eb87a6">RHYTHM / 01</text></g></svg>`; await writeFile(`public/images/og/rhythm-loom-${locale}.png`, await sharp(Buffer.from(svg)).png().toBuffer()); }
+console.log("Wrote six numerical rhythm portraits, a cover and two localized social cards.");

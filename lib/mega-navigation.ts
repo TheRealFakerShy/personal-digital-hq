@@ -1,3 +1,4 @@
+import { rhythmPath, rhythmTitle } from "@/lib/rhythm-loom";
 import { fractalPath, fractalTitle } from "@/lib/fractal-voyage";
 import { photonPath, photonTitle } from "@/lib/photon-relay";
 import { wavePath, waveTitle } from "@/lib/wave-observatory";
@@ -33,6 +34,7 @@ export const megaPanels: Record<MegaId, Panel> = {
     {en:"Follow a window",zh:"等一个窗口",links:[entry("/gaming/fish-watch",["Legendary fish watch","Windows, a watchlist and session plans"],["鱼皇时钟","窗口、关注清单与行程规划"]),entry("/gaming/windows-and-chance",["The Skyfrond story","Preparation meets a little luck"],["碧空之心的故事","准备之后，还要等一口"]),entry("/gaming#game-cabinet",["Beyond Eorzea","Other games and progress records"],["艾欧泽亚之外","其他游戏与进度记录"])]},
   ],feature:entry("/gaming/art-notebook",["Let a character become a scene.","Enter the gallery, then choose a detail beside the original."],["让角色，走进另一个画面。","先看完整作品，再点选局部，对照画面慢慢读。"] )},
   life: {en:["A city, a classroom, an ordinary day.","Singapore notes, small experiments and the details worth returning to."],zh:["一座城，一间教室，一天的日常。","在新加坡读书、生活，也把那些值得记下的小事留下来。"],groups:[
+    {en:"Weave a rhythm",zh:"织一段节奏",links:[entry(rhythmPath,[rhythmTitle.en,"Three editable loops, synthetic voices and sound exports"],[rhythmTitle.zh,"编排三个循环，试听合成声音与导出音频"])]},
     {en:"Explore two planes",zh:"探索两幅平面",links:[entry(fractalPath,[fractalTitle.en,"Zoom Mandelbrot, choose Julia parameters and replay an orbit"],[fractalTitle.zh,"放大参数图、点选 Julia 参数与回放轨道"])]},
     {en:"Follow a wave",zh:"跟随一阵波",links:[entry(wavePath,[waveTitle.en,"Barriers, interference, two probes and replay"],[waveTitle.zh,"屏障、干涉、两枚探针与回放"])]},
     {en:"Shape a form",zh:"塑造一个形体",links:[entry(foundryPath,[foundryTitle.en,"Six 3D forms, sections and model exports"],[foundryTitle.zh,"六种三维形体、剖切与模型导出"])]},
