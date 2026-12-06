@@ -1,5 +1,13 @@
 # Roadmap
 
+### Linkage Atelier — 6 December 2026
+
+- [x] A bilingual four-bar drawing studio with eight original mechanisms, analytical angle ranges and explicit missing/ambiguous poses.
+- [x] Pointer/keyboard input, connected-range playback, actual coupler curves and current/reference comparison on a shared scale.
+- [x] Precise coordinates, closure readings, undo/redo, six local versions and complete cross-language settings links.
+- [x] PNG, still/motion SVG, real unitless CAD DXF, CSV and JSON exports, plus a computed same-origin dataset.
+- [x] Four readings, two original bilingual Life notes, reproducible artwork and eight native studio choices. See [Linkage Atelier](LINKAGE_ATELIER.md).
+
 ### Rhythm Loom — 6 December 2026
 
 - [x] A bilingual three-loop rhythm editor with six original studies, pulse generation, accents and independent loop lengths.
