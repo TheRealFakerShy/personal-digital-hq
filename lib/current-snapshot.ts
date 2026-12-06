@@ -23,7 +23,7 @@ const en = {
   displayDate: "Updated 6 December 2026",
   items: [
     { id: "learning", label: "Learning", value: "Wrapping up my NUS chapter", detail: "My last NUS class ended on 12 November and my coursework is complete. The Learning Atlas brings together the work I want to revisit from Bloomington, Ithaca and Singapore.", route: "work" },
-    { id: "building", label: "Building", value: "This Personal Digital HQ", detail: "Rhythm Loom adds independent loops, original synthetic voices and editable scores to keep. Fractal Voyage explores linked complex planes, while Photon Relay turns mirrors into an original puzzle game.", route: "gaming" },
+    { id: "building", label: "Building", value: "This Personal Digital HQ", detail: "Linkage Atelier turns rigid-bar geometry into editable drawings and CAD coordinates. Rhythm Loom explores independent musical loops, while Fractal Voyage follows linked complex planes.", route: "gaming" },
     { id: "following", label: "Following", value: "Formula 1", detail: "Following pace, strategy, evidence, and championship context.", route: "formula-1" },
     { id: "playing", label: "Playing", value: "Final Fantasy XIV, F1 25 and more", detail: "Fishing and raiding in FFXIV, racing in F1 25, with open worlds and earlier sports games on the wider shelf.", route: "gaming" },
   ],
@@ -36,7 +36,7 @@ const zh = {
   displayDate: "更新于 2026 年 12 月 6 日",
   items: [
     { id: "learning", label: "学习", value: "在 NUS 的课程告一段落", detail: "11 月 12 日上完在 NUS 的最后一节课，课程作业也已经结束。想继续回看布卢明顿、伊萨卡和新加坡三段求学里做过的东西，可以从求学地图开始。", route: "work" },
-    { id: "building", label: "在做", value: "这个网站", detail: "节奏织机加入独立循环、原创合成音色和可以带走的编排。分形远航继续探索关联复平面，光子接力则把镜面变成原创解谜。网站也有了更多可以亲手创作的内容。", route: "gaming" },
+    { id: "building", label: "在做", value: "这个网站", detail: "连杆画坊把刚杆几何变成可编辑图案与 CAD 坐标。节奏织机继续编排独立音乐循环，分形远航则探索关联复平面。网站也有了更多可以亲手试、对照和保存的内容。", route: "gaming" },
     { id: "following", label: "关注", value: "一级方程式", detail: "跟进比赛、圈速和策略，也追踪整个赛季的争冠形势。", route: "formula-1" },
     { id: "playing", label: "游玩", value: "最终幻想 XIV、F1 25 与更多游戏", detail: "FF14 里打高难、钓鱼，也玩 F1 25；开放世界和以前常玩的球类游戏，也留在游戏架上。", route: "gaming" },
   ],

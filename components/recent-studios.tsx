@@ -1,3 +1,4 @@
+import { LinkageEntry } from "@/components/linkage-atelier/linkage-page";
 import { RhythmEntry } from "@/components/rhythm-loom/rhythm-page";
 import { FractalEntry } from "@/components/fractal-voyage/fractal-page";
 import { PhotonEntry } from "@/components/photon-relay/photon-page";
@@ -11,7 +12,8 @@ import styles from "./form-foundry/foundry.module.css";
 export function RecentStudios({ locale }: { locale: Locale }) {
   const zh = locale === "zh";
   return <section className={styles.recent} aria-labelledby="recent-studios-title"><header><p className={styles.kicker}>{zh ? "最近新增" : "RECENT ADDITIONS"}</p><h2 id="recent-studios-title">{zh ? "有些想法，适合亲手试一试。" : "Some ideas are better explored by hand."}</h2><p>{zh ? "展开一个入口，带着好奇心开始。" : "Open an entrance and follow your curiosity."}</p></header><div className={styles.studioChoices}>
-    <details name="recent-studios" open><summary><strong>{zh ? "节奏织机" : "Rhythm Loom"}</strong><span>{zh ? "编排循环，把声音与图像一起留下" : "Weave loops and keep their sound and score"}</span></summary><RhythmEntry locale={locale}/></details>
+    <details name="recent-studios" open><summary><strong>{zh ? "连杆画坊" : "Linkage Atelier"}</strong><span>{zh ? "转动机构，比较并保存描点轨迹" : "Turn a mechanism and keep its coupler curve"}</span></summary><LinkageEntry locale={locale}/></details>
+    <details name="recent-studios"><summary><strong>{zh ? "节奏织机" : "Rhythm Loom"}</strong><span>{zh ? "编排循环，把声音与图像一起留下" : "Weave loops and keep their sound and score"}</span></summary><RhythmEntry locale={locale}/></details>
     <details name="recent-studios"><summary><strong>{zh ? "分形远航" : "Fractal Voyage"}</strong><span>{zh ? "选一个参数，展开两幅平面" : "Choose a parameter and explore two planes"}</span></summary><FractalEntry locale={locale}/></details>
     <details name="recent-studios"><summary><strong>{zh ? "光子接力" : "Photon Relay"}</strong><span>{zh ? "转动镜面，让所有目标亮起" : "Turn mirrors and light every target"}</span></summary><PhotonEntry locale={locale}/></details>
     <details name="recent-studios"><summary><strong>{zh ? "波场观察室" : "Wave Observatory"}</strong><span>{zh ? "画屏障，追踪波的传播" : "Draw barriers and follow a wave"}</span></summary><WaveEntry locale={locale}/></details>
