@@ -1,3 +1,4 @@
+import { routePath } from "@/lib/route-weaver";
 import { linkagePath } from "@/lib/linkage-atelier";
 import { rhythmPath } from "@/lib/rhythm-loom";
 import { fractalPath } from "@/lib/fractal-voyage";
@@ -19,6 +20,7 @@ import { lifeNotes } from "@/lib/life-notes";
 import { publishedContent } from "@/lib/published-content";
 
 export const discussionPaths = [...new Set([
+  routePath,
   linkagePath,
   rhythmPath,
   fractalPath,

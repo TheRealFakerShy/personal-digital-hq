@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Add Tour Workshop / 巡回工坊: editable closed tours, nearest-next / 2-opt / bounded exact comparison, actual exchange replay, pinned versions, five export actions, eight illustrated bilingual studies and two original notes. See docs/TOUR_WORKSHOP.md.
+
 ### Linkage Atelier — 6 December 2026
 
 - [x] A bilingual four-bar drawing studio with eight original mechanisms, analytical angle ranges and explicit missing/ambiguous poses.
