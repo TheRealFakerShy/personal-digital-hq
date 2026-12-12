@@ -1,3 +1,4 @@
+import { FinishEntry } from "@/components/finish-camera/finish-page";
 import { CellEntry } from "@/components/cell-studio/cell-page";
 import { TourEntry } from "@/components/route-weaver/tour-page";
 import { LinkageEntry } from "@/components/linkage-atelier/linkage-page";
@@ -90,7 +91,7 @@ export function PillarPage({ content }: { content: PillarContent }) {
     {content.id === "life" || content.id === "gaming" ? <><CellEntry locale={locale}/><TourEntry locale={locale}/><LinkageEntry locale={locale}/><RhythmEntry locale={locale}/><FractalEntry locale={locale}/><PhotonEntry locale={locale}/><WaveEntry locale={locale}/><FoundryEntry locale={locale}/></> : null}
     {content.id === "life" || content.id === "gaming" ? <EchoEntry locale={locale}/> : null}
     {content.id === "life" || content.id === "gaming" ? <GardenEntry locale={locale}/> : null}
-    {content.id === "formula-1" ? <><FilmEntry locale={locale} /><ShiftGridEntry locale={locale} puzzle="pit" /></> : null}
+    {content.id === "formula-1" ? <><FinishEntry locale={locale}/><FilmEntry locale={locale} /><ShiftGridEntry locale={locale} puzzle="pit" /></> : null}
     <ResilienceChapterLink locale={locale} topic={content.id}/>
     {content.id === "life" || content.id === "work" ? <DistrictEntry locale={locale} id={content.id === "life" ? "station" : "campus"}/> : null}
     <PillarReadingIndex topic={content.id} locale={locale}/>

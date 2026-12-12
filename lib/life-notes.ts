@@ -1,3 +1,4 @@
+import { finishNotes } from "@/lib/finish-notes";
 import { cellNotes } from "@/lib/cell-studio-notes";
 import { tourNotes } from "@/lib/tour-workshop-notes";
 import { linkageNotes } from "@/lib/linkage-atelier-notes";
@@ -23,6 +24,7 @@ type NoteCopy = { category: string; title: string; deck: string; facts: readonly
 export type LifeNote = { slug: string; date: string; publishedAt?: string; keywords?: string; nextPath?: string; motif: "conversation" | "questions" | "market" | "walk" | "kitchen" | "tower" | "interface" | "air" | "tools" | "race" | "practice" | "handoff" | "cities" | "brief"; href: string; en: NoteCopy; zh: NoteCopy };
 
 const notes: readonly LifeNote[] = [
+  ...finishNotes,
   ...cellNotes,
   ...tourNotes,
   ...linkageNotes,

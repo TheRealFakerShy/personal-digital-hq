@@ -1,3 +1,4 @@
+import { finishDescription, finishPath, finishTitle } from "@/lib/finish-camera";
 import { cellDescription, cellPath, cellTitle } from "@/lib/cell-studio";
 import { routeDescription, routePath, routeTitle } from "@/lib/route-weaver";
 import { linkageDescription, linkagePath, linkageTitle } from "@/lib/linkage-atelier";
@@ -22,6 +23,7 @@ export type NavigationEntry = { id: string; href: string; title: string; detail:
 export function navigationEntries(locale: Locale): NavigationEntry[] {
   const zh = locale === "zh", other = zh ? "en" : "zh", prefix = zh ? "/zh" : "";
   const entries: NavigationEntry[] = [
+    {id:"finish-camera",href:prefix+finishPath,title:finishTitle[locale],detail:finishDescription[locale],category:zh?"赛车计时":"Race timing",keywords:"finish photo racing timing milliseconds replay 冲线 终点 计时 采样 赛车 回放 毫秒",featured:true},
     {id:"cell-studio",href:prefix+cellPath,title:cellTitle[locale],detail:cellDescription[locale],category:zh?"几何镶嵌":"Geometric mosaics",keywords:"cell Voronoi power diagram centroid STL 分区 画室 质心 镶嵌 种子 切片",featured:true},
     {id:"route-weaver",href:prefix+routePath,title:routeTitle[locale],detail:routeDescription[locale],category:zh?"巡回路线":"Tour optimisation",keywords:"tour TSP 2-opt exact route 巡回 工坊 换边 最短 站点",featured:true},
     {id:"linkage-atelier",href:prefix+linkagePath,title:linkageTitle[locale],detail:linkageDescription[locale],category:zh?"机构绘图":"Mechanism drawing",keywords:"linkage four bar coupler CAD DXF 连杆 画坊 四杆 机构 轨迹 描点",featured:true},
