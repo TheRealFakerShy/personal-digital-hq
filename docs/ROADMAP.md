@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Rework the bilingual front page, Explore and all four pillars. Add a searchable page map, three journal views and a paired passage reader with a static JSON index. See [Reading edition](EDITION.md).
+
 - [x] Add Finish Camera / 终点判读室 with dual-view replay, adjustable sampling, five timing calls, eight simulated races, five exports and two bilingual notes. See [Finish Camera](FINISH_CAMERA.md).
 
 - [x] Add Cell Studio / 分区画室: nearest/power mosaics, editable seeds and weights, centroid previews, frozen references, inset geometry and real STL/DXF exports, eight illustrated bilingual studies and two original notes. Pair the two newest homepage entrances. See docs/CELL_STUDIO.md.
