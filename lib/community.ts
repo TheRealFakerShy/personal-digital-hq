@@ -1,3 +1,4 @@
+import { finishPath } from "@/lib/finish-camera";
 import { cellPath } from "@/lib/cell-studio";
 import { routePath } from "@/lib/route-weaver";
 import { linkagePath } from "@/lib/linkage-atelier";
@@ -21,6 +22,7 @@ import { lifeNotes } from "@/lib/life-notes";
 import { publishedContent } from "@/lib/published-content";
 
 export const discussionPaths = [...new Set([
+  finishPath,
   cellPath,
   routePath,
   linkagePath,
