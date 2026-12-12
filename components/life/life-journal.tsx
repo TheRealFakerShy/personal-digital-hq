@@ -1,3 +1,4 @@
+import { ReadingPairs } from "./reading-pairs";
 import { ChapterEntry } from "@/components/chapter-entry";
 import { NoteAnthology } from "@/components/life/note-anthology";
 import { NoteSubscription } from "@/components/life/note-subscription";
@@ -15,11 +16,12 @@ export function LifeJournal({ locale }: { locale: Locale }) {
   const zh = locale === "zh", prefix = zh ? "/zh" : "";
   return <div className="life-journal">
     <nav className="journal-index" aria-label={zh ? "生活栏目" : "Life sections"}><a href="#field-notes">{zh ? "生活札记" : "Field notes"}<span>01—{String(lifeNotes.length).padStart(2, "0")}</span></a><Link href={`${prefix}/life/city-observatory`}>{zh ? "城市观察台" : "City observatory"}<span>{zh ? "全球城市，同一时刻 ↗" : "Worldwide cities, one instant ↗"}</span></Link><Link href={`${prefix}/life/play`}>{zh ? "原创小游戏" : "Original mini-games"}<span>{zh ? "两款原创小游戏 ↗" : "Two original mini-games ↗"}</span></Link><Link href={`${prefix}/work#decision-notebook`}>{zh ? "判断与复盘" : "Decisions revisited"}<span>{zh ? "跨领域笔记 ↗" : "Across disciplines ↗"}</span></Link></nav>
-    <ChapterEntry locale={locale} section="life"/>
+    <ReadingPairs locale={locale}/>
     <section id="field-notes" aria-labelledby="field-notes-title" data-motion-scene="section">
       <header className="journal-heading"><p className="eyebrow">SINGAPORE / FIELD NOTES</p><h2 id="field-notes-title">{zh ? <>把生活的<br />具体模样留下来。</> : <>Keep the texture<br />of an ordinary day.</>}</h2><p>{zh ? "从抬头看天、走路和吃饭，到课堂讨论、项目回看和兴趣里的小尝试。把具体的事情写下来，也留下想法慢慢变化的过程。每篇都可以切换中英对照，或带走一份离线阅读版。" : "Walks, dinner plans, classroom conversations and earlier projects revisited from Singapore. Notes on particular moments and how my thinking develops. Read either language, compare them paragraph by paragraph, or take an offline copy."}</p></header>
       <JournalBrowser locale={locale}/>
     </section>
+    <ChapterEntry locale={locale} section="life"/>
     <NoteAnthology locale={locale}/><NoteSubscription locale={locale}/><CityInvitation locale={locale} />
     <TransitInvitation locale={locale} />
     <ContourEntry locale={locale} />

@@ -33,12 +33,12 @@ export function CoverGallery({ locale }: { locale: Locale }) {
     <div className="cover-tabs" role="tablist" aria-label={zh ? "切换首页封面" : "Featured stories"} hidden={!ready} ref={group} style={{ "--cover-tab": index } as CSSProperties}>
       {coverStories.map((item, i) => <button key={item.id} type="button" role="tab"
         id={`cover-tab-${item.id}`} aria-controls="cover-panel" tabIndex={i === index ? 0 : -1}
-        aria-selected={i === index} onClick={() => setIndex(i)} onKeyDown={key}>{item[locale].tab}</button>)}
+        aria-selected={i === index} onClick={() => setIndex(i)} onKeyDown={key}><span aria-hidden="true">0{i+1}</span>{item[locale].tab}</button>)}
     </div>
     <div id="cover-panel" className="cover-panel" role={ready ? "tabpanel" : undefined} aria-labelledby={ready ? `cover-tab-${story.id}` : undefined}>
       <CoverArtwork story={story} key={story.id} eager={index === 0} />
       <div className="cover-caption" key={"copy-" + story.id}>
-        <h2>{copy.title}</h2>
+        <small aria-hidden="true">0{index+1} / 04</small><h2>{copy.title}</h2>
         <p>{copy.description}</p>
         <Link href={prefix + story.path} className="cover-story-link" data-surface-motion="true"><span>{copy.action}</span><span aria-hidden="true">↗</span></Link>
       </div>

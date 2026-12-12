@@ -24,11 +24,11 @@ import type { Locale } from "@/lib/site";
 export function ExplorePage({ locale }: { locale: Locale }) {
   return <>
     <ExploreMasthead locale={locale} />
+    <ContentDirectory locale={locale} />
     <RecentStudios locale={locale} />
     <WeaveEntry locale={locale} />
     <ShiftGridEntry locale={locale} />
     <LastSignalFeature locale={locale} />
-    <ContentDirectory locale={locale} />
     <FlowRelayEntry locale={locale} />
     <ArticleAtlas locale={locale} />
     <ExplorationStudio locale={locale}>{{
@@ -37,6 +37,7 @@ export function ExplorePage({ locale }: { locale: Locale }) {
       "threshold-map": <ThresholdMap locale={locale} />,
       "cross-lens": <CrossLens locale={locale} />,
     }}</ExplorationStudio>
+    <div className="edition-exhibits">
     <div className="exhibition-directory-entry"><DecisionTheatreEntry locale={locale} /></div>
     <div className="exhibition-directory-entry"><ConceptCompassEntry locale={locale} /></div>
     <div className="exhibition-directory-entry"><ExhibitionEntry locale={locale} /></div>
@@ -45,5 +46,6 @@ export function ExplorePage({ locale }: { locale: Locale }) {
     <div className="exhibition-directory-entry"><LearningAtlasEntry locale={locale} /></div>
     <div className="exhibition-directory-entry"><RouteBuilderEntry locale={locale} /></div>
     <div className="exhibition-directory-entry"><ExperimentDeckEntry locale={locale} /></div>
+    </div>
   </>;
 }

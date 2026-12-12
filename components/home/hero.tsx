@@ -8,7 +8,7 @@ export function Hero({ content, locale }: { content: HomeContent["hero"]; locale
 
   return <section className="hero editorial-cover" aria-labelledby="hero-title">
     <div className="hero-copy">
-      <p className="cover-location">{zh ? "北京 · 新加坡" : "Beijing · Singapore"}</p>
+      <p className="cover-location"><i aria-hidden="true"/>{zh ? "北京 · 新加坡" : "Beijing · Singapore"}</p>
       <h1 id="hero-title">{zh ? "李京霖" : "Ronaldo Li"}</h1>
       <p className="cover-headline">{content.title}</p>
       <p className="lede">{content.statement}</p>

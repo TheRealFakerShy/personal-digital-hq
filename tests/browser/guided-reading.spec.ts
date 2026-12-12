@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 import { fieldReadingTrails } from "../../lib/field-reading-trails";
 import { activeFieldTrail, fieldTrailGuides, fieldTrailHref, trailWorkbook } from "../../lib/field-trail-guide";
 import { activeChapterIndex, pillarChapters } from "../../lib/pillar-chapters";

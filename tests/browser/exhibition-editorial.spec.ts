@@ -1,8 +1,8 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 import { artworks } from "../../lib/art-notebook";
 import { artCrop, artStudies, studyLabel } from "../../lib/art-studies";
 import { lifeNotes, noteNext } from "../../lib/life-notes";
-import { filterJournal, journalTopic } from "../../lib/journal-filter";
+import { filterJournal, journalTopic, sortJournal } from "../../lib/journal-filter";
 import { readingItem } from "../../lib/reading-catalogue";
 import { discussionPath } from "../../lib/community";
 
@@ -52,11 +52,11 @@ test("Artwork close reading selects a crop and resets when the artwork changes",
 
 test("Journal lead follows the visible sort and filtering result", async ({ page }) => {
   await page.goto("/zh/life"); const journal=page.locator(".journal-browser");
-  await expect(journal.locator(".journal-card--lead")).toHaveAttribute("href","/zh/life/notes/giving-an-idea-a-shape");
+  await expect(journal.locator(".journal-card--lead")).toHaveAttribute("href","/zh"+sortJournal(lifeNotes,"newest")[0].href);
   await journal.getByRole("searchbox").fill("魔罩");
   await expect(journal.locator(".journal-card:not([hidden])")).toHaveCount(1);
   await expect(journal.locator(".journal-card--lead")).toBeVisible();
   await journal.getByRole("button",{name:"重置筛选",exact:true}).click();
   await journal.getByLabel("札记日期",{exact:true}).selectOption("oldest");
-  await expect(journal.locator(".journal-card--lead")).toHaveAttribute("href",`/zh${[...lifeNotes].reverse()[0].href}`);
+  await expect(journal.locator(".journal-card--lead")).toHaveAttribute("href",`/zh${sortJournal(lifeNotes,"oldest")[0].href}`);
 });
