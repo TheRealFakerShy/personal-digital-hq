@@ -43,7 +43,15 @@ export function MegaNavigation({ locale, route }: { locale: Locale; route?: Rout
   }
   function hover(event: PointerEvent, id: MegaId) {
     if (pinned.current || document.documentElement.dataset.navigation==="click" || event.pointerType !== "mouse" || !matchMedia("(hover:hover) and (pointer:fine)").matches) return;
-    cancel(); timer.current = setTimeout(() => reveal(id), 160);
+    // Pointer entry can also be caused by layout or a new page under a stationary cursor.
+    // Arm hover only on movement and check the actual target again after the delay.
+    const trigger=event.currentTarget;
+    if(timer.current || trigger.closest("details")?.open)return;
+    cancel();
+    timer.current=setTimeout(()=>{
+      timer.current=null;
+      if(trigger.matches(":hover") && !pinned.current)reveal(id);
+    },160);
   }
   function activate(event: MouseEvent, id: MegaId) {
     cancel();const open=event.currentTarget.closest("details")?.open;
@@ -61,7 +69,8 @@ export function MegaNavigation({ locale, route }: { locale: Locale; route?: Rout
       {isMegaId(id) ? <details name="site-sections" data-mega={id} className="mega-disclosure" onToggle={event => { if (event.currentTarget.open) reveal(id); else if(pinned.current===id)pinned.current=null; }}>
         <summary data-nav-signal={id} data-current={route === id || undefined}
           aria-label={zh ? `展开${navigation.zh[id]}导航` : `Explore ${navigation.en[id]}`}
-          onPointerEnter={event => hover(event, id)} onClick={event=>activate(event,id)} onKeyDown={event => key(event, id)}>
+          onPointerMove={event => hover(event, id)}
+          onPointerLeave={()=>{if(timer.current)clearTimeout(timer.current);timer.current=null;}} onClick={event=>activate(event,id)} onKeyDown={event => key(event, id)}>
           <span className="nav-index" aria-hidden="true">0{index + 1}</span><span className="mega-label">{navigation[locale][id]}</span><span className="mega-label-short" aria-hidden="true">{zh ? ({work:"工作", "formula-1":"F1", gaming:"游戏", life:"生活"}[id]) : ({work:"Work", "formula-1":"F1", gaming:"Games", life:"Life"}[id])}</span><span className="mega-toggle" aria-hidden="true" />
         </summary>
         <div className="mega-panel" data-section={id} aria-labelledby={`mega-title-${id}`}>

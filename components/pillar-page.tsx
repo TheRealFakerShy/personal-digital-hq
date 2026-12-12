@@ -1,3 +1,4 @@
+import { NightEntry } from "@/components/night-lines/page";
 import { FinishEntry } from "@/components/finish-camera/finish-page";
 import { CellEntry } from "@/components/cell-studio/cell-page";
 import { TourEntry } from "@/components/route-weaver/tour-page";
@@ -95,7 +96,8 @@ export function PillarPage({ content }: { content: PillarContent }) {
     {content.id === "life" || content.id === "work" ? <DistrictEntry locale={locale} id={content.id === "life" ? "station" : "campus"}/> : null}
     </div>
     {content.id === "gaming" ? <><ShiftGridEntry locale={locale} /><GearLabEntry locale={locale}/></> : null}
-    {content.id === "life" ? <><FrameStudioFeature locale={locale} /><LifeJournal locale={locale} /><TimeBridgeInvitation locale={locale}/><EditionAtelierEntry locale={locale}/><div className="edition-panes edition-audio"><SoundRoomEntry locale={locale}/><PulseLoomEntry locale={locale}/><LightStudioEntry locale={locale}/><MixRoomEntry locale={locale}/><OrbitStudioEntry locale={locale}/></div></> : <><section className="pillar-lenses" data-motion-scene="section" aria-labelledby={`${content.id}-lenses`}>
+    {content.id === "life" ? <><NightEntry locale={locale} />
+      <FrameStudioFeature locale={locale} /><LifeJournal locale={locale} /><TimeBridgeInvitation locale={locale}/><EditionAtelierEntry locale={locale}/><div className="edition-panes edition-audio"><SoundRoomEntry locale={locale}/><PulseLoomEntry locale={locale}/><LightStudioEntry locale={locale}/><MixRoomEntry locale={locale}/><OrbitStudioEntry locale={locale}/></div></> : <><section className="pillar-lenses" data-motion-scene="section" aria-labelledby={`${content.id}-lenses`}>
       <div className="pillar-section-heading"><p className="eyebrow">{content.ui.lensesOverline}</p><h2 id={`${content.id}-lenses`}>{content.lensesHeading}</h2></div>
       <ol>{content.lenses.map((lens, index) => <li key={lens.title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{lens.title}</h3><p>{lens.body}</p></li>)}</ol>
     </section>

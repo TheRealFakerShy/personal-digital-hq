@@ -1,3 +1,4 @@
+import { NightEntry } from "@/components/night-lines/page";
 import { RecentStudios } from "@/components/recent-studios";
 import { WeaveEntry } from "@/components/network-weave/weave-page";
 import { ShiftGridEntry } from "@/components/shift-grid/shift-grid-page";
@@ -36,12 +37,13 @@ export function Home({ locale }: { locale: Locale }) {
       <Hero content={content.hero} locale={locale} />
       <nav className="edition-jumps" aria-label={locale==="zh"?"首页速览":"Home highlights"}>
         {[
-          ["#recent-studios-title","New releases","最近新增"],
+          ["#night-lines-feature","New releases","最近新增"],
           ["#signals","Four interests","四种热爱"],
           [(locale==="zh"?"/zh":"")+"/life#reading-pairs","Reading desk","对读桌"],
           ["#journey-title","Journey","求学足迹"],
         ].map(([href,en,zh],i)=><a key={href} href={href}><span>0{i+1}</span>{locale==="zh"?zh:en}<b aria-hidden="true">{i===2?"↗":"↓"}</b></a>)}
       </nav>
+      <NightEntry locale={locale} />
       <RecentStudios locale={locale} />
       <div className="edition-panes">
       <WeaveEntry locale={locale} />

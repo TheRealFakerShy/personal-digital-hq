@@ -64,3 +64,15 @@
   :global(html:not([data-motion-choice="reduced"])) .figure img { transition: transform .4s var(--ease-open, ease-out); }
   :global(html:not([data-motion-choice="reduced"])) .feature:hover img { transform: scale(1.055); }
 }
+
+.masthead:global(.atlas-hero){padding-block:clamp(1.4rem,3vw,2.6rem) 1.25rem}
+.masthead .headline h1{font-size:clamp(3rem,7vw,6rem);line-height:1.06}
+.masthead :is(.feature,.lead){border-radius:1rem}
+.masthead .jumps a{background:var(--surface);border:1px solid var(--line);border-radius:.65rem;padding:.5rem .8rem}
+@media(max-width:53rem){
+ .masthead .lead{min-height:15rem}
+ .masthead .figure{min-height:4.5rem}
+ .masthead .features{grid-auto-rows:auto}
+ .masthead .feature{grid-template-columns:minmax(4.4rem,.32fr) minmax(0,1fr)}
+ .masthead .jumps{gap:.42rem}
+}

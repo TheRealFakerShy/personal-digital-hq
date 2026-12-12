@@ -1,3 +1,4 @@
+import { nightPath, nightDescription, nightTitle } from "@/lib/night-lines";
 import { finishDescription, finishPath, finishTitle } from "@/lib/finish-camera";
 import { cellDescription, cellPath, cellTitle } from "@/lib/cell-studio";
 import { routeDescription, routePath, routeTitle } from "@/lib/route-weaver";
@@ -28,6 +29,7 @@ const kind=(en:string,zh:string)=>({en,zh});
 export const directoryItems:DirectoryItem[]=[
   {id:"reading-pairs",category:"creative",href:"/life#reading-pairs",kind:kind("Paired reading","随笔对读"),en:["Reading desk","Pair two passages, compare languages and save excerpts."],zh:["对读桌","选两段随笔，中英对照，收藏或分享摘录。"],keywords:"reading compare pair excerpts 双语 对读 随笔 摘录"},
   {id:"finish-camera",category:"race",href:finishPath,kind:kind("Photo finish and timing quiz","模拟冲线与判读挑战"),en:[finishTitle.en,finishDescription.en],zh:[finishTitle.zh,finishDescription.zh],keywords:"racing finish camera replay timing sampling quiz photo 赛车 终点 判读 计时 挑战 冲线 采样 毫秒"},
+  {id:"night-lines",category:"creative",href:nightPath,kind:kind("Illustrated railway","城市声景"),en:[nightTitle.en,nightDescription.en],zh:[nightTitle.zh,nightDescription.zh],keywords:"train Beijing Singapore Bloomington Ithaca postcard music WAV 北京 布卢明顿 伊萨卡 新加坡 明信片 火车 配乐"},
   {id:"cell-studio",category:"creative",href:cellPath,kind:kind("Weighted mosaics and extruded pieces","加权镶嵌与立体切片"),en:[cellTitle.en,cellDescription.en],zh:[cellTitle.zh,cellDescription.zh],keywords:"cell studio Voronoi power diagram centroid mosaic inset STL DXF 分区 画室 种子 质心 镶嵌 加权 留缝 切片"},
   {id:"route-weaver",category:"creative",href:routePath,kind:kind("Editable tours and optimisation replay","可编辑巡回路线与改进回放"),en:[routeTitle.en,routeDescription.en],zh:[routeTitle.zh,routeDescription.zh],keywords:"tour traveling salesman TSP 2-opt exact Held Karp route 巡回 工坊 站点 顺序 换边 精确 最短 路线"},
   {id:"linkage-atelier",category:"creative",href:linkagePath,kind:kind("Four-bar geometry and coupler drawings","四杆机构与描点绘图"),en:[linkageTitle.en,linkageDescription.en],zh:[linkageTitle.zh,linkageDescription.zh],keywords:"linkage four bar mechanism coupler kinematics CAD DXF SVG 连杆 画坊 四杆 机构 描点 几何 可达 轨迹"},

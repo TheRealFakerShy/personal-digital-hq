@@ -1,3 +1,4 @@
+import { nightPath, nightTitle } from "@/lib/night-lines";
 import { finishPath, finishTitle } from "@/lib/finish-camera";
 import { cellPath, cellTitle } from "@/lib/cell-studio";
 import { routePath, routeTitle } from "@/lib/route-weaver";
@@ -38,6 +39,7 @@ export const megaPanels: Record<MegaId, Panel> = {
     {en:"Follow a window",zh:"等一个窗口",links:[entry("/gaming/fish-watch",["Legendary fish watch","Windows, a watchlist and session plans"],["鱼皇时钟","窗口、关注清单与行程规划"]),entry("/gaming/windows-and-chance",["The Skyfrond story","Preparation meets a little luck"],["碧空之心的故事","准备之后，还要等一口"]),entry("/gaming#game-cabinet",["Beyond Eorzea","Other games and progress records"],["艾欧泽亚之外","其他游戏与进度记录"])]},
   ],feature:entry("/gaming/art-notebook",["Let a character become a scene.","Enter the gallery, then choose a detail beside the original."],["让角色，走进另一个画面。","先看完整作品，再点选局部，对照画面慢慢读。"] )},
   life: {en:["A city, a classroom, an ordinary day.","Singapore notes, small experiments and the details worth returning to."],zh:["一座城，一间教室，一天的日常。","在新加坡读书、生活，也把那些值得记下的小事留下来。"],groups:[
+    {en:"Through four cities",zh:"沿途四座城",links:[entry(nightPath,[nightTitle.en,"Play a city score and print a postcard"],[nightTitle.zh,"听城市配乐，做一张窗景明信片"])]},
     {en:"Shape a mosaic",zh:"画一幅分区",links:[entry(cellPath,[cellTitle.en,"Move seeds, compare areas and export real relief pieces"],[cellTitle.zh,"移动种子、比较面积，导出立体切片"])]},
     {en:"Arrange a closed tour",zh:"安排一次巡回",links:[entry(routePath,[routeTitle.en,"Edit stops, replay exchanges and compare an exact minimum"],[routeTitle.zh,"编辑站点、回看换边，与精确最短路线比较"])]},
     {en:"Draw with a mechanism",zh:"让机构画一条线",links:[entry(linkagePath,[linkageTitle.en,"Reachable ranges, paired versions and CAD geometry"],[linkageTitle.zh,"查看可达区间、对照两版机构与导出 CAD 坐标"])]},

@@ -1,3 +1,4 @@
+import { nightPath } from "@/lib/night-lines";
 import { finishPath } from "@/lib/finish-camera";
 import { cellPath } from "@/lib/cell-studio";
 import { routePath } from "@/lib/route-weaver";
@@ -23,6 +24,7 @@ import { publishedContent } from "@/lib/published-content";
 
 export const discussionPaths = [...new Set([
   finishPath,
+  nightPath,
   cellPath,
   routePath,
   linkagePath,

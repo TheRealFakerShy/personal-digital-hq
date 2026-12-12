@@ -23,6 +23,19 @@ function Related({ content }: { content: ProfileContent }) {
   return <nav className="profile-related" aria-labelledby={`${content.id}-related`}><p className="eyebrow">{content.relatedHeading}</p><h2 id={`${content.id}-related`}>{content.relatedHeading}</h2><ul>{content.related.map((item) => <li key={item.route}><Link href={hrefFor(content.locale, item.route)}><strong>{navigation[content.locale][item.route]}</strong><span>{item.description}</span><b aria-hidden="true">↗</b></Link></li>)}</ul></nav>;
 }
 
+function ProfileLinks({content}:{content:ProfileContent}){
+  const zh=content.locale==="zh";
+  const list=content.id==="about"?[
+    ["personal-tours","人物导览","Personal tours"],["cv-entry-title","简历","CV"],
+    ["resources-title","公开资料","Resources"],["about-journey","城市足迹","Journey"]
+  ]:content.id==="contact"?[
+    ["inquiry-desk","写信","Write"],["contact-cues","话题","Topics"],["contact-channel","公开账号","Profiles"]
+  ]:[];
+  return list.length?<nav className="folio-links" aria-label={zh?"快速前往":"Jump to"}>
+    {list.map(([id,cn,en])=><a key={id} href={"#"+id}>{zh?cn:en} <span aria-hidden="true">↓</span></a>)}
+  </nav>:null;
+}
+
 function About({ content }: { content: AboutContent }) {
   return <><PortraitStudio locale={content.locale} /><ProfileTrails locale={content.locale} /><ExhibitionEntry locale={content.locale}/><section className="about-identities" aria-labelledby="about-identities"><h2 id="about-identities">{content.identityHeading}</h2><ol>{content.identities.map((item) => <li key={item.mark}><span aria-hidden="true">{item.mark}</span><strong>{item.name}</strong><small>{item.role}</small></li>)}</ol></section><Background locale={content.locale} /><LearningAtlasEntry locale={content.locale} /><CourseArchive locale={content.locale}/><FieldArchiveEntry locale={content.locale}/><CvEntry locale={content.locale} /><PublicProfiles locale={content.locale} /><PublicResources locale={content.locale} /><section className="about-pillars" aria-labelledby="about-pillars"><h2 id="about-pillars">{content.pillarsHeading}</h2><div>{content.pillars.map((item, index) => <Link key={item.route} href={hrefFor(content.locale, item.route)}><small>0{index + 1}</small><strong>{item.label}</strong><span>{item.description}</span></Link>)}</div></section><section className="about-method" aria-labelledby="about-method"><h2 id="about-method">{content.methodHeading}</h2><ol>{content.methods.map((item) => <li key={item.name}><h3>{item.name}</h3><p>{item.body}</p></li>)}</ol></section><section className="about-journey" aria-labelledby="about-journey"><div><p className="eyebrow">{content.journeyOverline}</p><h2 id="about-journey">{content.journeyHeading}</h2><p>{content.journeyBody}</p></div><ol>{content.journey.map((place) => <li key={place}>{place}</li>)}</ol></section></>;
 }
@@ -36,6 +49,6 @@ function Contact({ content }: { content: ContactContent }) {
 }
 
 export function ProfilePage({ content }: { content: ProfileContent }) {
-  return <article className={`profile profile--${content.id}`} lang={content.locale === "zh" ? "zh-CN" : "en"} data-profile-variant={content.variant}>{content.id === "about" ? <ProfileMotion /> : null}<header className="profile-hero" data-motion-scene="hero"><div><p className="eyebrow">{content.overline}</p><h1>{content.title}</h1></div><div><p className="profile-thesis">{content.thesis}</p><p>{content.introduction}</p></div><span aria-hidden="true">{content.heroMark}</span></header>{content.id === "about" ? <About content={content} /> : content.id === "now" ? <Now content={content} /> : <Contact content={content} />}<Related content={content} /></article>;
+  return <article className={`profile profile--${content.id}`} lang={content.locale === "zh" ? "zh-CN" : "en"} data-profile-variant={content.variant}>{content.id === "about" ? <ProfileMotion /> : null}<header className="profile-hero" data-motion-scene="hero"><div><p className="eyebrow">{content.overline}</p><h1>{content.title}</h1></div><div><p className="profile-thesis">{content.thesis}</p><p>{content.introduction}</p></div><span aria-hidden="true">{content.heroMark}</span></header><ProfileLinks content={content}/>{content.id === "about" ? <About content={content} /> : content.id === "now" ? <Now content={content} /> : <Contact content={content} />}<Related content={content} /></article>;
 }
 
