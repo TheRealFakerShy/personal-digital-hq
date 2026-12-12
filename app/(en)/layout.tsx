@@ -58,6 +58,7 @@ import "@/styles/site-finish.css";
 import "@/styles/editorial-cover.css";
 import "@/styles/editorial-measures.css";
 import "@/styles/edition.css";
+import "@/styles/folio.css";
 import { displayInit } from "@/lib/display-preferences";
 import { themeInit } from "@/lib/theme";
 

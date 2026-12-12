@@ -1,3 +1,4 @@
+import { NightEntry } from "@/components/night-lines/page";
 import { RecentStudios } from "@/components/recent-studios";
 import { WeaveEntry } from "@/components/network-weave/weave-page";
 import { ShiftGridEntry } from "@/components/shift-grid/shift-grid-page";
@@ -25,7 +26,8 @@ export function ExplorePage({ locale }: { locale: Locale }) {
   return <>
     <ExploreMasthead locale={locale} />
     <ContentDirectory locale={locale} />
-    <RecentStudios locale={locale} />
+    <NightEntry locale={locale} />
+      <RecentStudios locale={locale} />
     <WeaveEntry locale={locale} />
     <ShiftGridEntry locale={locale} />
     <LastSignalFeature locale={locale} />

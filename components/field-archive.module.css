@@ -108,3 +108,20 @@
   .hero figure { padding: .45rem; }
   .filters { padding: .75rem; }
 }
+
+.lab[data-compact=true] .records {gap:0 1.45rem}
+.lab[data-compact=true] .records .record {
+  display:grid;align-items:center;align-content:start;grid-template-columns:minmax(0,1fr) auto;
+  gap:.4rem .6rem;padding:1rem .2rem;border:0;border-bottom:1px solid var(--archive-line)
+}
+.lab[data-compact=true] .records .record>:is(h4,p,.tags,details[open]) {grid-column:1/-1;margin:0}
+.lab[data-compact=true] .records .record h4 {font-size:1.08rem}
+.lab[data-compact=true] .records .record>p:not(.context) {font-size:.94rem;line-height:1.55}
+.lab[data-compact=true] .records .record details {padding:0;border:0}
+.lab[data-compact=true] .records .record summary {padding:.55rem 0}
+.lab[data-compact=true] .records .record>.actions {grid-column:2;justify-content:end}
+.lab[data-compact=true] .records .tags {gap:.23rem}
+.lab[data-compact=true] .records .tags button {border-radius:1rem;min-height:1.9rem;font-size:.8rem}
+.lab[data-compact=true] .records .record[data-kind="note"] h4:before {content:"";display:inline-block;border-radius:50%;background:#b17d53;width:.5rem;height:.5rem;margin-right:.5rem}
+@media(min-width:76rem){.lab[data-compact=true] .records{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:25rem){.lab[data-compact=true] .records .record>.actions{max-width:9rem}}

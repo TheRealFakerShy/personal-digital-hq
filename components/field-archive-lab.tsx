@@ -54,6 +54,7 @@ export function FieldArchiveLab({ locale, records, comparisons }: {
   const { ids: savedIds } = useReadingList();
   const search = useSyncExternalStore(subscribe, getSearch, getServerSearch);
   const view = useMemo(() => readArchiveView(search, records), [search, records]);
+  const [compact,setCompact] = useState(true);
   const [savedOnly, setSavedOnly] = useState(false);
   const [message, setMessage] = useState("");
   const [link, setLink] = useState("");
@@ -101,7 +102,7 @@ export function FieldArchiveLab({ locale, records, comparisons }: {
     }
   }
 
-  return <div className={s.lab} data-testid="field-archive">
+  return <div className={s.lab} data-compact={compact} data-testid="field-archive">
     <fieldset className={s.filters} disabled={!ready}>
       <legend>{zh ? "查找档案" : "Find a record"}</legend>
       <label className={s.field}>{zh ? "关键词" : "Search records"}
@@ -127,6 +128,7 @@ export function FieldArchiveLab({ locale, records, comparisons }: {
       </label>
     </fieldset>
     <div className={s.actions}>
+      <button type="button" aria-pressed={compact} disabled={!ready} onClick={()=>setCompact(!compact)}>{zh?"紧凑目录":"Compact index"}</button>
       <strong data-testid="archive-count" aria-live="polite">
         {zh ? `${visible.length} 项档案` : `${visible.length} ${visible.length === 1 ? "record" : "records"}`}
       </strong>

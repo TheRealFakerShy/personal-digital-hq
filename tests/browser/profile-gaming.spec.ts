@@ -14,7 +14,7 @@ test('LinkedIn and GitHub are discoverable from both languages of Home, About an
 
 test('Gaming navigation and probability experiment update from actual keyboard input', async ({ page }) => {
   await page.goto('/gaming');
-  await page.locator('.pillar-thread__link').click();
+  await page.locator('.pillar-thread__link[href="/gaming/windows-and-chance"]').click();
   await expect(page).toHaveURL(/\/gaming\/windows-and-chance$/);
   await expect(page.locator('.language-link')).toHaveAttribute('href','/zh/gaming/windows-and-chance');
   await expect(page.locator('.probability-results output').first()).toHaveText('73.8%');
