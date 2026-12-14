@@ -7,7 +7,7 @@ export function PillarReadingIndex({topic,locale}:{topic:PillarTopic;locale:Loca
  useEffect(()=>{
   const shell=root.current,header=document.querySelector<HTMLElement>(".site-header");if(!shell)return;
   const sections=pillarChapters(topic,locale),targets=sections.map(s=>document.getElementById(s.id));let frame=0;
-  function measure(){frame=0;const offset=(header?.getBoundingClientRect().bottom??0)+20;setActive(activeChapterIndex(targets.map(t=>t?.getBoundingClientRect().top??Infinity),offset));}
+  function measure(){frame=0;const offset=(header?.getBoundingClientRect().bottom??0)+20;setActive(activeChapterIndex(targets.map(t=>t?.getClientRects().length?t.getBoundingClientRect().top:Infinity),offset));}
   const schedule=()=>{if(!frame)frame=requestAnimationFrame(measure);},observer=new ResizeObserver(schedule);
   const article=shell.closest("article");if(article)observer.observe(article);if(header)observer.observe(header);
   window.addEventListener("scroll",schedule,{passive:true});window.addEventListener("resize",schedule);window.addEventListener("hashchange",schedule);schedule();

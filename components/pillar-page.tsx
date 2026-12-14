@@ -1,3 +1,5 @@
+import { SectionFilter } from "@/components/section-filter";
+import Image from "next/image";
 import { NightEntry } from "@/components/night-lines/page";
 import { FinishEntry } from "@/components/finish-camera/finish-page";
 import { CellEntry } from "@/components/cell-studio/cell-page";
@@ -81,7 +83,10 @@ export function PillarPage({ content }: { content: PillarContent }) {
   return <article className={`pillar pillar--${content.variant}`} lang={locale === "zh" ? "zh-CN" : "en"} data-pillar-variant={content.variant}>
     <header className="pillar-hero" data-motion-scene="hero">
       <div className="pillar-hero__copy"><p className="eyebrow">{content.overline}</p><h1>{content.title}</h1><p className="pillar-thesis">{content.thesis}</p></div>
-      <div className="pillar-cover-art"><CoverArtwork story={story} eager /></div>
+      <div className="pillar-cover-art">{content.id==="work"?<Link className="cover-photo reel-cover" data-artwork="reel" href={(zh?"/zh":"")+"/work/reel"}>
+        <Image src="/images/reel/0.webp" alt="" width={1200} height={673} unoptimized loading="eager" fetchPriority="high"/>
+        <span>{zh?"一步之差 · 互动作品集":"One Move · Playable portfolio"} ↗</span>
+      </Link>:<CoverArtwork story={story} eager />}</div>
       <div className="pillar-introduction">{content.introduction.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
       <nav className="pillar-cover-links" aria-label={zh ? "频道精选" : "Featured in this chapter"}>
         {story.links.map((path, index) => <Link key={path} href={(zh ? "/zh" : "") + path} data-surface-motion="true">
@@ -89,7 +94,9 @@ export function PillarPage({ content }: { content: PillarContent }) {
         </Link>)}
       </nav>
     </header>
+    <SectionFilter topic={content.id} locale={locale}/>
     <PillarReadingIndex topic={content.id} locale={locale}/>
+    <template data-slice={content.id==="life"?"2":content.id==="formula-1"?"1":content.id==="gaming"?"3":"2"}/>
     {content.id === "formula-1" ? <><FinishEntry locale={locale}/><FilmEntry locale={locale} /><ShiftGridEntry locale={locale} puzzle="pit" /></> : null}
     <div className="edition-bridges">
     <ResilienceChapterLink locale={locale} topic={content.id}/>
@@ -97,7 +104,7 @@ export function PillarPage({ content }: { content: PillarContent }) {
     </div>
     {content.id === "gaming" ? <><ShiftGridEntry locale={locale} /><GearLabEntry locale={locale}/></> : null}
     {content.id === "life" ? <><NightEntry locale={locale} />
-      <FrameStudioFeature locale={locale} /><LifeJournal locale={locale} /><TimeBridgeInvitation locale={locale}/><EditionAtelierEntry locale={locale}/><div className="edition-panes edition-audio"><SoundRoomEntry locale={locale}/><PulseLoomEntry locale={locale}/><LightStudioEntry locale={locale}/><MixRoomEntry locale={locale}/><OrbitStudioEntry locale={locale}/></div></> : <><section className="pillar-lenses" data-motion-scene="section" aria-labelledby={`${content.id}-lenses`}>
+      <FrameStudioFeature locale={locale} /><template data-slice="1"/><LifeJournal locale={locale} /><template data-slice="2"/><TimeBridgeInvitation locale={locale}/><template data-slice="3"/><EditionAtelierEntry locale={locale}/><div className="edition-panes edition-audio"><SoundRoomEntry locale={locale}/><PulseLoomEntry locale={locale}/><LightStudioEntry locale={locale}/><MixRoomEntry locale={locale}/><OrbitStudioEntry locale={locale}/></div></> : <><template data-slice="1"/><section className="pillar-lenses" data-motion-scene="section" aria-labelledby={`${content.id}-lenses`}>
       <div className="pillar-section-heading"><p className="eyebrow">{content.ui.lensesOverline}</p><h2 id={`${content.id}-lenses`}>{content.lensesHeading}</h2></div>
       <ol>{content.lenses.map((lens, index) => <li key={lens.title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{lens.title}</h3><p>{lens.body}</p></li>)}</ol>
     </section>
@@ -105,8 +112,8 @@ export function PillarPage({ content }: { content: PillarContent }) {
       <p className="eyebrow">{content.thread.marker}</p><div><h2 id={`${content.id}-thread`}>{content.thread.title}</h2><p>{content.thread.body}</p>{content.thread.href && content.thread.cta ? <Link className="pillar-thread__link" href={content.thread.href}>{content.thread.cta}<span aria-hidden="true">↗</span></Link> : null}</div><aside aria-label={content.ui.evidenceNote}>{content.thread.note}</aside>
     </section>
     </>}
-    {content.id === "work" ? <><WeaveEntry locale={locale} /><WorkDecisionCasesEntry locale={locale}/><div className="edition-panes"><OcbcEntry locale={locale}/><UpCloseEntry locale={locale}/></div><DecisionTheatreEntry locale={locale}/><ChapterEntry locale={locale} section="work"/><CaseConnections locale={locale}/><ExhibitionEntry locale={locale}/><CaseComparison locale={locale}/><div className="edition-panes"><RequirementsCaseEntry locale={locale} /><SustainableEducationEntry locale={locale} /></div><MicrogridEntry locale={locale} /><div className="edition-panes"><UrbanSystemsEntry locale={locale}/><BrandPlayEntry locale={locale}/></div><div className="edition-panes"><OfferEntry locale={locale}/><ServicePlanningEntry locale={locale}/></div><ProjectLoomEntry locale={locale}/><QueueStudioEntry locale={locale}/><BayesLensEntry locale={locale}/><ProjectFieldbook locale={locale} /><WorkflowNotebook locale={locale} /><DecisionNotebook locale={locale} /><LearningNetwork locale={locale} /></> : content.id === "formula-1" ? <><div className="edition-panes edition-racing"><ApexCircuitEntry locale={locale}/><CircuitWorkshopEntry locale={locale}/><RaceVaultEntry locale={locale}/><SeasonRunInEntry locale={locale}/><StintStudioEntry locale={locale}/><RaceWeekendEntry locale={locale}/><QualifyingEntry locale={locale}/><PitWallEntry locale={locale}/></div><RaceWeekend locale={locale} /><RaceDataStudio locale={locale} /><StartInvitation locale={locale} context="race"/><BrandPlayEntry locale={locale}/></> : content.id === "gaming" ? <><RaidJournal locale={locale} /><GameCabinet locale={locale} /><div className="edition-panes"><GravitySlingEntry locale={locale}/><ClockworkTrailsEntry locale={locale}/></div><ArtInvitation locale={locale} /><EditionAtelierEntry locale={locale}/><FishingWindowDesk locale={locale} /></> : null}
-    {content.id==="life"||content.id==="gaming"?<section className="edition-studios" aria-labelledby="edition-studios-title">
+    {content.id === "work" ? <><template data-slice="2"/><WeaveEntry locale={locale} /><template data-slice="1"/><WorkDecisionCasesEntry locale={locale}/><div className="edition-panes"><OcbcEntry locale={locale}/><UpCloseEntry locale={locale}/></div><DecisionTheatreEntry locale={locale}/><ChapterEntry locale={locale} section="work"/><CaseConnections locale={locale}/><ExhibitionEntry locale={locale}/><CaseComparison locale={locale}/><div className="edition-panes"><RequirementsCaseEntry locale={locale} /><SustainableEducationEntry locale={locale} /></div><template data-slice="2"/><MicrogridEntry locale={locale} /><template data-slice="1"/><div className="edition-panes"><UrbanSystemsEntry locale={locale}/><BrandPlayEntry locale={locale}/></div><div className="edition-panes"><OfferEntry locale={locale}/><ServicePlanningEntry locale={locale}/></div><template data-slice="2"/><ProjectLoomEntry locale={locale}/><QueueStudioEntry locale={locale}/><BayesLensEntry locale={locale}/><template data-slice="3"/><ProjectFieldbook locale={locale} /><WorkflowNotebook locale={locale} /><DecisionNotebook locale={locale} /><LearningNetwork locale={locale} /></> : content.id === "formula-1" ? <><template data-slice="2"/><div className="edition-panes edition-racing"><ApexCircuitEntry locale={locale}/><CircuitWorkshopEntry locale={locale}/><RaceVaultEntry locale={locale}/><SeasonRunInEntry locale={locale}/><StintStudioEntry locale={locale}/><RaceWeekendEntry locale={locale}/><QualifyingEntry locale={locale}/><PitWallEntry locale={locale}/></div><template data-slice="3"/><RaceWeekend locale={locale} /><RaceDataStudio locale={locale} /><StartInvitation locale={locale} context="race"/><BrandPlayEntry locale={locale}/></> : content.id === "gaming" ? <><RaidJournal locale={locale} /><template data-slice="2"/><GameCabinet locale={locale} /><template data-slice="3"/><div className="edition-panes"><GravitySlingEntry locale={locale}/><ClockworkTrailsEntry locale={locale}/></div><ArtInvitation locale={locale} /><EditionAtelierEntry locale={locale}/><template data-slice="1"/><FishingWindowDesk locale={locale} /></> : null}
+    <template data-slice="3"/>{content.id==="life"||content.id==="gaming"?<section className="edition-studios" aria-labelledby="edition-studios-title">
       <header><p className="eyebrow">{zh?"实验与创作":"PLAY & MAKE"}</p>
         <h2 id="edition-studios-title">{zh?"十间工作室":"Ten studios"}</h2></header>
       <div><CellEntry locale={locale}/>
@@ -120,8 +127,9 @@ export function PillarPage({ content }: { content: PillarContent }) {
         <EchoEntry locale={locale}/>
         <GardenEntry locale={locale}/></div>
     </section>:null}
+    <template data-slice={content.id==="gaming"||content.id==="life"?"3":"2"}/>
     <FlowRelayEntry locale={locale} topic={content.id}/>
-    <ReadingCompanion topic={content.id} locale={locale}/><MediaShelf topic={content.id} locale={locale}/>
+    <template data-slice="4"/><ReadingCompanion topic={content.id} locale={locale}/><MediaShelf topic={content.id} locale={locale}/>
     <nav data-motion-scene="context" className="pillar-related" aria-labelledby={`${content.id}-related`}>
       <p className="eyebrow">{content.ui.relatedOverline}</p><h2 id={`${content.id}-related`}>{content.relatedHeading}</h2>
       <ul>{content.related.map((item) => <li key={item.route}><Link href={hrefFor(locale, item.route)}><span>{navigation[locale][item.route]}</span><small>{item.description}</small><b aria-hidden="true">↗</b></Link></li>)}</ul>

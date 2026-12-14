@@ -1,3 +1,5 @@
+import { SectionFilter } from "@/components/section-filter";
+import { ReelEntry } from "@/components/reel/page";
 import { NightEntry } from "@/components/night-lines/page";
 import { RecentStudios } from "@/components/recent-studios";
 import { WeaveEntry } from "@/components/network-weave/weave-page";
@@ -25,15 +27,17 @@ import type { Locale } from "@/lib/site";
 export function ExplorePage({ locale }: { locale: Locale }) {
   return <>
     <ExploreMasthead locale={locale} />
-    <ContentDirectory locale={locale} />
+    <SectionFilter locale={locale} topic="explore"/>
+    <template data-slice="1"/><ContentDirectory locale={locale} />
+    <template data-slice="2"/><ReelEntry locale={locale}/>
     <NightEntry locale={locale} />
       <RecentStudios locale={locale} />
     <WeaveEntry locale={locale} />
     <ShiftGridEntry locale={locale} />
     <LastSignalFeature locale={locale} />
     <FlowRelayEntry locale={locale} />
-    <ArticleAtlas locale={locale} />
-    <ExplorationStudio locale={locale}>{{
+    <template data-slice="3"/><ArticleAtlas locale={locale} />
+    <template data-slice="4"/><ExplorationStudio locale={locale}>{{
       "time-route": <TimeRoute locale={locale} />,
       "decision-replay": <DecisionReplay locale={locale} />,
       "threshold-map": <ThresholdMap locale={locale} />,

@@ -90,8 +90,8 @@ body .site-footer.editorial-footer{padding-block:1.6rem;row-gap:1rem}
 @media print{body .visitor-observatory,.folio-links{display:none}}
 
 /* Give controls the full width when a reading marker shares the page. */
-main:has(#night-window) .reading-position{position:relative;inset:auto;width:fit-content;margin:1.5rem var(--gutter) 1.5rem auto}
-main:has(#night-window) .reading-position .position-panel{max-width:calc(100vw - 2 * var(--gutter))}
+main:has(#night-window,[data-reel]) .reading-position{position:relative;inset:auto;width:fit-content;margin:1.5rem var(--gutter) 1.5rem auto}
+main:has(#night-window,[data-reel]) .reading-position .position-panel{max-width:calc(100vw - 2 * var(--gutter))}
 .profile--contact .folio-links a:last-child:nth-child(odd){grid-column:auto}
 @media(max-width:44rem){
   .profile--contact .folio-links a:last-child:nth-child(odd){grid-column:1/-1}
