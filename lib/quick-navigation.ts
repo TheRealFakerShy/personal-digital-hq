@@ -1,3 +1,4 @@
+import { reelPath, reelDescription, reelTitle } from "@/lib/reel";
 import { nightPath, nightDescription, nightTitle } from "@/lib/night-lines";
 import { finishDescription, finishPath, finishTitle } from "@/lib/finish-camera";
 import { cellDescription, cellPath, cellTitle } from "@/lib/cell-studio";
@@ -26,6 +27,7 @@ export function navigationEntries(locale: Locale): NavigationEntry[] {
   const entries: NavigationEntry[] = [
     {id:"reading-pairs",href:prefix+"/life#reading-pairs",title:zh?"对读桌":"Reading desk",detail:zh?"选两篇随笔，逐段对读并分享摘录":"Compare and share two passages from the journal",category:zh?"生活与随笔":"Life & Notes",keywords:"reading desk pair compare excerpts 摘录 双语 对读 随笔",featured:false},
     {id:"finish-camera",href:prefix+finishPath,title:finishTitle[locale],detail:finishDescription[locale],category:zh?"赛车计时":"Race timing",keywords:"finish photo racing timing milliseconds replay 冲线 终点 计时 采样 赛车 回放 毫秒",featured:true},
+    {id:"reel",href:prefix+reelPath,title:reelTitle[locale],detail:reelDescription[locale],category:zh?"互动作品集":"Playable portfolio",keywords:"film portfolio compare queue pit train 选集 对照 咖啡 进站 换乘 作品集",featured:true},
     {id:"night-lines",href:prefix+nightPath,title:nightTitle[locale],detail:nightDescription[locale],category:zh?"城市声景":"Soundscapes",keywords:"train Beijing Singapore Bloomington Ithaca postcard city score WAV 北京 新加坡 伊萨卡 布卢明顿 明信片 火车 配乐",featured:true},
     {id:"cell-studio",href:prefix+cellPath,title:cellTitle[locale],detail:cellDescription[locale],category:zh?"几何镶嵌":"Geometric mosaics",keywords:"cell Voronoi power diagram centroid STL 分区 画室 质心 镶嵌 种子 切片",featured:true},
     {id:"route-weaver",href:prefix+routePath,title:routeTitle[locale],detail:routeDescription[locale],category:zh?"巡回路线":"Tour optimisation",keywords:"tour TSP 2-opt exact route 巡回 工坊 换边 最短 站点",featured:true},

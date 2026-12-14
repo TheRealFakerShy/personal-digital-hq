@@ -38,6 +38,7 @@ export function PageMap({locale}:{locale:Locale}) {
     const dialog=modal.current;
     if(!dialog || dialog.open || document.querySelector("dialog[open]"))return;
     document.querySelectorAll<HTMLDetailsElement>(".site-header details[open]").forEach(el=>el.open=false);
+    window.dispatchEvent(new Event("show-page-sections"));
     const items=measure(), edge=inset()+40;
     current(items.reduce((last,item)=>item.top<=edge?item.index:last,0));
     filter("");setStops(items);

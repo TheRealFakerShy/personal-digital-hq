@@ -1,3 +1,4 @@
+import { reelPath } from "@/lib/reel";
 import { nightPath } from "@/lib/night-lines";
 import { finishPath } from "@/lib/finish-camera";
 import { cellPath } from "@/lib/cell-studio";
@@ -34,5 +35,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const gardens = [gardenPath, "/zh" + gardenPath].map(path => ({ url: `${siteUrl}${path}`, changeFrequency: "monthly" as const, priority: 0.8 }));
   const echoes = [echoPath, "/zh" + echoPath].map(path => ({ url: `${siteUrl}${path}`, changeFrequency: "monthly" as const, priority: 0.8 }));
   const forms = [foundryPath, "/zh" + foundryPath].map(path => ({ url: `${siteUrl}${path}`, changeFrequency: "monthly" as const, priority: 0.8 }));
-  return [...sectionPages, ...caseStudies, ...notes, ...gardens, ...echoes, ...forms, ...[nightPath, "/zh" + nightPath, finishPath, "/zh" + finishPath, cellPath, "/zh" + cellPath, routePath, "/zh" + routePath, linkagePath, "/zh" + linkagePath, rhythmPath, "/zh" + rhythmPath, fractalPath, "/zh" + fractalPath, photonPath, "/zh" + photonPath, wavePath, "/zh" + wavePath].map(path => ({ url: `${siteUrl}${path}`, changeFrequency: "monthly" as const, priority: 0.8 }))];
+  return [...sectionPages, ...caseStudies, ...notes, ...gardens, ...echoes, ...forms, ...[reelPath, "/zh"+reelPath, nightPath, "/zh" + nightPath, finishPath, "/zh" + finishPath, cellPath, "/zh" + cellPath, routePath, "/zh" + routePath, linkagePath, "/zh" + linkagePath, rhythmPath, "/zh" + rhythmPath, fractalPath, "/zh" + fractalPath, photonPath, "/zh" + photonPath, wavePath, "/zh" + wavePath].map(path => ({ url: `${siteUrl}${path}`, changeFrequency: "monthly" as const, priority: 0.8 }))];
 }

@@ -1,0 +1,100 @@
+/* Topic switches stay outside the sections that they filter. */
+[data-reading-root] [data-omitted],.section-filter[hidden]{display:none!important}
+.section-filter{
+  display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;width:min(calc(100% - 2 * var(--gutter)),var(--editorial-wide));margin:1.1rem auto;
+  color:var(--text);padding:0;scroll-margin-top:7rem
+}
+.section-filter span{color:var(--muted);font-size:.9rem;font-weight:600;margin-right:.6rem}
+.section-filter button{
+  background:var(--surface);color:inherit;font:600 .95rem/1.35 var(--font-sans);border:1px solid var(--line);
+  border-radius:2rem;padding:.55rem 1.2rem;min-height:44px;cursor:pointer
+}
+.section-filter button:hover{border-color:currentColor}
+.section-filter button[aria-pressed=true]{background:var(--text);color:var(--canvas);border-color:transparent}
+.pillar>.section-filter,.pillar>#reel-feature{
+  width:min(calc(100% - 2 * var(--gutter)),calc(var(--editorial-wide) - 2 * var(--gutter)))
+}
+.pillar>.pillar-hero{
+  position:relative;isolation:isolate;border-bottom:none;
+  padding-block:clamp(1.8rem,3vw,3rem) clamp(1rem,2vw,1.5rem);
+  margin-block-start:1rem;gap:1.2rem clamp(1.5rem,3vw,3.5rem)
+}
+.pillar>.pillar-hero:before{
+  content:"";position:absolute;inset:0 1rem;border-radius:1.8rem;z-index:-1;pointer-events:none;
+  background:linear-gradient(120deg,color-mix(in srgb,var(--accent,var(--text)) 9%,var(--canvas)),var(--surface) 72%);
+  border:1px solid var(--line)
+}
+.pillar .pillar-hero .pillar-introduction p{line-height:1.68;max-width:52ch}
+.pillar .pillar-hero .pillar-cover-art{border-radius:1.3rem;min-height:clamp(15rem,23vw,22rem)}
+.pillar .pillar-cover-links a{min-height:3.3rem;border-radius:.85rem}
+.pillar .pillar-cover-art .reel-cover{position:absolute;inset:0;color:white;isolation:isolate;background:#11162c;display:grid;align-items:end}
+.reel-cover img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:-1}
+.reel-cover span{padding:3rem 1.25rem 1.15rem;font-weight:650;background:linear-gradient(transparent,#10162b 93%);letter-spacing:.025em}
+.reel-cover:focus-visible{outline-offset:-4px}
+.pillar .pillar-chapter-index{margin-block:.75rem}
+@media(min-width:64rem){
+  .pillar .pillar-hero .pillar-hero__copy{align-self:center}
+  .pillar .pillar-hero .pillar-introduction{align-self:start}
+  .pillar .pillar-hero .pillar-thesis{font-size:clamp(1.2rem,1.65vw,1.65rem)}
+  .pillar .pillar-hero h1{font-size:clamp(3.2rem,5.2vw,5.5rem)}
+}
+@media(max-width:52rem){
+  .pillar>.pillar-hero:before{inset:0 .4rem;border-radius:1rem}
+  .pillar .pillar-hero .pillar-cover-art{min-height:clamp(10rem,47vw,22rem)}
+  .pillar>.pillar-hero{gap:.9rem;padding-block:1.3rem 1rem}
+  .section-filter{gap:.4rem}
+  .section-filter button{padding:.52rem .84rem;font-size:.9rem}
+  .section-filter span{width:100%;margin:0 0 .2rem}
+  .pillar .pillar-cover-links a{padding:.5rem .6rem;min-height:44px}
+  .pillar .pillar-introduction p:last-child{margin-bottom:0}
+}
+@media(prefers-reduced-motion:no-preference){
+  .reel-cover img{transition:transform .55s ease}
+  .reel-cover:hover img{transform:scale(1.04)}
+}
+
+/* Give secondary articles a common measure and keep whole lines on small screens. */
+.pillar :is(.cabinet-game,.media-resource-grid>article,.fieldbook-card),.article-atlas .field-reading-trails article{
+  border-radius:1rem;border-color:var(--line);overflow-wrap:anywhere
+}
+.pillar .cabinet-emblem{padding-bottom:.8rem;margin-bottom:1rem}
+.pillar .cabinet-emblem svg{max-width:9rem}
+.pillar .cabinet-record{margin:1rem 0;border-radius:.25rem .8rem .8rem .25rem}
+.pillar .cabinet-record dl{gap:1rem 1.5rem}
+.pillar .media-resource-number{font-size:1.5rem;margin-bottom:.6rem}
+.pillar .media-resource-grid h3,.pillar .fieldbook-card h3,.article-atlas .field-reading-trails h3{
+  line-height:1.32;margin:.5rem 0 .7rem;text-wrap:balance
+}
+.pillar .fieldbook-card summary>p,.pillar .media-resource-grid p,.article-atlas .field-reading-trails article>p,.pillar .cabinet-game>p:not(.eyebrow){
+  font-size:1rem;line-height:1.68
+}
+.article-atlas .field-reading-trails li{padding:.6rem 0}
+.article-atlas .field-reading-trails li a{line-height:1.55;gap:.25rem}
+.article-atlas .field-reading-trails ol{margin:.5rem 0 1.2rem}
+.pillar .media-resource-grid .media-question{padding:.35rem 0 .35rem .8rem;margin:.65rem 0}
+.pillar .media-resource-actions{gap:.55rem;padding-top:.5rem}
+.pillar .media-resource-grid .media-source{font-size:.94rem;margin-top:.7rem}
+@media(min-width:75rem){
+  .pillar .fieldbook-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pillar .fieldbook-card:has(details[open]),.pillar details.fieldbook-card[open]{grid-column:1/-1}
+  .pillar .fieldbook-card summary{padding:1.4rem}
+  .pillar .fieldbook-card h3{font-size:1.4rem}
+}
+@media(max-width:40rem){
+  .pillar .fieldbook-card summary,.pillar .cabinet-game,.pillar .media-resource-grid>article{padding:1rem}
+  .pillar .fieldbook-open{padding-top:.5rem}
+  .pillar .fieldbook-filters{margin:1rem 0 .65rem;gap:.4rem}
+  .pillar .cabinet-record{padding:1rem}
+  .pillar .cabinet-record :is(dd,strong){font-size:1.35rem}
+  .pillar .cabinet-emblem svg{max-width:6rem}
+  .pillar .cabinet-game h3{font-size:1.85rem;margin:.4rem 0 .6rem}
+  .pillar .media-resource-grid h3,.pillar .fieldbook-card h3{font-size:1.3rem}
+  .article-atlas .field-reading-trails{padding:.9rem}
+  .article-atlas .field-reading-trails>div{margin-top:1rem;gap:.85rem}
+  .article-atlas .field-reading-trails article{padding:1rem}
+  .article-atlas .field-reading-trails h3{font-size:1.26rem}
+  .article-atlas .field-reading-trails ol{padding-left:1.15rem}
+}
+@media print{.section-filter{display:none}}
+
+html[data-motion-choice="reduced"] .reel-cover img{transition:none}

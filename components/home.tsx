@@ -1,3 +1,5 @@
+import { SectionFilter } from "@/components/section-filter";
+import { ReelEntry } from "@/components/reel/page";
 import { NightEntry } from "@/components/night-lines/page";
 import { RecentStudios } from "@/components/recent-studios";
 import { WeaveEntry } from "@/components/network-weave/weave-page";
@@ -37,38 +39,40 @@ export function Home({ locale }: { locale: Locale }) {
       <Hero content={content.hero} locale={locale} />
       <nav className="edition-jumps" aria-label={locale==="zh"?"首页速览":"Home highlights"}>
         {[
-          ["#night-lines-feature","New releases","最近新增"],
+          ["#reel-feature","New releases","最近新增"],
           ["#signals","Four interests","四种热爱"],
           [(locale==="zh"?"/zh":"")+"/life#reading-pairs","Reading desk","对读桌"],
           ["#journey-title","Journey","求学足迹"],
         ].map(([href,en,zh],i)=><a key={href} href={href}><span>0{i+1}</span>{locale==="zh"?zh:en}<b aria-hidden="true">{i===2?"↗":"↓"}</b></a>)}
       </nav>
+      <SectionFilter locale={locale} topic="home"/>
+      <template data-slice="1"/><ReelEntry locale={locale}/>
       <NightEntry locale={locale} />
       <RecentStudios locale={locale} />
-      <div className="edition-panes">
+      <template data-slice="2"/><div className="edition-panes">
       <WeaveEntry locale={locale} />
       <ShiftGridEntry locale={locale} />
       <FrameStudioFeature locale={locale} />
       <LastSignalFeature locale={locale} />
       </div>
       <ExperimentFeature locale={locale} />
-      <HomeThesis thesis={content.thesis} />
-      <DistrictFeature locale={locale} />
+      <template data-slice="3"/><HomeThesis thesis={content.thesis} />
+      <template data-slice="2"/><DistrictFeature locale={locale} />
       <StudioShelf locale={locale} />
       <ResilienceFeature locale={locale} />
       <FlowRelayEntry locale={locale} />
       <div className="tour-invitation"><p>{locale === "zh" ? "六个情境，三个优先级，哪一个选择能赢？" : "Which of four options wins when you set the priorities?"}</p><Link href={(locale === "zh" ? "/zh" : "") + windTunnelPath}>{windTunnelTitle[locale]}</Link></div>
-      <SignalStoryEngine content={content.signalEngine} locale={locale} />
+      <template data-slice="3"/><SignalStoryEngine content={content.signalEngine} locale={locale} />
       <CinematicChapters locale={locale}/>
       <SelectedThreads content={content.selectedThreads} locale={locale} />
       <CourseArchive locale={locale}/>
       <DecisionTheatreEntry locale={locale}/>
       <PortraitInvitation locale={locale} />
       <div className="tour-invitation"><p>{locale === "zh" ? "想从你的兴趣出发？" : "Prefer a route shaped around your interests?"}</p><Link href={`${locale === "zh" ? "/zh" : ""}/about#personal-tours`}>{locale === "zh" ? "选择一条人物导览" : "Choose a personal tour"} ↗</Link></div>
-      <SignalDispatch locale={locale} />
+      <template data-slice="4"/><SignalDispatch locale={locale} />
       <FieldNotes content={content.fieldNotes} locale={locale} />
       <NowSnapshot content={content.now} />
-      <JourneyTimeline content={content.journey} />
+      <template data-slice="3"/><JourneyTimeline content={content.journey} />
       <ContactClosing content={content.contact} locale={locale} />
     </div>
   );
