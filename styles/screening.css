@@ -98,3 +98,84 @@
 @media print{.section-filter{display:none}}
 
 html[data-motion-choice="reduced"] .reel-cover img{transition:none}
+
+/* Chapter menus share the same search field and a compact editorial index. */
+.site-header .mega-panel{
+  --panel-pad:clamp(.8rem,1.7vw,1.6rem);
+  padding:0 var(--panel-pad) var(--panel-pad);
+  border-radius:0 0 1.2rem 1.2rem;
+  scroll-padding-top:5.1rem
+}
+.mega-panel .mega-edition{
+  position:sticky;top:0;z-index:2;background:var(--canvas);gap:.8rem;padding:.76rem 0
+}
+.mega-edition input{
+  min-width:0;max-width:30rem;flex:1;margin-inline-start:auto;min-height:44px;
+  border-radius:.8rem;border:1px solid var(--line-strong);font:inherit;font-size:1rem;
+  padding:.55rem .85rem;background:var(--surface);color:var(--text)
+}
+.mega-edition input::placeholder{color:var(--muted);opacity:1}
+.mega-panel .mega-edition button{border-radius:.75rem;white-space:nowrap}
+.mega-panel .mega-body{padding-block:1.35rem;gap:clamp(1rem,1.9vw,2rem);align-items:start}
+.mega-panel .mega-groups{gap:1.05rem 1.6rem;align-items:start}
+.mega-panel .mega-group-title{margin-bottom:.35rem;font-size:.88rem;color:var(--mega-accent)}
+.site-header .mega-groups a{padding:.54rem 0}
+.mega-panel .mega-groups strong{font-size:1rem;line-height:1.4}
+.mega-panel .mega-groups small{line-height:1.45;margin-top:.25rem;font-size:.93rem}
+.mega-body[data-filtered=true] .mega-intro,.mega-body[data-filtered=true] .mega-feature{display:none}
+.mega-body[data-filtered=true] .mega-groups{grid-column:1/-1}
+.mega-panel .mega-feature-art{border-radius:1rem}
+.mega-panel .mega-feature img{object-position:center}
+@media(min-width:70rem){
+  .mega-panel .mega-body{grid-template-columns:minmax(0,.88fr) minmax(0,2.2fr) minmax(0,.92fr)}
+  .mega-panel .mega-intro,.mega-panel .mega-feature{position:sticky;top:5.5rem}
+  .mega-panel .mega-intro .mega-title{font-size:clamp(1.4rem,2vw,2rem)}
+  .mega-body[data-filtered=true] .mega-groups{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:48rem){
+  .mega-panel .mega-edition:has(input)>span{display:none}
+  .mega-panel .mega-edition{gap:.44rem}
+  .mega-panel .mega-edition button{padding:.4rem .6rem;gap:.25rem}
+  .mega-edition input{max-width:none}
+  .mega-panel .mega-body{padding-block:1rem}
+  .mega-panel .mega-intro .mega-title{font-size:1.42rem;margin-block:.45rem}
+  .mega-panel .mega-intro>p:not(.eyebrow,.mega-title){font-size:1rem;line-height:1.55}
+  .mega-panel .mega-group-title{margin-bottom:.18rem}
+}
+@media(max-height:38rem){
+  .site-header .mega-panel{max-height:max(9rem,calc(100dvh - 9.7rem))}
+  .mega-panel .mega-intro,.mega-panel .mega-feature{position:static}
+}
+main:has([data-tide]) .reading-position{position:relative;inset:auto;width:fit-content;margin:1.5rem var(--gutter) 1.5rem auto}
+main:has([data-tide]) .reading-position .position-panel{max-width:calc(100vw - 2 * var(--gutter))}
+@media(min-width:65rem){
+  .pillar>#tide-feature{width:min(calc(100% - 2 * var(--gutter)),calc(var(--editorial-wide) - 2 * var(--gutter)))}
+}
+
+@media(min-width:52rem){
+  .mega-panel:is([data-section=gaming],[data-section=life]) .mega-groups{
+    display:block;column-count:2;column-gap:1.35rem
+  }
+  .mega-panel .mega-groups section{break-inside:avoid;margin-bottom:1rem}
+  .mega-panel .mega-body[data-filtered=true] .mega-groups{display:block;column-count:2}
+}
+[data-reading-root] [data-edition=releases]>header{
+  width:100%;max-width:none;align-items:center
+}
+[data-reading-root] [data-edition=releases]>header h2{
+  max-width:none;font-size:clamp(1.8rem,3vw,2.7rem);line-height:1.22
+}
+[data-reading-root] [data-edition=releases]>header>p:last-child{max-width:49ch}
+@media(max-width:44rem){
+  [data-reading-root] [data-edition=releases]>header{margin-bottom:1rem}
+  .site-header:lang(en) .mega-navigation>ul{
+    display:flex;justify-content:space-between;gap:.15rem;flex-wrap:wrap
+  }
+  .site-header:lang(en) .mega-navigation>ul>li{flex:0 1 auto}
+  .site-header:lang(en) .mega-navigation :is(.mega-disclosure>summary,ul>li>a){
+    padding-inline:.11rem;gap:.17rem;font-size:clamp(.8rem,3.24vw,.94rem)
+  }
+}
+@media(min-width:23.5rem) and (max-width:44rem){
+  .site-header:lang(en) .mega-navigation .mega-toggle{width:.46rem;height:.46rem}
+}

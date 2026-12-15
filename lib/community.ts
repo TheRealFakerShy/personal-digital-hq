@@ -1,3 +1,4 @@
+import { tidePath } from "@/lib/tideglass";
 import { reelPath } from "@/lib/reel";
 import { nightPath } from "@/lib/night-lines";
 import { finishPath } from "@/lib/finish-camera";
@@ -25,6 +26,7 @@ import { publishedContent } from "@/lib/published-content";
 
 export const discussionPaths = [...new Set([
   finishPath,
+  tidePath,
   reelPath,
   nightPath,
   cellPath,

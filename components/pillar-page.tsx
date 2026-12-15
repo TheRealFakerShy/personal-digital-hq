@@ -1,3 +1,4 @@
+import { TideEntry } from "@/components/tideglass/page";
 import { SectionFilter } from "@/components/section-filter";
 import Image from "next/image";
 import { NightEntry } from "@/components/night-lines/page";
@@ -102,7 +103,7 @@ export function PillarPage({ content }: { content: PillarContent }) {
     <ResilienceChapterLink locale={locale} topic={content.id}/>
     {content.id === "life" || content.id === "work" ? <DistrictEntry locale={locale} id={content.id === "life" ? "station" : "campus"}/> : null}
     </div>
-    {content.id === "gaming" ? <><ShiftGridEntry locale={locale} /><GearLabEntry locale={locale}/></> : null}
+    {content.id === "gaming" ? <><TideEntry locale={locale} solo/><ShiftGridEntry locale={locale} /><GearLabEntry locale={locale}/></> : null}
     {content.id === "life" ? <><NightEntry locale={locale} />
       <FrameStudioFeature locale={locale} /><template data-slice="1"/><LifeJournal locale={locale} /><template data-slice="2"/><TimeBridgeInvitation locale={locale}/><template data-slice="3"/><EditionAtelierEntry locale={locale}/><div className="edition-panes edition-audio"><SoundRoomEntry locale={locale}/><PulseLoomEntry locale={locale}/><LightStudioEntry locale={locale}/><MixRoomEntry locale={locale}/><OrbitStudioEntry locale={locale}/></div></> : <><template data-slice="1"/><section className="pillar-lenses" data-motion-scene="section" aria-labelledby={`${content.id}-lenses`}>
       <div className="pillar-section-heading"><p className="eyebrow">{content.ui.lensesOverline}</p><h2 id={`${content.id}-lenses`}>{content.lensesHeading}</h2></div>

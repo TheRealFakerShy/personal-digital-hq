@@ -14,7 +14,7 @@ test('@logic new chapter filters partition every scene and preserve registered r
  const note=lifeNotes.find(n=>n.motif==='market')!;expect(journalTopic(note)).toBe('learning');expect(noteNext(note)).toBe('/work/negotiation');expect(filterJournal(lifeNotes,'learning','Bugis')).toContain(note);
 });
 test('@logic navigation keeps complete bilingual groups and same-locale destinations',()=>{
- for(const id of megaIds){const panel=megaPanels[id];const [groups,links]={work:[2,15],"formula-1":[2,15],gaming:[4,15],life:[11,24]}[id];expect(panel.groups).toHaveLength(groups);expect(panel.groups.flatMap(g=>g.links)).toHaveLength(links);for(const locale of ['en','zh'] as const){expect(panel[locale].every(Boolean)).toBe(true);for(const link of [...panel.groups.flatMap(g=>g.links),panel.feature]){expect(link[locale].every(Boolean)).toBe(true);expect(megaPath(locale,link.path)).toBe((locale==='zh'?'/zh':'')+link.path);}}}
+ for(const id of megaIds){const panel=megaPanels[id];const [groups,links]={work:[2,15],"formula-1":[2,15],gaming:[4,16],life:[11,24]}[id];expect(panel.groups).toHaveLength(groups);expect(panel.groups.flatMap(g=>g.links)).toHaveLength(links);for(const locale of ['en','zh'] as const){expect(panel[locale].every(Boolean)).toBe(true);for(const link of [...panel.groups.flatMap(g=>g.links),panel.feature]){expect(link[locale].every(Boolean)).toBe(true);expect(megaPath(locale,link.path)).toBe((locale==='zh'?'/zh':'')+link.path);}}}
 });
 for(const prefix of ['', '/zh'])test(`Mega disclosures support focus, Escape, single-open behaviour and touch-sized layouts ${prefix||'en'}`,async({page})=>{
  await page.goto(prefix+'/life/singapore');const nav=page.locator('.mega-navigation');
