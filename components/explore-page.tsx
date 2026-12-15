@@ -1,6 +1,5 @@
 import { SectionFilter } from "@/components/section-filter";
-import { ReelEntry } from "@/components/reel/page";
-import { NightEntry } from "@/components/night-lines/page";
+import { TideEntry } from "@/components/tideglass/page";
 import { RecentStudios } from "@/components/recent-studios";
 import { WeaveEntry } from "@/components/network-weave/weave-page";
 import { ShiftGridEntry } from "@/components/shift-grid/shift-grid-page";
@@ -29,8 +28,7 @@ export function ExplorePage({ locale }: { locale: Locale }) {
     <ExploreMasthead locale={locale} />
     <SectionFilter locale={locale} topic="explore"/>
     <template data-slice="1"/><ContentDirectory locale={locale} />
-    <template data-slice="2"/><ReelEntry locale={locale}/>
-    <NightEntry locale={locale} />
+    <template data-slice="2"/><TideEntry locale={locale}/>
       <RecentStudios locale={locale} />
     <WeaveEntry locale={locale} />
     <ShiftGridEntry locale={locale} />

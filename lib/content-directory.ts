@@ -1,3 +1,4 @@
+import { tidePath, tideTitle, tideDescription } from "@/lib/tideglass";
 import { reelPath, reelDescription, reelTitle } from "@/lib/reel";
 import { nightPath, nightDescription, nightTitle } from "@/lib/night-lines";
 import { finishDescription, finishPath, finishTitle } from "@/lib/finish-camera";
@@ -30,6 +31,7 @@ const kind=(en:string,zh:string)=>({en,zh});
 export const directoryItems:DirectoryItem[]=[
   {id:"reading-pairs",category:"creative",href:"/life#reading-pairs",kind:kind("Paired reading","随笔对读"),en:["Reading desk","Pair two passages, compare languages and save excerpts."],zh:["对读桌","选两段随笔，中英对照，收藏或分享摘录。"],keywords:"reading compare pair excerpts 双语 对读 随笔 摘录"},
   {id:"finish-camera",category:"race",href:finishPath,kind:kind("Photo finish and timing quiz","模拟冲线与判读挑战"),en:[finishTitle.en,finishDescription.en],zh:[finishTitle.zh,finishDescription.zh],keywords:"racing finish camera replay timing sampling quiz photo 赛车 终点 判读 计时 挑战 冲线 采样 毫秒"},
+  {id:"tideglass",category:"gaming",href:tidePath,kind:kind("Fishing game","钓鱼游戏"),en:[tideTitle.en,tideDescription.en],zh:[tideTitle.zh,tideDescription.zh],keywords:"tidal hours cast fishing fish game lure coast 钓鱼 水岸 鱼类 图鉴 每日挑战"},
   {id:"reel",category:"work",href:reelPath,kind:kind("Playable portfolio","互动作品集"),en:[reelTitle.en,reelDescription.en],zh:[reelTitle.zh,reelDescription.zh],keywords:"one move film portfolio compare queue pit train 选集 对照 咖啡 进站 换乘 作品集"},
   {id:"night-lines",category:"creative",href:nightPath,kind:kind("Illustrated railway","城市声景"),en:[nightTitle.en,nightDescription.en],zh:[nightTitle.zh,nightDescription.zh],keywords:"train Beijing Singapore Bloomington Ithaca postcard music WAV 北京 布卢明顿 伊萨卡 新加坡 明信片 火车 配乐"},
   {id:"cell-studio",category:"creative",href:cellPath,kind:kind("Weighted mosaics and extruded pieces","加权镶嵌与立体切片"),en:[cellTitle.en,cellDescription.en],zh:[cellTitle.zh,cellDescription.zh],keywords:"cell studio Voronoi power diagram centroid mosaic inset STL DXF 分区 画室 种子 质心 镶嵌 加权 留缝 切片"},

@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Add [Tidal Hours / 潮汐手记](TIDAL_HOURS.md) with four illustrated shores, sixteen fish, real-time and turn play, a portable guide and an aquarium. Add bilingual chapter search and bring three releases together on Home and Explore.
+
 - [x] Add [One Move](ONE_MOVE.md), a bilingual six-scene interactive portfolio with paired readings, local audio, comparison reels and HTML export. Add topic filters to six long pages and refresh the pillar covers.
 
 - [x] Publish Night Lines / 夜行列车 with four illustrated cities, twelve window notes and local scores. Refresh the profile pages, compact the archive and add a city time planner. See [Night Lines](NIGHT_LINES.md).
